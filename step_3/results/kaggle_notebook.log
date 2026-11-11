@@ -1,0 +1,461 @@
+[{"stream_name":"stderr","time":8.249703887,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.249768695,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.249776131,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.249780365,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.832852768,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.832883296,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.832892527,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.832895681,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":21.614056068,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":21.614097665,"data":"grpcio-tools 1.85.1 requires protobuf\u003c8.0.0,\u003e=7.35.1, but you have protobuf 6.33.6 which is incompatible.\n"}
+,{"stream_name":"stderr","time":21.816996218,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":21.81703294,"data":"grpcio-tools 1.85.1 requires protobuf\u003c8.0.0,\u003e=7.35.1, but you have protobuf 6.33.6 which is incompatible.\n"}
+,{"stream_name":"stderr","time":21.817037511,"data":"\n"}
+,{"stream_name":"stderr","time":21.817054443,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":21.817059398,"data":"grpcio-tools 1.85.1 requires protobuf\u003c8.0.0,\u003e=7.35.1, but you have protobuf 6.33.6 which is incompatible.\n"}
+,{"stream_name":"stdout","time":21.961026542,"data":"ortools 9.15.6755\n"}
+,{"stream_name":"stdout","time":21.961054558,"data":"STEP0_CODE     /kaggle/input/notebooks/sudhansubiswal5/step-0/step_0_code\n"}
+,{"stream_name":"stdout","time":21.961059187,"data":"STEP0_RESULTS  /kaggle/input/notebooks/sudhansubiswal5/step-0/step_0_results\n"}
+,{"stream_name":"stdout","time":21.961066764,"data":"STEP1_RESULTS  /kaggle/input/notebooks/sudhansubiswal5/step1/step_1_results\n"}
+,{"stream_name":"stdout","time":21.961070537,"data":"STEP2_CODE     /kaggle/input/datasets/sudhansubiswal5/step-2-code\n"}
+,{"stream_name":"stdout","time":21.961073219,"data":"STEP2_RESULTS  /kaggle/input/notebooks/sudhansubiswal5/step2/step_2_results\n"}
+,{"stream_name":"stdout","time":21.961075887,"data":"STEP0_BUDGETS  /kaggle/input/datasets/sudhansubiswal5/step-2-code/device_budgets.json\n"}
+,{"stream_name":"stdout","time":21.961078496,"data":"name, memory.total [MiB]\r\n"}
+,{"stream_name":"stdout","time":21.961080943,"data":"Tesla T4, 15360 MiB\r\n"}
+,{"stream_name":"stdout","time":21.961083474,"data":"Tesla T4, 15360 MiB\r\n"}
+,{"stream_name":"stdout","time":22.32427946,"data":"2 GPU(s): {'0': ['tinystories-8m'], '1': ['tinystories-1m', 'tinystories-3m']}\n"}
+,{"stream_name":"stdout","time":82.118874802,"data":"18:21 GPU0: --- tinystories-8m quant  k8t_v8                 cache 256 tok  KV   1296.0 KB  calib PPL 3.6406  val PPL 3.5640 | --- tinystories-8m quant  k8c_v8                 cache 256 tok  KV   1233.0 KB  calib PPL 3.6409  val PPL 3.5645\n"}
+,{"stream_name":"stdout","time":82.11980595,"data":"18:21 GPU1: --- tinystories-1m quant  k4c_o8_v4              cache 256 tok  KV    154.1 KB  calib PPL 5.7898  val PPL 5.6709 | --- tinystories-1m quant  k4c_o16_v8             cache 256 tok  KV    214.1 KB  calib PPL 5.7702  val PPL 5.6427\n"}
+,{"stream_name":"stdout","time":142.123324049,"data":"18:22 GPU0: --- tinystories-8m quant  k4c_o16_v8             cache 256 tok  KV    963.3 KB  calib PPL 3.6754  val PPL 3.5984 | --- tinystories-8m quant  k4c_o16_v4_s4          cache 256 tok  KV    700.9 KB  calib PPL 3.6879  val PPL 3.6170\n"}
+,{"stream_name":"stdout","time":142.124337511,"data":"18:22 GPU1: --- tinystories-1m window k4c_o16_v4_s4w124      cache 128 tok  KV     81.8 KB  calib PPL 5.8787  val PPL 5.7018 | --- tinystories-1m long   dense_fp32                 KV at 2048 tok   8192.0 KB  PPL 66.7729  buckets 6.68 28.67 100.91 102.11 121.68 108.64\n"}
+,{"stream_name":"stdout","time":202.126406342,"data":"18:23 GPU0: --- tinystories-8m window fp32_s4w124            cache 128 tok  KV   2304.0 KB  calib PPL 3.6987  val PPL 3.5843 | --- tinystories-8m window k4c_o16_v4_s0w32       cache  32 tok  KV     92.5 KB  calib PPL 4.4804  val PPL 4.1576\n"}
+,{"stream_name":"stdout","time":202.127112784,"data":"18:23 GPU1: reference decoder: max|dlogit| 6.47e-02, argmax agree 1.0000, PPL ref 9.0897 / sim 9.0896, cache 45824 B measured vs 45824 B formula | step2 esp32s3_kv8: weights-only val PPL 5.5753 -\u003e with k8t_v8 simulated 5.5765\n"}
+,{"stream_name":"stdout","time":262.129398566,"data":"18:24 GPU0: --- tinystories-8m window k4c_o16_v4_s4w60       cache  64 tok  KV    201.4 KB  calib PPL 4.0304  val PPL 3.7773 | --- tinystories-8m window k4c_o16_v4_s0w128      cache 128 tok  KV    342.3 KB  calib PPL 3.7399  val PPL 3.6265\n"}
+,{"stream_name":"stdout","time":262.130403212,"data":"18:24 GPU1: --- tinystories-3m quant  k8t_v8                 cache 256 tok  KV    648.0 KB  calib PPL 4.2843  val PPL 4.1982 | --- tinystories-3m quant  k8c_v8                 cache 256 tok  KV    616.5 KB  calib PPL 4.2846  val PPL 4.1974\n"}
+,{"stream_name":"stdout","time":322.133377122,"data":"18:25 GPU0: --- tinystories-8m long   dense_fp32                 KV at 2048 tok  36864.0 KB  PPL 53.4383  buckets 4.41 13.75 88.63 92.62 108.92 94.26 10 | --- tinystories-8m long   window_fp32_s0w64          KV at 2048 tok   1152.0 KB  PPL 4.3648  buckets 4.61 4.51 4.20 4.35 4.38 4.21 4.33 4.35\n"}
+,{"stream_name":"stdout","time":322.133927311,"data":"18:25 GPU1: --- tinystories-3m window fp32_s4w60             cache  64 tok  KV    576.0 KB  calib PPL 4.6280  val PPL 4.3744 | --- tinystories-3m window fp32_s0w128            cache 128 tok  KV   1152.0 KB  calib PPL 4.3369  val PPL 4.2138\n"}
+,{"stream_name":"stdout","time":382.135525458,"data":"18:26 GPU0: --- tinystories-8m long   stream_fp32_s4w60          KV at 2048 tok   1152.0 KB  PPL 4.4143  buckets 4.63 4.55 4.26 4.40 4.44 4.25 4.39 4.41 | --- tinystories-8m long   stream_k4c_o16_v4_s4w60    KV at 2048 tok    201.4 KB  PPL 4.4679  buckets 4.69 4.61 4.30 4.47 4.50 4.31 4.43 4.45\n"}
+,{"stream_name":"stdout","time":382.135583335,"data":"18:26 GPU1: --- tinystories-3m window k4c_o16_v4_s1w127      cache 128 tok  KV    174.3 KB  calib PPL 4.4076  val PPL 4.2892 | --- tinystories-3m window k4c_o16_v4_s4w124      cache 128 tok  KV    183.9 KB  calib PPL 4.4100  val PPL 4.2910\n"}
+,{"stream_name":"stdout","time":442.150467307,"data":"18:27 GPU0: --- tinystories-8m long   stream_k4c_o16_v4_s4w252   KV at 2048 tok    700.9 KB  PPL 4.1476  buckets 4.47 4.24 4.01 4.11 4.11 4.00 4.12 4.14 | reference decoder: max|dlogit| 3.32e-01, argmax agree 0.9984, PPL ref 5.8081 / sim 5.8096, cache 206208 B measured vs 206208 B formula\n"}
+,{"stream_name":"stdout","time":442.151471958,"data":"18:27 GPU1: --- tinystories-3m long   window_fp32_s0w64          KV at 2048 tok    576.0 KB  PPL 5.0410  buckets 5.27 5.23 4.83 4.97 5.09 4.91 5.02 5.02 | --- tinystories-3m long   stream_fp32_s4w60          KV at 2048 tok    576.0 KB  PPL 5.0954  buckets 5.30 5.27 4.89 5.03 5.17 4.95 5.08 5.09\n"}
+,{"stream_name":"stdout","time":502.145306308,"data":"18:28 GPU0: step2 esp32s3_kv8: weights-only val PPL 13.7743 -\u003e with k8t_v8 simulated 13.7755 | step2 esp32s3_kv4: weights-only val PPL 6.2068 -\u003e with k4t_v4 simulated 6.3842\n"}
+,{"stream_name":"stdout","time":502.146394043,"data":"18:28 GPU1: reference decoder: max|dlogit| 5.05e-04, argmax agree 1.0000, PPL ref 6.7232 / sim 6.7232, cache 103104 B measured vs 103104 B formula | step2 esp32s3_kv8: weights-only val PPL 9.3523 -\u003e with k8t_v8 simulated 9.3530\n"}
+,{"stream_name":"stdout","time":562.148334824,"data":"18:29 GPU0: step2 esp32s3_kv8: weights-only val PPL 13.7743 -\u003e with k8t_v8 simulated 13.7755 | step2 esp32s3_kv4: weights-only val PPL 6.2068 -\u003e with k4t_v4 simulated 6.3842\n"}
+,{"stream_name":"stdout","time":562.148552752,"data":"18:29 GPU1: esp32s3 n3_k4v4_s4w60: KV 100.7 KB, RAM 117.2 KB, storage 5.974 MB; val PPL weights-only 4.1980, with KV 4.4408  [w32 a8h6_m8 a8h6_m8 a32h6_ | esp32s3 n3_k4v8_s4w60: KV 134.4 KB, RAM 150.9 KB, storage 5.974 MB; val PPL weights-only 4.1980, with KV 4.4183  [w32 a8h6_m8 a8h6_m8 a32h6_\n"}
+,{"stream_name":"stdout","time":622.150305025,"data":"18:30 GPU0: step2 esp32s3_kv4: weights-only val PPL 6.2068 -\u003e with k4t_v4 simulated 6.3842 | esp32s3 n3_k4v4_s4w60: KV 201.4 KB, RAM 220.9 KB, storage 5.903 MB; val PPL weights-only 3.6378, with KV 3.8606  [w8 a4h8_m4 a4h8_m4 a4h8_m4\n"}
+,{"stream_name":"stdout","time":622.151047013,"data":"18:30 GPU1: esp32s3 n3_k4v4_s4w124: KV 183.9 KB, RAM 201.9 KB, storage 5.974 MB; val PPL weights-only 4.1980, with KV 4.2916  [w32 a8h6_m8 a8h6_m8 a32h6 | esp32s3 n3_k4v8_s4w124: KV 253.7 KB, RAM 271.7 KB, storage 5.974 MB; val PPL weights-only 4.1980, with KV 4.2709  [w32 a8h6_m8 a8h6_m8 a32h6\n"}
+,{"stream_name":"stdout","time":682.149767886,"data":"18:31 GPU0: step2 esp32s3_kv4: weights-only val PPL 6.2068 -\u003e with k4t_v4 simulated 6.3842 | esp32s3 n3_k4v4_s4w60: KV 201.4 KB, RAM 220.9 KB, storage 5.903 MB; val PPL weights-only 3.6378, with KV 3.8606  [w8 a4h8_m4 a4h8_m4 a4h8_m4\n"}
+,{"stream_name":"stdout","time":682.150700096,"data":"18:31 GPU1: esp32s3 n3_k4v4_s4w252: KV 292.0 KB, RAM 313.0 KB, storage 5.951 MB; val PPL weights-only 4.6799, with KV 4.7911  [w32 a8h5_m8 a32h4_m8 a32h | === tinystories-3m done in 6.7 min\n"}
+,{"stream_name":"stdout","time":742.151835926,"data":"18:32 GPU0: esp32s3 n3_k4v4_s4w60: KV 201.4 KB, RAM 220.9 KB, storage 5.903 MB; val PPL weights-only 3.6378, with KV 3.8606  [w8 a4h8_m4 a4h8_m4 a4h8_m4 | esp32s3 n3_k4v8_s4w60: KV 268.9 KB, RAM 288.4 KB, storage 5.903 MB; val PPL weights-only 3.6387, with KV 3.8476  [w8 a4h8_m4 a4h8_m4 a4h8_m4\n"}
+,{"stream_name":"stdout","time":742.152770345,"data":"18:32 GPU1: esp32s3 n3_k4v4_s4w252: KV 292.0 KB, RAM 313.0 KB, storage 5.951 MB; val PPL weights-only 4.6799, with KV 4.7911  [w32 a8h5_m8 a32h4_m8 a32h | === tinystories-3m done in 6.7 min\n"}
+,{"stream_name":"stdout","time":802.15536922,"data":"18:33 GPU0: esp32s3 n3_k4v4_s4w60: KV 201.4 KB, RAM 220.9 KB, storage 5.903 MB; val PPL weights-only 3.6378, with KV 3.8606  [w8 a4h8_m4 a4h8_m4 a4h8_m4 | esp32s3 n3_k4v8_s4w60: KV 268.9 KB, RAM 288.4 KB, storage 5.903 MB; val PPL weights-only 3.6387, with KV 3.8476  [w8 a4h8_m4 a4h8_m4 a4h8_m4\n"}
+,{"stream_name":"stdout","time":802.156308805,"data":"18:33 GPU1: esp32s3 n3_k4v4_s4w252: KV 292.0 KB, RAM 313.0 KB, storage 5.951 MB; val PPL weights-only 4.6799, with KV 4.7911  [w32 a8h5_m8 a32h4_m8 a32h | === tinystories-3m done in 6.7 min\n"}
+,{"stream_name":"stdout","time":862.156681651,"data":"18:34 GPU0: esp32s3 n3_k4v8_s4w60: KV 268.9 KB, RAM 288.4 KB, storage 5.903 MB; val PPL weights-only 3.6387, with KV 3.8476  [w8 a4h8_m4 a4h8_m4 a4h8_m4 | esp32s3 n3_k4v4_s4w124: KV 296.3 KB, RAM 317.8 KB, storage 5.997 MB; val PPL weights-only 4.0401, with KV 4.1287  [w8 a4h4_m4 a8h4_m4 a4h7_m\n"}
+,{"stream_name":"stdout","time":862.157626287,"data":"18:34 GPU1: esp32s3 n3_k4v4_s4w252: KV 292.0 KB, RAM 313.0 KB, storage 5.951 MB; val PPL weights-only 4.6799, with KV 4.7911  [w32 a8h5_m8 a32h4_m8 a32h | === tinystories-3m done in 6.7 min\n"}
+,{"stream_name":"stdout","time":922.159993486,"data":"18:35 GPU0: esp32s3 n3_k4v8_s4w60: KV 268.9 KB, RAM 288.4 KB, storage 5.903 MB; val PPL weights-only 3.6387, with KV 3.8476  [w8 a4h8_m4 a4h8_m4 a4h8_m4 | esp32s3 n3_k4v4_s4w124: KV 296.3 KB, RAM 317.8 KB, storage 5.997 MB; val PPL weights-only 4.0401, with KV 4.1287  [w8 a4h4_m4 a8h4_m4 a4h7_m\n"}
+,{"stream_name":"stdout","time":922.160985396,"data":"18:35 GPU1: esp32s3 n3_k4v4_s4w252: KV 292.0 KB, RAM 313.0 KB, storage 5.951 MB; val PPL weights-only 4.6799, with KV 4.7911  [w32 a8h5_m8 a32h4_m8 a32h | === tinystories-3m done in 6.7 min\n"}
+,{"stream_name":"stdout","time":982.162587705,"data":"18:36 GPU0: esp32s3 n3_k4v8_s4w60: KV 268.9 KB, RAM 288.4 KB, storage 5.903 MB; val PPL weights-only 3.6387, with KV 3.8476  [w8 a4h8_m4 a4h8_m4 a4h8_m4 | esp32s3 n3_k4v4_s4w124: KV 296.3 KB, RAM 317.8 KB, storage 5.997 MB; val PPL weights-only 4.0401, with KV 4.1287  [w8 a4h4_m4 a8h4_m4 a4h7_m\n"}
+,{"stream_name":"stdout","time":982.163569938,"data":"18:36 GPU1: esp32s3 n3_k4v4_s4w252: KV 292.0 KB, RAM 313.0 KB, storage 5.951 MB; val PPL weights-only 4.6799, with KV 4.7911  [w32 a8h5_m8 a32h4_m8 a32h | === tinystories-3m done in 6.7 min\n"}
+,{"stream_name":"stdout","time":1042.163623925,"data":"18:37 GPU0: esp32s3 n3_k4v4_s4w124: KV 296.3 KB, RAM 317.8 KB, storage 5.997 MB; val PPL weights-only 4.0401, with KV 4.1287  [w8 a4h4_m4 a8h4_m4 a4h7_m | esp32s3 n3_k4v8_s4w124: KV 296.0 KB, RAM 317.5 KB, storage 5.989 MB; val PPL weights-only 5.1022, with KV 5.2190  [w8 a8h1_m4 a8h3_m4 a8h6_m\n"}
+,{"stream_name":"stdout","time":1042.16455211,"data":"18:37 GPU1: esp32s3 n3_k4v4_s4w252: KV 292.0 KB, RAM 313.0 KB, storage 5.951 MB; val PPL weights-only 4.6799, with KV 4.7911  [w32 a8h5_m8 a32h4_m8 a32h | === tinystories-3m done in 6.7 min\n"}
+,{"stream_name":"stdout","time":1102.168548115,"data":"18:38 GPU0: esp32s3 n3_k4v4_s4w124: KV 296.3 KB, RAM 317.8 KB, storage 5.997 MB; val PPL weights-only 4.0401, with KV 4.1287  [w8 a4h4_m4 a8h4_m4 a4h7_m | esp32s3 n3_k4v8_s4w124: KV 296.0 KB, RAM 317.5 KB, storage 5.989 MB; val PPL weights-only 5.1022, with KV 5.2190  [w8 a8h1_m4 a8h3_m4 a8h6_m\n"}
+,{"stream_name":"stdout","time":1102.169504504,"data":"18:38 GPU1: esp32s3 n3_k4v4_s4w252: KV 292.0 KB, RAM 313.0 KB, storage 5.951 MB; val PPL weights-only 4.6799, with KV 4.7911  [w32 a8h5_m8 a32h4_m8 a32h | === tinystories-3m done in 6.7 min\n"}
+,{"stream_name":"stdout","time":1162.169347112,"data":"18:39 GPU0: esp32s3 n3_k4v4_s4w124: KV 296.3 KB, RAM 317.8 KB, storage 5.997 MB; val PPL weights-only 4.0401, with KV 4.1287  [w8 a4h4_m4 a8h4_m4 a4h7_m | esp32s3 n3_k4v8_s4w124: KV 296.0 KB, RAM 317.5 KB, storage 5.989 MB; val PPL weights-only 5.1022, with KV 5.2190  [w8 a8h1_m4 a8h3_m4 a8h6_m\n"}
+,{"stream_name":"stdout","time":1162.17008811,"data":"18:39 GPU1: esp32s3 n3_k4v4_s4w252: KV 292.0 KB, RAM 313.0 KB, storage 5.951 MB; val PPL weights-only 4.6799, with KV 4.7911  [w32 a8h5_m8 a32h4_m8 a32h | === tinystories-3m done in 6.7 min\n"}
+,{"stream_name":"stdout","time":1222.171628162,"data":"18:40 GPU0: esp32s3 n3_k4v4_s4w252: KV 292.0 KB, RAM 317.5 KB, storage 5.989 MB; val PPL weights-only 7.1329, with KV 7.3293  [w8 a8h1_m4 a8h3_m4 a8h2_m | === tinystories-8m done in 18.9 min\n"}
+,{"stream_name":"stdout","time":1222.172818851,"data":"18:40 GPU1: esp32s3 n3_k4v4_s4w252: KV 292.0 KB, RAM 313.0 KB, storage 5.951 MB; val PPL weights-only 4.6799, with KV 4.7911  [w32 a8h5_m8 a32h4_m8 a32h | === tinystories-3m done in 6.7 min\n"}
+,{"stream_name":"stdout","time":1222.174064589,"data":"--- GPU0 log tail ---\n"}
+,{"stream_name":"stdout","time":1222.174084518,"data":"--- tinystories-8m quant  fp32                   cache 256 tok  KV   4608.0 KB  calib PPL 3.6405  val PPL 3.5639\n"}
+,{"stream_name":"stdout","time":1222.174090345,"data":"--- tinystories-8m quant  k8t_v8                 cache 256 tok  KV   1296.0 KB  calib PPL 3.6406  val PPL 3.5640\n"}
+,{"stream_name":"stdout","time":1222.174095138,"data":"--- tinystories-8m quant  k8c_v8                 cache 256 tok  KV   1233.0 KB  calib PPL 3.6409  val PPL 3.5645\n"}
+,{"stream_name":"stdout","time":1222.17409938,"data":"--- tinystories-8m quant  k4t_v4                 cache 256 tok  KV    720.0 KB  calib PPL 3.6975  val PPL 3.6258\n"}
+,{"stream_name":"stdout","time":1222.174103045,"data":"--- tinystories-8m quant  k4c_v4                 cache 256 tok  KV    657.0 KB  calib PPL 3.6960  val PPL 3.6189\n"}
+,{"stream_name":"stdout","time":1222.174106694,"data":"--- tinystories-8m quant  k4c_o32_v4             cache 256 tok  KV    666.3 KB  calib PPL 3.6917  val PPL 3.6153\n"}
+,{"stream_name":"stdout","time":1222.174110339,"data":"--- tinystories-8m quant  k4c_o16_v4             cache 256 tok  KV    675.3 KB  calib PPL 3.6863  val PPL 3.6114\n"}
+,{"stream_name":"stdout","time":1222.174114075,"data":"--- tinystories-8m quant  k4c_o8_v4              cache 256 tok  KV    693.3 KB  calib PPL 3.6745  val PPL 3.5992\n"}
+,{"stream_name":"stdout","time":1222.17411771,"data":"--- tinystories-8m quant  k4c_o16_v8             cache 256 tok  KV    963.3 KB  calib PPL 3.6754  val PPL 3.5984\n"}
+,{"stream_name":"stdout","time":1222.174121387,"data":"--- tinystories-8m quant  k4c_o16_v4_s4          cache 256 tok  KV    700.9 KB  calib PPL 3.6879  val PPL 3.6170\n"}
+,{"stream_name":"stdout","time":1222.174125074,"data":"--- tinystories-8m window fp32_s0w32             cache  32 tok  KV    576.0 KB  calib PPL 4.4481  val PPL 4.1268\n"}
+,{"stream_name":"stdout","time":1222.174128774,"data":"--- tinystories-8m window fp32_s1w31             cache  32 tok  KV    576.0 KB  calib PPL 4.7226  val PPL 4.1488\n"}
+,{"stream_name":"stdout","time":1222.17413235,"data":"--- tinystories-8m window fp32_s4w28             cache  32 tok  KV    576.0 KB  calib PPL 4.7922  val PPL 4.2340\n"}
+,{"stream_name":"stdout","time":1222.174136095,"data":"--- tinystories-8m window fp32_s0w64             cache  64 tok  KV   1152.0 KB  calib PPL 3.9080  val PPL 3.7140\n"}
+,{"stream_name":"stdout","time":1222.174139772,"data":"--- tinystories-8m window fp32_s1w63             cache  64 tok  KV   1152.0 KB  calib PPL 3.9674  val PPL 3.7191\n"}
+,{"stream_name":"stdout","time":1222.174143417,"data":"--- tinystories-8m window fp32_s4w60             cache  64 tok  KV   1152.0 KB  calib PPL 3.9807  val PPL 3.7342\n"}
+,{"stream_name":"stdout","time":1222.174147086,"data":"--- tinystories-8m window fp32_s0w128            cache 128 tok  KV   2304.0 KB  calib PPL 3.6960  val PPL 3.5826\n"}
+,{"stream_name":"stdout","time":1222.174151849,"data":"--- tinystories-8m window fp32_s1w127            cache 128 tok  KV   2304.0 KB  calib PPL 3.6954  val PPL 3.5833\n"}
+,{"stream_name":"stdout","time":1222.17416067,"data":"--- tinystories-8m window fp32_s4w124            cache 128 tok  KV   2304.0 KB  calib PPL 3.6987  val PPL 3.5843\n"}
+,{"stream_name":"stdout","time":1222.174164592,"data":"--- tinystories-8m window k4c_o16_v4_s0w32       cache  32 tok  KV     92.5 KB  calib PPL 4.4804  val PPL 4.1576\n"}
+,{"stream_name":"stdout","time":1222.174181917,"data":"--- tinystories-8m window k4c_o16_v4_s1w31       cache  32 tok  KV     98.9 KB  calib PPL 4.7816  val PPL 4.1841\n"}
+,{"stream_name":"stdout","time":1222.17418628,"data":"--- tinystories-8m window k4c_o16_v4_s4w28       cache  32 tok  KV    118.1 KB  calib PPL 4.8539  val PPL 4.2719\n"}
+,{"stream_name":"stdout","time":1222.1741979,"data":"--- tinystories-8m window k4c_o16_v4_s0w64       cache  64 tok  KV    175.8 KB  calib PPL 3.9469  val PPL 3.7538\n"}
+,{"stream_name":"stdout","time":1222.174201864,"data":"--- tinystories-8m window k4c_o16_v4_s1w63       cache  64 tok  KV    182.2 KB  calib PPL 4.0178  val PPL 3.7600\n"}
+,{"stream_name":"stdout","time":1222.174206049,"data":"--- tinystories-8m window k4c_o16_v4_s4w60       cache  64 tok  KV    201.4 KB  calib PPL 4.0304  val PPL 3.7773\n"}
+,{"stream_name":"stdout","time":1222.17421036,"data":"--- tinystories-8m window k4c_o16_v4_s0w128      cache 128 tok  KV    342.3 KB  calib PPL 3.7399  val PPL 3.6265\n"}
+,{"stream_name":"stdout","time":1222.174236847,"data":"--- tinystories-8m window k4c_o16_v4_s1w127      cache 128 tok  KV    348.7 KB  calib PPL 3.7417  val PPL 3.6339\n"}
+,{"stream_name":"stdout","time":1222.174241449,"data":"--- tinystories-8m window k4c_o16_v4_s4w124      cache 128 tok  KV    367.9 KB  calib PPL 3.7444  val PPL 3.6346\n"}
+,{"stream_name":"stdout","time":1222.174245191,"data":"--- tinystories-8m long   dense_fp32                 KV at 2048 tok  36864.0 KB  PPL 53.4383  buckets 4.41 13.75 88.63 92.62 108.92 94.26 100.91 128.80\n"}
+,{"stream_name":"stdout","time":1222.174249642,"data":"--- tinystories-8m long   window_fp32_s0w64          KV at 2048 tok   1152.0 KB  PPL 4.3648  buckets 4.61 4.51 4.20 4.35 4.38 4.21 4.33 4.35\n"}
+,{"stream_name":"stdout","time":1222.174253954,"data":"--- tinystories-8m long   stream_fp32_s4w60          KV at 2048 tok   1152.0 KB  PPL 4.4143  buckets 4.63 4.55 4.26 4.40 4.44 4.25 4.39 4.41\n"}
+,{"stream_name":"stdout","time":1222.174257844,"data":"--- tinystories-8m long   stream_k4c_o16_v4_s4w60    KV at 2048 tok    201.4 KB  PPL 4.4679  buckets 4.69 4.61 4.30 4.47 4.50 4.31 4.43 4.45\n"}
+,{"stream_name":"stdout","time":1222.174261634,"data":"--- tinystories-8m long   stream_k4c_o16_v4_s4w124   KV at 2048 tok    367.9 KB  PPL 4.1904  buckets 4.48 4.30 4.03 4.17 4.18 4.06 4.15 4.17\n"}
+,{"stream_name":"stdout","time":1222.174266034,"data":"--- tinystories-8m long   stream_k4c_o16_v4_s4w252   KV at 2048 tok    700.9 KB  PPL 4.1476  buckets 4.47 4.24 4.01 4.11 4.11 4.00 4.12 4.14\n"}
+,{"stream_name":"stdout","time":1222.174271017,"data":"    reference decoder: max|dlogit| 3.32e-01, argmax agree 0.9984, PPL ref 5.8081 / sim 5.8096, cache 206208 B measured vs 206208 B formula\n"}
+,{"stream_name":"stdout","time":1222.174275605,"data":"    step2 esp32s3_kv8: weights-only val PPL 13.7743 -\u003e with k8t_v8 simulated 13.7755\n"}
+,{"stream_name":"stdout","time":1222.174279637,"data":"    step2 esp32s3_kv4: weights-only val PPL 6.2068 -\u003e with k4t_v4 simulated 6.3842\n"}
+,{"stream_name":"stdout","time":1222.174283312,"data":"    esp32s3 n3_k4v4_s4w60: KV 201.4 KB, RAM 220.9 KB, storage 5.903 MB; val PPL weights-only 3.6378, with KV 3.8606  [w8 a4h8_m4 a4h8_m4 a4h8_m4 a8h8_m8 a8h8_m4 a8h8_m4 a4h8_m4 a4h8_m4 a8h8_m8]\n"}
+,{"stream_name":"stdout","time":1222.17428758,"data":"    esp32s3 n3_k4v8_s4w60: KV 268.9 KB, RAM 288.4 KB, storage 5.903 MB; val PPL weights-only 3.6387, with KV 3.8476  [w8 a4h8_m4 a4h8_m4 a4h8_m4 a8h8_m4 a8h8_m4 a8h8_m4 a4h8_m4 a4h8_m8 a8h8_m8]\n"}
+,{"stream_name":"stdout","time":1222.174291975,"data":"    esp32s3 n3_k4v4_s4w124: KV 296.3 KB, RAM 317.8 KB, storage 5.997 MB; val PPL weights-only 4.0401, with KV 4.1287  [w8 a4h4_m4 a8h4_m4 a4h7_m4 a4h8_m4 a8h6_m4 a8h6_m4 a8h8_m8 a8h7_m8 a8h8_m8]\n"}
+,{"stream_name":"stdout","time":1222.174296117,"data":"    esp32s3 n3_k4v8_s4w124: KV 296.0 KB, RAM 317.5 KB, storage 5.989 MB; val PPL weights-only 5.1022, with KV 5.2190  [w8 a8h1_m4 a8h3_m4 a8h6_m4 a8h6_m4 a8h7_m4 a8h5_m8 a8h5_m8 a8h4_m8 a8h5_m8]\n"}
+,{"stream_name":"stdout","time":1222.17430057,"data":"    esp32s3 n3_k4v4_s4w252: KV 292.0 KB, RAM 317.5 KB, storage 5.989 MB; val PPL weights-only 7.1329, with KV 7.3293  [w8 a8h1_m4 a8h3_m4 a8h2_m8 a4h6_m4 a8h7_m8 a8h4_m8 a8h4_m8 a8h1_m8 a8h2_m8]\n"}
+,{"stream_name":"stdout","time":1222.174318522,"data":"=== tinystories-8m done in 18.9 min\n"}
+,{"stream_name":"stdout","time":1222.174322579,"data":"--- GPU1 log tail ---\n"}
+,{"stream_name":"stdout","time":1222.17432606,"data":"--- tinystories-1m window k4c_o16_v4_s1w127      cache 128 tok  KV     77.5 KB  calib PPL 5.8731  val PPL 5.7044\n"}
+,{"stream_name":"stdout","time":1222.174329603,"data":"--- tinystories-1m window k4c_o16_v4_s4w124      cache 128 tok  KV     81.8 KB  calib PPL 5.8787  val PPL 5.7018\n"}
+,{"stream_name":"stdout","time":1222.174333128,"data":"--- tinystories-1m long   dense_fp32                 KV at 2048 tok   8192.0 KB  PPL 66.7729  buckets 6.68 28.67 100.91 102.11 121.68 108.64 119.39 126.82\n"}
+,{"stream_name":"stdout","time":1222.174336836,"data":"--- tinystories-1m long   window_fp32_s0w64          KV at 2048 tok    256.0 KB  PPL 6.5814  buckets 6.88 6.95 6.30 6.43 6.61 6.44 6.51 6.56\n"}
+,{"stream_name":"stdout","time":1222.174340527,"data":"--- tinystories-1m long   stream_fp32_s4w60          KV at 2048 tok    256.0 KB  PPL 6.6248  buckets 6.89 6.98 6.38 6.47 6.66 6.47 6.55 6.62\n"}
+,{"stream_name":"stdout","time":1222.174345607,"data":"--- tinystories-1m long   stream_k4c_o16_v4_s4w60    KV at 2048 tok     44.8 KB  PPL 6.7495  buckets 7.01 7.12 6.50 6.60 6.77 6.59 6.65 6.78\n"}
+,{"stream_name":"stdout","time":1222.174349798,"data":"--- tinystories-1m long   stream_k4c_o16_v4_s4w124   KV at 2048 tok     81.8 KB  PPL 6.4534  buckets 6.83 6.75 6.22 6.31 6.44 6.28 6.36 6.45\n"}
+,{"stream_name":"stdout","time":1222.174353726,"data":"--- tinystories-1m long   stream_k4c_o16_v4_s4w252   KV at 2048 tok    155.8 KB  PPL 6.4290  buckets 6.83 6.73 6.21 6.27 6.39 6.25 6.34 6.44\n"}
+,{"stream_name":"stdout","time":1222.174357892,"data":"    reference decoder: max|dlogit| 6.47e-02, argmax agree 1.0000, PPL ref 9.0897 / sim 9.0896, cache 45824 B measured vs 45824 B formula\n"}
+,{"stream_name":"stdout","time":1222.174361848,"data":"    step2 esp32s3_kv8: weights-only val PPL 5.5753 -\u003e with k8t_v8 simulated 5.5765\n"}
+,{"stream_name":"stdout","time":1222.174365609,"data":"    step2 esp32s3_kv4: weights-only val PPL 5.5753 -\u003e with k4t_v4 simulated 5.8511\n"}
+,{"stream_name":"stdout","time":1222.174369869,"data":"    esp32s3 n3_k4v4_s4w60: KV 44.8 KB, RAM 58.5 KB, storage 4.067 MB; val PPL weights-only 5.5753, with KV 5.8660  [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32]\n"}
+,{"stream_name":"stdout","time":1222.174374278,"data":"    esp32s3 n3_k4v8_s4w60: KV 59.8 KB, RAM 73.5 KB, storage 4.067 MB; val PPL weights-only 5.5753, with KV 5.8286  [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32]\n"}
+,{"stream_name":"stdout","time":1222.174378675,"data":"    esp32s3 n3_k4v4_s4w124: KV 81.8 KB, RAM 96.5 KB, storage 4.067 MB; val PPL weights-only 5.5753, with KV 5.7018  [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32]\n"}
+,{"stream_name":"stdout","time":1222.174383262,"data":"    esp32s3 n3_k4v8_s4w124: KV 112.8 KB, RAM 127.5 KB, storage 4.067 MB; val PPL weights-only 5.5753, with KV 5.6671  [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32]\n"}
+,{"stream_name":"stdout","time":1222.174387632,"data":"    esp32s3 n3_k4v4_s4w252: KV 155.8 KB, RAM 172.5 KB, storage 4.067 MB; val PPL weights-only 5.5753, with KV 5.6892  [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32]\n"}
+,{"stream_name":"stdout","time":1222.17439162,"data":"=== tinystories-1m done in 3.3 min\n"}
+,{"stream_name":"stdout","time":1222.174395799,"data":"--- tinystories-3m quant  fp32                   cache 256 tok  KV   2304.0 KB  calib PPL 4.2843  val PPL 4.1973\n"}
+,{"stream_name":"stdout","time":1222.174399652,"data":"--- tinystories-3m quant  k8t_v8                 cache 256 tok  KV    648.0 KB  calib PPL 4.2843  val PPL 4.1982\n"}
+,{"stream_name":"stdout","time":1222.174409409,"data":"--- tinystories-3m quant  k8c_v8                 cache 256 tok  KV    616.5 KB  calib PPL 4.2846  val PPL 4.1974\n"}
+,{"stream_name":"stdout","time":1222.174413909,"data":"--- tinystories-3m quant  k4t_v4                 cache 256 tok  KV    360.0 KB  calib PPL 4.4014  val PPL 4.3167\n"}
+,{"stream_name":"stdout","time":1222.174418379,"data":"--- tinystories-3m quant  k4c_v4                 cache 256 tok  KV    328.5 KB  calib PPL 4.3645  val PPL 4.2721\n"}
+,{"stream_name":"stdout","time":1222.17442348,"data":"--- tinystories-3m quant  k4c_o32_v4             cache 256 tok  KV    333.1 KB  calib PPL 4.3579  val PPL 4.2641\n"}
+,{"stream_name":"stdout","time":1222.174427669,"data":"--- tinystories-3m quant  k4c_o16_v4             cache 256 tok  KV    337.6 KB  calib PPL 4.3533  val PPL 4.2598\n"}
+,{"stream_name":"stdout","time":1222.174431882,"data":"--- tinystories-3m quant  k4c_o8_v4              cache 256 tok  KV    346.6 KB  calib PPL 4.3445  val PPL 4.2517\n"}
+,{"stream_name":"stdout","time":1222.174436349,"data":"--- tinystories-3m quant  k4c_o16_v8             cache 256 tok  KV    481.6 KB  calib PPL 4.3294  val PPL 4.2391\n"}
+,{"stream_name":"stdout","time":1222.174440264,"data":"--- tinystories-3m quant  k4c_o16_v4_s4          cache 256 tok  KV    350.4 KB  calib PPL 4.3556  val PPL 4.2748\n"}
+,{"stream_name":"stdout","time":1222.174444103,"data":"--- tinystories-3m window fp32_s0w32             cache  32 tok  KV    288.0 KB  calib PPL 5.1859  val PPL 4.8081\n"}
+,{"stream_name":"stdout","time":1222.174448222,"data":"--- tinystories-3m window fp32_s1w31             cache  32 tok  KV    288.0 KB  calib PPL 5.5285  val PPL 4.8376\n"}
+,{"stream_name":"stdout","time":1222.174452354,"data":"--- tinystories-3m window fp32_s4w28             cache  32 tok  KV    288.0 KB  calib PPL 5.5785  val PPL 4.9451\n"}
+,{"stream_name":"stdout","time":1222.174455924,"data":"--- tinystories-3m window fp32_s0w64             cache  64 tok  KV    576.0 KB  calib PPL 4.5741  val PPL 4.3496\n"}
+,{"stream_name":"stdout","time":1222.17445976,"data":"--- tinystories-3m window fp32_s1w63             cache  64 tok  KV    576.0 KB  calib PPL 4.6254  val PPL 4.3554\n"}
+,{"stream_name":"stdout","time":1222.174463883,"data":"--- tinystories-3m window fp32_s4w60             cache  64 tok  KV    576.0 KB  calib PPL 4.6280  val PPL 4.3744\n"}
+,{"stream_name":"stdout","time":1222.174468037,"data":"--- tinystories-3m window fp32_s0w128            cache 128 tok  KV   1152.0 KB  calib PPL 4.3369  val PPL 4.2138\n"}
+,{"stream_name":"stdout","time":1222.174472548,"data":"--- tinystories-3m window fp32_s1w127            cache 128 tok  KV   1152.0 KB  calib PPL 4.3368  val PPL 4.2151\n"}
+,{"stream_name":"stdout","time":1222.174476766,"data":"--- tinystories-3m window fp32_s4w124            cache 128 tok  KV   1152.0 KB  calib PPL 4.3401  val PPL 4.2172\n"}
+,{"stream_name":"stdout","time":1222.174481066,"data":"--- tinystories-3m window k4c_o16_v4_s0w32       cache  32 tok  KV     46.3 KB  calib PPL 5.2410  val PPL 4.8583\n"}
+,{"stream_name":"stdout","time":1222.174485183,"data":"--- tinystories-3m window k4c_o16_v4_s1w31       cache  32 tok  KV     49.5 KB  calib PPL 5.6073  val PPL 4.8944\n"}
+,{"stream_name":"stdout","time":1222.174489441,"data":"--- tinystories-3m window k4c_o16_v4_s4w28       cache  32 tok  KV     59.1 KB  calib PPL 5.6598  val PPL 5.0045\n"}
+,{"stream_name":"stdout","time":1222.174493708,"data":"--- tinystories-3m window k4c_o16_v4_s0w64       cache  64 tok  KV     87.9 KB  calib PPL 4.6339  val PPL 4.4047\n"}
+,{"stream_name":"stdout","time":1222.174498871,"data":"--- tinystories-3m window k4c_o16_v4_s1w63       cache  64 tok  KV     91.1 KB  calib PPL 4.6985  val PPL 4.4211\n"}
+,{"stream_name":"stdout","time":1222.174507827,"data":"--- tinystories-3m window k4c_o16_v4_s4w60       cache  64 tok  KV    100.7 KB  calib PPL 4.6998  val PPL 4.4396\n"}
+,{"stream_name":"stdout","time":1222.174512606,"data":"--- tinystories-3m window k4c_o16_v4_s0w128      cache 128 tok  KV    171.1 KB  calib PPL 4.4048  val PPL 4.2751\n"}
+,{"stream_name":"stdout","time":1222.174516883,"data":"--- tinystories-3m window k4c_o16_v4_s1w127      cache 128 tok  KV    174.3 KB  calib PPL 4.4076  val PPL 4.2892\n"}
+,{"stream_name":"stdout","time":1222.174520793,"data":"--- tinystories-3m window k4c_o16_v4_s4w124      cache 128 tok  KV    183.9 KB  calib PPL 4.4100  val PPL 4.2910\n"}
+,{"stream_name":"stdout","time":1222.174525177,"data":"--- tinystories-3m long   dense_fp32                 KV at 2048 tok  18432.0 KB  PPL 53.2605  buckets 5.08 20.74 86.73 83.19 91.47 84.98 94.57 115.88\n"}
+,{"stream_name":"stdout","time":1222.174529568,"data":"--- tinystories-3m long   window_fp32_s0w64          KV at 2048 tok    576.0 KB  PPL 5.0410  buckets 5.27 5.23 4.83 4.97 5.09 4.91 5.02 5.02\n"}
+,{"stream_name":"stdout","time":1222.174533706,"data":"--- tinystories-3m long   stream_fp32_s4w60          KV at 2048 tok    576.0 KB  PPL 5.0954  buckets 5.30 5.27 4.89 5.03 5.17 4.95 5.08 5.09\n"}
+,{"stream_name":"stdout","time":1222.174537898,"data":"--- tinystories-3m long   stream_k4c_o16_v4_s4w60    KV at 2048 tok    100.7 KB  PPL 5.1732  buckets 5.37 5.36 4.97 5.11 5.24 5.02 5.16 5.18\n"}
+,{"stream_name":"stdout","time":1222.174542228,"data":"--- tinystories-3m long   stream_k4c_o16_v4_s4w124   KV at 2048 tok    183.9 KB  PPL 4.8816  buckets 5.17 4.99 4.69 4.80 4.94 4.73 4.87 4.87\n"}
+,{"stream_name":"stdout","time":1222.174546743,"data":"--- tinystories-3m long   stream_k4c_o16_v4_s4w252   KV at 2048 tok    350.4 KB  PPL 4.8503  buckets 5.17 4.96 4.67 4.75 4.88 4.70 4.84 4.84\n"}
+,{"stream_name":"stdout","time":1222.174551256,"data":"    reference decoder: max|dlogit| 5.05e-04, argmax agree 1.0000, PPL ref 6.7232 / sim 6.7232, cache 103104 B measured vs 103104 B formula\n"}
+,{"stream_name":"stdout","time":1222.174555712,"data":"    step2 esp32s3_kv8: weights-only val PPL 9.3523 -\u003e with k8t_v8 simulated 9.3530\n"}
+,{"stream_name":"stdout","time":1222.17455949,"data":"    step2 esp32s3_kv4: weights-only val PPL 4.1980 -\u003e with k4t_v4 simulated 4.3175\n"}
+,{"stream_name":"stdout","time":1222.174563805,"data":"    esp32s3 n3_k4v4_s4w60: KV 100.7 KB, RAM 117.2 KB, storage 5.974 MB; val PPL weights-only 4.1980, with KV 4.4408  [w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32]\n"}
+,{"stream_name":"stdout","time":1222.174568739,"data":"    esp32s3 n3_k4v8_s4w60: KV 134.4 KB, RAM 150.9 KB, storage 5.974 MB; val PPL weights-only 4.1980, with KV 4.4183  [w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32]\n"}
+,{"stream_name":"stdout","time":1222.174573168,"data":"    esp32s3 n3_k4v4_s4w124: KV 183.9 KB, RAM 201.9 KB, storage 5.974 MB; val PPL weights-only 4.1980, with KV 4.2916  [w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32]\n"}
+,{"stream_name":"stdout","time":1222.17457786,"data":"    esp32s3 n3_k4v8_s4w124: KV 253.7 KB, RAM 271.7 KB, storage 5.974 MB; val PPL weights-only 4.1980, with KV 4.2709  [w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32]\n"}
+,{"stream_name":"stdout","time":1222.174582041,"data":"    esp32s3 n3_k4v4_s4w252: KV 292.0 KB, RAM 313.0 KB, storage 5.951 MB; val PPL weights-only 4.6799, with KV 4.7911  [w32 a8h5_m8 a32h4_m8 a32h5_m8 a8h5_m8 a32h5_m8 a8h6_m32]\n"}
+,{"stream_name":"stdout","time":1222.174586761,"data":"=== tinystories-3m done in 6.7 min\n"}
+,{"stream_name":"stdout","time":1222.434170329,"data":"# Step 3 - KV-cache compression (N3): results\n"}
+,{"stream_name":"stdout","time":1222.434218728,"data":"\n"}
+,{"stream_name":"stdout","time":1222.43422686,"data":"## Key / value channel statistics (pre-RoPE, calibration stories)\n"}
+,{"stream_name":"stdout","time":1222.434240668,"data":"\n"}
+,{"stream_name":"stdout","time":1222.4342443,"data":"max channel |x| / median channel |x|, mean over layers (max over layers):\n"}
+,{"stream_name":"stdout","time":1222.434248139,"data":"\n"}
+,{"stream_name":"stdout","time":1222.43426099,"data":"| model | keys | values |\n"}
+,{"stream_name":"stdout","time":1222.43426474,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":1222.434268236,"data":"| 1M | 3.18 (3.94) | 1.47 (1.59) |\n"}
+,{"stream_name":"stdout","time":1222.434272347,"data":"| 3M | 2.95 (3.56) | 1.61 (2.05) |\n"}
+,{"stream_name":"stdout","time":1222.434275993,"data":"| 8M | 3.10 (3.56) | 1.81 (2.76) |\n"}
+,{"stream_name":"stdout","time":1222.434279659,"data":"\n"}
+,{"stream_name":"stdout","time":1222.434353408,"data":"## 3a. Quantization at the full 256-token context\n"}
+,{"stream_name":"stdout","time":1222.434376298,"data":"\n"}
+,{"stream_name":"stdout","time":1222.434391257,"data":"| scheme | cache tok | 1M KV KB | 1M calib PPL | 1M val PPL (dPPL) | 3M KV KB | 3M calib PPL | 3M val PPL (dPPL) | 8M KV KB | 8M calib PPL | 8M val PPL (dPPL) |\n"}
+,{"stream_name":"stdout","time":1222.434404352,"data":"|---|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1222.43442093,"data":"| fp32 | 256 | 1024.0 | 5.702 | 5.575 (+0.000) | 2304.0 | 4.284 | 4.197 (+0.000) | 4608.0 | 3.641 | 3.564 (+0.000) |\n"}
+,{"stream_name":"stdout","time":1222.434437369,"data":"| k8t_v8 | 256 | 288.0 | 5.703 | 5.577 (+0.001) | 648.0 | 4.284 | 4.198 (+0.001) | 1296.0 | 3.641 | 3.564 (+0.000) |\n"}
+,{"stream_name":"stdout","time":1222.434452761,"data":"| k8c_v8 | 256 | 274.0 | 5.702 | 5.575 (-0.000) | 616.5 | 4.285 | 4.197 (+0.000) | 1233.0 | 3.641 | 3.564 (+0.001) |\n"}
+,{"stream_name":"stdout","time":1222.434703796,"data":"| k4t_v4 | 256 | 160.0 | 5.986 | 5.851 (+0.276) | 360.0 | 4.401 | 4.317 (+0.119) | 720.0 | 3.697 | 3.626 (+0.062) |\n"}
+,{"stream_name":"stdout","time":1222.434740941,"data":"| k4c_v4 | 256 | 146.0 | 5.813 | 5.686 (+0.111) | 328.5 | 4.365 | 4.272 (+0.075) | 657.0 | 3.696 | 3.619 (+0.055) |\n"}
+,{"stream_name":"stdout","time":1222.434746555,"data":"| k4c_o32_v4 | 256 | 148.1 | 5.808 | 5.689 (+0.113) | 333.1 | 4.358 | 4.264 (+0.067) | 666.3 | 3.692 | 3.615 (+0.051) |\n"}
+,{"stream_name":"stdout","time":1222.434750804,"data":"| k4c_o16_v4 | 256 | 150.1 | 5.804 | 5.684 (+0.108) | 337.6 | 4.353 | 4.260 (+0.062) | 675.3 | 3.686 | 3.611 (+0.048) |\n"}
+,{"stream_name":"stdout","time":1222.434755042,"data":"| k4c_o8_v4 | 256 | 154.1 | 5.790 | 5.671 (+0.096) | 346.6 | 4.345 | 4.252 (+0.054) | 693.3 | 3.675 | 3.599 (+0.035) |\n"}
+,{"stream_name":"stdout","time":1222.434758477,"data":"| k4c_o16_v8 | 256 | 214.1 | 5.770 | 5.643 (+0.067) | 481.6 | 4.329 | 4.239 (+0.042) | 963.3 | 3.675 | 3.598 (+0.035) |\n"}
+,{"stream_name":"stdout","time":1222.434762001,"data":"| k4c_o16_v4_s4 | 256 | 155.8 | 5.812 | 5.689 (+0.114) | 350.4 | 4.356 | 4.275 (+0.077) | 700.9 | 3.688 | 3.617 (+0.053) |\n"}
+,{"stream_name":"stdout","time":1222.434765635,"data":"\n"}
+,{"stream_name":"stdout","time":1222.434769136,"data":"## 3b. Attention sinks + sliding window (cache = sinks + window tokens)\n"}
+,{"stream_name":"stdout","time":1222.434772645,"data":"\n"}
+,{"stream_name":"stdout","time":1222.434776001,"data":"| scheme | cache tok | 1M KV KB | 1M calib PPL | 1M val PPL (dPPL) | 3M KV KB | 3M calib PPL | 3M val PPL (dPPL) | 8M KV KB | 8M calib PPL | 8M val PPL (dPPL) |\n"}
+,{"stream_name":"stdout","time":1222.434780124,"data":"|---|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1222.434784292,"data":"| fp32_s0w32 | 32 | 128.0 | 6.696 | 6.255 (+0.679) | 288.0 | 5.186 | 4.808 (+0.611) | 576.0 | 4.448 | 4.127 (+0.563) |\n"}
+,{"stream_name":"stdout","time":1222.434796846,"data":"| fp32_s1w31 | 32 | 128.0 | 7.235 | 6.292 (+0.716) | 288.0 | 5.529 | 4.838 (+0.640) | 576.0 | 4.723 | 4.149 (+0.585) |\n"}
+,{"stream_name":"stdout","time":1222.434800962,"data":"| fp32_s4w28 | 32 | 128.0 | 7.387 | 6.407 (+0.832) | 288.0 | 5.578 | 4.945 (+0.748) | 576.0 | 4.792 | 4.234 (+0.670) |\n"}
+,{"stream_name":"stdout","time":1222.434805057,"data":"| fp32_s0w64 | 64 | 256.0 | 6.007 | 5.739 (+0.164) | 576.0 | 4.574 | 4.350 (+0.152) | 1152.0 | 3.908 | 3.714 (+0.150) |\n"}
+,{"stream_name":"stdout","time":1222.434810529,"data":"| fp32_s1w63 | 64 | 256.0 | 6.115 | 5.748 (+0.173) | 576.0 | 4.625 | 4.355 (+0.158) | 1152.0 | 3.967 | 3.719 (+0.155) |\n"}
+,{"stream_name":"stdout","time":1222.434818242,"data":"| fp32_s4w60 | 64 | 256.0 | 6.149 | 5.769 (+0.193) | 576.0 | 4.628 | 4.374 (+0.177) | 1152.0 | 3.981 | 3.734 (+0.170) |\n"}
+,{"stream_name":"stdout","time":1222.434820888,"data":"| fp32_s0w128 | 128 | 512.0 | 5.754 | 5.591 (+0.016) | 1152.0 | 4.337 | 4.214 (+0.016) | 2304.0 | 3.696 | 3.583 (+0.019) |\n"}
+,{"stream_name":"stdout","time":1222.434823552,"data":"| fp32_s1w127 | 128 | 512.0 | 5.758 | 5.593 (+0.017) | 1152.0 | 4.337 | 4.215 (+0.018) | 2304.0 | 3.695 | 3.583 (+0.019) |\n"}
+,{"stream_name":"stdout","time":1222.434826968,"data":"| fp32_s4w124 | 128 | 512.0 | 5.766 | 5.594 (+0.019) | 1152.0 | 4.340 | 4.217 (+0.020) | 2304.0 | 3.699 | 3.584 (+0.020) |\n"}
+,{"stream_name":"stdout","time":1222.434829598,"data":"| k4c_o16_v4_s0w32 | 32 | 20.6 | 6.806 | 6.347 (+0.772) | 46.3 | 5.241 | 4.858 (+0.661) | 92.5 | 4.480 | 4.158 (+0.594) |\n"}
+,{"stream_name":"stdout","time":1222.43483218,"data":"| k4c_o16_v4_s1w31 | 32 | 22.0 | 7.387 | 6.384 (+0.808) | 49.5 | 5.607 | 4.894 (+0.697) | 98.9 | 4.782 | 4.184 (+0.620) |\n"}
+,{"stream_name":"stdout","time":1222.434834839,"data":"| k4c_o16_v4_s4w28 | 32 | 26.2 | 7.553 | 6.497 (+0.922) | 59.1 | 5.660 | 5.005 (+0.807) | 118.1 | 4.854 | 4.272 (+0.708) |\n"}
+,{"stream_name":"stdout","time":1222.434837459,"data":"| k4c_o16_v4_s0w64 | 64 | 39.1 | 6.108 | 5.838 (+0.262) | 87.9 | 4.634 | 4.405 (+0.207) | 175.8 | 3.947 | 3.754 (+0.190) |\n"}
+,{"stream_name":"stdout","time":1222.434840077,"data":"| k4c_o16_v4_s1w63 | 64 | 40.5 | 6.241 | 5.848 (+0.273) | 91.1 | 4.698 | 4.421 (+0.224) | 182.2 | 4.018 | 3.760 (+0.196) |\n"}
+,{"stream_name":"stdout","time":1222.434842643,"data":"| k4c_o16_v4_s4w60 | 64 | 44.8 | 6.275 | 5.866 (+0.291) | 100.7 | 4.700 | 4.440 (+0.242) | 201.4 | 4.030 | 3.777 (+0.213) |\n"}
+,{"stream_name":"stdout","time":1222.43484531,"data":"| k4c_o16_v4_s0w128 | 128 | 76.1 | 5.851 | 5.698 (+0.122) | 171.1 | 4.405 | 4.275 (+0.078) | 342.3 | 3.740 | 3.627 (+0.063) |\n"}
+,{"stream_name":"stdout","time":1222.434847888,"data":"| k4c_o16_v4_s1w127 | 128 | 77.5 | 5.873 | 5.704 (+0.129) | 174.3 | 4.408 | 4.289 (+0.092) | 348.7 | 3.742 | 3.634 (+0.070) |\n"}
+,{"stream_name":"stdout","time":1222.434850495,"data":"| k4c_o16_v4_s4w124 | 128 | 81.8 | 5.879 | 5.702 (+0.126) | 183.9 | 4.410 | 4.291 (+0.094) | 367.9 | 3.744 | 3.635 (+0.071) |\n"}
+,{"stream_name":"stdout","time":1222.434853123,"data":"\n"}
+,{"stream_name":"stdout","time":1222.434855566,"data":"## 3c. Long generation: 32 streams x 2048 tokens (8x the trained context)\n"}
+,{"stream_name":"stdout","time":1222.434858068,"data":"\n"}
+,{"stream_name":"stdout","time":1222.434860438,"data":"PPL per 256-token bucket of the stream; KV KB = cache size at the last token.\n"}
+,{"stream_name":"stdout","time":1222.434862973,"data":"\n"}
+,{"stream_name":"stdout","time":1222.434865413,"data":"**1M**\n"}
+,{"stream_name":"stdout","time":1222.434867814,"data":"\n"}
+,{"stream_name":"stdout","time":1222.434870172,"data":"| scheme | KV KB | PPL | 0-256 | 256-512 | 512-768 | 768-1024 | 1024-1280 | 1280-1536 | 1536-1792 | 1792-2048 |\n"}
+,{"stream_name":"stdout","time":1222.434875911,"data":"|---|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1222.434878637,"data":"| dense_fp32 | 8192.0 | 66.773 | 6.68 | 28.67 | 100.91 | 102.11 | 121.68 | 108.64 | 119.39 | 126.82 |\n"}
+,{"stream_name":"stdout","time":1222.434881187,"data":"| window_fp32_s0w64 | 256.0 | 6.581 | 6.88 | 6.95 | 6.30 | 6.43 | 6.61 | 6.44 | 6.51 | 6.56 |\n"}
+,{"stream_name":"stdout","time":1222.434883757,"data":"| stream_fp32_s4w60 | 256.0 | 6.625 | 6.89 | 6.98 | 6.38 | 6.47 | 6.66 | 6.47 | 6.55 | 6.62 |\n"}
+,{"stream_name":"stdout","time":1222.434886261,"data":"| stream_k4c_o16_v4_s4w60 | 44.8 | 6.750 | 7.01 | 7.12 | 6.50 | 6.60 | 6.77 | 6.59 | 6.65 | 6.78 |\n"}
+,{"stream_name":"stdout","time":1222.434888927,"data":"| stream_k4c_o16_v4_s4w124 | 81.8 | 6.453 | 6.83 | 6.75 | 6.22 | 6.31 | 6.44 | 6.28 | 6.36 | 6.45 |\n"}
+,{"stream_name":"stdout","time":1222.434891663,"data":"| stream_k4c_o16_v4_s4w252 | 155.8 | 6.429 | 6.83 | 6.73 | 6.21 | 6.27 | 6.39 | 6.25 | 6.34 | 6.44 |\n"}
+,{"stream_name":"stdout","time":1222.434894353,"data":"\n"}
+,{"stream_name":"stdout","time":1222.434896713,"data":"**3M**\n"}
+,{"stream_name":"stdout","time":1222.434899107,"data":"\n"}
+,{"stream_name":"stdout","time":1222.43490143,"data":"| scheme | KV KB | PPL | 0-256 | 256-512 | 512-768 | 768-1024 | 1024-1280 | 1280-1536 | 1536-1792 | 1792-2048 |\n"}
+,{"stream_name":"stdout","time":1222.434904092,"data":"|---|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1222.434906538,"data":"| dense_fp32 | 18432.0 | 53.260 | 5.08 | 20.74 | 86.73 | 83.19 | 91.47 | 84.98 | 94.57 | 115.88 |\n"}
+,{"stream_name":"stdout","time":1222.434909111,"data":"| window_fp32_s0w64 | 576.0 | 5.041 | 5.27 | 5.23 | 4.83 | 4.97 | 5.09 | 4.91 | 5.02 | 5.02 |\n"}
+,{"stream_name":"stdout","time":1222.434911632,"data":"| stream_fp32_s4w60 | 576.0 | 5.095 | 5.30 | 5.27 | 4.89 | 5.03 | 5.17 | 4.95 | 5.08 | 5.09 |\n"}
+,{"stream_name":"stdout","time":1222.434914157,"data":"| stream_k4c_o16_v4_s4w60 | 100.7 | 5.173 | 5.37 | 5.36 | 4.97 | 5.11 | 5.24 | 5.02 | 5.16 | 5.18 |\n"}
+,{"stream_name":"stdout","time":1222.434916683,"data":"| stream_k4c_o16_v4_s4w124 | 183.9 | 4.882 | 5.17 | 4.99 | 4.69 | 4.80 | 4.94 | 4.73 | 4.87 | 4.87 |\n"}
+,{"stream_name":"stdout","time":1222.434919361,"data":"| stream_k4c_o16_v4_s4w252 | 350.4 | 4.850 | 5.17 | 4.96 | 4.67 | 4.75 | 4.88 | 4.70 | 4.84 | 4.84 |\n"}
+,{"stream_name":"stdout","time":1222.434921896,"data":"\n"}
+,{"stream_name":"stdout","time":1222.434924258,"data":"**8M**\n"}
+,{"stream_name":"stdout","time":1222.435291411,"data":"\n"}
+,{"stream_name":"stdout","time":1222.435352318,"data":"| scheme | KV KB | PPL | 0-256 | 256-512 | 512-768 | 768-1024 | 1024-1280 | 1280-1536 | 1536-1792 | 1792-2048 |\n"}
+,{"stream_name":"stdout","time":1222.435374234,"data":"|---|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1222.435424004,"data":"| dense_fp32 | 36864.0 | 53.438 | 4.41 | 13.75 | 88.63 | 92.62 | 108.92 | 94.26 | 100.91 | 128.80 |\n"}
+,{"stream_name":"stdout","time":1222.43546074,"data":"| window_fp32_s0w64 | 1152.0 | 4.365 | 4.61 | 4.51 | 4.20 | 4.35 | 4.38 | 4.21 | 4.33 | 4.35 |\n"}
+,{"stream_name":"stdout","time":1222.435484038,"data":"| stream_fp32_s4w60 | 1152.0 | 4.414 | 4.63 | 4.55 | 4.26 | 4.40 | 4.44 | 4.25 | 4.39 | 4.41 |\n"}
+,{"stream_name":"stdout","time":1222.435512068,"data":"| stream_k4c_o16_v4_s4w60 | 201.4 | 4.468 | 4.69 | 4.61 | 4.30 | 4.47 | 4.50 | 4.31 | 4.43 | 4.45 |\n"}
+,{"stream_name":"stdout","time":1222.435543711,"data":"| stream_k4c_o16_v4_s4w124 | 367.9 | 4.190 | 4.48 | 4.30 | 4.03 | 4.17 | 4.18 | 4.06 | 4.15 | 4.17 |\n"}
+,{"stream_name":"stdout","time":1222.435583027,"data":"| stream_k4c_o16_v4_s4w252 | 700.9 | 4.148 | 4.47 | 4.24 | 4.01 | 4.11 | 4.11 | 4.00 | 4.12 | 4.14 |\n"}
+,{"stream_name":"stdout","time":1222.435603822,"data":"\n"}
+,{"stream_name":"stdout","time":1222.435621462,"data":"## Reference decoder (NumPy, real packed ring-buffer cache) vs TF simulation\n"}
+,{"stream_name":"stdout","time":1222.435648183,"data":"\n"}
+,{"stream_name":"stdout","time":1222.435676553,"data":"| model | scheme | tokens | max abs dlogit | argmax agree | PPL ref / sim | cache bytes measured / formula | dense FP32 bytes at same length | gen. cache bytes @128 / @1024 tok | dense FP32 @1024 |\n"}
+,{"stream_name":"stdout","time":1222.435712324,"data":"|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1222.435735238,"data":"| 1M | ref_k4c_o16_v4_s4w60 | 640 | 6.47e-02 | 1.0000 | 9.090 / 9.090 | 45824 / 45824 | 2621440 | 45824 / 45824 | 4194304 |\n"}
+,{"stream_name":"stdout","time":1222.435764582,"data":"| 3M | ref_k4c_o16_v4_s4w60 | 640 | 5.05e-04 | 1.0000 | 6.723 / 6.723 | 103104 / 103104 | 5898240 | 103104 / 103104 | 9437184 |\n"}
+,{"stream_name":"stdout","time":1222.435772405,"data":"| 8M | ref_k4c_o16_v4_s4w60 | 640 | 3.32e-01 | 0.9984 | 5.808 / 5.810 | 206208 / 206208 | 11796480 | 206208 / 206208 | 18874368 |\n"}
+,{"stream_name":"stdout","time":1222.435776604,"data":"\n"}
+,{"stream_name":"stdout","time":1222.435780024,"data":"## 3d. Memory model (KV bytes at a 256-token generation, all heads)\n"}
+,{"stream_name":"stdout","time":1222.435783878,"data":"\n"}
+,{"stream_name":"stdout","time":1222.435789064,"data":"nominal = 2 * L * h_kv * d_h * ctx * b / 8; exact adds scales, FP16 sinks and the outlier mask.\n"}
+,{"stream_name":"stdout","time":1222.43582588,"data":"\n"}
+,{"stream_name":"stdout","time":1222.435829828,"data":"| scheme | ctx | 1M nominal KB | 1M exact KB | 3M nominal KB | 3M exact KB | 8M nominal KB | 8M exact KB |\n"}
+,{"stream_name":"stdout","time":1222.435834065,"data":"|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1222.435837659,"data":"| fp32 | 256 | 1024.0 | 1024.0 | 2304.0 | 2304.0 | 4608.0 | 4608.0 |\n"}
+,{"stream_name":"stdout","time":1222.435841247,"data":"| k8t_v8 | 256 | 256.0 | 288.0 | 576.0 | 648.0 | 1152.0 | 1296.0 |\n"}
+,{"stream_name":"stdout","time":1222.435844819,"data":"| k4t_v4 | 256 | 128.0 | 160.0 | 288.0 | 360.0 | 576.0 | 720.0 |\n"}
+,{"stream_name":"stdout","time":1222.435848376,"data":"| n3_k4v4_s4w60 | 64 | 33.0 | 44.8 | 74.2 | 100.7 | 148.5 | 201.4 |\n"}
+,{"stream_name":"stdout","time":1222.435851919,"data":"| n3_k4v8_s4w60 | 64 | 49.0 | 59.8 | 110.2 | 134.4 | 220.5 | 268.9 |\n"}
+,{"stream_name":"stdout","time":1222.435855461,"data":"| n3_k4v4_s4w124 | 128 | 66.0 | 81.8 | 148.5 | 183.9 | 297.0 | 367.9 |\n"}
+,{"stream_name":"stdout","time":1222.435859051,"data":"| n3_k4v8_s4w124 | 128 | 98.0 | 112.8 | 220.5 | 253.7 | 441.0 | 507.4 |\n"}
+,{"stream_name":"stdout","time":1222.435862639,"data":"| n3_k4v4_s4w252 | 256 | 132.0 | 155.8 | 297.0 | 350.4 | 594.0 | 700.9 |\n"}
+,{"stream_name":"stdout","time":1222.435866237,"data":"\n"}
+,{"stream_name":"stdout","time":1222.435879149,"data":"## Step 2 re-allocation for the ESP32-S3 with the Step 3 KV term\n"}
+,{"stream_name":"stdout","time":1222.435883392,"data":"\n"}
+,{"stream_name":"stdout","time":1222.435887465,"data":"Step 2 rows: its own allocation, re-measured with the cache it assumed (full 256 context, per-token quantization) actually simulated. Step 3 rows: ILP + refinement re-solved with the Step 3 KV bytes in the RAM constraint and the KV cache simulated in every PPL evaluation. PPL = held-out.\n"}
+,{"stream_name":"stdout","time":1222.435891817,"data":"\n"}
+,{"stream_name":"stdout","time":1222.435895156,"data":"| model | source | KV scheme | KV KB | RAM KB | storage MB | val PPL weights only | val PPL with KV | dPPL vs FP32 | calib PPL with KV | allocation |\n"}
+,{"stream_name":"stdout","time":1222.435908504,"data":"|---|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1222.435913129,"data":"| 1M | step2 | kv8 | 262.0 | 278.8 | 4.067 | 5.575 | 5.577 | +0.001 | 5.703 | `w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32` |\n"}
+,{"stream_name":"stdout","time":1222.43591788,"data":"| 1M | step2 | kv4 | 134.0 | 150.8 | 4.067 | 5.575 | 5.851 | +0.276 | 5.986 | `w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32` |\n"}
+,{"stream_name":"stdout","time":1222.435922371,"data":"| 1M | step3 | n3_k4v4_s4w60 | 44.8 | 58.5 | 4.067 | 5.575 | 5.866 | +0.291 | 6.275 | `w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32` |\n"}
+,{"stream_name":"stdout","time":1222.435926909,"data":"| 1M | step3 | n3_k4v8_s4w60 | 59.8 | 73.5 | 4.067 | 5.575 | 5.829 | +0.253 | 6.227 | `w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32` |\n"}
+,{"stream_name":"stdout","time":1222.435930747,"data":"| 1M | step3 | n3_k4v4_s4w124 | 81.8 | 96.5 | 4.067 | 5.575 | 5.702 | +0.126 | 5.879 | `w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32` |\n"}
+,{"stream_name":"stdout","time":1222.435934467,"data":"| 1M | step3 | n3_k4v8_s4w124 | 112.8 | 127.5 | 4.067 | 5.575 | 5.667 | +0.092 | 5.835 | `w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32` |\n"}
+,{"stream_name":"stdout","time":1222.435938364,"data":"| 1M | step3 | n3_k4v4_s4w252 | 155.8 | 172.5 | 4.067 | 5.575 | 5.689 | +0.114 | 5.812 | `w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32` |\n"}
+,{"stream_name":"stdout","time":1222.43594223,"data":"| 1M | **selected** | **n3_k4v4_s4w252** | | | | | **5.689** | | | -\u003e `tinystories-1m/kv_for_step4_esp32s3.json` |\n"}
+,{"stream_name":"stdout","time":1222.435946169,"data":"| 3M | step2 | kv8 | 296.2 | 317.2 | 5.904 | 9.352 | 9.353 | +5.156 | 8.856 | `w32 a32h2_m8 a32h3_m32 a32h4_m8 a32h2_m8 a32h2_m8 a32h5_m8` |\n"}
+,{"stream_name":"stdout","time":1222.435950069,"data":"| 3M | step2 | kv4 | 298.5 | 319.5 | 5.974 | 4.198 | 4.317 | +0.120 | 4.405 | `w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32` |\n"}
+,{"stream_name":"stdout","time":1222.43595374,"data":"| 3M | step3 | n3_k4v4_s4w60 | 100.7 | 117.2 | 5.974 | 4.198 | 4.441 | +0.243 | 4.695 | `w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32` |\n"}
+,{"stream_name":"stdout","time":1222.435957542,"data":"| 3M | step3 | n3_k4v8_s4w60 | 134.4 | 150.9 | 5.974 | 4.198 | 4.418 | +0.221 | 4.671 | `w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32` |\n"}
+,{"stream_name":"stdout","time":1222.435961331,"data":"| 3M | step3 | n3_k4v4_s4w124 | 183.9 | 201.9 | 5.974 | 4.198 | 4.292 | +0.094 | 4.408 | `w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32` |\n"}
+,{"stream_name":"stdout","time":1222.435965187,"data":"| 3M | step3 | n3_k4v8_s4w124 | 253.7 | 271.7 | 5.974 | 4.198 | 4.271 | +0.074 | 4.384 | `w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32` |\n"}
+,{"stream_name":"stdout","time":1222.435969541,"data":"| 3M | step3 | n3_k4v4_s4w252 | 292.0 | 313.0 | 5.951 | 4.680 | 4.791 | +0.594 | 4.818 | `w32 a8h5_m8 a32h4_m8 a32h5_m8 a8h5_m8 a32h5_m8 a8h6_m32` |\n"}
+,{"stream_name":"stdout","time":1222.435973948,"data":"| 3M | **selected** | **n3_k4v8_s4w124** | | | | | **4.271** | | | -\u003e `tinystories-3m/kv_for_step4_esp32s3.json` |\n"}
+,{"stream_name":"stdout","time":1222.435978686,"data":"| 8M | step2 | kv8 | 283.1 | 308.6 | 5.974 | 13.774 | 13.775 | +10.212 | 13.034 | `w8 a8h1_m4 a8h1_m4 a32h1_m8 a8h4_m8 a8h4_m8 a8h2_m8 a8h2_m8 a8h1_m8 a8h1_m8` |\n"}
+,{"stream_name":"stdout","time":1222.435984605,"data":"| 8M | step2 | kv4 | 293.4 | 318.9 | 5.985 | 6.207 | 6.384 | +2.820 | 6.149 | `w8 a4h1_m4 a8h3_m4 a8h6_m4 a8h5_m4 a8h6_m8 a8h4_m8 a8h4_m8 a8h1_m8 a8h5_m8` |\n"}
+,{"stream_name":"stdout","time":1222.435988925,"data":"| 8M | step3 | n3_k4v4_s4w60 | 201.4 | 220.9 | 5.903 | 3.638 | 3.861 | +0.297 | 4.099 | `w8 a4h8_m4 a4h8_m4 a4h8_m4 a8h8_m8 a8h8_m4 a8h8_m4 a4h8_m4 a4h8_m4 a8h8_m8` |\n"}
+,{"stream_name":"stdout","time":1222.435996919,"data":"| 8M | step3 | n3_k4v8_s4w60 | 268.9 | 288.4 | 5.903 | 3.639 | 3.848 | +0.284 | 4.090 | `w8 a4h8_m4 a4h8_m4 a4h8_m4 a8h8_m4 a8h8_m4 a8h8_m4 a4h8_m4 a4h8_m8 a8h8_m8` |\n"}
+,{"stream_name":"stdout","time":1222.436000716,"data":"| 8M | step3 | n3_k4v4_s4w124 | 296.3 | 317.8 | 5.997 | 4.040 | 4.129 | +0.565 | 4.154 | `w8 a4h4_m4 a8h4_m4 a4h7_m4 a4h8_m4 a8h6_m4 a8h6_m4 a8h8_m8 a8h7_m8 a8h8_m8` |\n"}
+,{"stream_name":"stdout","time":1222.436004773,"data":"| 8M | step3 | n3_k4v8_s4w124 | 296.0 | 317.5 | 5.989 | 5.102 | 5.219 | +1.655 | 5.141 | `w8 a8h1_m4 a8h3_m4 a8h6_m4 a8h6_m4 a8h7_m4 a8h5_m8 a8h5_m8 a8h4_m8 a8h5_m8` |\n"}
+,{"stream_name":"stdout","time":1222.436008998,"data":"| 8M | step3 | n3_k4v4_s4w252 | 292.0 | 317.5 | 5.989 | 7.133 | 7.329 | +3.765 | 7.022 | `w8 a8h1_m4 a8h3_m4 a8h2_m8 a4h6_m4 a8h7_m8 a8h4_m8 a8h4_m8 a8h1_m8 a8h2_m8` |\n"}
+,{"stream_name":"stdout","time":1222.43601285,"data":"| 8M | **selected** | **n3_k4v8_s4w60** | | | | | **3.848** | | | -\u003e `tinystories-8m/kv_for_step4_esp32s3.json` |\n"}
+,{"stream_name":"stdout","time":1222.489593659,"data":"# Step 3 - KV-cache compression (N3): results\n"}
+,{"stream_name":"stdout","time":1222.489619499,"data":"\n"}
+,{"stream_name":"stdout","time":1222.489624616,"data":"## Key / value channel statistics (pre-RoPE, calibration stories)\n"}
+,{"stream_name":"stdout","time":1222.489628598,"data":"\n"}
+,{"stream_name":"stdout","time":1222.489632034,"data":"max channel |x| / median channel |x|, mean over layers (max over layers):\n"}
+,{"stream_name":"stdout","time":1222.489635673,"data":"\n"}
+,{"stream_name":"stdout","time":1222.489639173,"data":"| model | keys | values |\n"}
+,{"stream_name":"stdout","time":1222.489643221,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":1222.489647873,"data":"| 1M | 3.18 (3.94) | 1.47 (1.59) |\n"}
+,{"stream_name":"stdout","time":1222.489662943,"data":"| 3M | 2.95 (3.56) | 1.61 (2.05) |\n"}
+,{"stream_name":"stdout","time":1222.489666412,"data":"| 8M | 3.10 (3.56) | 1.81 (2.76) |\n"}
+,{"stream_name":"stdout","time":1222.48966981,"data":"\n"}
+,{"stream_name":"stdout","time":1222.489673058,"data":"## 3a. Quantization at the full 256-token context\n"}
+,{"stream_name":"stdout","time":1222.489676822,"data":"\n"}
+,{"stream_name":"stdout","time":1222.489680138,"data":"| scheme | cache tok | 1M KV KB | 1M calib PPL | 1M val PPL (dPPL) | 3M KV KB | 3M calib PPL | 3M val PPL (dPPL) | 8M KV KB | 8M calib PPL | 8M val PPL (dPPL) |\n"}
+,{"stream_name":"stdout","time":1222.489683857,"data":"|---|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1222.489688163,"data":"| fp32 | 256 | 1024.0 | 5.702 | 5.575 (+0.000) | 2304.0 | 4.284 | 4.197 (+0.000) | 4608.0 | 3.641 | 3.564 (+0.000) |\n"}
+,{"stream_name":"stdout","time":1222.489692595,"data":"| k8t_v8 | 256 | 288.0 | 5.703 | 5.577 (+0.001) | 648.0 | 4.284 | 4.198 (+0.001) | 1296.0 | 3.641 | 3.564 (+0.000) |\n"}
+,{"stream_name":"stdout","time":1222.4896967,"data":"| k8c_v8 | 256 | 274.0 | 5.702 | 5.575 (-0.000) | 616.5 | 4.285 | 4.197 (+0.000) | 1233.0 | 3.641 | 3.564 (+0.001) |\n"}
+,{"stream_name":"stdout","time":1222.489700344,"data":"| k4t_v4 | 256 | 160.0 | 5.986 | 5.851 (+0.276) | 360.0 | 4.401 | 4.317 (+0.119) | 720.0 | 3.697 | 3.626 (+0.062) |\n"}
+,{"stream_name":"stdout","time":1222.489704524,"data":"| k4c_v4 | 256 | 146.0 | 5.813 | 5.686 (+0.111) | 328.5 | 4.365 | 4.272 (+0.075) | 657.0 | 3.696 | 3.619 (+0.055) |\n"}
+,{"stream_name":"stdout","time":1222.489709025,"data":"| k4c_o32_v4 | 256 | 148.1 | 5.808 | 5.689 (+0.113) | 333.1 | 4.358 | 4.264 (+0.067) | 666.3 | 3.692 | 3.615 (+0.051) |\n"}
+,{"stream_name":"stdout","time":1222.489722772,"data":"| k4c_o16_v4 | 256 | 150.1 | 5.804 | 5.684 (+0.108) | 337.6 | 4.353 | 4.260 (+0.062) | 675.3 | 3.686 | 3.611 (+0.048) |\n"}
+,{"stream_name":"stdout","time":1222.489727411,"data":"| k4c_o8_v4 | 256 | 154.1 | 5.790 | 5.671 (+0.096) | 346.6 | 4.345 | 4.252 (+0.054) | 693.3 | 3.675 | 3.599 (+0.035) |\n"}
+,{"stream_name":"stdout","time":1222.489731199,"data":"| k4c_o16_v8 | 256 | 214.1 | 5.770 | 5.643 (+0.067) | 481.6 | 4.329 | 4.239 (+0.042) | 963.3 | 3.675 | 3.598 (+0.035) |\n"}
+,{"stream_name":"stdout","time":1222.489734787,"data":"| k4c_o16_v4_s4 | 256 | 155.8 | 5.812 | 5.689 (+0.114) | 350.4 | 4.356 | 4.275 (+0.077) | 700.9 | 3.688 | 3.617 (+0.053) |\n"}
+,{"stream_name":"stdout","time":1222.489738872,"data":"\n"}
+,{"stream_name":"stdout","time":1222.489742434,"data":"## 3b. Attention sinks + sliding window (cache = sinks + window tokens)\n"}
+,{"stream_name":"stdout","time":1222.489746352,"data":"\n"}
+,{"stream_name":"stdout","time":1222.489750412,"data":"| scheme | cache tok | 1M KV KB | 1M calib PPL | 1M val PPL (dPPL) | 3M KV KB | 3M calib PPL | 3M val PPL (dPPL) | 8M KV KB | 8M calib PPL | 8M val PPL (dPPL) |\n"}
+,{"stream_name":"stdout","time":1222.48975536,"data":"|---|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1222.489761017,"data":"| fp32_s0w32 | 32 | 128.0 | 6.696 | 6.255 (+0.679) | 288.0 | 5.186 | 4.808 (+0.611) | 576.0 | 4.448 | 4.127 (+0.563) |\n"}
+,{"stream_name":"stdout","time":1222.489765047,"data":"| fp32_s1w31 | 32 | 128.0 | 7.235 | 6.292 (+0.716) | 288.0 | 5.529 | 4.838 (+0.640) | 576.0 | 4.723 | 4.149 (+0.585) |\n"}
+,{"stream_name":"stdout","time":1222.489768964,"data":"| fp32_s4w28 | 32 | 128.0 | 7.387 | 6.407 (+0.832) | 288.0 | 5.578 | 4.945 (+0.748) | 576.0 | 4.792 | 4.234 (+0.670) |\n"}
+,{"stream_name":"stdout","time":1222.489772738,"data":"| fp32_s0w64 | 64 | 256.0 | 6.007 | 5.739 (+0.164) | 576.0 | 4.574 | 4.350 (+0.152) | 1152.0 | 3.908 | 3.714 (+0.150) |\n"}
+,{"stream_name":"stdout","time":1222.489776713,"data":"| fp32_s1w63 | 64 | 256.0 | 6.115 | 5.748 (+0.173) | 576.0 | 4.625 | 4.355 (+0.158) | 1152.0 | 3.967 | 3.719 (+0.155) |\n"}
+,{"stream_name":"stdout","time":1222.489781752,"data":"| fp32_s4w60 | 64 | 256.0 | 6.149 | 5.769 (+0.193) | 576.0 | 4.628 | 4.374 (+0.177) | 1152.0 | 3.981 | 3.734 (+0.170) |\n"}
+,{"stream_name":"stdout","time":1222.489786039,"data":"| fp32_s0w128 | 128 | 512.0 | 5.754 | 5.591 (+0.016) | 1152.0 | 4.337 | 4.214 (+0.016) | 2304.0 | 3.696 | 3.583 (+0.019) |\n"}
+,{"stream_name":"stdout","time":1222.489789735,"data":"| fp32_s1w127 | 128 | 512.0 | 5.758 | 5.593 (+0.017) | 1152.0 | 4.337 | 4.215 (+0.018) | 2304.0 | 3.695 | 3.583 (+0.019) |\n"}
+,{"stream_name":"stdout","time":1222.489794157,"data":"| fp32_s4w124 | 128 | 512.0 | 5.766 | 5.594 (+0.019) | 1152.0 | 4.340 | 4.217 (+0.020) | 2304.0 | 3.699 | 3.584 (+0.020) |\n"}
+,{"stream_name":"stdout","time":1222.489798575,"data":"| k4c_o16_v4_s0w32 | 32 | 20.6 | 6.806 | 6.347 (+0.772) | 46.3 | 5.241 | 4.858 (+0.661) | 92.5 | 4.480 | 4.158 (+0.594) |\n"}
+,{"stream_name":"stdout","time":1222.48980271,"data":"| k4c_o16_v4_s1w31 | 32 | 22.0 | 7.387 | 6.384 (+0.808) | 49.5 | 5.607 | 4.894 (+0.697) | 98.9 | 4.782 | 4.184 (+0.620) |\n"}
+,{"stream_name":"stdout","time":1222.489806731,"data":"| k4c_o16_v4_s4w28 | 32 | 26.2 | 7.553 | 6.497 (+0.922) | 59.1 | 5.660 | 5.005 (+0.807) | 118.1 | 4.854 | 4.272 (+0.708) |\n"}
+,{"stream_name":"stdout","time":1222.489810774,"data":"| k4c_o16_v4_s0w64 | 64 | 39.1 | 6.108 | 5.838 (+0.262) | 87.9 | 4.634 | 4.405 (+0.207) | 175.8 | 3.947 | 3.754 (+0.190) |\n"}
+,{"stream_name":"stdout","time":1222.489814644,"data":"| k4c_o16_v4_s1w63 | 64 | 40.5 | 6.241 | 5.848 (+0.273) | 91.1 | 4.698 | 4.421 (+0.224) | 182.2 | 4.018 | 3.760 (+0.196) |\n"}
+,{"stream_name":"stdout","time":1222.48982261,"data":"| k4c_o16_v4_s4w60 | 64 | 44.8 | 6.275 | 5.866 (+0.291) | 100.7 | 4.700 | 4.440 (+0.242) | 201.4 | 4.030 | 3.777 (+0.213) |\n"}
+,{"stream_name":"stdout","time":1222.48982699,"data":"| k4c_o16_v4_s0w128 | 128 | 76.1 | 5.851 | 5.698 (+0.122) | 171.1 | 4.405 | 4.275 (+0.078) | 342.3 | 3.740 | 3.627 (+0.063) |\n"}
+,{"stream_name":"stdout","time":1222.489831398,"data":"| k4c_o16_v4_s1w127 | 128 | 77.5 | 5.873 | 5.704 (+0.129) | 174.3 | 4.408 | 4.289 (+0.092) | 348.7 | 3.742 | 3.634 (+0.070) |\n"}
+,{"stream_name":"stdout","time":1222.489835257,"data":"| k4c_o16_v4_s4w124 | 128 | 81.8 | 5.879 | 5.702 (+0.126) | 183.9 | 4.410 | 4.291 (+0.094) | 367.9 | 3.744 | 3.635 (+0.071) |\n"}
+,{"stream_name":"stdout","time":1222.48983905,"data":"\n"}
+,{"stream_name":"stdout","time":1222.489842301,"data":"## 3c. Long generation: 32 streams x 2048 tokens (8x the trained context)\n"}
+,{"stream_name":"stdout","time":1222.489845997,"data":"\n"}
+,{"stream_name":"stdout","time":1222.48984949,"data":"PPL per 256-token bucket of the stream; KV KB = cache size at the last token.\n"}
+,{"stream_name":"stdout","time":1222.489853723,"data":"\n"}
+,{"stream_name":"stdout","time":1222.489857028,"data":"**1M**\n"}
+,{"stream_name":"stdout","time":1222.48986061,"data":"\n"}
+,{"stream_name":"stdout","time":1222.489864028,"data":"| scheme | KV KB | PPL | 0-256 | 256-512 | 512-768 | 768-1024 | 1024-1280 | 1280-1536 | 1536-1792 | 1792-2048 |\n"}
+,{"stream_name":"stdout","time":1222.489868081,"data":"|---|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1222.489871962,"data":"| dense_fp32 | 8192.0 | 66.773 | 6.68 | 28.67 | 100.91 | 102.11 | 121.68 | 108.64 | 119.39 | 126.82 |\n"}
+,{"stream_name":"stdout","time":1222.48987676,"data":"| window_fp32_s0w64 | 256.0 | 6.581 | 6.88 | 6.95 | 6.30 | 6.43 | 6.61 | 6.44 | 6.51 | 6.56 |\n"}
+,{"stream_name":"stdout","time":1222.489880765,"data":"| stream_fp32_s4w60 | 256.0 | 6.625 | 6.89 | 6.98 | 6.38 | 6.47 | 6.66 | 6.47 | 6.55 | 6.62 |\n"}
+,{"stream_name":"stdout","time":1222.489884937,"data":"| stream_k4c_o16_v4_s4w60 | 44.8 | 6.750 | 7.01 | 7.12 | 6.50 | 6.60 | 6.77 | 6.59 | 6.65 | 6.78 |\n"}
+,{"stream_name":"stdout","time":1222.489888818,"data":"| stream_k4c_o16_v4_s4w124 | 81.8 | 6.453 | 6.83 | 6.75 | 6.22 | 6.31 | 6.44 | 6.28 | 6.36 | 6.45 |\n"}
+,{"stream_name":"stdout","time":1222.489892632,"data":"| stream_k4c_o16_v4_s4w252 | 155.8 | 6.429 | 6.83 | 6.73 | 6.21 | 6.27 | 6.39 | 6.25 | 6.34 | 6.44 |\n"}
+,{"stream_name":"stdout","time":1222.489896225,"data":"\n"}
+,{"stream_name":"stdout","time":1222.489899598,"data":"**3M**\n"}
+,{"stream_name":"stdout","time":1222.489903212,"data":"\n"}
+,{"stream_name":"stdout","time":1222.489906747,"data":"| scheme | KV KB | PPL | 0-256 | 256-512 | 512-768 | 768-1024 | 1024-1280 | 1280-1536 | 1536-1792 | 1792-2048 |\n"}
+,{"stream_name":"stdout","time":1222.489910751,"data":"|---|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1222.489914752,"data":"| dense_fp32 | 18432.0 | 53.260 | 5.08 | 20.74 | 86.73 | 83.19 | 91.47 | 84.98 | 94.57 | 115.88 |\n"}
+,{"stream_name":"stdout","time":1222.489918666,"data":"| window_fp32_s0w64 | 576.0 | 5.041 | 5.27 | 5.23 | 4.83 | 4.97 | 5.09 | 4.91 | 5.02 | 5.02 |\n"}
+,{"stream_name":"stdout","time":1222.489922222,"data":"| stream_fp32_s4w60 | 576.0 | 5.095 | 5.30 | 5.27 | 4.89 | 5.03 | 5.17 | 4.95 | 5.08 | 5.09 |\n"}
+,{"stream_name":"stdout","time":1222.4899257,"data":"| stream_k4c_o16_v4_s4w60 | 100.7 | 5.173 | 5.37 | 5.36 | 4.97 | 5.11 | 5.24 | 5.02 | 5.16 | 5.18 |\n"}
+,{"stream_name":"stdout","time":1222.489929342,"data":"| stream_k4c_o16_v4_s4w124 | 183.9 | 4.882 | 5.17 | 4.99 | 4.69 | 4.80 | 4.94 | 4.73 | 4.87 | 4.87 |\n"}
+,{"stream_name":"stdout","time":1222.489936536,"data":"| stream_k4c_o16_v4_s4w252 | 350.4 | 4.850 | 5.17 | 4.96 | 4.67 | 4.75 | 4.88 | 4.70 | 4.84 | 4.84 |\n"}
+,{"stream_name":"stdout","time":1222.489940558,"data":"\n"}
+,{"stream_name":"stdout","time":1222.489943941,"data":"**8M**\n"}
+,{"stream_name":"stdout","time":1222.489947368,"data":"\n"}
+,{"stream_name":"stdout","time":1222.48995073,"data":"| scheme | KV KB | PPL | 0-256 | 256-512 | 512-768 | 768-1024 | 1024-1280 | 1280-1536 | 1536-1792 | 1792-2048 |\n"}
+,{"stream_name":"stdout","time":1222.489954651,"data":"|---|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1222.489959887,"data":"| dense_fp32 | 36864.0 | 53.438 | 4.41 | 13.75 | 88.63 | 92.62 | 108.92 | 94.26 | 100.91 | 128.80 |\n"}
+,{"stream_name":"stdout","time":1222.489963863,"data":"| window_fp32_s0w64 | 1152.0 | 4.365 | 4.61 | 4.51 | 4.20 | 4.35 | 4.38 | 4.21 | 4.33 | 4.35 |\n"}
+,{"stream_name":"stdout","time":1222.48996836,"data":"| stream_fp32_s4w60 | 1152.0 | 4.414 | 4.63 | 4.55 | 4.26 | 4.40 | 4.44 | 4.25 | 4.39 | 4.41 |\n"}
+,{"stream_name":"stdout","time":1222.489972463,"data":"| stream_k4c_o16_v4_s4w60 | 201.4 | 4.468 | 4.69 | 4.61 | 4.30 | 4.47 | 4.50 | 4.31 | 4.43 | 4.45 |\n"}
+,{"stream_name":"stdout","time":1222.489976434,"data":"| stream_k4c_o16_v4_s4w124 | 367.9 | 4.190 | 4.48 | 4.30 | 4.03 | 4.17 | 4.18 | 4.06 | 4.15 | 4.17 |\n"}
+,{"stream_name":"stdout","time":1222.489980326,"data":"| stream_k4c_o16_v4_s4w252 | 700.9 | 4.148 | 4.47 | 4.24 | 4.01 | 4.11 | 4.11 | 4.00 | 4.12 | 4.14 |\n"}
+,{"stream_name":"stdout","time":1222.489984104,"data":"\n"}
+,{"stream_name":"stdout","time":1222.489987376,"data":"## Reference decoder (NumPy, real packed ring-buffer cache) vs TF simulation\n"}
+,{"stream_name":"stdout","time":1222.489990855,"data":"\n"}
+,{"stream_name":"stdout","time":1222.489994336,"data":"| model | scheme | tokens | max abs dlogit | argmax agree | PPL ref / sim | cache bytes measured / formula | dense FP32 bytes at same length | gen. cache bytes @128 / @1024 tok | dense FP32 @1024 |\n"}
+,{"stream_name":"stdout","time":1222.489998587,"data":"|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1222.490002218,"data":"| 1M | ref_k4c_o16_v4_s4w60 | 640 | 6.47e-02 | 1.0000 | 9.090 / 9.090 | 45824 / 45824 | 2621440 | 45824 / 45824 | 4194304 |\n"}
+,{"stream_name":"stdout","time":1222.49000628,"data":"| 3M | ref_k4c_o16_v4_s4w60 | 640 | 5.05e-04 | 1.0000 | 6.723 / 6.723 | 103104 / 103104 | 5898240 | 103104 / 103104 | 9437184 |\n"}
+,{"stream_name":"stdout","time":1222.490010281,"data":"| 8M | ref_k4c_o16_v4_s4w60 | 640 | 3.32e-01 | 0.9984 | 5.808 / 5.810 | 206208 / 206208 | 11796480 | 206208 / 206208 | 18874368 |\n"}
+,{"stream_name":"stdout","time":1222.49001429,"data":"\n"}
+,{"stream_name":"stdout","time":1222.490017592,"data":"## 3d. Memory model (KV bytes at a 256-token generation, all heads)\n"}
+,{"stream_name":"stdout","time":1222.490021054,"data":"\n"}
+,{"stream_name":"stdout","time":1222.49002424,"data":"nominal = 2 * L * h_kv * d_h * ctx * b / 8; exact adds scales, FP16 sinks and the outlier mask.\n"}
+,{"stream_name":"stdout","time":1222.490027654,"data":"\n"}
+,{"stream_name":"stdout","time":1222.490031243,"data":"| scheme | ctx | 1M nominal KB | 1M exact KB | 3M nominal KB | 3M exact KB | 8M nominal KB | 8M exact KB |\n"}
+,{"stream_name":"stdout","time":1222.490035067,"data":"|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1222.490038833,"data":"| fp32 | 256 | 1024.0 | 1024.0 | 2304.0 | 2304.0 | 4608.0 | 4608.0 |\n"}
+,{"stream_name":"stdout","time":1222.490042446,"data":"| k8t_v8 | 256 | 256.0 | 288.0 | 576.0 | 648.0 | 1152.0 | 1296.0 |\n"}
+,{"stream_name":"stdout","time":1222.490050019,"data":"| k4t_v4 | 256 | 128.0 | 160.0 | 288.0 | 360.0 | 576.0 | 720.0 |\n"}
+,{"stream_name":"stdout","time":1222.490053629,"data":"| n3_k4v4_s4w60 | 64 | 33.0 | 44.8 | 74.2 | 100.7 | 148.5 | 201.4 |\n"}
+,{"stream_name":"stdout","time":1222.49005699,"data":"| n3_k4v8_s4w60 | 64 | 49.0 | 59.8 | 110.2 | 134.4 | 220.5 | 268.9 |\n"}
+,{"stream_name":"stdout","time":1222.490060673,"data":"| n3_k4v4_s4w124 | 128 | 66.0 | 81.8 | 148.5 | 183.9 | 297.0 | 367.9 |\n"}
+,{"stream_name":"stdout","time":1222.490064787,"data":"| n3_k4v8_s4w124 | 128 | 98.0 | 112.8 | 220.5 | 253.7 | 441.0 | 507.4 |\n"}
+,{"stream_name":"stdout","time":1222.490068946,"data":"| n3_k4v4_s4w252 | 256 | 132.0 | 155.8 | 297.0 | 350.4 | 594.0 | 700.9 |\n"}
+,{"stream_name":"stdout","time":1222.490072624,"data":"\n"}
+,{"stream_name":"stdout","time":1222.490077105,"data":"## Step 2 re-allocation for the ESP32-S3 with the Step 3 KV term\n"}
+,{"stream_name":"stdout","time":1222.490080479,"data":"\n"}
+,{"stream_name":"stdout","time":1222.490084633,"data":"Step 2 rows: its own allocation, re-measured with the cache it assumed (full 256 context, per-token quantization) actually simulated. Step 3 rows: ILP + refinement re-solved with the Step 3 KV bytes in the RAM constraint and the KV cache simulated in every PPL evaluation. PPL = held-out.\n"}
+,{"stream_name":"stdout","time":1222.490089203,"data":"\n"}
+,{"stream_name":"stdout","time":1222.49009269,"data":"| model | source | KV scheme | KV KB | RAM KB | storage MB | val PPL weights only | val PPL with KV | dPPL vs FP32 | calib PPL with KV | allocation |\n"}
+,{"stream_name":"stdout","time":1222.490097528,"data":"|---|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1222.490101806,"data":"| 1M | step2 | kv8 | 262.0 | 278.8 | 4.067 | 5.575 | 5.577 | +0.001 | 5.703 | `w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32` |\n"}
+,{"stream_name":"stdout","time":1222.490105579,"data":"| 1M | step2 | kv4 | 134.0 | 150.8 | 4.067 | 5.575 | 5.851 | +0.276 | 5.986 | `w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32` |\n"}
+,{"stream_name":"stdout","time":1222.490109048,"data":"| 1M | step3 | n3_k4v4_s4w60 | 44.8 | 58.5 | 4.067 | 5.575 | 5.866 | +0.291 | 6.275 | `w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32` |\n"}
+,{"stream_name":"stdout","time":1222.490112809,"data":"| 1M | step3 | n3_k4v8_s4w60 | 59.8 | 73.5 | 4.067 | 5.575 | 5.829 | +0.253 | 6.227 | `w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32` |\n"}
+,{"stream_name":"stdout","time":1222.490116562,"data":"| 1M | step3 | n3_k4v4_s4w124 | 81.8 | 96.5 | 4.067 | 5.575 | 5.702 | +0.126 | 5.879 | `w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32` |\n"}
+,{"stream_name":"stdout","time":1222.490120141,"data":"| 1M | step3 | n3_k4v8_s4w124 | 112.8 | 127.5 | 4.067 | 5.575 | 5.667 | +0.092 | 5.835 | `w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32` |\n"}
+,{"stream_name":"stdout","time":1222.490123928,"data":"| 1M | step3 | n3_k4v4_s4w252 | 155.8 | 172.5 | 4.067 | 5.575 | 5.689 | +0.114 | 5.812 | `w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32` |\n"}
+,{"stream_name":"stdout","time":1222.490127622,"data":"| 1M | **selected** | **n3_k4v4_s4w252** | | | | | **5.689** | | | -\u003e `tinystories-1m/kv_for_step4_esp32s3.json` |\n"}
+,{"stream_name":"stdout","time":1222.490131538,"data":"| 3M | step2 | kv8 | 296.2 | 317.2 | 5.904 | 9.352 | 9.353 | +5.156 | 8.856 | `w32 a32h2_m8 a32h3_m32 a32h4_m8 a32h2_m8 a32h2_m8 a32h5_m8` |\n"}
+,{"stream_name":"stdout","time":1222.490135404,"data":"| 3M | step2 | kv4 | 298.5 | 319.5 | 5.974 | 4.198 | 4.317 | +0.120 | 4.405 | `w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32` |\n"}
+,{"stream_name":"stdout","time":1222.490139886,"data":"| 3M | step3 | n3_k4v4_s4w60 | 100.7 | 117.2 | 5.974 | 4.198 | 4.441 | +0.243 | 4.695 | `w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32` |\n"}
+,{"stream_name":"stdout","time":1222.490147913,"data":"| 3M | step3 | n3_k4v8_s4w60 | 134.4 | 150.9 | 5.974 | 4.198 | 4.418 | +0.221 | 4.671 | `w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32` |\n"}
+,{"stream_name":"stdout","time":1222.490152178,"data":"| 3M | step3 | n3_k4v4_s4w124 | 183.9 | 201.9 | 5.974 | 4.198 | 4.292 | +0.094 | 4.408 | `w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32` |\n"}
+,{"stream_name":"stdout","time":1222.490156291,"data":"| 3M | step3 | n3_k4v8_s4w124 | 253.7 | 271.7 | 5.974 | 4.198 | 4.271 | +0.074 | 4.384 | `w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32` |\n"}
+,{"stream_name":"stdout","time":1222.490160279,"data":"| 3M | step3 | n3_k4v4_s4w252 | 292.0 | 313.0 | 5.951 | 4.680 | 4.791 | +0.594 | 4.818 | `w32 a8h5_m8 a32h4_m8 a32h5_m8 a8h5_m8 a32h5_m8 a8h6_m32` |\n"}
+,{"stream_name":"stdout","time":1222.490164248,"data":"| 3M | **selected** | **n3_k4v8_s4w124** | | | | | **4.271** | | | -\u003e `tinystories-3m/kv_for_step4_esp32s3.json` |\n"}
+,{"stream_name":"stdout","time":1222.490168261,"data":"| 8M | step2 | kv8 | 283.1 | 308.6 | 5.974 | 13.774 | 13.775 | +10.212 | 13.034 | `w8 a8h1_m4 a8h1_m4 a32h1_m8 a8h4_m8 a8h4_m8 a8h2_m8 a8h2_m8 a8h1_m8 a8h1_m8` |\n"}
+,{"stream_name":"stdout","time":1222.490172246,"data":"| 8M | step2 | kv4 | 293.4 | 318.9 | 5.985 | 6.207 | 6.384 | +2.820 | 6.149 | `w8 a4h1_m4 a8h3_m4 a8h6_m4 a8h5_m4 a8h6_m8 a8h4_m8 a8h4_m8 a8h1_m8 a8h5_m8` |\n"}
+,{"stream_name":"stdout","time":1222.490176215,"data":"| 8M | step3 | n3_k4v4_s4w60 | 201.4 | 220.9 | 5.903 | 3.638 | 3.861 | +0.297 | 4.099 | `w8 a4h8_m4 a4h8_m4 a4h8_m4 a8h8_m8 a8h8_m4 a8h8_m4 a4h8_m4 a4h8_m4 a8h8_m8` |\n"}
+,{"stream_name":"stdout","time":1222.490180113,"data":"| 8M | step3 | n3_k4v8_s4w60 | 268.9 | 288.4 | 5.903 | 3.639 | 3.848 | +0.284 | 4.090 | `w8 a4h8_m4 a4h8_m4 a4h8_m4 a8h8_m4 a8h8_m4 a8h8_m4 a4h8_m4 a4h8_m8 a8h8_m8` |\n"}
+,{"stream_name":"stdout","time":1222.490183994,"data":"| 8M | step3 | n3_k4v4_s4w124 | 296.3 | 317.8 | 5.997 | 4.040 | 4.129 | +0.565 | 4.154 | `w8 a4h4_m4 a8h4_m4 a4h7_m4 a4h8_m4 a8h6_m4 a8h6_m4 a8h8_m8 a8h7_m8 a8h8_m8` |\n"}
+,{"stream_name":"stdout","time":1222.490187659,"data":"| 8M | step3 | n3_k4v8_s4w124 | 296.0 | 317.5 | 5.989 | 5.102 | 5.219 | +1.655 | 5.141 | `w8 a8h1_m4 a8h3_m4 a8h6_m4 a8h6_m4 a8h7_m4 a8h5_m8 a8h5_m8 a8h4_m8 a8h5_m8` |\n"}
+,{"stream_name":"stdout","time":1222.490191239,"data":"| 8M | step3 | n3_k4v4_s4w252 | 292.0 | 317.5 | 5.989 | 7.133 | 7.329 | +3.765 | 7.022 | `w8 a8h1_m4 a8h3_m4 a8h2_m8 a4h6_m4 a8h7_m8 a8h4_m8 a8h4_m8 a8h1_m8 a8h2_m8` |\n"}
+,{"stream_name":"stdout","time":1222.490195158,"data":"| 8M | **selected** | **n3_k4v8_s4w60** | | | | | **3.848** | | | -\u003e `tinystories-8m/kv_for_step4_esp32s3.json` |\n"}
+,{"stream_name":"stdout","time":1222.490199472,"data":"download /kaggle/working/step_3_results.zip\n"}
+,{"stream_name":"stderr","time":1224.838756556,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1224.838814258,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1225.010531382,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1225.01056136,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1225.785571727,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1225.861956133,"data":"[NbConvertApp] Writing 48123 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1228.343358044,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1228.867139689,"data":"[NbConvertApp] Writing 331532 bytes to __results__.html\n"}
+]

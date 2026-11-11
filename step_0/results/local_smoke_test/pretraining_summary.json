@@ -1,0 +1,44 @@
+{
+  "tinystories-1m": {
+    "model": "tinystories-1m",
+    "config": {
+      "name": "tinystories-1m",
+      "dim": 128,
+      "n_layers": 4,
+      "n_heads": 4,
+      "vocab_size": 2048,
+      "max_seq_len": 256,
+      "n_kv_heads": 4,
+      "multiple_of": 32,
+      "hidden_dim": 352,
+      "norm_eps": 1e-05,
+      "rope_theta": 10000.0,
+      "head_dim": 32,
+      "n_params": 1066112
+    },
+    "train": {
+      "lr": 0.001,
+      "steps": 100,
+      "batch": 128,
+      "seq_len": 256,
+      "tokens_seen": 3276800,
+      "replicas": 1,
+      "mixed_precision": false,
+      "seconds": 357.0,
+      "tokens_per_s": 9179
+    },
+    "heldout_loss_before": 7.6415,
+    "heldout_ppl_before": 2082.912,
+    "heldout_loss_after": 4.7612,
+    "heldout_ppl_after": 116.882,
+    "final_train_loss": 5.5631,
+    "llama2c_bin": "tinystories-1m.bin",
+    "llama2c_bin_bytes": 4297244,
+    "export_check": {
+      "max_abs_logit_diff": 2.384185791015625e-06,
+      "argmax_agreement": 1.0,
+      "passed": true
+    },
+    "sample": "Once upon a time, \"I's mom, \"I's mom, \"I's mom, \"I's mom, \"I's mom.\nThe little girl was a time, \"I's mom.\nThe little girl was a time, \"I's mom.\nThe little girl was a time, \"I's mom.\nThe little girl was a time, \"I's mom.\nThe little girl was a time, \"I's mom.\nThe little girl was a time, \"I's mom.\nThe little girl was a time, \"I's mom.\nThe little girl was a time, \"I's mom.\nThe little girl was a time"
+  }
+}

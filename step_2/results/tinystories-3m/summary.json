@@ -1,0 +1,30 @@
+{
+  "model": "tinystories-3m",
+  "config": {
+    "name": "tinystories-3m",
+    "dim": 192,
+    "n_layers": 6,
+    "n_heads": 6,
+    "vocab_size": 2048,
+    "max_seq_len": 256,
+    "n_kv_heads": 6,
+    "multiple_of": 32,
+    "hidden_dim": 512,
+    "norm_eps": 1e-05,
+    "rope_theta": 10000.0,
+    "head_dim": 32,
+    "n_params": 3049920
+  },
+  "base_ppl": {
+    "calib": 4.28432014752861,
+    "eval": 4.1973338398693345
+  },
+  "evals": {
+    "calib": 151,
+    "eval": 22
+  },
+  "tokens": {
+    "calib": 54539,
+    "eval": 131072
+  }
+}

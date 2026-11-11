@@ -1,0 +1,42 @@
+{
+  "model": "tinystories-1m",
+  "config": {
+    "name": "tinystories-1m",
+    "dim": 128,
+    "n_layers": 4,
+    "n_heads": 4,
+    "vocab_size": 2048,
+    "max_seq_len": 256,
+    "n_kv_heads": 4,
+    "multiple_of": 32,
+    "hidden_dim": 352,
+    "norm_eps": 1e-05,
+    "rope_theta": 10000.0,
+    "head_dim": 32,
+    "n_params": 1066112
+  },
+  "train": {
+    "lr": 0.001,
+    "steps": 10000,
+    "batch": 128,
+    "seq_len": 256,
+    "tokens_seen": 327680000,
+    "replicas": 1,
+    "mixed_precision": true,
+    "seconds": 889.4,
+    "tokens_per_s": 368440
+  },
+  "heldout_loss_before": 7.6086,
+  "heldout_ppl_before": 2015.489,
+  "heldout_loss_after": 1.8476,
+  "heldout_ppl_after": 6.345,
+  "final_train_loss": 1.8286,
+  "llama2c_bin": "tinystories-1m.bin",
+  "llama2c_bin_bytes": 4297244,
+  "export_check": {
+    "max_abs_logit_diff": 1.239776611328125e-05,
+    "argmax_agreement": 1.0,
+    "passed": true
+  },
+  "sample": "Once upon a time, there was a little girl named Lily. She loved to play outside in the sunshine. One day, she saw a big, scary dog running towards her. The dog was scared and ran away.\n\nLily's mom came to the house and saw the dog. She told Lily that the dog was not safe. Lily felt sad and scared. She wanted to help the dog.\n\nThey went to the dog and said, \"Don't worry, we will help you.\" They walked to the dog and the dog's owner. They walked to the dog and said, \"Hello, dog. What's your name?\"\n\nThe dog barked and licked Lily's face. Lily was happy"
+}

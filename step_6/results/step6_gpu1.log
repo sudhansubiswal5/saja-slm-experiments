@@ -1,0 +1,169 @@
+=== tinystories-1m: dim 128, layers 4, heads 4, hidden 352
+base PPL nan on 0 held-out windows; 54795 calibration tokens; instrumented forward max |dlogit| 0.00e+00
+=== tinystories-1m done: 67 options, timing {'profile_s': 18.0, 'hessian_s': 0.0, 'dppl_s': 0.0, 'fisher_s': 4.49}
+[A] tinystories-1m: 67 options, timing {'profile_s': 18.0, 'hessian_s': 0.0, 'dppl_s': 0.0, 'fisher_s': 4.49}, S vs Step 1 max rel diff 0.00e+00
+[B] tinystories-1m: 86 allocations measured in 13 s (FP32 PPL on 128 windows 4.9183)
+[D] tinystories-1m n3_k4v4_s4w60: file 4,280,256 B (<= 6,291,456: True), RAM 58.5 KB, calib 6.2749, val 5.8660  [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32]  13 s
+[D] tinystories-1m n3_k4v8_s4w60: file 4,280,256 B (<= 6,291,456: True), RAM 73.5 KB, calib 6.2274, val 5.8286  [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32]  9 s
+[D] tinystories-1m n3_k4v4_s4w124: file 4,288,448 B (<= 6,291,456: True), RAM 96.5 KB, calib 5.8787, val 5.7018  [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32]  9 s
+[D] tinystories-1m n3_k4v8_s4w124: file 4,288,448 B (<= 6,291,456: True), RAM 127.5 KB, calib 5.8353, val 5.6671  [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32]  9 s
+[D] tinystories-1m n3_k4v4_s4w252: file 4,304,832 B (<= 6,291,456: True), RAM 172.5 KB, calib 5.8117, val 5.6892  [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32]  8 s
+[D] tinystories-1m n6_k8v8_full: file 4,304,576 B (<= 6,291,456: True), RAM 290.8 KB, calib 5.7021, val 5.5753  [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32]  10 s
+[D] tinystories-1m n6_k8v8_s4w124: file 4,288,192 B (<= 6,291,456: True), RAM 156.5 KB, calib 5.7660, val 5.5991  [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32]  10 s
+[D] tinystories-1m n6_k8v8_s4w252: file 4,304,576 B (<= 6,291,456: True), RAM 294.5 KB, calib 5.7025, val 5.5818  [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32]  8 s
+[D] tinystories-1m n6_k4v8_s4w252: file 4,304,832 B (<= 6,291,456: True), RAM 235.5 KB, calib 5.7689, val 5.6528  [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32]  9 s
+    [training_free] file 4171.3 KB (weights+norms 4164.5 KB, KV params 2048 B, header 4958 B)  val PPL weights-only 5.5753, with KV 5.5753 (from file 5.5753), round trip max|dw| 0.0e+00
+    [training_free] file 4171.4 KB (weights+norms 4164.5 KB, KV params 2048 B, header 4975 B)  val PPL weights-only 5.5753, with KV 5.5818 (from file 5.5818), round trip max|dw| 0.0e+00
+[D] tinystories-1m: selected n6_k8v8_full (bounded: n6_k8v8_s4w252)
+[C] tinystories-1m F30: Hessian ILP val 5.5780, + refine 5.5780
+[C] tinystories-1m F20: Hessian ILP val 5.9978, + refine 5.9896
+[C] tinystories-1m F15: Hessian ILP val 7.3370, + refine 7.2125
+[C] tinystories-1m F12: Hessian ILP val 24.2453, + refine 20.0466
+[C] tinystories-1m F20_T25: Hessian ILP val 83.2102, + refine 52.4634
+[C] tinystories-1m MCU: Hessian ILP val 5.5753, + refine 5.5753
+[E] tinystories-1m weights->cache: [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32] -> n6_k8v8_full val 5.5753
+[E] tinystories-1m cache->weights: n6_k8v8_full; joint: n6_k8v8_full val 5.5753
+[F] tinystories-1m fp32                               PPL 5.5753 (ref None)  top-1 1.0000  KL 0.0000
+[F] tinystories-1m pi_fp32_k8full                     PPL 5.5753 (ref None)  top-1 0.9953  KL 0.0001
+[F] tinystories-1m F30_uniform                        PPL 5.5780 (ref 5.577954856986265)  top-1 0.9902  KL 0.0003
+[F] tinystories-1m F30_ilp                            PPL 5.5780 (ref 5.57795494010427)  top-1 0.9902  KL 0.0003
+[F] tinystories-1m F30_ilp_refined                    PPL 5.5780 (ref 5.57795494010427)  top-1 0.9902  KL 0.0003
+[F] tinystories-1m F20_uniform                        PPL 6.2995 (ref 6.299493924628874)  top-1 0.8208  KL 0.1223
+[F] tinystories-1m F20_ilp                            PPL 5.9978 (ref 5.997770019919304)  top-1 0.8617  KL 0.0734
+[F] tinystories-1m F20_ilp_refined                    PPL 5.9896 (ref 5.989589862665982)  top-1 0.8637  KL 0.0727
+[F] tinystories-1m F15_uniform                        PPL 12.8851 (ref 12.885053973775625)  top-1 0.5554  KL 0.8165
+[F] tinystories-1m F15_ilp                            PPL 7.6925 (ref 7.692500709291866)  top-1 0.7202  KL 0.3205
+[F] tinystories-1m F15_ilp_refined                    PPL 7.3324 (ref 7.332381832060571)  top-1 0.7418  KL 0.2682
+[F] tinystories-1m F12_ilp                            PPL 16.6194 (ref 16.619375224595707)  top-1 0.4724  KL 1.0714
+[F] tinystories-1m F12_ilp_refined                    PPL 16.2420 (ref 16.24196381994952)  top-1 0.4767  KL 1.0497
+[F] tinystories-1m F20_T25_ilp                        PPL 56.7366 (ref 56.736614080952236)  top-1 0.2768  KL 2.2811
+[F] tinystories-1m F20_T25_ilp_refined                PPL 55.9185 (ref 55.91852944569611)  top-1 0.2794  KL 2.2667
+[F] tinystories-1m file_esp32s3                       PPL 5.6892 (ref 5.689177994546359)  top-1 0.9310  KL 0.0202
+[F] tinystories-1m file_rpi3bplus_kv8                 PPL 5.5753 (ref 5.575330524832894)  top-1 0.9953  KL 0.0001
+[F] tinystories-1m file_F30                           PPL 5.6924 (ref 5.692430822076789)  top-1 0.9304  KL 0.0205
+[F] tinystories-1m file_F20                           PPL 6.1163 (ref 6.116272134808279)  top-1 0.8464  KL 0.0932
+[F] tinystories-1m file_F20_kd                        PPL 5.7988 (ref 5.798802256026866)  top-1 0.9073  KL 0.0364
+[F] tinystories-1m file_F15                           PPL 7.5530 (ref 7.552966351486714)  top-1 0.7291  KL 0.2969
+[F] tinystories-1m file_F15_kd                        PPL 6.0609 (ref 6.060921687783385)  top-1 0.8638  KL 0.0800
+[F] tinystories-1m file_F12                           PPL 16.7593 (ref 16.759296125161196)  top-1 0.4684  KL 1.0809
+[F] tinystories-1m file_F12_kd                        PPL 7.1988 (ref 7.198758019020811)  top-1 0.7651  KL 0.2471
+[F] tinystories-1m file_F20_T25                       PPL 56.7007 (ref 56.700648570396744)  top-1 0.2775  KL 2.2803
+[F] tinystories-1m file_F20_T25_kd                    PPL 9.5199 (ref 9.51993014224161)  top-1 0.6651  KL 0.5084
+[F] tinystories-1m mcu_first_round_kv8                PPL 5.5765 (ref None)  top-1 0.9934  KL 0.0001
+[F] tinystories-1m mcu_first_round_kv4                PPL 5.8511 (ref None)  top-1 0.8936  KL 0.0470
+[F] tinystories-1m v6_n3_k4v4_s4w60_ilp               PPL 5.8660 (ref 5.86597733689501)  top-1 0.9071  KL 0.0511
+[F] tinystories-1m v6_n3_k4v4_s4w60_ilp_refined       PPL 5.8660 (ref 5.86597751171476)  top-1 0.9071  KL 0.0511
+[F] tinystories-1m v6_n3_k4v8_s4w60_ilp               PPL 5.8286 (ref 5.828569963247282)  top-1 0.9186  KL 0.0446
+[F] tinystories-1m v6_n3_k4v8_s4w60_ilp_refined       PPL 5.8286 (ref 5.8285698763948215)  top-1 0.9186  KL 0.0446
+[F] tinystories-1m v6_n3_k4v4_s4w124_ilp              PPL 5.7018 (ref 5.701758814004404)  top-1 0.9282  KL 0.0232
+[F] tinystories-1m v6_n3_k4v4_s4w124_ilp_refined      PPL 5.7018 (ref 5.701758898967232)  top-1 0.9282  KL 0.0232
+[F] tinystories-1m v6_n3_k4v8_s4w124_ilp              PPL 5.6671 (ref 5.667115455531374)  top-1 0.9424  KL 0.0166
+[F] tinystories-1m v6_n3_k4v8_s4w124_ilp_refined      PPL 5.6671 (ref 5.6671153710847735)  top-1 0.9424  KL 0.0166
+[F] tinystories-1m v6_n3_k4v4_s4w252_ilp              PPL 5.6892 (ref 5.689177994546359)  top-1 0.9310  KL 0.0202
+[F] tinystories-1m v6_n3_k4v4_s4w252_ilp_refined      PPL 5.6892 (ref 5.689177994546359)  top-1 0.9310  KL 0.0202
+[F] tinystories-1m v6_n6_k8v8_full_ilp                PPL 5.5753 (ref 5.575330690990694)  top-1 0.9953  KL 0.0001
+[F] tinystories-1m v6_n6_k8v8_full_ilp_refined        PPL 5.5753 (ref 5.575330524832894)  top-1 0.9953  KL 0.0001
+[F] tinystories-1m v6_n6_k8v8_s4w124_ilp              PPL 5.5991 (ref 5.59905977774895)  top-1 0.9781  KL 0.0051
+[F] tinystories-1m v6_n6_k8v8_s4w124_ilp_refined      PPL 5.5991 (ref 5.59905977774895)  top-1 0.9781  KL 0.0051
+[F] tinystories-1m v6_n6_k8v8_s4w252_ilp              PPL 5.5818 (ref 5.581796813132692)  top-1 0.9860  KL 0.0016
+[F] tinystories-1m v6_n6_k8v8_s4w252_ilp_refined      PPL 5.5818 (ref 5.581796813132692)  top-1 0.9860  KL 0.0016
+[F] tinystories-1m v6_n6_k4v8_s4w252_ilp              PPL 5.6528 (ref 5.652813753043686)  top-1 0.9457  KL 0.0136
+[F] tinystories-1m v6_n6_k4v8_s4w252_ilp_refined      PPL 5.6528 (ref 5.652813753043686)  top-1 0.9457  KL 0.0136
+[F] tinystories-1m F30_hessian_ilp                    PPL 5.5780 (ref 5.57795494010427)  top-1 0.9902  KL 0.0003
+[F] tinystories-1m F30_hessian_ilp_refined            PPL 5.5780 (ref 5.57795494010427)  top-1 0.9902  KL 0.0003
+[F] tinystories-1m F20_hessian_ilp                    PPL 5.9978 (ref 5.997770109293042)  top-1 0.8617  KL 0.0734
+[F] tinystories-1m F20_hessian_ilp_refined            PPL 5.9896 (ref 5.989589862665982)  top-1 0.8637  KL 0.0727
+[F] tinystories-1m F15_hessian_ilp                    PPL 7.3370 (ref 7.33702897269122)  top-1 0.7412  KL 0.2717
+[F] tinystories-1m F15_hessian_ilp_refined            PPL 7.2125 (ref 7.212456631342377)  top-1 0.7498  KL 0.2533
+[F] tinystories-1m F12_hessian_ilp                    PPL 24.2453 (ref 24.245256926310276)  top-1 0.4318  KL 1.4372
+[F] tinystories-1m F12_hessian_ilp_refined            PPL 20.0466 (ref 20.046598357567852)  top-1 0.4601  KL 1.2494
+[F] tinystories-1m F20_T25_hessian_ilp                PPL 83.2102 (ref 83.21018293854276)  top-1 0.2548  KL 2.6570
+[F] tinystories-1m F20_T25_hessian_ilp_refined        PPL 52.4634 (ref 52.46338784555328)  top-1 0.3065  KL 2.1938
+[F] tinystories-1m esp32s3_hessian_ilp                PPL 5.5753 (ref 5.575330524832894)  top-1 0.9953  KL 0.0001
+[F] tinystories-1m esp32s3_hessian_ilp_refined        PPL 5.5753 (ref 5.575330524832894)  top-1 0.9953  KL 0.0001
+[F] tinystories-1m seq_weights_then_cache             PPL 5.5753 (ref 5.575330607911793)  top-1 0.9953  KL 0.0001
+=== tinystories-1m done in 4.6 min
+=== tinystories-3m: dim 192, layers 6, heads 6, hidden 512
+base PPL nan on 0 held-out windows; 54795 calibration tokens; instrumented forward max |dlogit| 0.00e+00
+=== tinystories-3m done: 129 options, timing {'profile_s': 64.33, 'hessian_s': 0.0, 'dppl_s': 0.0, 'fisher_s': 6.04}
+[A] tinystories-3m: 129 options, timing {'profile_s': 64.33, 'hessian_s': 0.0, 'dppl_s': 0.0, 'fisher_s': 6.04}, S vs Step 1 max rel diff 0.00e+00
+[B] tinystories-3m: 86 allocations measured in 32 s (FP32 PPL on 128 windows 3.7131)
+[D] tinystories-3m n3_k4v4_s4w60: file 6,286,016 B (<= 6,291,456: True), RAM 117.2 KB, calib 4.6954, val 4.4408  [w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32]  34 s
+[D] tinystories-3m n3_k4v8_s4w60: file 6,286,016 B (<= 6,291,456: True), RAM 150.9 KB, calib 4.6706, val 4.4183  [w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32]  30 s
+[D] tinystories-3m n3_k4v4_s4w124: file 5,870,272 B (<= 6,291,456: True), RAM 201.9 KB, calib 4.4067, val 4.2924  [w32 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8 a32h6_m32]  32 s
+[D] tinystories-3m n3_k4v8_s4w124: file 5,870,272 B (<= 6,291,456: True), RAM 271.7 KB, calib 4.3842, val 4.2715  [w32 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8 a32h6_m32]  30 s
+[D] tinystories-3m n3_k4v4_s4w252: file 6,284,864 B (<= 6,291,456: True), RAM 313.0 KB, calib 4.8178, val 4.7911  [w32 a8h5_m8 a32h4_m8 a32h5_m8 a8h5_m8 a32h5_m8 a8h6_m32]  32 s
+[D] tinystories-3m n6_k8v8_full: file 6,134,528 B (<= 6,291,456: True), RAM 312.1 KB, calib 9.7148, val 10.3115  [w32 a32h2_m8 a32h3_m8 a32h3_m8 a32h2_m8 a32h2_m8 a32h5_m32]  33 s
+[D] tinystories-3m n6_k8v8_s4w124: file 6,167,488 B (<= 6,291,456: True), RAM 319.2 KB, calib 4.4189, val 4.3035  [w32 a8h5_m8 a8h6_m8 a32h5_m8 a8h6_m8 a8h6_m8 a32h6_m32]  32 s
+[D] tinystories-3m n6_k8v8_s4w252: file 6,134,528 B (<= 6,291,456: True), RAM 316.1 KB, calib 9.7152, val 10.3343  [w32 a32h2_m8 a32h3_m8 a32h3_m8 a32h2_m8 a32h2_m8 a32h5_m32]  31 s
+[D] tinystories-3m n6_k4v8_s4w252: file 6,246,272 B (<= 6,291,456: True), RAM 308.1 KB, calib 7.1621, val 7.5768  [w32 a32h2_m8 a8h4_m8 a32h5_m8 a32h2_m32 a32h2_m8 a32h6_m8]  54 s
+    [training_free] file 5716.9 KB (weights+norms 5703.8 KB, KV params 4752 B, header 8680 B)  val PPL weights-only 4.1980, with KV 4.2715 (from file 4.2715), round trip max|dw| 0.0e+00; decoder max|dlogit| 2.76e-01 argmax 0.9980 KV 259776 B (formula 259776)
+[D] tinystories-3m: selected n3_k4v8_s4w124 (bounded: n3_k4v8_s4w124)
+[C] tinystories-3m F30: Hessian ILP val 4.1982, + refine 4.1982
+[C] tinystories-3m F20: Hessian ILP val 4.3591, + refine 4.3591
+[C] tinystories-3m F15: Hessian ILP val 4.7921, + refine 4.7921
+[C] tinystories-3m F12: Hessian ILP val 10.7512, + refine 10.7512
+[C] tinystories-3m F20_T25: Hessian ILP val 142.4641, + refine 24.7817
+[C] tinystories-3m MCU: Hessian ILP val 4.2705, + refine 4.2705
+[E] tinystories-3m weights->cache: [w32 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8 a32h6_m32] -> n3_k4v8_s4w124 val 4.2715
+[E] tinystories-3m cache->weights: n3_k4v8_s4w124; joint: n3_k4v8_s4w124 val 4.2715
+[F] tinystories-3m fp32                               PPL 4.1973 (ref None)  top-1 1.0000  KL 0.0000
+[F] tinystories-3m pi_fp32_k8full                     PPL 4.1974 (ref None)  top-1 0.9958  KL 0.0001
+[F] tinystories-3m F30_uniform                        PPL 4.1982 (ref 4.1981805989395875)  top-1 0.9931  KL 0.0002
+[F] tinystories-3m F30_ilp                            PPL 4.1982 (ref 4.198180724055121)  top-1 0.9931  KL 0.0002
+[F] tinystories-3m F30_ilp_refined                    PPL 4.1982 (ref 4.198180724055121)  top-1 0.9931  KL 0.0002
+[F] tinystories-3m F20_uniform                        PPL 4.5120 (ref 4.512042811447163)  top-1 0.8724  KL 0.0690
+[F] tinystories-3m F20_ilp                            PPL 4.3591 (ref 4.359113844401532)  top-1 0.9099  KL 0.0359
+[F] tinystories-3m F20_ilp_refined                    PPL 4.3591 (ref 4.359113779445674)  top-1 0.9099  KL 0.0359
+[F] tinystories-3m F15_uniform                        PPL 7.0776 (ref 7.0775711176769684)  top-1 0.6650  KL 0.5141
+[F] tinystories-3m F15_ilp                            PPL 4.7733 (ref 4.7733402470747235)  top-1 0.8325  KL 0.1242
+[F] tinystories-3m F15_ilp_refined                    PPL 4.7733 (ref 4.7733402470747235)  top-1 0.8325  KL 0.1242
+[F] tinystories-3m F12_ilp                            PPL 8.0481 (ref 8.048123445134804)  top-1 0.6213  KL 0.6406
+[F] tinystories-3m F12_ilp_refined                    PPL 8.0190 (ref 8.019022082262014)  top-1 0.6201  KL 0.6336
+[F] tinystories-3m F20_T25_ilp                        PPL 19.8551 (ref 19.85512243235112)  top-1 0.4303  KL 1.5319
+[F] tinystories-3m F20_T25_ilp_refined                PPL 18.7125 (ref 18.712531574632937)  top-1 0.4439  KL 1.4693
+[F] tinystories-3m file_esp32s3                       PPL 4.2709 (ref 4.27086976105136)  top-1 0.9464  KL 0.0172
+[F] tinystories-3m file_rpi3bplus_kv8                 PPL 4.1974 (ref 4.197382625368392)  top-1 0.9958  KL 0.0001
+[F] tinystories-3m file_F30                           PPL 4.2717 (ref 4.271711240524597)  top-1 0.9465  KL 0.0174
+[F] tinystories-3m file_F20                           PPL 4.4404 (ref 4.440357031872947)  top-1 0.8926  KL 0.0541
+[F] tinystories-3m file_F20_kd                        PPL 4.3090 (ref 4.308980685235275)  top-1 0.9307  KL 0.0251
+[F] tinystories-3m file_F15                           PPL 4.8575 (ref 4.857491487393159)  top-1 0.8212  KL 0.1414
+[F] tinystories-3m file_F15_kd                        PPL 4.4188 (ref 4.418772300629495)  top-1 0.9026  KL 0.0472
+[F] tinystories-3m file_F12                           PPL 8.2123 (ref 8.212281562034747)  top-1 0.6136  KL 0.6576
+[F] tinystories-3m file_F12_kd                        PPL 4.9371 (ref 4.937128889716362)  top-1 0.8242  KL 0.1559
+[F] tinystories-3m file_F20_T25                       PPL 18.8536 (ref 18.853580026256047)  top-1 0.4418  KL 1.4764
+[F] tinystories-3m file_F20_T25_kd                    PPL 5.7483 (ref 5.748300483949309)  top-1 0.7538  KL 0.3018
+[F] tinystories-3m mcu_first_round_kv8                PPL 9.3530 (ref None)  top-1 0.5962  KL 0.7838
+[F] tinystories-3m mcu_first_round_kv4                PPL 4.3175 (ref None)  top-1 0.9208  KL 0.0278
+[F] tinystories-3m v6_n3_k4v4_s4w60_ilp               PPL 4.4408 (ref 4.4408303458993394)  top-1 0.9120  KL 0.0566
+[F] tinystories-3m v6_n3_k4v4_s4w60_ilp_refined       PPL 4.4408 (ref 4.4408303458993394)  top-1 0.9120  KL 0.0566
+[F] tinystories-3m v6_n3_k4v8_s4w60_ilp               PPL 4.4183 (ref 4.418301995979121)  top-1 0.9198  KL 0.0519
+[F] tinystories-3m v6_n3_k4v8_s4w60_ilp_refined       PPL 4.4183 (ref 4.418301995979121)  top-1 0.9198  KL 0.0519
+[F] tinystories-3m v6_n3_k4v4_s4w124_ilp              PPL 4.2924 (ref 4.292369283854282)  top-1 0.9358  KL 0.0221
+[F] tinystories-3m v6_n3_k4v4_s4w124_ilp_refined      PPL 4.2924 (ref 4.292369283854282)  top-1 0.9358  KL 0.0221
+[F] tinystories-3m v6_n3_k4v8_s4w124_ilp              PPL 4.2715 (ref 4.2715379793263955)  top-1 0.9466  KL 0.0172
+[F] tinystories-3m v6_n3_k4v8_s4w124_ilp_refined      PPL 4.2715 (ref 4.2715379793263955)  top-1 0.9466  KL 0.0172
+[F] tinystories-3m v6_n3_k4v4_s4w252_ilp              PPL 4.7911 (ref 4.791091162693427)  top-1 0.8329  KL 0.1294
+[F] tinystories-3m v6_n3_k4v4_s4w252_ilp_refined      PPL 4.7911 (ref 4.791091162693427)  top-1 0.8329  KL 0.1294
+[F] tinystories-3m v6_n6_k8v8_full_ilp                PPL 10.3115 (ref 10.311525342236148)  top-1 0.5701  KL 0.8795
+[F] tinystories-3m v6_n6_k8v8_full_ilp_refined        PPL 10.3115 (ref 10.311525342236148)  top-1 0.5701  KL 0.8795
+[F] tinystories-3m v6_n6_k8v8_s4w124_ilp              PPL 4.3035 (ref 4.303452965417526)  top-1 0.9341  KL 0.0250
+[F] tinystories-3m v6_n6_k8v8_s4w124_ilp_refined      PPL 4.3035 (ref 4.303452965417526)  top-1 0.9341  KL 0.0250
+[F] tinystories-3m v6_n6_k8v8_s4w252_ilp              PPL 10.3343 (ref 10.334334302484914)  top-1 0.5687  KL 0.8818
+[F] tinystories-3m v6_n6_k8v8_s4w252_ilp_refined      PPL 10.3343 (ref 10.33433461047208)  top-1 0.5687  KL 0.8818
+[F] tinystories-3m v6_n6_k4v8_s4w252_ilp              PPL 7.3908 (ref 7.390814252733713)  top-1 0.6545  KL 0.5548
+[F] tinystories-3m v6_n6_k4v8_s4w252_ilp_refined      PPL 7.5768 (ref 7.576813441676833)  top-1 0.6537  KL 0.5751
+[F] tinystories-3m F30_hessian_ilp                    PPL 4.1982 (ref 4.198180661497354)  top-1 0.9931  KL 0.0002
+[F] tinystories-3m F30_hessian_ilp_refined            PPL 4.1982 (ref 4.1981805989395875)  top-1 0.9931  KL 0.0002
+[F] tinystories-3m F20_hessian_ilp                    PPL 4.3591 (ref 4.359113714489817)  top-1 0.9099  KL 0.0359
+[F] tinystories-3m F20_hessian_ilp_refined            PPL 4.3591 (ref 4.359113779445674)  top-1 0.9099  KL 0.0359
+[F] tinystories-3m F15_hessian_ilp                    PPL 4.7921 (ref 4.792053705998738)  top-1 0.8305  KL 0.1304
+[F] tinystories-3m F15_hessian_ilp_refined            PPL 4.7921 (ref 4.792053634591574)  top-1 0.8305  KL 0.1304
+[F] tinystories-3m F12_hessian_ilp                    PPL 10.7512 (ref 10.751166020424458)  top-1 0.5596  KL 0.9259
+[F] tinystories-3m F12_hessian_ilp_refined            PPL 10.7512 (ref 10.751166340834178)  top-1 0.5596  KL 0.9259
+[F] tinystories-3m F20_T25_hessian_ilp                PPL 142.4641 (ref 142.46413622994604)  top-1 0.1759  KL 3.4873
+[F] tinystories-3m F20_T25_hessian_ilp_refined        PPL 24.7817 (ref 24.781700029813365)  top-1 0.3950  KL 1.7475
+[F] tinystories-3m esp32s3_hessian_ilp                PPL 4.2705 (ref 4.270539286546814)  top-1 0.9463  KL 0.0171
+[F] tinystories-3m esp32s3_hessian_ilp_refined        PPL 4.2705 (ref 4.270539222910821)  top-1 0.9463  KL 0.0171
+[F] tinystories-3m seq_weights_then_cache             PPL 4.2715 (ref 4.2715379793263955)  top-1 0.9466  KL 0.0172
+=== tinystories-3m done in 12.2 min

@@ -1,0 +1,17 @@
+{
+  "dataset": "roneneldan/TinyStories",
+  "train_stories": 2119233,
+  "val_stories": 21990,
+  "calibration_stories": 256,
+  "train_tokens": 544131846,
+  "val_tokens": 5473553,
+  "avg_tokens_per_story": 256.8,
+  "vocab_size": 2048,
+  "tokenizer_train_stories": 200000,
+  "calibration_tokens_mean": 214.04296875,
+  "calibration_truncated": 76,
+  "runc_tokenizer_agreement": "200/200",
+  "runc_decode_roundtrip": "200/200",
+  "seed": 0,
+  "seconds": 280.8
+}

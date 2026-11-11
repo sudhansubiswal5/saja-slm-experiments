@@ -1,0 +1,62 @@
+[
+ {
+  "variant": "base",
+  "block_params": 7225344,
+  "file_bytes": 8768832,
+  "arena_bytes": 276864,
+  "kv_ring_bytes": 265824,
+  "ms_f32": 7.23593,
+  "cycles_f32": 12866314,
+  "ms_a8": 3.7589,
+  "cycles_a8": 6674087,
+  "ppl_f32": 3.348462
+ },
+ {
+  "variant": "depth_drop_block4",
+  "block_params": 6422528,
+  "file_bytes": 7861248,
+  "arena_bytes": 247328,
+  "kv_ring_bytes": 236288,
+  "ms_f32": 6.47439,
+  "cycles_f32": 11534104,
+  "ms_a8": 3.34006,
+  "cycles_a8": 5906339,
+  "ppl_f32": 5.50222
+ },
+ {
+  "variant": "width_rm3heads_l1-8",
+  "block_params": 6438912,
+  "file_bytes": 7879488,
+  "arena_bytes": 188416,
+  "kv_ring_bytes": 177276,
+  "ms_f32": 6.3024,
+  "cycles_f32": 11221249,
+  "ms_a8": 3.09739,
+  "cycles_a8": 5506380,
+  "ppl_f32": 8.076053
+ },
+ {
+  "variant": "depth_drop_block8",
+  "block_params": 6422528,
+  "file_bytes": 7861248,
+  "arena_bytes": 247328,
+  "kv_ring_bytes": 236288,
+  "ms_f32": 6.57134,
+  "cycles_f32": 11712348,
+  "ms_a8": 3.25668,
+  "cycles_a8": 5795194,
+  "ppl_f32": 5.260274
+ },
+ {
+  "variant": "width_rm3heads_l0-7",
+  "block_params": 6438912,
+  "file_bytes": 7879488,
+  "arena_bytes": 188608,
+  "kv_ring_bytes": 177456,
+  "ms_f32": 7.02579,
+  "cycles_f32": 12472137,
+  "ms_a8": 3.13867,
+  "cycles_a8": 5574319,
+  "ppl_f32": 7.366396
+ }
+]

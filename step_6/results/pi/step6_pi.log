@@ -1,0 +1,25 @@
+=== 23:25:37 export (temp=42.8'C throttled=0x0)
+23:25:38 tinystories-1m esp32s3_v6: file 4304576 B, arena 288144 B (KV 278528, transient 9104 vs naive 18096)
+23:25:38 tinystories-1m esp32s3_v6_bounded: file 4304576 B, arena 291984 B (KV 282368, transient 9104 vs naive 18096)
+23:25:38 tinystories-3m esp32s3_v6: file 5870272 B, arena 265376 B (KV 255024, transient 9536 vs naive 19808)
+=== 23:25:38 validate (temp=43.8'C throttled=0x0)
+23:25:43 tinystories-1m esp32s3_v6: ref PPL 6.9055 (Step 4 nan) | neon_f32 max|dl| 1.7e-02 agree 1.0000 PPL 6.9056 | scalar_f32 max|dl| 1.9e-02 agree 1.0000 PPL 6.9056 | neon_a8 max|dl| 1.7e-02 agree 1.0000 PPL 6.9056
+23:25:55 tinystories-1m esp32s3_v6_bounded: ref PPL 8.7634 (Step 4 nan) | neon_f32 max|dl| 2.0e-02 agree 1.0000 PPL 8.7632 | scalar_f32 max|dl| 2.0e-02 agree 1.0000 PPL 8.7633 | neon_a8 max|dl| 2.0e-02 agree 1.0000 PPL 8.7632
+23:26:17 tinystories-3m esp32s3_v6: ref PPL 6.5897 (Step 4 nan) | neon_f32 max|dl| 2.1e-01 agree 1.0000 PPL 6.5903 | scalar_f32 max|dl| 2.1e-01 agree 0.9980 PPL 6.5920 | neon_a8 max|dl| 6.2e-01 agree 0.9902 PPL 6.6035
+=== 23:26:17 bench (temp=52.1'C throttled=0x0)
+23:26:22 tinystories-1m esp32s3_v6 scalar/f32: 2.536 ms/token, 4526731 cyc, IPC 1.95, RSS 6096 KB
+23:26:26 tinystories-1m esp32s3_v6 neon/f32: 1.805 ms/token, 3230379 cyc, IPC 0.68, RSS 6096 KB
+23:26:30 tinystories-1m esp32s3_v6 neon/a8: 1.805 ms/token, 3231718 cyc, IPC 0.68, RSS 6084 KB
+23:26:35 tinystories-1m esp32s3_v6_bounded scalar/f32: 2.545 ms/token, 4522141 cyc, IPC 1.95, RSS 6104 KB
+23:26:38 tinystories-1m esp32s3_v6_bounded neon/f32: 1.809 ms/token, 3238502 cyc, IPC 0.67, RSS 6088 KB
+23:26:42 tinystories-1m esp32s3_v6_bounded neon/a8: 1.800 ms/token, 3234117 cyc, IPC 0.67, RSS 6088 KB
+23:26:49 tinystories-1m esp32s3_v6_bounded long 1024: buckets 1.48 1.72 1.92 2.14 2.25 2.25 2.25 2.25 2.26 2.27 2.26 2.25 2.25 2.25 2.25 2.25
+23:27:03 tinystories-3m esp32s3_v6 scalar/f32: 7.840 ms/token, 13961572 cyc, IPC 2.02, RSS 7592 KB
+23:27:10 tinystories-3m esp32s3_v6 neon/f32: 3.874 ms/token, 6888164 cyc, IPC 0.81, RSS 7600 KB
+23:27:15 tinystories-3m esp32s3_v6 neon/a8: 2.794 ms/token, 4996703 cyc, IPC 0.83, RSS 7592 KB
+23:27:25 tinystories-3m esp32s3_v6 long 1024: buckets 2.28 2.78 3.03 3.02 3.03 3.02 3.03 3.02 3.03 3.02 3.02 3.02 3.02 3.02 3.02 3.02
+=== 23:27:25 mem (temp=57.9'C throttled=0x0)
+23:27:26 tinystories-1m esp32s3_v6: VmHWM 6084 KB (file 4304576 B, arena 288144 B)
+23:27:27 tinystories-1m esp32s3_v6_bounded: VmHWM 6096 KB (file 4304576 B, arena 291984 B)
+23:27:29 tinystories-3m esp32s3_v6: VmHWM 7596 KB (file 5870272 B, arena 265376 B)
+=== 23:27:29 ppl (temp=58.9'C throttled=0x0)

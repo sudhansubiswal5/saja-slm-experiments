@@ -1,0 +1,12 @@
+=== tinystories-8m: dim 256, layers 9, heads 8, hidden 704
+base PPL nan on 0 held-out windows; 1468 calibration tokens; instrumented forward max |dlogit| 0.00e+00
+=== tinystories-8m done: 228 options, timing {'profile_s': 12.28, 'hessian_s': 0.0, 'dppl_s': 0.0}
+=== tinystories-8m: dim 256, layers 9, heads 8, hidden 704
+base PPL nan on 0 held-out windows; 3192 calibration tokens; instrumented forward max |dlogit| 0.00e+00
+=== tinystories-8m done: 228 options, timing {'profile_s': 16.97, 'hessian_s': 0.0, 'dppl_s': 0.0}
+=== tinystories-8m: dim 256, layers 9, heads 8, hidden 704
+base PPL nan on 0 held-out windows; 6708 calibration tokens; instrumented forward max |dlogit| 0.00e+00
+=== tinystories-8m done: 228 options, timing {'profile_s': 27.62, 'hessian_s': 0.0, 'dppl_s': 0.0}
+=== tinystories-8m: dim 256, layers 9, heads 8, hidden 704
+base PPL nan on 0 held-out windows; 13542 calibration tokens; instrumented forward max |dlogit| 0.00e+00
+=== tinystories-8m done: 228 options, timing {'profile_s': 53.39, 'hessian_s': 0.0, 'dppl_s': 0.0}

@@ -1,0 +1,17 @@
+{
+  "dataset": "C:/Users/sudha/AppData/Local/Temp/claude/84b1840374940cb2/665b74aa-e608-4bd6-8b01-9db66694defb/scratchpad/ts_raw",
+  "train_stories": 18744,
+  "val_stories": 2990,
+  "calibration_stories": 256,
+  "train_tokens": 4560928,
+  "val_tokens": 741059,
+  "avg_tokens_per_story": 243.3,
+  "vocab_size": 2048,
+  "tokenizer_train_stories": 18744,
+  "calibration_tokens_mean": 214.1328125,
+  "calibration_truncated": 75,
+  "runc_tokenizer_agreement": "200/200",
+  "runc_decode_roundtrip": "200/200",
+  "seed": 0,
+  "seconds": 14.7
+}
