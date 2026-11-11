@@ -123,6 +123,17 @@ gap to FP32. Example: 8M ESP32-S3, 3.848 → 3.775.
   ESP32 file is re-solved to 5,870,272 B, which now fits under 6 MB.
 - **Error bars:** 95 % bootstrap CIs are about ±2.5 % of PPL. SAJA beats uniform quantization with P = 1.0, and
   every KD gain is significant.
+- **Pi re-validation of the re-solved ESP32-S3 files** (Raspberry Pi 4, one core; full held-out set):
+
+  | File | Runtime file B | Arena B | NEON+A8 ms/token | PPL simulated | PPL on Pi (W-only / A8) |
+  |---|---|---|---|---|---|
+  | 1M esp32s3_v6 (K8/V8 full context) | 4,304,576 | 288,144 | 1.805 | 5.5753 | 5.5753 / 5.5753 |
+  | 1M esp32s3_v6_bounded (K8/V8, 4 + 252) | 4,304,576 | 291,984 | 1.800 | 5.5818 | 5.5818 / 5.5818 |
+  | 3M esp32s3_v6 (K4/V8, 4 + 124) | 5,870,272 | 265,376 | 2.794 | 4.2715 | 4.2715 / 4.2722 |
+
+  All three files fit the ESP32-S3 budget (runtime file ≤ 6 MiB, arena < 320 KiB). With FP32 activations (W-only),
+  the PPL on the Pi equals the simulated PPL. The timings were taken before any thermal throttling. The first
+  throttle flag appeared later, during the PPL run, which is not timed.
 
 ## Reproducing
 
@@ -165,7 +176,7 @@ Timing protocol: core 3 pinned, 0.5 s warm-up, median of 5 runs of 256 greedy to
 | KV schemes for assembly | `step_3/results/<model>/kv_for_step4_esp32s3.json` |
 | Packed compressed models | `step_4/results/<model>/artifacts/*.saja`, `step_6/results/<model>/artifacts/*_v6.saja` |
 | TFLite baseline models | `step_5/results/kaggle/step_5_results/tflite/` |
-| Pi measurements (JSON + logs) | `step_5/results/pi/`, `step_6/results/pi/` |
+| Pi measurements (JSON + logs) | `step_5/results/pi/`, `step_6/results/pi/results6/` (complete Step 6 run; `_snapshot_2329/` is a partial copy made mid-run) |
 | Per-window NLL for bootstrap CIs | `step_6/results/<model>/perwin.npz` |
 | Kaggle / GPU logs | `step_*/results/*.log` |
 
@@ -183,5 +194,5 @@ Left out to keep the repository small, all of them can be regenerated:
   are no latency or cycle measurements.
 - The Step 2 latency constraints use a Kaggle-CPU latency LUT as a proxy.
 - KD results are reported separately from the training-free results.
-- **Step 6 Pi run:** export, validate, bench and mem had finished when this snapshot was taken
-  (`step_6/results/pi/`). The held-out PPL run on the Pi was still in progress.
+- The Step 6 findings (KL is a better proxy than S; joint and sequential give the same result; the Hessian ILP ties
+  at mild budgets) are not yet reflected in the paper.
