@@ -158,3 +158,33 @@ ESWEEK 2027 journal track (ACM TECS). Results go to `step_6/results/`.
 - Wrote the top-level `README.md` (layout, headline results per step, Pi reproduction steps, evidence limits) and
   pushed the experiment folders to a new private GitHub repo. Left out (regenerable): Pi reference-logit `.npy`
   dumps, `step_5_results.zip`, local smoke-test weights, `__pycache__`.
+
+### 12. Pi run complete (23:25 -> 23:44)
+- Copied ~/saja/results6 (no *.npy) to `step_6/results/pi/results6/`. A partial copy from 23:29 (not made by this
+  log's commands; identical files, shorter log) was found at the top of `results/pi/` and moved to
+  `results/pi/_snapshot_2329/`.
+- Thermal: timed runs (bench 23:26-23:27) at 43-58 C, throttled=0x0 in the driver's stage lines; first non-zero flag
+  23:34:54 (0x80000, 81.3 C) during the untimed PPL run; heat guard paused 4 times (82.3-82.7 C). Untimed only.
+
+| file | runtime file B | arena B | RSS KB | scalar ms | NEON ms | NEON+A8 ms | PPL sim | PPL Pi (W / A8) |
+|---|---|---|---|---|---|---|---|---|
+| 1M esp32s3_v6 (K8/V8 full) | 4,304,576 | 288,144 | 6,084 | 2.536 | 1.805 | 1.805 | 5.5753 | 5.5753 / 5.5753 |
+| 1M esp32s3_v6_bounded (K8/V8 4+252) | 4,304,576 | 291,984 | 6,096 | 2.545 | 1.809 | 1.800 | 5.5818 | 5.5818 / 5.5818 |
+| 3M esp32s3_v6 (K4/V8 4+124) | 5,870,272 | 265,376 | 7,596 | 7.840 | 3.874 | 2.794 | 4.2715 | 4.2715 / 4.2722 |
+
+- Validation vs NumPy reference: 1M both files 100 % argmax, max |dlogit| 0.017-0.020; 3M W-only 100 % / 99.8 %
+  (scalar), max |dlogit| 0.21 (INT4 key rounding flips, as in Step 5); A8 99.0 %.
+- 1024-token ring: 1M bounded 1.48 -> 2.25 ms by token 256, flat 2.25-2.27 after; 3M 2.28 -> 3.02-3.03 flat.
+- All 3 new files: runtime file <= 6 MiB and arena < 320 KiB; on-device PPL = simulated PPL (W-only exact).
+
+### 13. Status
+Tier 1 experiments complete (Kaggle + Pi). Paper not changed yet: the findings in section 9 (KL > S, joint =
+sequential, Hessian ties at mild budgets) need the user's decision on framing before the paper pass.
+
+### 14. Pi results pushed to the private repo
+- Removed a second copy of the finished run that I had pulled to the top of `results/pi/` (ppl.json and step6_pi.log
+  identical to `results6/`; its thermal log only had extra idle samples after the run). `results6/` is the
+  complete run.
+- README: added the Pi re-validation table, pointed the raw-results table at `results/pi/results6/` and dropped the
+  "PPL still running" note. Pushed `step_6/results/pi/` + this log + README. `step6_tier1.py` / `step6_kl.py`
+  (the KL switch, still in progress) were left out of the commit.
