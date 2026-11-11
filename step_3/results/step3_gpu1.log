@@ -1,0 +1,86 @@
+--- tinystories-1m quant  fp32                   cache 256 tok  KV   1024.0 KB  calib PPL 5.7019  val PPL 5.5753
+--- tinystories-1m quant  k8t_v8                 cache 256 tok  KV    288.0 KB  calib PPL 5.7031  val PPL 5.5765
+--- tinystories-1m quant  k8c_v8                 cache 256 tok  KV    274.0 KB  calib PPL 5.7021  val PPL 5.5753
+--- tinystories-1m quant  k4t_v4                 cache 256 tok  KV    160.0 KB  calib PPL 5.9857  val PPL 5.8511
+--- tinystories-1m quant  k4c_v4                 cache 256 tok  KV    146.0 KB  calib PPL 5.8134  val PPL 5.6864
+--- tinystories-1m quant  k4c_o32_v4             cache 256 tok  KV    148.1 KB  calib PPL 5.8079  val PPL 5.6887
+--- tinystories-1m quant  k4c_o16_v4             cache 256 tok  KV    150.1 KB  calib PPL 5.8039  val PPL 5.6838
+--- tinystories-1m quant  k4c_o8_v4              cache 256 tok  KV    154.1 KB  calib PPL 5.7898  val PPL 5.6709
+--- tinystories-1m quant  k4c_o16_v8             cache 256 tok  KV    214.1 KB  calib PPL 5.7702  val PPL 5.6427
+--- tinystories-1m quant  k4c_o16_v4_s4          cache 256 tok  KV    155.8 KB  calib PPL 5.8117  val PPL 5.6892
+--- tinystories-1m window fp32_s0w32             cache  32 tok  KV    128.0 KB  calib PPL 6.6965  val PPL 6.2545
+--- tinystories-1m window fp32_s1w31             cache  32 tok  KV    128.0 KB  calib PPL 7.2354  val PPL 6.2916
+--- tinystories-1m window fp32_s4w28             cache  32 tok  KV    128.0 KB  calib PPL 7.3872  val PPL 6.4073
+--- tinystories-1m window fp32_s0w64             cache  64 tok  KV    256.0 KB  calib PPL 6.0075  val PPL 5.7394
+--- tinystories-1m window fp32_s1w63             cache  64 tok  KV    256.0 KB  calib PPL 6.1147  val PPL 5.7483
+--- tinystories-1m window fp32_s4w60             cache  64 tok  KV    256.0 KB  calib PPL 6.1492  val PPL 5.7687
+--- tinystories-1m window fp32_s0w128            cache 128 tok  KV    512.0 KB  calib PPL 5.7542  val PPL 5.5915
+--- tinystories-1m window fp32_s1w127            cache 128 tok  KV    512.0 KB  calib PPL 5.7576  val PPL 5.5926
+--- tinystories-1m window fp32_s4w124            cache 128 tok  KV    512.0 KB  calib PPL 5.7656  val PPL 5.5945
+--- tinystories-1m window k4c_o16_v4_s0w32       cache  32 tok  KV     20.6 KB  calib PPL 6.8056  val PPL 6.3471
+--- tinystories-1m window k4c_o16_v4_s1w31       cache  32 tok  KV     22.0 KB  calib PPL 7.3867  val PPL 6.3838
+--- tinystories-1m window k4c_o16_v4_s4w28       cache  32 tok  KV     26.2 KB  calib PPL 7.5535  val PPL 6.4974
+--- tinystories-1m window k4c_o16_v4_s0w64       cache  64 tok  KV     39.1 KB  calib PPL 6.1084  val PPL 5.8377
+--- tinystories-1m window k4c_o16_v4_s1w63       cache  64 tok  KV     40.5 KB  calib PPL 6.2413  val PPL 5.8481
+--- tinystories-1m window k4c_o16_v4_s4w60       cache  64 tok  KV     44.8 KB  calib PPL 6.2749  val PPL 5.8660
+--- tinystories-1m window k4c_o16_v4_s0w128      cache 128 tok  KV     76.1 KB  calib PPL 5.8508  val PPL 5.6975
+--- tinystories-1m window k4c_o16_v4_s1w127      cache 128 tok  KV     77.5 KB  calib PPL 5.8731  val PPL 5.7044
+--- tinystories-1m window k4c_o16_v4_s4w124      cache 128 tok  KV     81.8 KB  calib PPL 5.8787  val PPL 5.7018
+--- tinystories-1m long   dense_fp32                 KV at 2048 tok   8192.0 KB  PPL 66.7729  buckets 6.68 28.67 100.91 102.11 121.68 108.64 119.39 126.82
+--- tinystories-1m long   window_fp32_s0w64          KV at 2048 tok    256.0 KB  PPL 6.5814  buckets 6.88 6.95 6.30 6.43 6.61 6.44 6.51 6.56
+--- tinystories-1m long   stream_fp32_s4w60          KV at 2048 tok    256.0 KB  PPL 6.6248  buckets 6.89 6.98 6.38 6.47 6.66 6.47 6.55 6.62
+--- tinystories-1m long   stream_k4c_o16_v4_s4w60    KV at 2048 tok     44.8 KB  PPL 6.7495  buckets 7.01 7.12 6.50 6.60 6.77 6.59 6.65 6.78
+--- tinystories-1m long   stream_k4c_o16_v4_s4w124   KV at 2048 tok     81.8 KB  PPL 6.4534  buckets 6.83 6.75 6.22 6.31 6.44 6.28 6.36 6.45
+--- tinystories-1m long   stream_k4c_o16_v4_s4w252   KV at 2048 tok    155.8 KB  PPL 6.4290  buckets 6.83 6.73 6.21 6.27 6.39 6.25 6.34 6.44
+    reference decoder: max|dlogit| 6.47e-02, argmax agree 1.0000, PPL ref 9.0897 / sim 9.0896, cache 45824 B measured vs 45824 B formula
+    step2 esp32s3_kv8: weights-only val PPL 5.5753 -> with k8t_v8 simulated 5.5765
+    step2 esp32s3_kv4: weights-only val PPL 5.5753 -> with k4t_v4 simulated 5.8511
+    esp32s3 n3_k4v4_s4w60: KV 44.8 KB, RAM 58.5 KB, storage 4.067 MB; val PPL weights-only 5.5753, with KV 5.8660  [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32]
+    esp32s3 n3_k4v8_s4w60: KV 59.8 KB, RAM 73.5 KB, storage 4.067 MB; val PPL weights-only 5.5753, with KV 5.8286  [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32]
+    esp32s3 n3_k4v4_s4w124: KV 81.8 KB, RAM 96.5 KB, storage 4.067 MB; val PPL weights-only 5.5753, with KV 5.7018  [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32]
+    esp32s3 n3_k4v8_s4w124: KV 112.8 KB, RAM 127.5 KB, storage 4.067 MB; val PPL weights-only 5.5753, with KV 5.6671  [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32]
+    esp32s3 n3_k4v4_s4w252: KV 155.8 KB, RAM 172.5 KB, storage 4.067 MB; val PPL weights-only 5.5753, with KV 5.6892  [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32]
+=== tinystories-1m done in 3.3 min
+--- tinystories-3m quant  fp32                   cache 256 tok  KV   2304.0 KB  calib PPL 4.2843  val PPL 4.1973
+--- tinystories-3m quant  k8t_v8                 cache 256 tok  KV    648.0 KB  calib PPL 4.2843  val PPL 4.1982
+--- tinystories-3m quant  k8c_v8                 cache 256 tok  KV    616.5 KB  calib PPL 4.2846  val PPL 4.1974
+--- tinystories-3m quant  k4t_v4                 cache 256 tok  KV    360.0 KB  calib PPL 4.4014  val PPL 4.3167
+--- tinystories-3m quant  k4c_v4                 cache 256 tok  KV    328.5 KB  calib PPL 4.3645  val PPL 4.2721
+--- tinystories-3m quant  k4c_o32_v4             cache 256 tok  KV    333.1 KB  calib PPL 4.3579  val PPL 4.2641
+--- tinystories-3m quant  k4c_o16_v4             cache 256 tok  KV    337.6 KB  calib PPL 4.3533  val PPL 4.2598
+--- tinystories-3m quant  k4c_o8_v4              cache 256 tok  KV    346.6 KB  calib PPL 4.3445  val PPL 4.2517
+--- tinystories-3m quant  k4c_o16_v8             cache 256 tok  KV    481.6 KB  calib PPL 4.3294  val PPL 4.2391
+--- tinystories-3m quant  k4c_o16_v4_s4          cache 256 tok  KV    350.4 KB  calib PPL 4.3556  val PPL 4.2748
+--- tinystories-3m window fp32_s0w32             cache  32 tok  KV    288.0 KB  calib PPL 5.1859  val PPL 4.8081
+--- tinystories-3m window fp32_s1w31             cache  32 tok  KV    288.0 KB  calib PPL 5.5285  val PPL 4.8376
+--- tinystories-3m window fp32_s4w28             cache  32 tok  KV    288.0 KB  calib PPL 5.5785  val PPL 4.9451
+--- tinystories-3m window fp32_s0w64             cache  64 tok  KV    576.0 KB  calib PPL 4.5741  val PPL 4.3496
+--- tinystories-3m window fp32_s1w63             cache  64 tok  KV    576.0 KB  calib PPL 4.6254  val PPL 4.3554
+--- tinystories-3m window fp32_s4w60             cache  64 tok  KV    576.0 KB  calib PPL 4.6280  val PPL 4.3744
+--- tinystories-3m window fp32_s0w128            cache 128 tok  KV   1152.0 KB  calib PPL 4.3369  val PPL 4.2138
+--- tinystories-3m window fp32_s1w127            cache 128 tok  KV   1152.0 KB  calib PPL 4.3368  val PPL 4.2151
+--- tinystories-3m window fp32_s4w124            cache 128 tok  KV   1152.0 KB  calib PPL 4.3401  val PPL 4.2172
+--- tinystories-3m window k4c_o16_v4_s0w32       cache  32 tok  KV     46.3 KB  calib PPL 5.2410  val PPL 4.8583
+--- tinystories-3m window k4c_o16_v4_s1w31       cache  32 tok  KV     49.5 KB  calib PPL 5.6073  val PPL 4.8944
+--- tinystories-3m window k4c_o16_v4_s4w28       cache  32 tok  KV     59.1 KB  calib PPL 5.6598  val PPL 5.0045
+--- tinystories-3m window k4c_o16_v4_s0w64       cache  64 tok  KV     87.9 KB  calib PPL 4.6339  val PPL 4.4047
+--- tinystories-3m window k4c_o16_v4_s1w63       cache  64 tok  KV     91.1 KB  calib PPL 4.6985  val PPL 4.4211
+--- tinystories-3m window k4c_o16_v4_s4w60       cache  64 tok  KV    100.7 KB  calib PPL 4.6998  val PPL 4.4396
+--- tinystories-3m window k4c_o16_v4_s0w128      cache 128 tok  KV    171.1 KB  calib PPL 4.4048  val PPL 4.2751
+--- tinystories-3m window k4c_o16_v4_s1w127      cache 128 tok  KV    174.3 KB  calib PPL 4.4076  val PPL 4.2892
+--- tinystories-3m window k4c_o16_v4_s4w124      cache 128 tok  KV    183.9 KB  calib PPL 4.4100  val PPL 4.2910
+--- tinystories-3m long   dense_fp32                 KV at 2048 tok  18432.0 KB  PPL 53.2605  buckets 5.08 20.74 86.73 83.19 91.47 84.98 94.57 115.88
+--- tinystories-3m long   window_fp32_s0w64          KV at 2048 tok    576.0 KB  PPL 5.0410  buckets 5.27 5.23 4.83 4.97 5.09 4.91 5.02 5.02
+--- tinystories-3m long   stream_fp32_s4w60          KV at 2048 tok    576.0 KB  PPL 5.0954  buckets 5.30 5.27 4.89 5.03 5.17 4.95 5.08 5.09
+--- tinystories-3m long   stream_k4c_o16_v4_s4w60    KV at 2048 tok    100.7 KB  PPL 5.1732  buckets 5.37 5.36 4.97 5.11 5.24 5.02 5.16 5.18
+--- tinystories-3m long   stream_k4c_o16_v4_s4w124   KV at 2048 tok    183.9 KB  PPL 4.8816  buckets 5.17 4.99 4.69 4.80 4.94 4.73 4.87 4.87
+--- tinystories-3m long   stream_k4c_o16_v4_s4w252   KV at 2048 tok    350.4 KB  PPL 4.8503  buckets 5.17 4.96 4.67 4.75 4.88 4.70 4.84 4.84
+    reference decoder: max|dlogit| 5.05e-04, argmax agree 1.0000, PPL ref 6.7232 / sim 6.7232, cache 103104 B measured vs 103104 B formula
+    step2 esp32s3_kv8: weights-only val PPL 9.3523 -> with k8t_v8 simulated 9.3530
+    step2 esp32s3_kv4: weights-only val PPL 4.1980 -> with k4t_v4 simulated 4.3175
+    esp32s3 n3_k4v4_s4w60: KV 100.7 KB, RAM 117.2 KB, storage 5.974 MB; val PPL weights-only 4.1980, with KV 4.4408  [w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32]
+    esp32s3 n3_k4v8_s4w60: KV 134.4 KB, RAM 150.9 KB, storage 5.974 MB; val PPL weights-only 4.1980, with KV 4.4183  [w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32]
+    esp32s3 n3_k4v4_s4w124: KV 183.9 KB, RAM 201.9 KB, storage 5.974 MB; val PPL weights-only 4.1980, with KV 4.2916  [w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32]
+    esp32s3 n3_k4v8_s4w124: KV 253.7 KB, RAM 271.7 KB, storage 5.974 MB; val PPL weights-only 4.1980, with KV 4.2709  [w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32]
+    esp32s3 n3_k4v4_s4w252: KV 292.0 KB, RAM 313.0 KB, storage 5.951 MB; val PPL weights-only 4.6799, with KV 4.7911  [w32 a8h5_m8 a32h4_m8 a32h5_m8 a8h5_m8 a32h5_m8 a8h6_m32]
+=== tinystories-3m done in 6.7 min

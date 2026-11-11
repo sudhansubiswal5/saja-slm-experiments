@@ -1,0 +1,351 @@
+15:43:19 TFLM tinystories-1m fp32: 6.2367 ms, arena 2273792
+15:43:53 int8 PPL 8 windows: TFLM 4.81954 vs LiteRT 4.81953987640735
+15:43:53 TFLM tinystories-1m dyn: Input type: FLOAT32 with filter type: INT8 not supported.
+Node FULLY_CONNECTED (number 28) failed to prepare with status 1
+AllocateTensors failed ms, arena None
+15:44:06 TFLM tinystories-1m int8: 16.21993 ms, arena 660352
+15:44:56 int8 PPL 8 windows: TFLM 4.912564 vs LiteRT 4.926638432524809
+15:45:09 TFLM tinystories-3m fp32: 15.57094 ms, arena 4979936
+15:46:26 int8 PPL 8 windows: TFLM 3.78766 vs LiteRT 3.7876601822288904
+15:46:26 TFLM tinystories-3m dyn: Input type: FLOAT32 with filter type: INT8 not supported.
+Node FULLY_CONNECTED (number 32) failed to prepare with status 1
+AllocateTensors failed ms, arena None
+15:46:54 TFLM tinystories-3m int8: 35.74394 ms, arena 1403648
+15:48:43 int8 PPL 8 windows: TFLM 3.842657 vs LiteRT 3.832479200404424
+15:49:10 TFLM tinystories-8m fp32: 34.55551 ms, arena 9792816
+15:51:57 int8 PPL 8 windows: TFLM 3.267411 vs LiteRT 3.2674108584143307
+15:51:57 TFLM tinystories-8m dyn: Input type: FLOAT32 with filter type: INT8 not supported.
+Node FULLY_CONNECTED (number 38) failed to prepare with status 1
+AllocateTensors failed ms, arena None
+15:52:54 TFLM tinystories-8m int8: 72.42368 ms, arena 2726976
+15:56:31 int8 PPL 8 windows: TFLM 3.367965 vs LiteRT 3.393346834432742
+16:02:08 SAJA tinystories-8m F20 128 windows: PPL 3.4147 / A8 3.4154
+16:07:54 SAJA tinystories-8m F15 128 windows: PPL 3.5708 / A8 3.5711
+17:03:31 tinystories-8m rpi3bplus_kv8 f32: PPL 3.5645 (3190 s)
+17:03:31 tinystories-3m rpi3bplus_kv8 f32: PPL 4.1974 (1425 s)
+17:03:31 tinystories-8m F30 f32: PPL 3.7641 (1379 s)
+17:03:31 tinystories-8m F30_kd f32: PPL 3.7440 (1406 s)
+17:03:31 tinystories-8m F30 a8: PPL 3.7655 (980 s)
+17:07:06 tinystories-8m F30_kd a8: PPL 3.7437 (999 s)
+17:11:30 tinystories-3m esp32s3 f32: PPL 4.2709 (884 s)
+17:15:18 tinystories-3m esp32s3 a8: PPL 4.2718 (706 s)
+17:21:46 tinystories-8m F20_T25 f32: PPL 7.9587 (879 s)
+17:26:58 tinystories-8m F20_T25_kd f32: PPL 4.4136 (928 s)
+17:26:58 tinystories-8m F20_T25 a8: PPL 7.9612 (647 s)
+17:32:05 tinystories-8m F20_T25_kd a8: PPL 4.4158 (619 s)
+17:42:47 tinystories-8m F20 f32: PPL 3.8477 (1002 s)
+17:43:30 tinystories-8m F20_kd f32: PPL 3.7754 (992 s)
+17:48:40 tinystories-8m esp32s3 f32: PPL 3.8477 (995 s)
+18:00:59 tinystories-8m esp32s3_kd f32: PPL 3.7752 (1092 s)
+18:00:59 tinystories-8m F20 a8: PPL 3.8481 (659 s)
+18:00:59 tinystories-8m F20_kd a8: PPL 3.7757 (704 s)
+18:05:59 tinystories-8m esp32s3 a8: PPL 3.8481 (691 s)
+18:10:58 tinystories-8m esp32s3_kd a8: PPL 3.7761 (634 s)
+18:11:02 PHASE3_STOPPED_AT_20 (20 runs saved, temp=82.3'C, throttled=0x80000)
+18:14:20 resume: 46 runs left, SAJA_PPL_WORKERS=2, heat guard 84 C
+18:25:56 restart: SAJA_PPL_WORKERS=4 (user request), heat guard 84 C
+18:44:39 tinystories-8m F15 f32: PPL 4.0257 (1122 s)
+18:44:41 tinystories-8m F15_kd f32: PPL 3.8264 (1125 s)
+18:44:41 tinystories-8m F15 a8: PPL 4.0262 (751 s)
+18:44:41 tinystories-8m F15_kd a8: PPL 3.8271 (746 s)
+18:47:50 tinystories-1m esp32s3 f32: PPL 5.6892 (568 s)
+18:47:50 tinystories-1m rpi3bplus_kv8 f32: PPL 5.5753 (556 s)
+18:48:12 PHASE3_STOPPED_HEAT (temp=84.2 C, throttled=0xe0008)
+18:52:04 resume: SAJA_PPL_WORKERS=4, heat guard now pauses at 82 C / continues at 72 C (kill at 85 C)
+18:53:15 heat guard: pause at 82.3 C
+18:53:25 heat guard: continue at 67.2 C
+18:53:55 heat guard: pause at 82.3 C
+18:54:05 heat guard: continue at 67.2 C
+18:54:26 heat guard: pause at 82.3 C
+18:54:36 heat guard: continue at 67.2 C
+18:54:56 heat guard: pause at 82.3 C
+18:55:06 heat guard: continue at 67.2 C
+18:55:27 heat guard: pause at 83.2 C
+18:55:37 heat guard: continue at 65.7 C
+18:55:57 heat guard: pause at 82.7 C
+18:56:08 heat guard: continue at 65.7 C
+18:56:28 heat guard: pause at 83.2 C
+18:56:38 heat guard: continue at 65.7 C
+18:57:09 heat guard: pause at 82.7 C
+18:57:19 heat guard: continue at 66.2 C
+18:58:00 heat guard: pause at 84.2 C
+18:58:10 heat guard: continue at 66.7 C
+18:58:40 heat guard: pause at 82.7 C
+18:58:51 heat guard: continue at 66.7 C
+18:59:11 heat guard: pause at 82.7 C
+18:59:21 heat guard: continue at 65.7 C
+18:59:42 heat guard: pause at 82.7 C
+18:59:52 heat guard: continue at 65.7 C
+19:00:22 heat guard: pause at 82.3 C
+19:00:33 heat guard: continue at 66.2 C
+19:00:53 heat guard: pause at 82.7 C
+19:01:03 heat guard: continue at 66.2 C
+19:01:24 heat guard: pause at 82.3 C
+19:01:34 heat guard: continue at 65.7 C
+19:02:14 heat guard: pause at 82.7 C
+19:02:25 heat guard: continue at 66.2 C
+19:02:45 heat guard: pause at 83.2 C
+19:02:55 heat guard: continue at 66.7 C
+19:03:16 heat guard: pause at 82.3 C
+19:03:26 heat guard: continue at 68.1 C
+19:03:46 heat guard: pause at 82.7 C
+19:03:56 heat guard: continue at 66.2 C
+19:04:17 heat guard: pause at 82.3 C
+19:04:27 heat guard: continue at 66.7 C
+19:04:47 heat guard: pause at 83.2 C
+19:04:58 heat guard: continue at 67.2 C
+19:05:08 heat guard: pause at 82.3 C
+19:05:18 heat guard: continue at 66.7 C
+19:05:49 heat guard: pause at 82.7 C
+19:05:59 heat guard: continue at 68.6 C
+19:06:19 heat guard: pause at 82.3 C
+19:06:30 heat guard: continue at 65.7 C
+19:07:00 heat guard: pause at 82.3 C
+19:07:10 heat guard: continue at 66.7 C
+19:07:31 heat guard: pause at 82.3 C
+19:07:41 heat guard: continue at 66.7 C
+19:08:32 heat guard: pause at 82.7 C
+19:08:42 heat guard: continue at 67.2 C
+19:09:13 heat guard: pause at 82.3 C
+19:09:23 heat guard: continue at 66.7 C
+19:09:54 heat guard: pause at 82.3 C
+19:10:04 heat guard: continue at 69.1 C
+19:10:45 heat guard: pause at 83.2 C
+19:10:55 heat guard: continue at 66.2 C
+19:11:25 heat guard: pause at 82.3 C
+19:11:35 heat guard: continue at 67.6 C
+19:11:56 heat guard: pause at 82.3 C
+19:12:06 heat guard: continue at 67.2 C
+19:12:26 heat guard: pause at 82.3 C
+19:12:37 heat guard: continue at 67.6 C
+19:12:57 heat guard: pause at 82.3 C
+19:13:07 heat guard: continue at 66.7 C
+19:14:18 heat guard: pause at 83.2 C
+19:14:28 heat guard: continue at 69.1 C
+19:14:49 heat guard: pause at 82.3 C
+19:14:59 heat guard: continue at 67.2 C
+19:15:19 heat guard: pause at 82.3 C
+19:15:30 heat guard: continue at 66.2 C
+19:16:00 heat guard: pause at 82.3 C
+19:16:10 heat guard: continue at 68.1 C
+19:16:19 tinystories-8m F12 f32: PPL 5.4415 (1455 s)
+19:16:25 tinystories-8m F12_kd f32: PPL 4.1159 (1461 s)
+19:16:25 tinystories-8m F12 a8: PPL 5.4448 (806 s)
+19:16:25 tinystories-8m F12_kd a8: PPL 4.1163 (807 s)
+19:16:41 heat guard: pause at 82.3 C
+19:16:51 heat guard: continue at 65.7 C
+19:18:13 heat guard: pause at 82.3 C
+19:18:23 heat guard: continue at 69.1 C
+19:18:26 tinystories-3m F30 f32: PPL 4.2718 (776 s)
+19:18:26 tinystories-3m F30 a8: PPL 4.2730 (551 s)
+19:22:38 heat guard: pause at 82.3 C
+19:22:48 heat guard: continue at 68.1 C
+19:23:19 heat guard: pause at 82.3 C
+19:23:29 heat guard: continue at 66.7 C
+19:23:32 tinystories-3m F20_T25 f32: PPL 18.8536 (530 s)
+19:24:40 heat guard: pause at 82.3 C
+19:24:51 heat guard: continue at 66.7 C
+19:25:03 tinystories-3m F20_T25_kd f32: PPL 5.7483 (523 s)
+19:25:03 tinystories-3m F20_T25 a8: PPL 18.8628 (393 s)
+19:25:03 tinystories-3m F20_T25_kd a8: PPL 5.7498 (390 s)
+19:26:02 heat guard: pause at 82.7 C
+19:26:12 heat guard: continue at 68.1 C
+19:26:33 heat guard: pause at 82.3 C
+19:26:43 heat guard: continue at 67.2 C
+19:27:14 heat guard: pause at 82.3 C
+19:27:24 heat guard: continue at 69.1 C
+19:27:44 heat guard: pause at 82.3 C
+19:27:54 heat guard: continue at 66.7 C
+19:28:15 heat guard: pause at 82.3 C
+19:28:25 heat guard: continue at 67.2 C
+19:29:47 heat guard: pause at 82.3 C
+19:29:57 heat guard: continue at 67.2 C
+19:30:28 heat guard: pause at 82.7 C
+19:30:38 heat guard: continue at 67.2 C
+19:30:58 heat guard: pause at 83.2 C
+19:31:08 heat guard: continue at 67.6 C
+19:31:59 heat guard: pause at 82.7 C
+19:32:10 heat guard: continue at 66.7 C
+19:32:40 heat guard: pause at 82.7 C
+19:32:50 heat guard: continue at 67.2 C
+19:33:11 heat guard: pause at 82.3 C
+19:33:21 heat guard: continue at 66.7 C
+19:33:41 heat guard: pause at 82.3 C
+19:33:52 heat guard: continue at 66.7 C
+19:34:14 tinystories-3m F20 f32: PPL 4.4405 (675 s)
+19:34:32 heat guard: pause at 82.7 C
+19:34:42 heat guard: continue at 67.6 C
+19:34:46 tinystories-3m F20_kd f32: PPL 4.3090 (674 s)
+19:34:46 tinystories-3m F20 a8: PPL 4.4426 (515 s)
+19:34:46 tinystories-3m F20_kd a8: PPL 4.3094 (518 s)
+19:35:03 heat guard: pause at 82.3 C
+19:35:13 heat guard: continue at 67.6 C
+19:35:23 heat guard: pause at 82.3 C
+19:35:33 heat guard: continue at 66.7 C
+19:36:04 heat guard: pause at 83.2 C
+19:36:14 heat guard: continue at 68.1 C
+19:36:35 heat guard: pause at 83.2 C
+19:36:45 heat guard: continue at 67.6 C
+19:37:15 heat guard: pause at 83.2 C
+19:37:26 heat guard: continue at 67.2 C
+19:37:46 heat guard: pause at 82.3 C
+19:37:56 heat guard: continue at 67.2 C
+19:38:17 heat guard: pause at 82.3 C
+19:38:27 heat guard: continue at 65.7 C
+19:38:47 heat guard: pause at 82.3 C
+19:38:57 heat guard: continue at 67.2 C
+19:39:28 heat guard: pause at 82.7 C
+19:39:38 heat guard: continue at 67.6 C
+19:39:48 heat guard: pause at 82.3 C
+19:39:58 heat guard: continue at 66.2 C
+19:40:19 heat guard: pause at 82.7 C
+19:40:29 heat guard: continue at 68.1 C
+19:41:00 heat guard: pause at 83.7 C
+19:41:10 heat guard: continue at 70.1 C
+19:41:20 heat guard: pause at 82.3 C
+19:41:30 heat guard: continue at 69.1 C
+19:41:51 heat guard: pause at 82.7 C
+19:42:01 heat guard: continue at 69.1 C
+19:42:11 heat guard: pause at 82.7 C
+19:42:21 heat guard: continue at 66.7 C
+19:42:31 heat guard: pause at 82.3 C
+19:42:42 heat guard: continue at 65.7 C
+19:43:02 heat guard: pause at 83.7 C
+19:43:12 heat guard: continue at 66.7 C
+19:43:32 heat guard: pause at 82.3 C
+19:43:43 heat guard: continue at 66.7 C
+19:44:03 heat guard: pause at 82.7 C
+19:44:13 heat guard: continue at 66.7 C
+19:44:32 tinystories-3m F15 f32: PPL 4.8574 (660 s)
+19:44:33 heat guard: pause at 82.7 C
+19:44:44 heat guard: continue at 68.1 C
+19:44:51 tinystories-3m F15_kd f32: PPL 4.4187 (670 s)
+19:44:51 tinystories-3m F15 a8: PPL 4.8582 (474 s)
+19:44:51 tinystories-3m F15_kd a8: PPL 4.4195 (481 s)
+19:45:04 heat guard: pause at 83.2 C
+19:45:14 heat guard: continue at 67.2 C
+19:45:24 heat guard: pause at 82.7 C
+19:45:34 heat guard: continue at 66.2 C
+19:45:55 heat guard: pause at 82.7 C
+19:46:05 heat guard: continue at 67.6 C
+19:46:25 heat guard: pause at 82.7 C
+19:46:35 heat guard: continue at 67.2 C
+19:46:56 heat guard: pause at 82.3 C
+19:47:06 heat guard: continue at 67.2 C
+19:47:26 heat guard: pause at 82.7 C
+19:47:36 heat guard: continue at 67.6 C
+19:47:47 heat guard: pause at 82.3 C
+19:47:57 heat guard: continue at 67.2 C
+19:48:17 heat guard: pause at 83.2 C
+19:48:27 heat guard: continue at 66.7 C
+19:48:37 heat guard: pause at 82.3 C
+19:48:48 heat guard: continue at 66.2 C
+19:49:08 heat guard: pause at 82.7 C
+19:49:18 heat guard: continue at 68.1 C
+19:49:38 heat guard: pause at 82.7 C
+19:49:49 heat guard: continue at 67.6 C
+19:49:59 heat guard: pause at 82.7 C
+19:50:09 heat guard: continue at 67.6 C
+19:50:19 heat guard: pause at 82.3 C
+19:50:29 heat guard: continue at 66.7 C
+19:50:40 heat guard: pause at 82.3 C
+19:50:50 heat guard: continue at 65.7 C
+19:51:10 heat guard: pause at 82.7 C
+19:51:20 heat guard: continue at 67.2 C
+19:51:41 heat guard: pause at 82.7 C
+19:51:51 heat guard: continue at 65.7 C
+19:52:01 heat guard: pause at 82.3 C
+19:52:11 heat guard: continue at 67.6 C
+19:52:32 heat guard: pause at 82.7 C
+19:52:42 heat guard: continue at 65.2 C
+19:53:12 heat guard: pause at 82.3 C
+19:53:23 heat guard: continue at 69.1 C
+19:53:43 heat guard: pause at 82.7 C
+19:53:53 heat guard: continue at 67.6 C
+19:54:13 heat guard: pause at 82.3 C
+19:54:24 heat guard: continue at 67.6 C
+19:54:44 heat guard: pause at 83.2 C
+19:54:54 heat guard: continue at 67.2 C
+19:54:55 tinystories-3m F12 f32: PPL 8.2122 (767 s)
+19:55:14 tinystories-3m F12_kd f32: PPL 4.9372 (747 s)
+19:55:14 tinystories-3m F12 a8: PPL 8.2157 (465 s)
+19:55:14 tinystories-3m F12_kd a8: PPL 4.9377 (455 s)
+19:55:35 heat guard: pause at 82.3 C
+19:55:45 heat guard: continue at 68.1 C
+19:56:16 heat guard: pause at 82.3 C
+19:56:26 heat guard: continue at 67.6 C
+19:56:46 heat guard: pause at 82.7 C
+19:56:57 heat guard: continue at 66.7 C
+19:57:17 heat guard: pause at 82.3 C
+19:57:27 heat guard: continue at 67.2 C
+19:57:35 tinystories-1m F30 f32: PPL 5.6924 (319 s)
+19:57:35 tinystories-1m F30 a8: PPL 5.6964 (279 s)
+19:58:09 tinystories-1m F20_T25 f32: PPL 56.7008 (195 s)
+19:58:29 heat guard: pause at 82.3 C
+19:58:39 heat guard: continue at 66.7 C
+19:58:41 tinystories-1m F20_T25_kd f32: PPL 9.5199 (206 s)
+19:59:38 tinystories-1m F20_T25 a8: PPL 56.7553 (153 s)
+19:59:40 heat guard: pause at 82.7 C
+19:59:50 heat guard: continue at 69.6 C
+20:00:07 tinystories-1m F20_T25_kd a8: PPL 9.5186 (152 s)
+20:00:11 heat guard: pause at 82.3 C
+20:00:21 heat guard: continue at 68.1 C
+20:00:31 heat guard: pause at 82.7 C
+20:00:41 heat guard: continue at 65.7 C
+20:01:01 heat guard: pause at 82.7 C
+20:01:12 heat guard: continue at 67.6 C
+20:01:42 heat guard: pause at 83.7 C
+20:01:52 heat guard: continue at 67.6 C
+20:02:13 heat guard: pause at 82.3 C
+20:02:23 heat guard: continue at 67.2 C
+20:02:43 heat guard: pause at 82.3 C
+20:02:53 heat guard: continue at 66.2 C
+20:03:01 tinystories-1m F20 f32: PPL 6.1162 (292 s)
+20:03:14 heat guard: pause at 82.7 C
+20:03:24 heat guard: continue at 68.6 C
+20:03:32 tinystories-1m F20_kd f32: PPL 5.7988 (292 s)
+20:03:44 tinystories-1m F20 a8: PPL 6.1225 (246 s)
+20:03:44 heat guard: pause at 82.7 C
+20:03:54 heat guard: continue at 67.2 C
+20:04:11 tinystories-1m F20_kd a8: PPL 5.8016 (244 s)
+20:04:15 heat guard: pause at 83.7 C
+20:04:25 heat guard: continue at 67.2 C
+20:04:35 heat guard: pause at 82.7 C
+20:04:45 heat guard: continue at 66.7 C
+20:05:06 heat guard: pause at 83.2 C
+20:05:16 heat guard: continue at 67.2 C
+20:05:26 heat guard: pause at 82.3 C
+20:05:36 heat guard: continue at 67.2 C
+20:06:07 heat guard: pause at 83.7 C
+20:06:17 heat guard: continue at 67.2 C
+20:06:27 heat guard: pause at 82.3 C
+20:06:37 heat guard: continue at 65.7 C
+20:06:57 heat guard: pause at 82.3 C
+20:07:08 heat guard: continue at 67.6 C
+20:07:18 heat guard: pause at 82.7 C
+20:07:28 heat guard: continue at 67.6 C
+20:07:38 heat guard: pause at 82.3 C
+20:07:48 heat guard: continue at 65.7 C
+20:08:05 tinystories-1m F15 f32: PPL 7.5531 (304 s)
+20:08:28 tinystories-1m F15_kd f32: PPL 6.0609 (296 s)
+20:08:28 tinystories-1m F15 a8: PPL 7.5630 (229 s)
+20:08:28 tinystories-1m F15_kd a8: PPL 6.0617 (227 s)
+20:08:29 heat guard: pause at 83.2 C
+20:08:39 heat guard: continue at 68.1 C
+20:08:49 heat guard: pause at 82.3 C
+20:09:00 heat guard: continue at 67.2 C
+20:09:20 heat guard: pause at 83.2 C
+20:09:30 heat guard: continue at 67.2 C
+20:09:50 heat guard: pause at 83.7 C
+20:10:01 heat guard: continue at 66.7 C
+20:10:11 heat guard: pause at 82.7 C
+20:10:21 heat guard: continue at 67.2 C
+20:10:31 heat guard: pause at 82.3 C
+20:10:41 heat guard: continue at 66.2 C
+20:10:51 heat guard: pause at 82.7 C
+20:11:02 heat guard: continue at 66.2 C
+20:12:11 tinystories-1m F12 f32: PPL 16.7594 (278 s)
+20:12:24 tinystories-1m F12_kd f32: PPL 7.1987 (266 s)
+20:12:24 tinystories-1m F12 a8: PPL 16.7616 (202 s)
+20:12:24 tinystories-1m F12_kd a8: PPL 7.2024 (199 s)
+PHASE3_DONE

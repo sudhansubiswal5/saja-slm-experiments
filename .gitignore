@@ -1,0 +1,21 @@
+# Whitelist: only the experiment folders, README and Pi notes go into this repo
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/rpi_access.md
+!/step_0/
+!/step_1/
+!/step_2/
+!/step_3/
+!/step_4/
+!/step_5/
+!/step_6/
+
+# Regenerable / duplicate data
+__pycache__/
+*.pyc
+step_5/results/pi/validate/ref/
+step_5/results/pi/validate/tmp.f32
+step_5/results/kaggle/step_5_results.zip
+step_0/results/local_smoke_test/models/

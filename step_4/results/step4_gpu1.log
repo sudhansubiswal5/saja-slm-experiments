@@ -1,0 +1,80 @@
+=== tinystories-1m: FP32 val PPL 5.5753 (4196.5 KB llama2.c .bin); KD data: train.bin (TinyStories train split)
+--- tinystories-1m esp32s3: KV n3_k4v4_s4w252  [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32]
+    [training_free] file 4171.8 KB (weights+norms 4164.5 KB, KV params 2112 B, header 5339 B)  val PPL weights-only 5.5753, with KV 5.6892 (from file 5.6892), round trip max|dw| 0.0e+00; decoder max|dlogit| 1.91e-04 argmax 1.0000 KV 159488 B (formula 159488)
+    [kd] step  100  KL 0.0193  calib PPL 6.0210  val PPL 5.6993
+    [kd] step  200  KL 0.0158  calib PPL 6.0530  val PPL 5.6844
+    [kd] step  300  KL 0.0127  calib PPL 6.0203  val PPL 5.6734
+    [kd] no checkpoint beats the training-free calibration PPL; the training-free model is kept
+--- tinystories-1m rpi3bplus_kv8: KV k8c_v8  [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32]
+    [training_free] file 4171.4 KB (weights+norms 4164.5 KB, KV params 2048 B, header 4970 B)  val PPL weights-only 5.5753, with KV 5.5753 (from file 5.5753), round trip max|dw| 0.0e+00
+--- tinystories-1m F30: KV n3_k4v4_s4w252  [w8 a8h4_m8 a8h4_m8 a8h4_m8 a8h4_m8]
+    [training_free] file 1182.6 KB (weights+norms 1174.5 KB, KV params 2112 B, header 6192 B)  val PPL weights-only 5.5780, with KV 5.6924 (from file 5.6924), round trip max|dw| 0.0e+00; decoder max|dlogit| 1.21e-04 argmax 1.0000 KV 159488 B (formula 159488)
+    [kd] step  100  KL 0.0199  calib PPL 6.0290  val PPL 5.7059
+    [kd] step  200  KL 0.0161  calib PPL 6.0534  val PPL 5.6862
+    [kd] step  300  KL 0.0133  calib PPL 6.0234  val PPL 5.6716
+    [kd] no checkpoint beats the training-free calibration PPL; the training-free model is kept
+--- tinystories-1m F20: KV n3_k4v4_s4w252  [w8 a4h4_m4 a8h4_m4 a4h4_m4 a4h4_m4]
+    [training_free] file 822.6 KB (weights+norms 814.5 KB, KV params 2112 B, header 6172 B)  val PPL weights-only 5.9896, with KV 6.1163 (from file 6.1163), round trip max|dw| 0.0e+00; decoder max|dlogit| 2.97e-04 argmax 1.0000 KV 159488 B (formula 159488)
+    [kd] step  100  KL 0.0630  calib PPL 6.2518  val PPL 5.9481
+    [kd] step  200  KL 0.0517  calib PPL 6.2477  val PPL 5.9012
+    [kd] step  300  KL 0.0340  calib PPL 6.1376  val PPL 5.7988
+    [kd] file 822.6 KB (weights+norms 814.5 KB, KV params 2112 B, header 6161 B)  val PPL weights-only 5.8634, with KV 5.7988 (from file 5.7988), round trip max|dw| 0.0e+00; decoder max|dlogit| 7.58e-04 argmax 1.0000 KV 159488 B (formula 159488)
+--- tinystories-1m F15: KV n3_k4v4_s4w252  [w4 a4h3_m4 a4h4_m4 a3h4_m3 a4h4_m4]
+    [training_free] file 627.9 KB (weights+norms 620.0 KB, KV params 1980 B, header 6152 B)  val PPL weights-only 7.3324, with KV 7.5530 (from file 7.5530), round trip max|dw| 0.0e+00; decoder max|dlogit| 2.08e-02 argmax 1.0000 KV 149520 B (formula 149520)
+    [kd] step  100  KL 0.1268  calib PPL 6.7129  val PPL 6.3646
+    [kd] step  200  KL 0.1077  calib PPL 6.5961  val PPL 6.2490
+    [kd] step  300  KL 0.0814  calib PPL 6.3658  val PPL 6.0609
+    [kd] file 627.9 KB (weights+norms 620.0 KB, KV params 1980 B, header 6141 B)  val PPL weights-only 6.1056, with KV 6.0609 (from file 6.0609), round trip max|dw| 0.0e+00; decoder max|dlogit| 6.24e-02 argmax 1.0000 KV 149520 B (formula 149520)
+--- tinystories-1m F12: KV n3_k4v4_s4w252  [w3 a4h3_m3 a3h2_m3 a3h3_m3 a3h4_m3]
+    [training_free] file 506.0 KB (weights+norms 498.5 KB, KV params 1584 B, header 6122 B)  val PPL weights-only 16.2420, with KV 16.7593 (from file 16.7593), round trip max|dw| 0.0e+00; decoder max|dlogit| 2.83e-01 argmax 1.0000 KV 119616 B (formula 119616)
+    [kd] step  100  KL 0.3544  calib PPL 8.3967  val PPL 8.0128
+    [kd] step  200  KL 0.3040  calib PPL 8.2348  val PPL 7.6784
+    [kd] step  300  KL 0.2462  calib PPL 7.6260  val PPL 7.1988
+    [kd] file 506.0 KB (weights+norms 498.5 KB, KV params 1584 B, header 6111 B)  val PPL weights-only 7.2466, with KV 7.1988 (from file 7.1988), round trip max|dw| 0.0e+00; decoder max|dlogit| 1.12e-04 argmax 1.0000 KV 119616 B (formula 119616)
+--- tinystories-1m F20_T25: KV n3_k4v4_s4w252  [w8 a8h2_m8 a8h1_m8 drop a4h3_m8]
+    [training_free] file 826.5 KB (weights+norms 821.0 KB, KV params 792 B, header 4845 B)  val PPL weights-only 55.9185, with KV 56.7006 (from file 56.7006), round trip max|dw| 0.0e+00; decoder max|dlogit| 1.77e-03 argmax 1.0000 KV 59808 B (formula 59808)
+    [kd] step  100  KL 0.6438  calib PPL 11.3611  val PPL 10.9113
+    [kd] step  200  KL 0.5126  calib PPL 10.2151  val PPL 9.6908
+    [kd] step  300  KL 0.5179  calib PPL 10.0239  val PPL 9.5199
+    [kd] file 826.5 KB (weights+norms 821.0 KB, KV params 792 B, header 4834 B)  val PPL weights-only 9.5702, with KV 9.5199 (from file 9.5199), round trip max|dw| 0.0e+00; decoder max|dlogit| 1.43e-05 argmax 1.0000 KV 59808 B (formula 59808)
+=== tinystories-1m done in 11.0 min
+=== tinystories-3m: FP32 val PPL 4.1973 (11945.8 KB llama2.c .bin); KD data: train.bin (TinyStories train split)
+--- tinystories-3m esp32s3: KV n3_k4v8_s4w124  [w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32]
+    [training_free] file 6130.8 KB (weights+norms 6117.8 KB, KV params 4752 B, header 8563 B)  val PPL weights-only 4.1980, with KV 4.2709 (from file 4.2709), round trip max|dw| 0.0e+00; decoder max|dlogit| 2.68e-01 argmax 1.0000 KV 259776 B (formula 259776)
+    [kd] step  100  KL 0.0219  calib PPL 4.4487  val PPL 4.2859
+    [kd] step  200  KL 0.0161  calib PPL 4.4378  val PPL 4.2659
+    [kd] step  300  KL 0.0131  calib PPL 4.4227  val PPL 4.2555
+    [kd] no checkpoint beats the training-free calibration PPL; the training-free model is kept
+--- tinystories-3m rpi3bplus_kv8: KV k8c_v8  [w32 a32h6_m32 a32h6_m32 a32h6_m32 a32h6_m32 a32h6_m32 a32h6_m32]
+    [training_free] file 11925.1 KB (weights+norms 11913.8 KB, KV params 4608 B, header 7063 B)  val PPL weights-only 4.1973, with KV 4.1974 (from file 4.1974), round trip max|dw| 0.0e+00
+--- tinystories-3m F30: KV n3_k4v8_s4w124  [w8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8]
+    [training_free] file 3371.1 KB (weights+norms 3357.8 KB, KV params 4752 B, header 8908 B)  val PPL weights-only 4.1982, with KV 4.2717 (from file 4.2717), round trip max|dw| 0.0e+00; decoder max|dlogit| 2.34e-01 argmax 0.9980 KV 259776 B (formula 259776)
+    [kd] step  100  KL 0.0221  calib PPL 4.4525  val PPL 4.2859
+    [kd] step  200  KL 0.0166  calib PPL 4.4354  val PPL 4.2663
+    [kd] step  300  KL 0.0134  calib PPL 4.4259  val PPL 4.2564
+    [kd] no checkpoint beats the training-free calibration PPL; the training-free model is kept
+--- tinystories-3m F20: KV n3_k4v8_s4w124  [w8 a4h6_m4 a4h6_m4 a8h6_m4 a4h6_m4 a4h6_m4 a8h6_m8]
+    [training_free] file 2363.1 KB (weights+norms 2349.8 KB, KV params 4752 B, header 8887 B)  val PPL weights-only 4.3591, with KV 4.4404 (from file 4.4404), round trip max|dw| 0.0e+00; decoder max|dlogit| 1.91e-01 argmax 1.0000 KV 259776 B (formula 259776)
+    [kd] step  100  KL 0.0452  calib PPL 4.5625  val PPL 4.3855
+    [kd] step  200  KL 0.0333  calib PPL 4.5214  val PPL 4.3369
+    [kd] step  300  KL 0.0259  calib PPL 4.4866  val PPL 4.3090
+    [kd] file 2363.1 KB (weights+norms 2349.8 KB, KV params 4752 B, header 8876 B)  val PPL weights-only 4.3363, with KV 4.3090 (from file 4.3090), round trip max|dw| 0.0e+00; decoder max|dlogit| 4.47e-01 argmax 0.9980 KV 259776 B (formula 259776)
+--- tinystories-3m F15: KV n3_k4v8_s4w124  [w4 a4h5_m4 a3h6_m3 a4h5_m4 a4h6_m4 a4h6_m4 a4h6_m4]
+    [training_free] file 1798.8 KB (weights+norms 1785.8 KB, KV params 4488 B, header 8863 B)  val PPL weights-only 4.7733, with KV 4.8575 (from file 4.8575), round trip max|dw| 0.0e+00; decoder max|dlogit| 3.54e-01 argmax 0.9980 KV 245344 B (formula 245344)
+    [kd] step  100  KL 0.0788  calib PPL 4.7244  val PPL 4.5420
+    [kd] step  200  KL 0.0642  calib PPL 4.6955  val PPL 4.4852
+    [kd] step  300  KL 0.0493  calib PPL 4.5887  val PPL 4.4188
+    [kd] file 1798.8 KB (weights+norms 1785.8 KB, KV params 4488 B, header 8852 B)  val PPL weights-only 4.4369, with KV 4.4188 (from file 4.4188), round trip max|dw| 0.0e+00; decoder max|dlogit| 1.45e-01 argmax 1.0000 KV 245344 B (formula 245344)
+--- tinystories-3m F12: KV n3_k4v8_s4w124  [w3 a3h5_m3 a3h4_m3 a4h5_m3 a3h5_m3 a3h4_m3 a3h6_m3]
+    [training_free] file 1441.1 KB (weights+norms 1428.8 KB, KV params 3828 B, header 8834 B)  val PPL weights-only 8.0190, with KV 8.2123 (from file 8.2123), round trip max|dw| 0.0e+00; decoder max|dlogit| 2.10e-01 argmax 1.0000 KV 209264 B (formula 209264)
+    [kd] step  100  KL 0.2391  calib PPL 5.5266  val PPL 5.3077
+    [kd] step  200  KL 0.1906  calib PPL 5.3605  val PPL 5.1419
+    [kd] step  300  KL 0.1636  calib PPL 5.1244  val PPL 4.9371
+    [kd] file 1441.1 KB (weights+norms 1428.8 KB, KV params 3828 B, header 8823 B)  val PPL weights-only 4.9653, with KV 4.9371 (from file 4.9371), round trip max|dw| 0.0e+00; decoder max|dlogit| 6.33e-02 argmax 1.0000 KV 209264 B (formula 209264)
+--- tinystories-3m F20_T25: KV n3_k4v8_s4w124  [w8 a4h2_m8 a3h3_m8 drop a3h5_m8 a8h3_m8 a8h4_m8]
+    [training_free] file 2384.8 KB (weights+norms 2375.2 KB, KV params 2244 B, header 7535 B)  val PPL weights-only 18.7125, with KV 18.8536 (from file 18.8536), round trip max|dw| 0.0e+00; decoder max|dlogit| 1.72e-01 argmax 0.9980 KV 122672 B (formula 122672)
+    [kd] step  100  KL 0.3873  calib PPL 6.4905  val PPL 6.2950
+    [kd] step  200  KL 0.3127  calib PPL 6.0416  val PPL 5.8443
+    [kd] step  300  KL 0.3182  calib PPL 5.9536  val PPL 5.7483
+    [kd] file 2384.8 KB (weights+norms 2375.2 KB, KV params 2244 B, header 7524 B)  val PPL weights-only 5.8942, with KV 5.7483 (from file 5.7483), round trip max|dw| 0.0e+00; decoder max|dlogit| 3.26e-01 argmax 0.9980 KV 122672 B (formula 122672)
+=== tinystories-3m done in 11.0 min

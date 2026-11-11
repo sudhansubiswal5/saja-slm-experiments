@@ -1,0 +1,329 @@
+[{"stream_name":"stderr","time":8.002617963,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.002661085,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.002666891,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.002670725,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.631938243,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.63196549,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.631969896,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.631973522,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.589514682,"data":"step 1 code  : /kaggle/input/datasets/sudhansubiswal5/step-1-code\n"}
+,{"stream_name":"stdout","time":11.589554181,"data":"step 0 code  : /kaggle/input/notebooks/sudhansubiswal5/step-0/step_0_code\n"}
+,{"stream_name":"stdout","time":11.589559939,"data":"step 0 output: /kaggle/input/notebooks/sudhansubiswal5/step-0/step_0_results\n"}
+,{"stream_name":"stdout","time":11.5895642,"data":"name, memory.total [MiB]\r\n"}
+,{"stream_name":"stdout","time":11.589568393,"data":"Tesla T4, 15360 MiB\r\n"}
+,{"stream_name":"stdout","time":11.589572547,"data":"Tesla T4, 15360 MiB\r\n"}
+,{"stream_name":"stdout","time":34.328295825,"data":"eval windows: 512 x 256 tokens from /kaggle/input/notebooks/sudhansubiswal5/step-0/step_0_results/data/val.bin -\u003e /kaggle/working/step_1_results/data/eval_windows.npz\n"}
+,{"stream_name":"stdout","time":34.530641273,"data":"eval windows: 512 x 256 tokens from /kaggle/input/notebooks/sudhansubiswal5/step-0/step_0_results/data/val.bin -\u003e /kaggle/working/step_1_results/data/eval_windows.npz\n"}
+,{"stream_name":"stdout","time":35.788809821,"data":"2 GPU(s): {'0': ['tinystories-8m'], '1': ['tinystories-1m', 'tinystories-3m']}\n"}
+,{"stream_name":"stdout","time":155.583040736,"data":"15:26 GPU0: L 1 mlp   svd32         S=3.839e-02  sal=1.151e+06  BI=6.903e-02  dPPL=+0.7884 | L 1 mlp   svd64         S=2.612e-02  sal=9.679e+05  BI=5.141e-02  dPPL=+0.4908\n"}
+,{"stream_name":"stdout","time":155.584215942,"data":"15:26 GPU1: L 1 attn  w4            S=5.392e-04  sal=8.365e+04  BI=1.298e-03  dPPL=+0.0128 | L 1 mlp   w4            S=8.892e-04  sal=1.156e+05  BI=2.110e-03  dPPL=+0.0182\n"}
+,{"stream_name":"stdout","time":275.58530427,"data":"15:28 GPU0: L 2 attn  heads2        S=1.090e-02  sal=8.139e+05  BI=2.083e-02  dPPL=+0.2723 | L 2 attn  heads1        S=1.383e-02  sal=9.715e+05  BI=2.715e-02  dPPL=+0.3335\n"}
+,{"stream_name":"stdout","time":275.586420476,"data":"15:28 GPU1: L 5 mlp   svd96         S=3.346e-02  sal=1.066e+06  BI=6.028e-02  dPPL=+0.7551 | L 5 attn  prune_head0   S=7.558e-03  sal=2.170e+05  BI=1.652e-02  dPPL=+0.2161\n"}
+,{"stream_name":"stdout","time":395.587361299,"data":"15:30 GPU0: L 4 attn  prune_head3   S=3.744e-03  sal=1.746e+05  BI=6.998e-03  dPPL=+0.0632 | L 4 attn  prune_head4   S=1.965e-03  sal=1.730e+05  BI=3.845e-03  dPPL=+0.0365\n"}
+,{"stream_name":"stdout","time":395.588269179,"data":"15:30 GPU1: Hessian traces (validation reference) ... | === tinystories-3m done: 129 options, timing {'profile_s': 60.13, 'hessian_s': 41.53, 'dppl_s': 113.93}\n"}
+,{"stream_name":"stdout","time":515.597183104,"data":"15:32 GPU0: L 6 attn  w3            S=2.085e-03  sal=4.223e+05  BI=4.783e-03  dPPL=+0.0335 | L 6 mlp   w3            S=4.166e-03  sal=7.834e+05  BI=1.044e-02  dPPL=+0.0543\n"}
+,{"stream_name":"stdout","time":515.598093488,"data":"15:32 GPU1: Hessian traces (validation reference) ... | === tinystories-3m done: 129 options, timing {'profile_s': 60.13, 'hessian_s': 41.53, 'dppl_s': 113.93}\n"}
+,{"stream_name":"stdout","time":635.596106959,"data":"15:34 GPU0: L 7 attn  heads4        S=3.859e-03  sal=8.262e+05  BI=9.344e-03  dPPL=+0.1549 | L 7 attn  heads3        S=5.363e-03  sal=1.069e+06  BI=1.322e-02  dPPL=+0.2450\n"}
+,{"stream_name":"stdout","time":635.596966581,"data":"15:34 GPU1: Hessian traces (validation reference) ... | === tinystories-3m done: 129 options, timing {'profile_s': 60.13, 'hessian_s': 41.53, 'dppl_s': 113.93}\n"}
+,{"stream_name":"stdout","time":755.600375339,"data":"15:36 GPU0: L-1 head  w3            S=1.378e-02  sal=3.353e+06  BI=9.171e-03  dPPL=+0.2071 | Hessian traces (validation reference) ...\n"}
+,{"stream_name":"stdout","time":755.601692014,"data":"15:36 GPU1: Hessian traces (validation reference) ... | === tinystories-3m done: 129 options, timing {'profile_s': 60.13, 'hessian_s': 41.53, 'dppl_s': 113.93}\n"}
+,{"stream_name":"stdout","time":875.600896664,"data":"15:38 GPU0: Hessian traces (validation reference) ... | === tinystories-8m done: 228 options, timing {'profile_s': 225.72, 'hessian_s': 79.83, 'dppl_s': 437.99}\n"}
+,{"stream_name":"stdout","time":875.601463645,"data":"15:38 GPU1: Hessian traces (validation reference) ... | === tinystories-3m done: 129 options, timing {'profile_s': 60.13, 'hessian_s': 41.53, 'dppl_s': 113.93}\n"}
+,{"stream_name":"stdout","time":875.60253689,"data":"--- GPU0 log tail ---\n"}
+,{"stream_name":"stdout","time":875.602554593,"data":"  L 8 attn  prune_head6   S=1.472e-03  sal=2.429e+05  BI=3.544e-03  dPPL=+0.0349\n"}
+,{"stream_name":"stdout","time":875.602560395,"data":"  L 8 attn  prune_head7   S=6.076e-03  sal=2.817e+05  BI=1.287e-02  dPPL=+0.1409\n"}
+,{"stream_name":"stdout","time":875.602565157,"data":"  L 8 attn  heads7        S=8.004e-04  sal=2.381e+05  BI=1.962e-03  dPPL=+0.0269\n"}
+,{"stream_name":"stdout","time":875.602569735,"data":"  L 8 attn  heads6        S=2.393e-03  sal=4.810e+05  BI=5.607e-03  dPPL=+0.0625\n"}
+,{"stream_name":"stdout","time":875.602575735,"data":"  L 8 attn  heads5        S=4.016e-03  sal=6.986e+05  BI=7.708e-03  dPPL=+0.0794\n"}
+,{"stream_name":"stdout","time":875.602580414,"data":"  L 8 attn  heads4        S=8.836e-03  sal=9.275e+05  BI=1.558e-02  dPPL=+0.1280\n"}
+,{"stream_name":"stdout","time":875.602586817,"data":"  L 8 attn  heads3        S=1.281e-02  sal=1.182e+06  BI=2.286e-02  dPPL=+0.1961\n"}
+,{"stream_name":"stdout","time":875.602595521,"data":"  L 8 attn  heads2        S=1.809e-02  sal=1.453e+06  BI=3.022e-02  dPPL=+0.2474\n"}
+,{"stream_name":"stdout","time":875.602627761,"data":"  L 8 attn  heads1        S=2.536e-02  sal=1.716e+06  BI=4.065e-02  dPPL=+0.3351\n"}
+,{"stream_name":"stdout","time":875.602632985,"data":"  L 8 block drop          S=1.046e-01  sal=5.973e+06  BI=1.564e-01  dPPL=+2.0268\n"}
+,{"stream_name":"stdout","time":875.602637324,"data":"  L-1 head  w8            S=7.664e-06  sal=7.925e+04  BI=5.482e-06  dPPL=+0.0001\n"}
+,{"stream_name":"stdout","time":875.60264213,"data":"  L-1 head  w4            S=2.511e-03  sal=1.439e+06  BI=1.763e-03  dPPL=+0.0352\n"}
+,{"stream_name":"stdout","time":875.602646887,"data":"  L-1 head  w3            S=1.378e-02  sal=3.353e+06  BI=9.171e-03  dPPL=+0.2071\n"}
+,{"stream_name":"stdout","time":875.602651383,"data":"Hessian traces (validation reference) ...\n"}
+,{"stream_name":"stdout","time":875.602656071,"data":"=== tinystories-8m done: 228 options, timing {'profile_s': 225.72, 'hessian_s': 79.83, 'dppl_s': 437.99}\n"}
+,{"stream_name":"stdout","time":875.602661364,"data":"--- GPU1 log tail ---\n"}
+,{"stream_name":"stdout","time":875.602676674,"data":"  L 5 attn  prune_head2   S=1.097e-02  sal=2.381e+05  BI=2.113e-02  dPPL=+0.3718\n"}
+,{"stream_name":"stdout","time":875.602681096,"data":"  L 5 attn  prune_head3   S=1.056e-02  sal=2.447e+05  BI=1.931e-02  dPPL=+0.3653\n"}
+,{"stream_name":"stdout","time":875.602684776,"data":"  L 5 attn  prune_head4   S=5.763e-03  sal=2.082e+05  BI=1.187e-02  dPPL=+0.1641\n"}
+,{"stream_name":"stdout","time":875.602688643,"data":"  L 5 attn  prune_head5   S=1.045e-02  sal=2.283e+05  BI=2.010e-02  dPPL=+0.3132\n"}
+,{"stream_name":"stdout","time":875.602692651,"data":"  L 5 attn  heads5        S=5.122e-03  sal=2.135e+05  BI=1.142e-02  dPPL=+0.2182\n"}
+,{"stream_name":"stdout","time":875.602696366,"data":"  L 5 attn  heads4        S=1.377e-02  sal=4.217e+05  BI=2.751e-02  dPPL=+0.4855\n"}
+,{"stream_name":"stdout","time":875.60272031,"data":"  L 5 attn  heads3        S=2.512e-02  sal=6.387e+05  BI=4.642e-02  dPPL=+0.9215\n"}
+,{"stream_name":"stdout","time":875.602727966,"data":"  L 5 attn  heads2        S=4.215e-02  sal=8.669e+05  BI=7.076e-02  dPPL=+1.3730\n"}
+,{"stream_name":"stdout","time":875.602732638,"data":"  L 5 attn  heads1        S=6.232e-02  sal=1.112e+06  BI=9.388e-02  dPPL=+1.9303\n"}
+,{"stream_name":"stdout","time":875.602737867,"data":"  L 5 block drop          S=1.757e-01  sal=3.686e+06  BI=2.781e-01  dPPL=+9.8909\n"}
+,{"stream_name":"stdout","time":875.602741897,"data":"  L-1 head  w8            S=1.080e-05  sal=7.625e+04  BI=7.361e-06  dPPL=+0.0001\n"}
+,{"stream_name":"stdout","time":875.602746398,"data":"  L-1 head  w4            S=3.524e-03  sal=1.379e+06  BI=2.353e-03  dPPL=+0.0776\n"}
+,{"stream_name":"stdout","time":875.60275039,"data":"  L-1 head  w3            S=1.945e-02  sal=3.201e+06  BI=1.253e-02  dPPL=+0.4460\n"}
+,{"stream_name":"stdout","time":875.602754479,"data":"Hessian traces (validation reference) ...\n"}
+,{"stream_name":"stdout","time":875.602758298,"data":"=== tinystories-3m done: 129 options, timing {'profile_s': 60.13, 'hessian_s': 41.53, 'dppl_s': 113.93}\n"}
+,{"stream_name":"stdout","time":880.975037468,"data":"# Step 1 - Hessian-free sensitivity profiling: results\n"}
+,{"stream_name":"stdout","time":880.975071926,"data":"\n"}
+,{"stream_name":"stdout","time":880.975077222,"data":"## tinystories-1m\n"}
+,{"stream_name":"stdout","time":880.975080918,"data":"\n"}
+,{"stream_name":"stdout","time":880.975084766,"data":"base PPL 5.575 (131,072 held-out tokens), 67 (layer, option) pairs, 54,795 calibration tokens.\n"}
+,{"stream_name":"stdout","time":880.975089129,"data":"\n"}
+,{"stream_name":"stdout","time":880.975092428,"data":"| Cost | seconds | passes |\n"}
+,{"stream_name":"stdout","time":880.975095721,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":880.975098943,"data":"| forward-only scores (all 4 metrics) | 15.4 | 268 forward batches |\n"}
+,{"stream_name":"stdout","time":880.975102399,"data":"| Hessian traces (64 Hutchinson probes) | 21.1 | 64 HVP batches |\n"}
+,{"stream_name":"stdout","time":880.975105818,"data":"| true dPPL | 23.9 | 544 forward batches |\n"}
+,{"stream_name":"stdout","time":880.975114558,"data":"\n"}
+,{"stream_name":"stdout","time":880.975124964,"data":"Spearman rho (all options / per family):\n"}
+,{"stream_name":"stdout","time":880.975129119,"data":"\n"}
+,{"stream_name":"stdout","time":880.975131434,"data":"| metric | vs | all | quant | svd | heads | drop |\n"}
+,{"stream_name":"stdout","time":880.975134618,"data":"|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":880.975150398,"data":"| out_err | dppl | 0.988 | 0.966 | 0.905 | 0.972 | 1.000 |\n"}
+,{"stream_name":"stdout","time":880.975154418,"data":"| out_err | hessian_score | 0.939 | 0.993 | 0.833 | 0.653 | -0.400 |\n"}
+,{"stream_name":"stdout","time":880.97516774,"data":"| out_err_local | dppl | 0.967 | 0.933 | 0.857 | 0.936 | 0.600 |\n"}
+,{"stream_name":"stdout","time":880.975171576,"data":"| out_err_local | hessian_score | 0.914 | 0.952 | 0.857 | 0.689 | 0.400 |\n"}
+,{"stream_name":"stdout","time":880.975175709,"data":"| saliency | dppl | 0.887 | 0.944 | 0.405 | 0.717 | -0.400 |\n"}
+,{"stream_name":"stdout","time":880.975179028,"data":"| saliency | hessian_score | 0.894 | 0.975 | 0.857 | 0.956 | 1.000 |\n"}
+,{"stream_name":"stdout","time":880.975182392,"data":"| block_influence | dppl | 0.968 | 0.938 | 0.714 | 0.934 | 0.600 |\n"}
+,{"stream_name":"stdout","time":880.975186176,"data":"| block_influence | hessian_score | 0.916 | 0.956 | 0.976 | 0.683 | 0.400 |\n"}
+,{"stream_name":"stdout","time":880.975190124,"data":"| hessian_score | dppl | 0.955 | 0.973 | 0.667 | 0.700 | -0.400 |\n"}
+,{"stream_name":"stdout","time":880.975193871,"data":"\n"}
+,{"stream_name":"stdout","time":880.975196903,"data":"Most / least sensitive by S = out_err:\n"}
+,{"stream_name":"stdout","time":880.97521779,"data":"\n"}
+,{"stream_name":"stdout","time":880.975220946,"data":"| layer | option | S | dPPL |\n"}
+,{"stream_name":"stdout","time":880.975224507,"data":"|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":880.975228018,"data":"| 0 | block drop | 3.317e-01 | +250.7091 |\n"}
+,{"stream_name":"stdout","time":880.97523132,"data":"| 3 | block drop | 2.176e-01 | +37.7772 |\n"}
+,{"stream_name":"stdout","time":880.975234784,"data":"| 1 | block drop | 1.626e-01 | +28.5917 |\n"}
+,{"stream_name":"stdout","time":880.975238689,"data":"| 2 | block drop | 1.472e-01 | +22.0657 |\n"}
+,{"stream_name":"stdout","time":880.975243229,"data":"| 0 | mlp svd32 | 1.268e-01 | +17.2655 |\n"}
+,{"stream_name":"stdout","time":880.975247317,"data":"| 3 | mlp svd32 | 1.008e-01 | +5.3183 |\n"}
+,{"stream_name":"stdout","time":880.975251302,"data":"| 1 | mlp svd32 | 9.418e-02 | +7.5202 |\n"}
+,{"stream_name":"stdout","time":880.975259446,"data":"| 2 | mlp svd32 | 8.015e-02 | +5.7683 |\n"}
+,{"stream_name":"stdout","time":880.975263542,"data":"| 1 | mlp w8 | 6.112e-06 | +0.0003 |\n"}
+,{"stream_name":"stdout","time":880.97526719,"data":"| 3 | attn w8 | 4.853e-06 | +0.0002 |\n"}
+,{"stream_name":"stdout","time":880.975271304,"data":"| 0 | attn w8 | 3.140e-06 | +0.0001 |\n"}
+,{"stream_name":"stdout","time":880.975275204,"data":"| 1 | attn w8 | 3.125e-06 | +0.0004 |\n"}
+,{"stream_name":"stdout","time":880.97527861,"data":"| 2 | attn w8 | 3.017e-06 | +0.0002 |\n"}
+,{"stream_name":"stdout","time":880.97528257,"data":"\n"}
+,{"stream_name":"stdout","time":880.97528609,"data":"## tinystories-3m\n"}
+,{"stream_name":"stdout","time":880.97528993,"data":"\n"}
+,{"stream_name":"stdout","time":880.97529432,"data":"base PPL 4.197 (131,072 held-out tokens), 129 (layer, option) pairs, 54,795 calibration tokens.\n"}
+,{"stream_name":"stdout","time":880.975298424,"data":"\n"}
+,{"stream_name":"stdout","time":880.975302077,"data":"| Cost | seconds | passes |\n"}
+,{"stream_name":"stdout","time":880.975306256,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":880.975310068,"data":"| forward-only scores (all 4 metrics) | 60.1 | 516 forward batches |\n"}
+,{"stream_name":"stdout","time":880.975322234,"data":"| Hessian traces (64 Hutchinson probes) | 41.5 | 64 HVP batches |\n"}
+,{"stream_name":"stdout","time":880.975330043,"data":"| true dPPL | 113.9 | 1040 forward batches |\n"}
+,{"stream_name":"stdout","time":880.975334302,"data":"\n"}
+,{"stream_name":"stdout","time":880.975349096,"data":"Spearman rho (all options / per family):\n"}
+,{"stream_name":"stdout","time":880.975361619,"data":"\n"}
+,{"stream_name":"stdout","time":880.975365259,"data":"| metric | vs | all | quant | svd | heads | drop |\n"}
+,{"stream_name":"stdout","time":880.975368802,"data":"|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":880.975372472,"data":"| out_err | dppl | 0.987 | 0.963 | 0.967 | 0.966 | 0.886 |\n"}
+,{"stream_name":"stdout","time":880.975375993,"data":"| out_err | hessian_score | 0.928 | 0.997 | 0.839 | 0.792 | -0.086 |\n"}
+,{"stream_name":"stdout","time":880.975379342,"data":"| out_err_local | dppl | 0.973 | 0.934 | 0.957 | 0.957 | 0.714 |\n"}
+,{"stream_name":"stdout","time":880.975382802,"data":"| out_err_local | hessian_score | 0.910 | 0.957 | 0.827 | 0.799 | -0.029 |\n"}
+,{"stream_name":"stdout","time":880.975386572,"data":"| saliency | dppl | 0.866 | 0.947 | 0.307 | 0.786 | -0.257 |\n"}
+,{"stream_name":"stdout","time":880.975390837,"data":"| saliency | hessian_score | 0.852 | 0.985 | 0.814 | 0.914 | 0.943 |\n"}
+,{"stream_name":"stdout","time":880.975394072,"data":"| block_influence | dppl | 0.975 | 0.944 | 0.909 | 0.949 | 0.600 |\n"}
+,{"stream_name":"stdout","time":880.975397587,"data":"| block_influence | hessian_score | 0.916 | 0.971 | 0.911 | 0.800 | 0.086 |\n"}
+,{"stream_name":"stdout","time":880.975401074,"data":"| hessian_score | dppl | 0.947 | 0.962 | 0.763 | 0.810 | -0.200 |\n"}
+,{"stream_name":"stdout","time":880.975405142,"data":"\n"}
+,{"stream_name":"stdout","time":880.975408532,"data":"Most / least sensitive by S = out_err:\n"}
+,{"stream_name":"stdout","time":880.975412184,"data":"\n"}
+,{"stream_name":"stdout","time":880.975415988,"data":"| layer | option | S | dPPL |\n"}
+,{"stream_name":"stdout","time":880.975419709,"data":"|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":880.975423298,"data":"| 0 | block drop | 2.167e-01 | +46.9627 |\n"}
+,{"stream_name":"stdout","time":880.975427126,"data":"| 5 | block drop | 1.757e-01 | +9.8909 |\n"}
+,{"stream_name":"stdout","time":880.975577948,"data":"| 0 | mlp svd32 | 1.103e-01 | +6.7110 |\n"}
+,{"stream_name":"stdout","time":880.975592028,"data":"| 4 | block drop | 1.098e-01 | +5.6972 |\n"}
+,{"stream_name":"stdout","time":880.975596138,"data":"| 1 | block drop | 1.047e-01 | +5.8304 |\n"}
+,{"stream_name":"stdout","time":880.975599706,"data":"| 3 | block drop | 9.716e-02 | +5.0459 |\n"}
+,{"stream_name":"stdout","time":880.975603338,"data":"| 2 | block drop | 9.525e-02 | +5.0752 |\n"}
+,{"stream_name":"stdout","time":880.975607949,"data":"| 5 | mlp svd32 | 7.922e-02 | +2.1317 |\n"}
+,{"stream_name":"stdout","time":880.975611971,"data":"| 2 | attn w8 | 2.487e-06 | +0.0000 |\n"}
+,{"stream_name":"stdout","time":880.975615638,"data":"| 4 | attn w8 | 1.947e-06 | +0.0000 |\n"}
+,{"stream_name":"stdout","time":880.975619846,"data":"| 1 | attn w8 | 1.742e-06 | -0.0001 |\n"}
+,{"stream_name":"stdout","time":880.975623226,"data":"| 3 | attn w8 | 1.578e-06 | +0.0002 |\n"}
+,{"stream_name":"stdout","time":880.975626908,"data":"| 0 | attn w8 | 1.526e-06 | +0.0001 |\n"}
+,{"stream_name":"stdout","time":880.975630551,"data":"\n"}
+,{"stream_name":"stdout","time":880.975634095,"data":"## tinystories-8m\n"}
+,{"stream_name":"stdout","time":880.975637678,"data":"\n"}
+,{"stream_name":"stdout","time":880.975641292,"data":"base PPL 3.564 (131,072 held-out tokens), 228 (layer, option) pairs, 54,795 calibration tokens.\n"}
+,{"stream_name":"stdout","time":880.975645234,"data":"\n"}
+,{"stream_name":"stdout","time":880.975648776,"data":"| Cost | seconds | passes |\n"}
+,{"stream_name":"stdout","time":880.975652438,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":880.97565614,"data":"| forward-only scores (all 4 metrics) | 225.7 | 912 forward batches |\n"}
+,{"stream_name":"stdout","time":880.975668736,"data":"| Hessian traces (64 Hutchinson probes) | 79.8 | 64 HVP batches |\n"}
+,{"stream_name":"stdout","time":880.975672689,"data":"| true dPPL | 438.0 | 1832 forward batches |\n"}
+,{"stream_name":"stdout","time":880.975676606,"data":"\n"}
+,{"stream_name":"stdout","time":880.975680236,"data":"Spearman rho (all options / per family):\n"}
+,{"stream_name":"stdout","time":880.975683902,"data":"\n"}
+,{"stream_name":"stdout","time":880.975687512,"data":"| metric | vs | all | quant | svd | heads | drop |\n"}
+,{"stream_name":"stdout","time":880.975691389,"data":"|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":880.975695077,"data":"| out_err | dppl | 0.979 | 0.977 | 0.961 | 0.954 | 0.917 |\n"}
+,{"stream_name":"stdout","time":880.975717151,"data":"| out_err | hessian_score | 0.913 | 0.993 | 0.728 | 0.816 | 0.350 |\n"}
+,{"stream_name":"stdout","time":880.975727295,"data":"| out_err_local | dppl | 0.964 | 0.937 | 0.886 | 0.942 | 0.533 |\n"}
+,{"stream_name":"stdout","time":880.975731017,"data":"| out_err_local | hessian_score | 0.892 | 0.947 | 0.546 | 0.804 | -0.050 |\n"}
+,{"stream_name":"stdout","time":880.975734828,"data":"| saliency | dppl | 0.851 | 0.952 | 0.358 | 0.790 | -0.167 |\n"}
+,{"stream_name":"stdout","time":880.975738779,"data":"| saliency | hessian_score | 0.804 | 0.954 | 0.907 | 0.742 | 0.533 |\n"}
+,{"stream_name":"stdout","time":880.975742629,"data":"| block_influence | dppl | 0.964 | 0.945 | 0.878 | 0.937 | 0.867 |\n"}
+,{"stream_name":"stdout","time":880.975746639,"data":"| block_influence | hessian_score | 0.893 | 0.956 | 0.778 | 0.792 | 0.317 |\n"}
+,{"stream_name":"stdout","time":880.975750908,"data":"| hessian_score | dppl | 0.932 | 0.972 | 0.659 | 0.821 | 0.367 |\n"}
+,{"stream_name":"stdout","time":880.975754741,"data":"\n"}
+,{"stream_name":"stdout","time":880.975758447,"data":"Most / least sensitive by S = out_err:\n"}
+,{"stream_name":"stdout","time":880.97576242,"data":"\n"}
+,{"stream_name":"stdout","time":880.975765915,"data":"| layer | option | S | dPPL |\n"}
+,{"stream_name":"stdout","time":880.975769793,"data":"|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":880.975773659,"data":"| 0 | block drop | 2.000e-01 | +16.2336 |\n"}
+,{"stream_name":"stdout","time":880.975777903,"data":"| 0 | mlp svd32 | 1.328e-01 | +5.4917 |\n"}
+,{"stream_name":"stdout","time":880.975781665,"data":"| 8 | block drop | 1.046e-01 | +2.0268 |\n"}
+,{"stream_name":"stdout","time":880.975785852,"data":"| 3 | block drop | 9.429e-02 | +3.5351 |\n"}
+,{"stream_name":"stdout","time":880.975789633,"data":"| 4 | block drop | 8.208e-02 | +2.3121 |\n"}
+,{"stream_name":"stdout","time":880.975793676,"data":"| 0 | mlp svd64 | 7.725e-02 | +2.2522 |\n"}
+,{"stream_name":"stdout","time":880.975797761,"data":"| 6 | block drop | 6.576e-02 | +1.5543 |\n"}
+,{"stream_name":"stdout","time":880.975801795,"data":"| 5 | block drop | 6.065e-02 | +1.7709 |\n"}
+,{"stream_name":"stdout","time":880.975805821,"data":"| 8 | attn w8 | 9.837e-07 | +0.0000 |\n"}
+,{"stream_name":"stdout","time":880.975809448,"data":"| 1 | mlp w8 | 8.060e-07 | +0.0000 |\n"}
+,{"stream_name":"stdout","time":880.97581365,"data":"| 1 | attn w8 | 6.831e-07 | -0.0000 |\n"}
+,{"stream_name":"stdout","time":880.975817499,"data":"| 7 | attn w8 | 6.801e-07 | +0.0000 |\n"}
+,{"stream_name":"stdout","time":880.975822196,"data":"| 0 | attn w8 | 3.155e-07 | -0.0000 |\n"}
+,{"stream_name":"stdout","time":880.975825821,"data":"\n"}
+,{"stream_name":"stdout","time":881.178789334,"data":"# Step 1 - Hessian-free sensitivity profiling: results\n"}
+,{"stream_name":"stdout","time":881.178823145,"data":"\n"}
+,{"stream_name":"stdout","time":881.178827627,"data":"## tinystories-1m\n"}
+,{"stream_name":"stdout","time":881.178831154,"data":"\n"}
+,{"stream_name":"stdout","time":881.178834616,"data":"base PPL 5.575 (131,072 held-out tokens), 67 (layer, option) pairs, 54,795 calibration tokens.\n"}
+,{"stream_name":"stdout","time":881.178838267,"data":"\n"}
+,{"stream_name":"stdout","time":881.178841553,"data":"| Cost | seconds | passes |\n"}
+,{"stream_name":"stdout","time":881.178845399,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":881.178849297,"data":"| forward-only scores (all 4 metrics) | 15.4 | 268 forward batches |\n"}
+,{"stream_name":"stdout","time":881.178852877,"data":"| Hessian traces (64 Hutchinson probes) | 21.1 | 64 HVP batches |\n"}
+,{"stream_name":"stdout","time":881.178856414,"data":"| true dPPL | 23.9 | 544 forward batches |\n"}
+,{"stream_name":"stdout","time":881.178859777,"data":"\n"}
+,{"stream_name":"stdout","time":881.178864566,"data":"Spearman rho (all options / per family):\n"}
+,{"stream_name":"stdout","time":881.178867851,"data":"\n"}
+,{"stream_name":"stdout","time":881.178876573,"data":"| metric | vs | all | quant | svd | heads | drop |\n"}
+,{"stream_name":"stdout","time":881.178879458,"data":"|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":881.17888192,"data":"| out_err | dppl | 0.988 | 0.966 | 0.905 | 0.972 | 1.000 |\n"}
+,{"stream_name":"stdout","time":881.178884369,"data":"| out_err | hessian_score | 0.939 | 0.993 | 0.833 | 0.653 | -0.400 |\n"}
+,{"stream_name":"stdout","time":881.178886832,"data":"| out_err_local | dppl | 0.967 | 0.933 | 0.857 | 0.936 | 0.600 |\n"}
+,{"stream_name":"stdout","time":881.178889218,"data":"| out_err_local | hessian_score | 0.914 | 0.952 | 0.857 | 0.689 | 0.400 |\n"}
+,{"stream_name":"stdout","time":881.178891781,"data":"| saliency | dppl | 0.887 | 0.944 | 0.405 | 0.717 | -0.400 |\n"}
+,{"stream_name":"stdout","time":881.178894166,"data":"| saliency | hessian_score | 0.894 | 0.975 | 0.857 | 0.956 | 1.000 |\n"}
+,{"stream_name":"stdout","time":881.178896568,"data":"| block_influence | dppl | 0.968 | 0.938 | 0.714 | 0.934 | 0.600 |\n"}
+,{"stream_name":"stdout","time":881.178898965,"data":"| block_influence | hessian_score | 0.916 | 0.956 | 0.976 | 0.683 | 0.400 |\n"}
+,{"stream_name":"stdout","time":881.178901467,"data":"| hessian_score | dppl | 0.955 | 0.973 | 0.667 | 0.700 | -0.400 |\n"}
+,{"stream_name":"stdout","time":881.178903887,"data":"\n"}
+,{"stream_name":"stdout","time":881.178906123,"data":"Most / least sensitive by S = out_err:\n"}
+,{"stream_name":"stdout","time":881.178908458,"data":"\n"}
+,{"stream_name":"stdout","time":881.178910775,"data":"| layer | option | S | dPPL |\n"}
+,{"stream_name":"stdout","time":881.178913119,"data":"|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":881.178915445,"data":"| 0 | block drop | 3.317e-01 | +250.7091 |\n"}
+,{"stream_name":"stdout","time":881.178917814,"data":"| 3 | block drop | 2.176e-01 | +37.7772 |\n"}
+,{"stream_name":"stdout","time":881.17892023,"data":"| 1 | block drop | 1.626e-01 | +28.5917 |\n"}
+,{"stream_name":"stdout","time":881.178922571,"data":"| 2 | block drop | 1.472e-01 | +22.0657 |\n"}
+,{"stream_name":"stdout","time":881.178924898,"data":"| 0 | mlp svd32 | 1.268e-01 | +17.2655 |\n"}
+,{"stream_name":"stdout","time":881.178927235,"data":"| 3 | mlp svd32 | 1.008e-01 | +5.3183 |\n"}
+,{"stream_name":"stdout","time":881.178929565,"data":"| 1 | mlp svd32 | 9.418e-02 | +7.5202 |\n"}
+,{"stream_name":"stdout","time":881.17893191,"data":"| 2 | mlp svd32 | 8.015e-02 | +5.7683 |\n"}
+,{"stream_name":"stdout","time":881.178937063,"data":"| 1 | mlp w8 | 6.112e-06 | +0.0003 |\n"}
+,{"stream_name":"stdout","time":881.178939479,"data":"| 3 | attn w8 | 4.853e-06 | +0.0002 |\n"}
+,{"stream_name":"stdout","time":881.178941847,"data":"| 0 | attn w8 | 3.140e-06 | +0.0001 |\n"}
+,{"stream_name":"stdout","time":881.178944182,"data":"| 1 | attn w8 | 3.125e-06 | +0.0004 |\n"}
+,{"stream_name":"stdout","time":881.178946589,"data":"| 2 | attn w8 | 3.017e-06 | +0.0002 |\n"}
+,{"stream_name":"stdout","time":881.178948924,"data":"\n"}
+,{"stream_name":"stdout","time":881.178951173,"data":"## tinystories-3m\n"}
+,{"stream_name":"stdout","time":881.178953462,"data":"\n"}
+,{"stream_name":"stdout","time":881.178955698,"data":"base PPL 4.197 (131,072 held-out tokens), 129 (layer, option) pairs, 54,795 calibration tokens.\n"}
+,{"stream_name":"stdout","time":881.17895823,"data":"\n"}
+,{"stream_name":"stdout","time":881.178960475,"data":"| Cost | seconds | passes |\n"}
+,{"stream_name":"stdout","time":881.178962803,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":881.178965143,"data":"| forward-only scores (all 4 metrics) | 60.1 | 516 forward batches |\n"}
+,{"stream_name":"stdout","time":881.178967576,"data":"| Hessian traces (64 Hutchinson probes) | 41.5 | 64 HVP batches |\n"}
+,{"stream_name":"stdout","time":881.178971623,"data":"| true dPPL | 113.9 | 1040 forward batches |\n"}
+,{"stream_name":"stdout","time":881.178974053,"data":"\n"}
+,{"stream_name":"stdout","time":881.178976289,"data":"Spearman rho (all options / per family):\n"}
+,{"stream_name":"stdout","time":881.178978661,"data":"\n"}
+,{"stream_name":"stdout","time":881.178980911,"data":"| metric | vs | all | quant | svd | heads | drop |\n"}
+,{"stream_name":"stdout","time":881.178983307,"data":"|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":881.178985635,"data":"| out_err | dppl | 0.987 | 0.963 | 0.967 | 0.966 | 0.886 |\n"}
+,{"stream_name":"stdout","time":881.178988021,"data":"| out_err | hessian_score | 0.928 | 0.997 | 0.839 | 0.792 | -0.086 |\n"}
+,{"stream_name":"stdout","time":881.178990445,"data":"| out_err_local | dppl | 0.973 | 0.934 | 0.957 | 0.957 | 0.714 |\n"}
+,{"stream_name":"stdout","time":881.178992831,"data":"| out_err_local | hessian_score | 0.910 | 0.957 | 0.827 | 0.799 | -0.029 |\n"}
+,{"stream_name":"stdout","time":881.17899525,"data":"| saliency | dppl | 0.866 | 0.947 | 0.307 | 0.786 | -0.257 |\n"}
+,{"stream_name":"stdout","time":881.178997642,"data":"| saliency | hessian_score | 0.852 | 0.985 | 0.814 | 0.914 | 0.943 |\n"}
+,{"stream_name":"stdout","time":881.179000041,"data":"| block_influence | dppl | 0.975 | 0.944 | 0.909 | 0.949 | 0.600 |\n"}
+,{"stream_name":"stdout","time":881.179002454,"data":"| block_influence | hessian_score | 0.916 | 0.971 | 0.911 | 0.800 | 0.086 |\n"}
+,{"stream_name":"stdout","time":881.179004871,"data":"| hessian_score | dppl | 0.947 | 0.962 | 0.763 | 0.810 | -0.200 |\n"}
+,{"stream_name":"stdout","time":881.179007274,"data":"\n"}
+,{"stream_name":"stdout","time":881.179011283,"data":"Most / least sensitive by S = out_err:\n"}
+,{"stream_name":"stdout","time":881.179013637,"data":"\n"}
+,{"stream_name":"stdout","time":881.179015977,"data":"| layer | option | S | dPPL |\n"}
+,{"stream_name":"stdout","time":881.179018289,"data":"|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":881.179020674,"data":"| 0 | block drop | 2.167e-01 | +46.9627 |\n"}
+,{"stream_name":"stdout","time":881.179023018,"data":"| 5 | block drop | 1.757e-01 | +9.8909 |\n"}
+,{"stream_name":"stdout","time":881.179025363,"data":"| 0 | mlp svd32 | 1.103e-01 | +6.7110 |\n"}
+,{"stream_name":"stdout","time":881.179027693,"data":"| 4 | block drop | 1.098e-01 | +5.6972 |\n"}
+,{"stream_name":"stdout","time":881.179032028,"data":"| 1 | block drop | 1.047e-01 | +5.8304 |\n"}
+,{"stream_name":"stdout","time":881.179034514,"data":"| 3 | block drop | 9.716e-02 | +5.0459 |\n"}
+,{"stream_name":"stdout","time":881.179036867,"data":"| 2 | block drop | 9.525e-02 | +5.0752 |\n"}
+,{"stream_name":"stdout","time":881.179039187,"data":"| 5 | mlp svd32 | 7.922e-02 | +2.1317 |\n"}
+,{"stream_name":"stdout","time":881.179041609,"data":"| 2 | attn w8 | 2.487e-06 | +0.0000 |\n"}
+,{"stream_name":"stdout","time":881.179049143,"data":"| 4 | attn w8 | 1.947e-06 | +0.0000 |\n"}
+,{"stream_name":"stdout","time":881.179051496,"data":"| 1 | attn w8 | 1.742e-06 | -0.0001 |\n"}
+,{"stream_name":"stdout","time":881.179053827,"data":"| 3 | attn w8 | 1.578e-06 | +0.0002 |\n"}
+,{"stream_name":"stdout","time":881.179056249,"data":"| 0 | attn w8 | 1.526e-06 | +0.0001 |\n"}
+,{"stream_name":"stdout","time":881.179058595,"data":"\n"}
+,{"stream_name":"stdout","time":881.179060853,"data":"## tinystories-8m\n"}
+,{"stream_name":"stdout","time":881.179063129,"data":"\n"}
+,{"stream_name":"stdout","time":881.179065383,"data":"base PPL 3.564 (131,072 held-out tokens), 228 (layer, option) pairs, 54,795 calibration tokens.\n"}
+,{"stream_name":"stdout","time":881.179067859,"data":"\n"}
+,{"stream_name":"stdout","time":881.179070521,"data":"| Cost | seconds | passes |\n"}
+,{"stream_name":"stdout","time":881.179072865,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":881.179075147,"data":"| forward-only scores (all 4 metrics) | 225.7 | 912 forward batches |\n"}
+,{"stream_name":"stdout","time":881.179077567,"data":"| Hessian traces (64 Hutchinson probes) | 79.8 | 64 HVP batches |\n"}
+,{"stream_name":"stdout","time":881.179080039,"data":"| true dPPL | 438.0 | 1832 forward batches |\n"}
+,{"stream_name":"stdout","time":881.179082472,"data":"\n"}
+,{"stream_name":"stdout","time":881.179084719,"data":"Spearman rho (all options / per family):\n"}
+,{"stream_name":"stdout","time":881.179087087,"data":"\n"}
+,{"stream_name":"stdout","time":881.179089407,"data":"| metric | vs | all | quant | svd | heads | drop |\n"}
+,{"stream_name":"stdout","time":881.179091792,"data":"|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":881.179094116,"data":"| out_err | dppl | 0.979 | 0.977 | 0.961 | 0.954 | 0.917 |\n"}
+,{"stream_name":"stdout","time":881.179096521,"data":"| out_err | hessian_score | 0.913 | 0.993 | 0.728 | 0.816 | 0.350 |\n"}
+,{"stream_name":"stdout","time":881.179099021,"data":"| out_err_local | dppl | 0.964 | 0.937 | 0.886 | 0.942 | 0.533 |\n"}
+,{"stream_name":"stdout","time":881.179101983,"data":"| out_err_local | hessian_score | 0.892 | 0.947 | 0.546 | 0.804 | -0.050 |\n"}
+,{"stream_name":"stdout","time":881.179104437,"data":"| saliency | dppl | 0.851 | 0.952 | 0.358 | 0.790 | -0.167 |\n"}
+,{"stream_name":"stdout","time":881.179106854,"data":"| saliency | hessian_score | 0.804 | 0.954 | 0.907 | 0.742 | 0.533 |\n"}
+,{"stream_name":"stdout","time":881.179109261,"data":"| block_influence | dppl | 0.964 | 0.945 | 0.878 | 0.937 | 0.867 |\n"}
+,{"stream_name":"stdout","time":881.179111662,"data":"| block_influence | hessian_score | 0.893 | 0.956 | 0.778 | 0.792 | 0.317 |\n"}
+,{"stream_name":"stdout","time":881.179114075,"data":"| hessian_score | dppl | 0.932 | 0.972 | 0.659 | 0.821 | 0.367 |\n"}
+,{"stream_name":"stdout","time":881.179116459,"data":"\n"}
+,{"stream_name":"stdout","time":881.179118696,"data":"Most / least sensitive by S = out_err:\n"}
+,{"stream_name":"stdout","time":881.179121045,"data":"\n"}
+,{"stream_name":"stdout","time":881.179123281,"data":"| layer | option | S | dPPL |\n"}
+,{"stream_name":"stdout","time":881.179127765,"data":"|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":881.179130143,"data":"| 0 | block drop | 2.000e-01 | +16.2336 |\n"}
+,{"stream_name":"stdout","time":881.17913249,"data":"| 0 | mlp svd32 | 1.328e-01 | +5.4917 |\n"}
+,{"stream_name":"stdout","time":881.179134839,"data":"| 8 | block drop | 1.046e-01 | +2.0268 |\n"}
+,{"stream_name":"stdout","time":881.179137193,"data":"| 3 | block drop | 9.429e-02 | +3.5351 |\n"}
+,{"stream_name":"stdout","time":881.179139541,"data":"| 4 | block drop | 8.208e-02 | +2.3121 |\n"}
+,{"stream_name":"stdout","time":881.179141883,"data":"| 0 | mlp svd64 | 7.725e-02 | +2.2522 |\n"}
+,{"stream_name":"stdout","time":881.179144221,"data":"| 6 | block drop | 6.576e-02 | +1.5543 |\n"}
+,{"stream_name":"stdout","time":881.179146565,"data":"| 5 | block drop | 6.065e-02 | +1.7709 |\n"}
+,{"stream_name":"stdout","time":881.179148894,"data":"| 8 | attn w8 | 9.837e-07 | +0.0000 |\n"}
+,{"stream_name":"stdout","time":881.179151229,"data":"| 1 | mlp w8 | 8.060e-07 | +0.0000 |\n"}
+,{"stream_name":"stdout","time":881.179153578,"data":"| 1 | attn w8 | 6.831e-07 | -0.0000 |\n"}
+,{"stream_name":"stdout","time":881.179155923,"data":"| 7 | attn w8 | 6.801e-07 | +0.0000 |\n"}
+,{"stream_name":"stdout","time":881.179158264,"data":"| 0 | attn w8 | 3.155e-07 | -0.0000 |\n"}
+,{"stream_name":"stdout","time":881.179160986,"data":"\n"}
+,{"stream_name":"stdout","time":882.072975686,"data":"download /kaggle/working/step_1_results.zip\n"}
+,{"stream_name":"stderr","time":884.675882919,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":884.675919604,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":884.852660766,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":884.852693477,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":885.674855779,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":885.754287207,"data":"[NbConvertApp] Writing 21964 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":888.331810718,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":888.878067935,"data":"[NbConvertApp] Writing 303008 bytes to __results__.html\n"}
+]

@@ -1,0 +1,28 @@
+{
+  "device": "kaggle_cpu",
+  "cpu": "85",
+  "machine": "x86_64",
+  "system": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "compiler": "gcc",
+  "flags": [
+    "-O3",
+    "-DGS=32",
+    "-march=native"
+  ],
+  "group_size": 32,
+  "kernels_profiled": 354,
+  "per_layer_rows_skipped": 0,
+  "attention_ctx_for_per_layer": {
+    "tinystories-1m": 128,
+    "tinystories-3m": 128,
+    "tinystories-8m": 128
+  },
+  "dense_fp32_ms_per_token": {
+    "tinystories-1m": 1.129,
+    "tinystories-3m": 3.561,
+    "tinystories-8m": 9.416
+  },
+  "profiling_seconds": 22.7,
+  "date": "2026-11-10T09:39:20",
+  "note": "single-threaded decode kernels (batch 1); median of 7 repeats of >=10 ms each"
+}

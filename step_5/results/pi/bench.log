@@ -1,0 +1,100 @@
+14:28:58 tinystories-1m F12 scalar/f32: 5.959 ms/token, 10671007 cyc, IPC 2.55, RSS 25424 KB
+14:29:01 tinystories-1m F12 neon/f32: 1.393 ms/token, 2493317 cyc, IPC 1.22, RSS 25424 KB
+14:29:04 tinystories-1m F12 neon/a8: 0.859 ms/token, 1541910 cyc, IPC 1.56, RSS 25424 KB
+14:29:08 tinystories-1m F12 long 1024: buckets 0.57 0.76 0.95 1.14 1.23 1.23 1.24 1.26 1.26 1.24 1.24 1.24 1.24 1.24 1.24 1.24
+14:29:16 tinystories-1m F15 scalar/f32: 4.415 ms/token, 7893258 cyc, IPC 2.30, RSS 25552 KB
+14:29:19 tinystories-1m F15 neon/f32: 1.312 ms/token, 2355117 cyc, IPC 1.32, RSS 25552 KB
+14:29:21 tinystories-1m F15 neon/a8: 0.846 ms/token, 1516988 cyc, IPC 1.60, RSS 25552 KB
+14:29:25 tinystories-1m F15 long 1024: buckets 0.49 0.74 0.99 1.24 1.36 1.36 1.36 1.36 1.36 1.36 1.36 1.36 1.36 1.36 1.36 1.37
+14:29:32 tinystories-1m F20 scalar/f32: 3.563 ms/token, 6356274 cyc, IPC 2.31, RSS 25552 KB
+14:29:35 tinystories-1m F20 neon/f32: 1.299 ms/token, 2329781 cyc, IPC 1.34, RSS 25552 KB
+14:29:37 tinystories-1m F20 neon/a8: 0.882 ms/token, 1580140 cyc, IPC 1.54, RSS 25552 KB
+14:29:42 tinystories-1m F20 long 1024: buckets 0.46 0.71 0.97 1.22 1.35 1.35 1.35 1.35 1.35 1.35 1.35 1.35 1.35 1.35 1.36 1.35
+14:29:46 tinystories-1m F20_T25 scalar/f32: 2.157 ms/token, 3834375 cyc, IPC 2.07, RSS 25552 KB
+14:29:48 tinystories-1m F20_T25 neon/f32: 0.783 ms/token, 1404847 cyc, IPC 1.17, RSS 25552 KB
+14:29:50 tinystories-1m F20_T25 neon/a8: 0.439 ms/token, 786196 cyc, IPC 1.46, RSS 25552 KB
+14:29:52 tinystories-1m F20_T25 long 1024: buckets 0.29 0.39 0.49 0.59 0.64 0.64 0.64 0.64 0.63 0.63 0.64 0.63 0.64 0.64 0.63 0.64
+14:29:58 tinystories-1m F30 scalar/f32: 3.256 ms/token, 5797771 cyc, IPC 2.08, RSS 25552 KB
+14:30:01 tinystories-1m F30 neon/f32: 1.317 ms/token, 2361123 cyc, IPC 1.30, RSS 25552 KB
+14:30:04 tinystories-1m F30 neon/a8: 0.889 ms/token, 1590810 cyc, IPC 1.51, RSS 25552 KB
+14:30:08 tinystories-1m F30 long 1024: buckets 0.51 0.76 1.01 1.27 1.39 1.40 1.40 1.40 1.40 1.40 1.40 1.40 1.40 1.40 1.40 1.40
+14:30:13 tinystories-1m esp32s3 scalar/f32: 2.625 ms/token, 4656479 cyc, IPC 2.00, RSS 25552 KB
+14:30:17 tinystories-1m esp32s3 neon/f32: 1.894 ms/token, 3375432 cyc, IPC 0.79, RSS 25552 KB
+14:30:21 tinystories-1m esp32s3 neon/a8: 1.874 ms/token, 3361222 cyc, IPC 0.80, RSS 25552 KB
+14:30:29 tinystories-1m esp32s3 long 1024: buckets 1.49 1.75 2.00 2.26 2.39 2.39 2.39 2.44 2.39 2.39 2.39 2.38 2.39 2.39 2.42 2.44
+14:30:34 tinystories-1m rpi3bplus_kv8 scalar/f32: 2.553 ms/token, 4523557 cyc, IPC 1.95, RSS 25552 KB
+14:30:38 tinystories-1m rpi3bplus_kv8 neon/f32: 1.845 ms/token, 3284734 cyc, IPC 0.67, RSS 25552 KB
+14:30:42 tinystories-1m rpi3bplus_kv8 neon/a8: 1.862 ms/token, 3328940 cyc, IPC 0.66, RSS 25552 KB
+14:31:08 tinystories-3m F12 scalar/f32: 16.505 ms/token, 29507013 cyc, IPC 2.56, RSS 25552 KB
+14:31:15 tinystories-3m F12 neon/f32: 3.469 ms/token, 6176417 cyc, IPC 1.07, RSS 25552 KB
+14:31:19 tinystories-3m F12 neon/a8: 1.996 ms/token, 3562006 cyc, IPC 1.34, RSS 25552 KB
+14:31:26 tinystories-3m F12 long 1024: buckets 1.62 2.07 2.26 2.24 2.24 2.24 2.24 2.24 2.24 2.26 2.22 2.19 2.20 2.19 2.20 2.19
+14:31:45 tinystories-3m F15 scalar/f32: 11.280 ms/token, 20170752 cyc, IPC 2.30, RSS 25552 KB
+14:31:50 tinystories-3m F15 neon/f32: 3.038 ms/token, 5400064 cyc, IPC 1.12, RSS 25552 KB
+14:31:54 tinystories-3m F15 neon/a8: 1.679 ms/token, 3009611 cyc, IPC 1.38, RSS 25552 KB
+14:32:00 tinystories-3m F15 long 1024: buckets 1.20 1.68 1.90 1.90 1.91 1.90 1.90 1.91 1.90 1.90 1.91 1.90 1.90 1.90 1.90 1.90
+14:32:15 tinystories-3m F20 scalar/f32: 9.030 ms/token, 16109392 cyc, IPC 2.34, RSS 25552 KB
+14:32:21 tinystories-3m F20 neon/f32: 3.115 ms/token, 5539234 cyc, IPC 1.08, RSS 25552 KB
+14:32:25 tinystories-3m F20 neon/a8: 1.694 ms/token, 3033130 cyc, IPC 1.34, RSS 25552 KB
+14:32:31 tinystories-3m F20 long 1024: buckets 1.19 1.69 1.92 1.93 1.93 1.92 1.93 1.93 1.93 1.93 1.93 1.93 1.93 1.93 1.93 1.93
+14:32:42 tinystories-3m F20_T25 scalar/f32: 6.590 ms/token, 11736334 cyc, IPC 2.15, RSS 25552 KB
+14:32:47 tinystories-3m F20_T25 neon/f32: 2.336 ms/token, 4144741 cyc, IPC 0.95, RSS 25552 KB
+14:32:50 tinystories-3m F20_T25 neon/a8: 1.247 ms/token, 2222467 cyc, IPC 1.11, RSS 25552 KB
+14:32:55 tinystories-3m F20_T25 long 1024: buckets 1.10 1.34 1.46 1.48 1.47 1.47 1.49 1.46 1.45 1.47 1.52 1.45 1.45 1.43 1.46 1.45
+14:33:09 tinystories-3m F30 scalar/f32: 8.287 ms/token, 14756894 cyc, IPC 2.06, RSS 25552 KB
+14:33:15 tinystories-3m F30 neon/f32: 3.347 ms/token, 5948477 cyc, IPC 0.99, RSS 25552 KB
+14:33:19 tinystories-3m F30 neon/a8: 1.833 ms/token, 3261670 cyc, IPC 1.21, RSS 25552 KB
+14:33:26 tinystories-3m F30 long 1024: buckets 1.33 1.83 2.07 2.07 2.06 2.07 2.07 2.07 2.06 2.07 2.06 2.05 2.06 2.05 2.07 2.06
+14:33:39 tinystories-3m esp32s3 scalar/f32: 7.707 ms/token, 13733280 cyc, IPC 2.03, RSS 25552 KB
+14:33:47 tinystories-3m esp32s3 neon/f32: 4.061 ms/token, 7231576 cyc, IPC 0.76, RSS 25552 KB
+14:33:53 tinystories-3m esp32s3 neon/a8: 3.038 ms/token, 5413482 cyc, IPC 0.78, RSS 25552 KB
+14:34:05 tinystories-3m esp32s3 long 1024: buckets 3.17 3.60 3.82 3.80 3.82 3.82 3.79 3.80 3.78 3.80 3.80 3.82 3.83 3.82 3.83 3.85
+14:34:17 tinystories-3m rpi3bplus_kv8 scalar/f32: 7.139 ms/token, 12720827 cyc, IPC 1.86, RSS 25552 KB
+14:34:27 tinystories-3m rpi3bplus_kv8 neon/f32: 5.510 ms/token, 9844801 cyc, IPC 0.54, RSS 25552 KB
+14:34:37 tinystories-3m rpi3bplus_kv8 neon/a8: 5.579 ms/token, 9988489 cyc, IPC 0.53, RSS 25552 KB
+14:35:37 tinystories-8m F12 scalar/f32: 37.616 ms/token, 67301862 cyc, IPC 2.56, RSS 25680 KB
+14:35:50 tinystories-8m F12 neon/f32: 7.528 ms/token, 13402260 cyc, IPC 0.99, RSS 25680 KB
+14:35:57 tinystories-8m F12 neon/a8: 3.994 ms/token, 7107022 cyc, IPC 1.22, RSS 25680 KB
+14:36:10 tinystories-8m F12 long 1024: buckets 3.60 3.98 3.97 3.97 3.97 3.97 3.98 3.97 3.97 3.97 3.98 3.97 3.96 3.97 3.97 3.98
+14:36:56 tinystories-8m F15 scalar/f32: 28.884 ms/token, 51591516 cyc, IPC 2.32, RSS 25680 KB
+14:37:08 tinystories-8m F15 neon/f32: 7.024 ms/token, 12501671 cyc, IPC 1.01, RSS 25808 KB
+14:37:15 tinystories-8m F15 neon/a8: 3.573 ms/token, 6350305 cyc, IPC 1.21, RSS 25808 KB
+14:37:26 tinystories-8m F15 long 1024: buckets 3.09 3.56 3.56 3.56 3.56 3.56 3.57 3.56 3.56 3.56 3.56 3.56 3.56 3.56 3.56 3.56
+14:38:01 tinystories-8m F20 scalar/f32: 21.458 ms/token, 38267636 cyc, IPC 2.34, RSS 25808 KB
+14:38:12 tinystories-8m F20 neon/f32: 6.838 ms/token, 12153631 cyc, IPC 0.98, RSS 25808 KB
+14:38:18 tinystories-8m F20 neon/a8: 3.325 ms/token, 5904003 cyc, IPC 1.17, RSS 25808 KB
+14:38:30 tinystories-8m F20 long 1024: buckets 3.06 3.55 3.55 3.55 3.55 3.55 3.56 3.56 3.56 3.53 3.52 3.52 3.54 3.54 3.55 3.55
+14:38:57 tinystories-8m F20_T25 scalar/f32: 16.738 ms/token, 29840968 cyc, IPC 2.19, RSS 25808 KB
+14:39:06 tinystories-8m F20_T25 neon/f32: 5.363 ms/token, 9522591 cyc, IPC 0.90, RSS 25808 KB
+14:39:11 tinystories-8m F20_T25 neon/a8: 2.713 ms/token, 4825217 cyc, IPC 1.00, RSS 25808 KB
+14:39:20 tinystories-8m F20_T25 long 1024: buckets 2.46 2.72 2.72 2.72 2.72 2.72 2.72 2.72 2.72 2.72 2.72 2.72 2.73 2.72 2.72 2.73
+14:39:52 tinystories-8m F30 scalar/f32: 19.509 ms/token, 34783588 cyc, IPC 2.06, RSS 25808 KB
+14:40:04 tinystories-8m F30 neon/f32: 7.239 ms/token, 12868052 cyc, IPC 0.90, RSS 25808 KB
+14:40:11 tinystories-8m F30 neon/a8: 3.652 ms/token, 6499825 cyc, IPC 1.02, RSS 25808 KB
+14:40:23 tinystories-8m F30 long 1024: buckets 3.35 3.85 3.85 3.85 3.85 3.86 3.85 3.87 3.85 3.86 3.86 3.85 3.85 3.85 3.87 3.85
+14:40:58 tinystories-8m esp32s3 scalar/f32: 21.426 ms/token, 38208328 cyc, IPC 2.35, RSS 25808 KB
+14:41:10 tinystories-8m esp32s3 neon/f32: 6.932 ms/token, 12317956 cyc, IPC 0.96, RSS 25936 KB
+14:41:16 tinystories-8m esp32s3 neon/a8: 3.365 ms/token, 5968572 cyc, IPC 1.15, RSS 25936 KB
+14:41:27 tinystories-8m esp32s3 long 1024: buckets 2.97 3.45 3.45 3.48 3.47 3.45 3.46 3.45 3.46 3.49 3.47 3.45 3.45 3.45 3.52 3.45
+14:41:55 tinystories-8m rpi3bplus_kv8 scalar/f32: 16.919 ms/token, 30098315 cyc, IPC 1.90, RSS 33040 KB
+14:42:15 tinystories-8m rpi3bplus_kv8 neon/f32: 11.903 ms/token, 21186569 cyc, IPC 0.55, RSS 33040 KB
+14:42:34 tinystories-8m rpi3bplus_kv8 neon/a8: 11.769 ms/token, 20926476 cyc, IPC 0.55, RSS 33040 KB
+14:42:37 kbench K=128 N=128 done
+14:42:40 kbench K=128 N=352 done
+14:42:44 kbench K=128 N=2048 done
+14:42:47 kbench K=192 N=192 done
+14:42:50 kbench K=192 N=512 done
+14:42:53 kbench K=192 N=2048 done
+14:42:56 kbench K=256 N=256 done
+14:42:59 kbench K=256 N=704 done
+14:43:02 kbench K=256 N=2048 done
+14:43:05 kbench K=352 N=128 done
+14:43:08 kbench K=512 N=192 done
+14:43:11 kbench K=704 N=256 done
+14:43:21 kbench sweeps done
+14:47:36 base: params 7225344, 7.236 / 3.759 ms, PPL(128 win) 3.348
+14:51:23 depth_drop_block4: params 6422528, 6.474 / 3.340 ms, PPL(128 win) 5.502
+14:55:05 width_rm3heads_l1-8: params 6438912, 6.302 / 3.097 ms, PPL(128 win) 8.076
+14:58:52 depth_drop_block8: params 6422528, 6.571 / 3.257 ms, PPL(128 win) 5.260
+15:02:54 width_rm3heads_l0-7: params 6438912, 7.026 / 3.139 ms, PPL(128 win) 7.366
+15:03:02 samples written

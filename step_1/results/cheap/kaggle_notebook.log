@@ -1,0 +1,134 @@
+[{"stream_name":"stderr","time":7.251692487,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.25173577,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.251754073,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.251758718,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.838761119,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.838804169,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.838810617,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.838815027,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":12.131912921,"data":"/kaggle/input/datasets/sudhansubiswal5/step-1-code\n"}
+,{"stream_name":"stdout","time":12.131942087,"data":"/kaggle/input/notebooks/sudhansubiswal5/step-0/step_0_code\n"}
+,{"stream_name":"stdout","time":12.131946851,"data":"/kaggle/input/notebooks/sudhansubiswal5/step-0/step_0_results\n"}
+,{"stream_name":"stdout","time":12.342749984,"data":"2 GPU(s): {'0': ['tinystories-8m'], '1': ['tinystories-1m', 'tinystories-3m']}\n"}
+,{"stream_name":"stdout","time":72.199823983,"data":"16:57 GPU0: === tinystories-8m: dim 256, layers 9, heads 8, hidden 704 | base PPL nan on 0 held-out windows; 1468 calibration tokens; instrumented forward max |dlogit| 0.00e+00\n"}
+,{"stream_name":"stdout","time":72.199876136,"data":"16:57 GPU1: === tinystories-3m: dim 192, layers 6, heads 6, hidden 512 | base PPL nan on 0 held-out windows; 1468 calibration tokens; instrumented forward max |dlogit| 0.00e+00\n"}
+,{"stream_name":"stdout","time":132.206468147,"data":"16:58 GPU0: === tinystories-8m: dim 256, layers 9, heads 8, hidden 704 | base PPL nan on 0 held-out windows; 3192 calibration tokens; instrumented forward max |dlogit| 0.00e+00\n"}
+,{"stream_name":"stdout","time":132.207593974,"data":"16:58 GPU1: WARNING:tensorflow:5 out of the last 5 calls to \u003cfunction Profiler.activation_norms.\u003clocals\u003e.run at 0x7d4b402c2520\u003e trig | base PPL nan on 0 held-out windows; 6708 calibration tokens; instrumented forward max |dlogit| 0.00e+00\n"}
+,{"stream_name":"stdout","time":192.208518576,"data":"16:59 GPU0: === tinystories-8m: dim 256, layers 9, heads 8, hidden 704 | base PPL nan on 0 held-out windows; 3192 calibration tokens; instrumented forward max |dlogit| 0.00e+00\n"}
+,{"stream_name":"stdout","time":192.20958058,"data":"16:59 GPU1: WARNING:tensorflow:6 out of the last 6 calls to \u003cfunction Profiler.activation_norms.\u003clocals\u003e.run at 0x7d4b402c3d80\u003e trig | base PPL nan on 0 held-out windows; 6708 calibration tokens; instrumented forward max |dlogit| 0.00e+00\n"}
+,{"stream_name":"stdout","time":252.217114065,"data":"17:00 GPU0: === tinystories-8m: dim 256, layers 9, heads 8, hidden 704 | base PPL nan on 0 held-out windows; 6708 calibration tokens; instrumented forward max |dlogit| 0.00e+00\n"}
+,{"stream_name":"stdout","time":252.218474326,"data":"17:00 GPU1: === tinystories-3m: dim 192, layers 6, heads 6, hidden 512 | base PPL nan on 0 held-out windows; 13542 calibration tokens; instrumented forward max |dlogit| 0.00e+00\n"}
+,{"stream_name":"stdout","time":312.215456599,"data":"17:01 GPU0: === tinystories-8m: dim 256, layers 9, heads 8, hidden 704 | base PPL nan on 0 held-out windows; 13542 calibration tokens; instrumented forward max |dlogit| 0.00e+00\n"}
+,{"stream_name":"stdout","time":312.216381767,"data":"17:01 GPU1: base PPL nan on 0 held-out windows; 13542 calibration tokens; instrumented forward max |dlogit| 0.00e+00 | === tinystories-3m done: 129 options, timing {'profile_s': 15.82, 'hessian_s': 0.0, 'dppl_s': 0.0}\n"}
+,{"stream_name":"stdout","time":372.21798884,"data":"17:02 GPU0: base PPL nan on 0 held-out windows; 13542 calibration tokens; instrumented forward max |dlogit| 0.00e+00 | === tinystories-8m done: 228 options, timing {'profile_s': 53.39, 'hessian_s': 0.0, 'dppl_s': 0.0}\n"}
+,{"stream_name":"stdout","time":372.218595163,"data":"17:02 GPU1: base PPL nan on 0 held-out windows; 13542 calibration tokens; instrumented forward max |dlogit| 0.00e+00 | === tinystories-3m done: 129 options, timing {'profile_s': 15.82, 'hessian_s': 0.0, 'dppl_s': 0.0}\n"}
+,{"stream_name":"stdout","time":372.219486966,"data":"--- GPU0 log tail ---\n"}
+,{"stream_name":"stdout","time":372.219505245,"data":"=== tinystories-8m: dim 256, layers 9, heads 8, hidden 704\n"}
+,{"stream_name":"stdout","time":372.219510713,"data":"base PPL nan on 0 held-out windows; 1468 calibration tokens; instrumented forward max |dlogit| 0.00e+00\n"}
+,{"stream_name":"stdout","time":372.219516853,"data":"=== tinystories-8m done: 228 options, timing {'profile_s': 12.28, 'hessian_s': 0.0, 'dppl_s': 0.0}\n"}
+,{"stream_name":"stdout","time":372.219522682,"data":"=== tinystories-8m: dim 256, layers 9, heads 8, hidden 704\n"}
+,{"stream_name":"stdout","time":372.219528215,"data":"base PPL nan on 0 held-out windows; 3192 calibration tokens; instrumented forward max |dlogit| 0.00e+00\n"}
+,{"stream_name":"stdout","time":372.219533776,"data":"=== tinystories-8m done: 228 options, timing {'profile_s': 16.97, 'hessian_s': 0.0, 'dppl_s': 0.0}\n"}
+,{"stream_name":"stdout","time":372.219538838,"data":"=== tinystories-8m: dim 256, layers 9, heads 8, hidden 704\n"}
+,{"stream_name":"stdout","time":372.219543757,"data":"base PPL nan on 0 held-out windows; 6708 calibration tokens; instrumented forward max |dlogit| 0.00e+00\n"}
+,{"stream_name":"stdout","time":372.219548728,"data":"=== tinystories-8m done: 228 options, timing {'profile_s': 27.62, 'hessian_s': 0.0, 'dppl_s': 0.0}\n"}
+,{"stream_name":"stdout","time":372.219554293,"data":"=== tinystories-8m: dim 256, layers 9, heads 8, hidden 704\n"}
+,{"stream_name":"stdout","time":372.219559193,"data":"base PPL nan on 0 held-out windows; 13542 calibration tokens; instrumented forward max |dlogit| 0.00e+00\n"}
+,{"stream_name":"stdout","time":372.219564185,"data":"=== tinystories-8m done: 228 options, timing {'profile_s': 53.39, 'hessian_s': 0.0, 'dppl_s': 0.0}\n"}
+,{"stream_name":"stdout","time":372.219569053,"data":"--- GPU1 log tail ---\n"}
+,{"stream_name":"stdout","time":372.219573789,"data":"base PPL nan on 0 held-out windows; 6708 calibration tokens; instrumented forward max |dlogit| 0.00e+00\n"}
+,{"stream_name":"stdout","time":372.21957876,"data":"=== tinystories-1m done: 67 options, timing {'profile_s': 3.71, 'hessian_s': 0.0, 'dppl_s': 0.0}\n"}
+,{"stream_name":"stdout","time":372.219583669,"data":"=== tinystories-3m: dim 192, layers 6, heads 6, hidden 512\n"}
+,{"stream_name":"stdout","time":372.219592861,"data":"WARNING:tensorflow:6 out of the last 6 calls to \u003cfunction Profiler.activation_norms.\u003clocals\u003e.run at 0x7d4b402c3d80\u003e triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.\n"}
+,{"stream_name":"stdout","time":372.219616442,"data":"base PPL nan on 0 held-out windows; 6708 calibration tokens; instrumented forward max |dlogit| 0.00e+00\n"}
+,{"stream_name":"stdout","time":372.219622022,"data":"=== tinystories-3m done: 129 options, timing {'profile_s': 9.37, 'hessian_s': 0.0, 'dppl_s': 0.0}\n"}
+,{"stream_name":"stdout","time":372.219626996,"data":"=== tinystories-1m: dim 128, layers 4, heads 4, hidden 352\n"}
+,{"stream_name":"stdout","time":372.219631501,"data":"base PPL nan on 0 held-out windows; 13542 calibration tokens; instrumented forward max |dlogit| 0.00e+00\n"}
+,{"stream_name":"stdout","time":372.219636206,"data":"=== tinystories-1m done: 67 options, timing {'profile_s': 4.64, 'hessian_s': 0.0, 'dppl_s': 0.0}\n"}
+,{"stream_name":"stdout","time":372.219640991,"data":"=== tinystories-3m: dim 192, layers 6, heads 6, hidden 512\n"}
+,{"stream_name":"stdout","time":372.219645348,"data":"base PPL nan on 0 held-out windows; 13542 calibration tokens; instrumented forward max |dlogit| 0.00e+00\n"}
+,{"stream_name":"stdout","time":372.219650445,"data":"=== tinystories-3m done: 129 options, timing {'profile_s': 15.82, 'hessian_s': 0.0, 'dppl_s': 0.0}\n"}
+,{"stream_name":"stdout","time":378.310366543,"data":"# Step 1 - forward-only scores with fewer calibration stories\n"}
+,{"stream_name":"stdout","time":378.310404062,"data":"\n"}
+,{"stream_name":"stdout","time":378.310407937,"data":"References (true dPPL, Hessian score, their cost) come from the full Step 1 run.\n"}
+,{"stream_name":"stdout","time":378.310411045,"data":"\n"}
+,{"stream_name":"stdout","time":378.310414651,"data":"## tinystories-1m\n"}
+,{"stream_name":"stdout","time":378.310434283,"data":"\n"}
+,{"stream_name":"stdout","time":378.310438814,"data":"Reference cost: Hessian 21.1 s, true dPPL 23.9 s, forward scores with 256 stories 15.4 s.\n"}
+,{"stream_name":"stdout","time":378.310443578,"data":"\n"}
+,{"stream_name":"stdout","time":378.310447606,"data":"| stories | tokens | seconds | vs Hessian time | S vs dPPL (all / quant / svd / heads / drop) | S vs Hessian (all) | S(N) vs S(256) | BI vs dPPL (all) |\n"}
+,{"stream_name":"stdout","time":378.310452715,"data":"|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":378.310457092,"data":"| 8 | 1,468 | 3.4 | 0.16x | 0.989 / 0.969 / 0.905 / 0.968 / 1.000 | 0.939 | 0.997 | 0.966 |\n"}
+,{"stream_name":"stdout","time":378.310461964,"data":"| 16 | 3,192 | 2.9 | 0.14x | 0.989 / 0.973 / 0.905 / 0.976 / 1.000 | 0.937 | 0.999 | 0.967 |\n"}
+,{"stream_name":"stdout","time":378.310466259,"data":"| 32 | 6,708 | 3.7 | 0.18x | 0.988 / 0.966 / 0.905 / 0.971 / 1.000 | 0.939 | 1.000 | 0.967 |\n"}
+,{"stream_name":"stdout","time":378.310470236,"data":"| 64 | 13,542 | 4.6 | 0.22x | 0.988 / 0.966 / 0.905 / 0.973 / 1.000 | 0.940 | 1.000 | 0.967 |\n"}
+,{"stream_name":"stdout","time":378.310474479,"data":"\n"}
+,{"stream_name":"stdout","time":378.310478786,"data":"## tinystories-3m\n"}
+,{"stream_name":"stdout","time":378.310482323,"data":"\n"}
+,{"stream_name":"stdout","time":378.310486387,"data":"Reference cost: Hessian 41.5 s, true dPPL 113.9 s, forward scores with 256 stories 60.1 s.\n"}
+,{"stream_name":"stdout","time":378.310490194,"data":"\n"}
+,{"stream_name":"stdout","time":378.310634668,"data":"| stories | tokens | seconds | vs Hessian time | S vs dPPL (all / quant / svd / heads / drop) | S vs Hessian (all) | S(N) vs S(256) | BI vs dPPL (all) |\n"}
+,{"stream_name":"stdout","time":378.310646256,"data":"|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":378.310650608,"data":"| 8 | 1,468 | 5.5 | 0.13x | 0.989 / 0.962 / 0.967 / 0.966 / 0.886 | 0.934 | 0.998 | 0.975 |\n"}
+,{"stream_name":"stdout","time":378.310688906,"data":"| 16 | 3,192 | 6.5 | 0.16x | 0.988 / 0.962 / 0.967 / 0.967 / 0.886 | 0.931 | 0.999 | 0.973 |\n"}
+,{"stream_name":"stdout","time":378.310694737,"data":"| 32 | 6,708 | 9.4 | 0.23x | 0.988 / 0.962 / 0.971 / 0.965 / 0.886 | 0.930 | 1.000 | 0.975 |\n"}
+,{"stream_name":"stdout","time":378.310699749,"data":"| 64 | 13,542 | 15.8 | 0.38x | 0.988 / 0.963 / 0.971 / 0.964 / 0.886 | 0.929 | 1.000 | 0.975 |\n"}
+,{"stream_name":"stdout","time":378.310704246,"data":"\n"}
+,{"stream_name":"stdout","time":378.31070836,"data":"## tinystories-8m\n"}
+,{"stream_name":"stdout","time":378.310712636,"data":"\n"}
+,{"stream_name":"stdout","time":378.310716391,"data":"Reference cost: Hessian 79.8 s, true dPPL 438.0 s, forward scores with 256 stories 225.7 s.\n"}
+,{"stream_name":"stdout","time":378.31072052,"data":"\n"}
+,{"stream_name":"stdout","time":378.310724308,"data":"| stories | tokens | seconds | vs Hessian time | S vs dPPL (all / quant / svd / heads / drop) | S vs Hessian (all) | S(N) vs S(256) | BI vs dPPL (all) |\n"}
+,{"stream_name":"stdout","time":378.310728857,"data":"|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":378.310732701,"data":"| 8 | 1,468 | 12.3 | 0.15x | 0.980 / 0.979 / 0.947 / 0.956 / 0.917 | 0.911 | 0.998 | 0.962 |\n"}
+,{"stream_name":"stdout","time":378.310743014,"data":"| 16 | 3,192 | 17.0 | 0.21x | 0.978 / 0.977 / 0.956 / 0.953 / 0.917 | 0.911 | 0.999 | 0.961 |\n"}
+,{"stream_name":"stdout","time":378.310746887,"data":"| 32 | 6,708 | 27.6 | 0.35x | 0.979 / 0.976 / 0.955 / 0.956 / 0.917 | 0.914 | 0.999 | 0.963 |\n"}
+,{"stream_name":"stdout","time":378.310749737,"data":"| 64 | 13,542 | 53.4 | 0.67x | 0.979 / 0.977 / 0.965 / 0.955 / 0.917 | 0.913 | 1.000 | 0.964 |\n"}
+,{"stream_name":"stdout","time":378.310752577,"data":"\n"}
+,{"stream_name":"stdout","time":378.513449408,"data":"# Step 1 - forward-only scores with fewer calibration stories\n"}
+,{"stream_name":"stdout","time":378.513485304,"data":"\n"}
+,{"stream_name":"stdout","time":378.513489936,"data":"References (true dPPL, Hessian score, their cost) come from the full Step 1 run.\n"}
+,{"stream_name":"stdout","time":378.513493594,"data":"\n"}
+,{"stream_name":"stdout","time":378.513496777,"data":"## tinystories-1m\n"}
+,{"stream_name":"stdout","time":378.513500092,"data":"\n"}
+,{"stream_name":"stdout","time":378.513505028,"data":"Reference cost: Hessian 21.1 s, true dPPL 23.9 s, forward scores with 256 stories 15.4 s.\n"}
+,{"stream_name":"stdout","time":378.513512034,"data":"\n"}
+,{"stream_name":"stdout","time":378.513514316,"data":"| stories | tokens | seconds | vs Hessian time | S vs dPPL (all / quant / svd / heads / drop) | S vs Hessian (all) | S(N) vs S(256) | BI vs dPPL (all) |\n"}
+,{"stream_name":"stdout","time":378.513516845,"data":"|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":378.513519286,"data":"| 8 | 1,468 | 3.4 | 0.16x | 0.989 / 0.969 / 0.905 / 0.968 / 1.000 | 0.939 | 0.997 | 0.966 |\n"}
+,{"stream_name":"stdout","time":378.51352167699997,"data":"| 16 | 3,192 | 2.9 | 0.14x | 0.989 / 0.973 / 0.905 / 0.976 / 1.000 | 0.937 | 0.999 | 0.967 |\n"}
+,{"stream_name":"stdout","time":378.513524073,"data":"| 32 | 6,708 | 3.7 | 0.18x | 0.988 / 0.966 / 0.905 / 0.971 / 1.000 | 0.939 | 1.000 | 0.967 |\n"}
+,{"stream_name":"stdout","time":378.513526529,"data":"| 64 | 13,542 | 4.6 | 0.22x | 0.988 / 0.966 / 0.905 / 0.973 / 1.000 | 0.940 | 1.000 | 0.967 |\n"}
+,{"stream_name":"stdout","time":378.513528989,"data":"\n"}
+,{"stream_name":"stdout","time":378.5135312,"data":"## tinystories-3m\n"}
+,{"stream_name":"stdout","time":378.513533444,"data":"\n"}
+,{"stream_name":"stdout","time":378.513535605,"data":"Reference cost: Hessian 41.5 s, true dPPL 113.9 s, forward scores with 256 stories 60.1 s.\n"}
+,{"stream_name":"stdout","time":378.513564633,"data":"\n"}
+,{"stream_name":"stdout","time":378.513569021,"data":"| stories | tokens | seconds | vs Hessian time | S vs dPPL (all / quant / svd / heads / drop) | S vs Hessian (all) | S(N) vs S(256) | BI vs dPPL (all) |\n"}
+,{"stream_name":"stdout","time":378.513572902,"data":"|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":378.51357686,"data":"| 8 | 1,468 | 5.5 | 0.13x | 0.989 / 0.962 / 0.967 / 0.966 / 0.886 | 0.934 | 0.998 | 0.975 |\n"}
+,{"stream_name":"stdout","time":378.513580627,"data":"| 16 | 3,192 | 6.5 | 0.16x | 0.988 / 0.962 / 0.967 / 0.967 / 0.886 | 0.931 | 0.999 | 0.973 |\n"}
+,{"stream_name":"stdout","time":378.513584089,"data":"| 32 | 6,708 | 9.4 | 0.23x | 0.988 / 0.962 / 0.971 / 0.965 / 0.886 | 0.930 | 1.000 | 0.975 |\n"}
+,{"stream_name":"stdout","time":378.513587489,"data":"| 64 | 13,542 | 15.8 | 0.38x | 0.988 / 0.963 / 0.971 / 0.964 / 0.886 | 0.929 | 1.000 | 0.975 |\n"}
+,{"stream_name":"stdout","time":378.513591015,"data":"\n"}
+,{"stream_name":"stdout","time":378.51359413,"data":"## tinystories-8m\n"}
+,{"stream_name":"stdout","time":378.513597365,"data":"\n"}
+,{"stream_name":"stdout","time":378.513600535,"data":"Reference cost: Hessian 79.8 s, true dPPL 438.0 s, forward scores with 256 stories 225.7 s.\n"}
+,{"stream_name":"stdout","time":378.513603963,"data":"\n"}
+,{"stream_name":"stdout","time":378.513607112,"data":"| stories | tokens | seconds | vs Hessian time | S vs dPPL (all / quant / svd / heads / drop) | S vs Hessian (all) | S(N) vs S(256) | BI vs dPPL (all) |\n"}
+,{"stream_name":"stdout","time":378.513610682,"data":"|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":378.513613942,"data":"| 8 | 1,468 | 12.3 | 0.15x | 0.980 / 0.979 / 0.947 / 0.956 / 0.917 | 0.911 | 0.998 | 0.962 |\n"}
+,{"stream_name":"stdout","time":378.513617443,"data":"| 16 | 3,192 | 17.0 | 0.21x | 0.978 / 0.977 / 0.956 / 0.953 / 0.917 | 0.911 | 0.999 | 0.961 |\n"}
+,{"stream_name":"stdout","time":378.513622548,"data":"| 32 | 6,708 | 27.6 | 0.35x | 0.979 / 0.976 / 0.955 / 0.956 / 0.917 | 0.914 | 0.999 | 0.963 |\n"}
+,{"stream_name":"stdout","time":378.513631394,"data":"| 64 | 13,542 | 53.4 | 0.67x | 0.979 / 0.977 / 0.965 / 0.955 / 0.917 | 0.913 | 1.000 | 0.964 |\n"}
+,{"stream_name":"stdout","time":378.513633913,"data":"\n"}
+,{"stream_name":"stdout","time":379.302353102,"data":"download /kaggle/working/step_1_cheap_results.zip\n"}
+,{"stream_name":"stderr","time":381.824721149,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":381.824757985,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":381.993026332,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":381.993051048,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":382.776794307,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":382.853593785,"data":"[NbConvertApp] Writing 15840 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":385.416652969,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":385.946007316,"data":"[NbConvertApp] Writing 297718 bytes to __results__.html\n"}
+]

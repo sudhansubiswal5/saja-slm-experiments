@@ -1,0 +1,90 @@
+{
+  "model": "tinystories-3m",
+  "config": {
+    "name": "tinystories-3m",
+    "dim": 192,
+    "n_layers": 6,
+    "n_heads": 6,
+    "vocab_size": 2048,
+    "max_seq_len": 256,
+    "n_kv_heads": 6,
+    "multiple_of": 32,
+    "hidden_dim": 512,
+    "norm_eps": 1e-05,
+    "rope_theta": 10000.0,
+    "head_dim": 32,
+    "n_params": 3049920
+  },
+  "base_ppl": NaN,
+  "eval_windows": 0,
+  "eval_tokens": 0,
+  "calibration_stories": 32,
+  "calibration_tokens": 6708,
+  "n_options": 129,
+  "head_order_least_sensitive_first": {
+    "0": [
+      2,
+      5,
+      1,
+      0,
+      3,
+      4
+    ],
+    "1": [
+      5,
+      3,
+      0,
+      2,
+      4,
+      1
+    ],
+    "2": [
+      5,
+      1,
+      2,
+      0,
+      3,
+      4
+    ],
+    "3": [
+      4,
+      1,
+      0,
+      5,
+      2,
+      3
+    ],
+    "4": [
+      1,
+      0,
+      3,
+      2,
+      4,
+      5
+    ],
+    "5": [
+      1,
+      4,
+      0,
+      5,
+      3,
+      2
+    ]
+  },
+  "instrumented_forward_max_abs_diff": 0.0,
+  "hutchinson_samples": 64,
+  "timing_s": {
+    "profile_s": 9.37,
+    "hessian_s": 0.0,
+    "dppl_s": 0.0
+  },
+  "passes": {
+    "profile_forward_batches": 129,
+    "dppl_forward_batches": 0,
+    "hvp_batches": 0
+  },
+  "total_s": 56.4,
+  "gpu": [
+    "/physical_device:GPU:0"
+  ]
+}

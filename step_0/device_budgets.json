@@ -1,0 +1,21 @@
+{
+  "_note": "Step 0.3 device budgets. F = storage for the model file, S = RAM for the inference process, T = latency per generated token. These are starting values - edit them to the limits you want to enforce.",
+  "devices": {
+    "rpi3bplus": {
+      "label": "Raspberry Pi 3 B+ (4x Cortex-A53 @ 1.4 GHz, 1 GB LPDDR2, microSD)",
+      "storage_F_bytes": 33554432,
+      "ram_S_bytes": 67108864,
+      "latency_T_ms_per_token": 25.0,
+      "weights_in_ram": true,
+      "lut_device": "rpi3bplus"
+    },
+    "esp32s3": {
+      "label": "ESP32-S3 (Xtensa LX7 @ 240 MHz, 512 KB SRAM, external flash, no PSRAM)",
+      "storage_F_bytes": 6291456,
+      "ram_S_bytes": 327680,
+      "latency_T_ms_per_token": 200.0,
+      "weights_in_ram": false,
+      "lut_device": "esp32s3"
+    }
+  }
+}

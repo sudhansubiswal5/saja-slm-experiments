@@ -1,0 +1,28 @@
+{
+  "device": "local_pc",
+  "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "machine": "AMD64",
+  "system": "Windows-10-10.0.26300-SP0",
+  "compiler": "zig cc",
+  "flags": [
+    "-O3",
+    "-DGS=32",
+    "-march=native"
+  ],
+  "group_size": 32,
+  "kernels_profiled": 354,
+  "per_layer_rows_skipped": 0,
+  "attention_ctx_for_per_layer": {
+    "tinystories-1m": 128,
+    "tinystories-3m": 128,
+    "tinystories-8m": 128
+  },
+  "dense_fp32_ms_per_token": {
+    "tinystories-1m": 0.933,
+    "tinystories-3m": 3.237,
+    "tinystories-8m": 7.618
+  },
+  "profiling_seconds": 25.5,
+  "date": "2026-11-10T12:25:34",
+  "note": "single-threaded decode kernels (batch 1); median of 7 repeats of >=10 ms each"
+}

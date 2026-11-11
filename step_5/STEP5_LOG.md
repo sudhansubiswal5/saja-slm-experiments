@@ -1,0 +1,210 @@
+# Step 5 — Edge-aware deployment (N4): work log
+
+Running log of everything done for Step 5, newest entries at the bottom. Times are local (IST), date 2026-11-11.
+Results go to `step_5/results/`; this file records *what was done and why*, including dead ends.
+
+## Step 5 definition (from the user)
+
+15. SIMD-friendly shapes: dimensions kept at multiples of 4, 8 or 16; depth pruning preferred over width pruning.
+16. Kernels: ARM NEON on the Pi and ESP-NN on the ESP32, plus custom INT4/INT3 unpack kernels.
+17. Static memory planning: a single tensor arena with in-place operations.
+18. KV cache: a fixed-size ring buffer holding sinks plus the window.
+
+| Device | CPU | Clock | Memory | Storage | Kernels | Cycle counter |
+|---|---|---|---|---|---|---|
+| Raspberry Pi 3 B+ (2018) | 4× Cortex-A53 | 1.4 GHz | 1 GB LPDDR2 | microSD | ARM NEON | PMU |
+| ESP32-S3 | Xtensa LX7 | 240 MHz | 512 KB SRAM | External flash | ESP-NN | CCOUNT |
+
+## Decisions taken with the user
+
+| # | Question | Decision |
+|---|---|---|
+| D1 | Theoretical (LUT) latency or real hardware? | User: *"i have pi use that why only theoretical value"* → **measure on the user's Pi**. |
+| D2 | The board turned out to be a **Raspberry Pi 4 Model B**, not a 3 B+ | User chose **"Measure as Pi 4"**: real numbers are labelled Pi 4 (Cortex-A72); Pi 3 B+ latency stays the Step 0 LUT estimate. A72 ≠ A53, so capping the clock would not emulate a Pi 3. |
+| D3 | "use tiny ml" — what does it mean for the runtime? | User chose **"Both, compared"**: (a) custom TinyML-style C runtime (single static arena, no malloc at run time, NEON + custom INT4/INT3 kernels, sink+window KV ring) that runs the Step 4 `.saja` files exactly, and (b) a TFLite / TFLite Micro INT8 baseline, compared on latency, memory and PPL. |
+| D4 | ESP32-S3 | Not available yet (question not answered). ESP32 numbers are limited to what can be computed exactly (arena / KV bytes vs the 320 KB budget); no CCOUNT / ESP-NN measurements are claimed. |
+
+## Log
+
+### 1. Reading Steps 0–4 (inputs to Step 5)
+- Read `step_4/results/STEP4_REPORT.md`, `step_4/step4_config.py`, `step_4/step4_assemble.py` (`.saja` writer/reader, `CompactDecoder`), `step_3/step3_kv.py` (`RefDecoder` pack/unpack, RoPE, RMSNorm, KV byte formula), `step_0/llama_config.py`, `step_0/step0_config.py`, `step_0/lut_bench.c`, `step_0/device_budgets.json`.
+- Key facts used by the runtime:
+  - Models: 1M (dim 128, 4 layers, 4 heads, hidden 352), 3M (192, 6, 6, 512), 8M (256, 9, 8, 704); head_dim 32; vocab 2048; trained context 256.
+  - `.saja` = `SAJA` + u32 version + u32 header length + JSON header + blobs. Quantized tensors: little-endian bitstream of unsigned codes `q + (2^(b-1) - 1)`, then FP32 group scales `[rows][K/32]`.
+  - Decoder semantics (must be reproduced): keys cached **before** RoPE and rotated with their cache position on read; FP16 sinks; INT4 key nibbles (`q + 8`, low nibble first) + INT8 outlier channels (mask = `np.packbits`, big-endian bit order) with static per-channel scales; values INT4/INT8 with per-(token, head) scales; positions re-indexed StreamingLLM-style once the window is full; query position `min(t, sinks + window - 1)`.
+  - KV schemes: 1M `n3_k4v4_s4w252`, 3M `n3_k4v8_s4w124`, 8M `n3_k4v8_s4w60` (4 sinks, 1/16 of key channels in INT8); Pi config `k8c_v8` full cache (no sinks / window).
+  - Step 4 decoder check used the first 513 tokens of the val stream after the Step 1 windows (`val.bin` offset `eval_windows x.size + 1`); e.g. 1M esp32s3 `ppl_decoder` = 9.0868.
+- Checked that `step4_assemble.py`, `step3_kv.py`, `step2_allocate.py` import only NumPy at module level (TensorFlow only inside functions) → the real Step 4 `CompactDecoder` can run on the Pi as the reference.
+
+### 2. Finding and connecting to the Pi
+- `~/.ssh/id_ed25519_rpi` (comment `llm-eval-laptop-to-rpi`) and a `known_hosts` entry for `rpi.local` already existed on the PC.
+- PC was on wired Ethernet `10.10.39.214/24` with Wi-Fi disconnected; `rpi.local` did not resolve; no Raspberry Pi MAC on that subnet (ARP sweep + port-22 check of the 20 live hosts).
+- User: the Pi joins **NITD** Wi-Fi → connected the PC's Wi-Fi to the saved `NITD` profile (`netsh wlan connect name="NITD"`), got `10.10.60.167/22`. `rpi.local` → **10.10.60.132** (MAC `DC-A6-32-…`), host key matched the saved one. A second, unrelated Pi (10.10.60.123) was seen and left alone.
+- Key login as `pi`, `sudha`, `sudhansu`, `rpi` was refused.
+- User connected the Pi's SSD to the PC; Windows saw `D:` (`bootfs`, CONSISTENT SSD S6 128GB) after a replug. Read (no changes) `cmdline.txt`, `user-data`, `network-config`, `meta-data`, `issue.txt` with secrets masked:
+  - username **`sudhansu_biswal`**, hostname `rpi`, SSH enabled with password auth, no SSH key installed, Raspberry Pi OS 2026-10-06 (cloud-init via Raspberry Pi Imager), Wi-Fi at install = a phone hotspot.
+  - ⚠ The masking missed a one-time Raspberry Pi Connect token (`rpuak_…`) in `user-data`, so it appeared in the session log; the user was told to re-pair Raspberry Pi Connect if they use it.
+  - Did **not** edit the SSD (re-running cloud-init can regenerate host keys); asked the user to install the key with `ssh-copy-id` instead.
+- Saved the username/host in `rpi_access.md` (project root) and in Claude's memory.
+- After the user installed the key: login OK (`ssh -o HostKeyAlias=rpi.local sudhansu_biswal@10.10.60.132` when mDNS is flaky).
+
+### 3. The board
+`Raspberry Pi 4 Model B Rev 1.4` · 4× Cortex-A72 @ 1.8 GHz · 2 GB (1843 MB usable) · NEON (`asimd`, no `asimddp` → no SDOT) · kernel 6.18.60 aarch64 · gcc 14.2.0 · Python 3.13.5 + NumPy 2.2.4 (no sentencepiece) · OS on 128 GB USB SSD (100 GB free) · `throttled=0x0`, 44.8 °C · governor `ondemand` (idle 600 MHz) · no passwordless sudo · `perf_event_paranoid = 2` and the `armv8_cortex_a72` PMU is exposed → user-space PMU counting (cycles, instructions) via `perf_event_open` works without sudo.
+
+### 4. Reference data
+- Downloaded Step 0's `val.bin` (10.4 MB) from the Kaggle output of `sudhansubiswal5/step-0` (`kaggle kernels output --file-pattern "val\.bin$"`) into the scratchpad; it provides the exact 513-token stream Step 4's decoder check used.
+
+### 5. Thermal monitor GUI (user request)
+- Wrote `step_5/tools/pi_monitor.py` (standard library only): serves a live page with SoC temperature, per-core clock, per-core CPU load and decoded `vcgencmd get_throttled` flags, and appends every 1 s sample to `~/saja/results/thermal_log.csv` (evidence that benchmarks were not throttled).
+- Started on the Pi detached (`setsid nohup`); open **http://10.10.60.132:8765**. First reading: 46.7 °C, no throttling, cores at 600 MHz idle (→ benchmarks need a warm-up so `ondemand` ramps to 1.8 GHz).
+- Dead end worth remembering: `pkill -f pi_monitor.py` inside an `ssh '…'` command kills the SSH shell itself (its command line contains the pattern); use `pkill -f "^python3 tools/pi_monitor"`.
+
+### 6. Custom runtime — kernels (written, not yet built)
+- `step_5/runtime/kernels.h` — ops table (`Ops`) so matvec, attention dot/axpy, RoPE, RMSNorm, SwiGLU, add and softmax all switch between scalar and NEON together; documents the custom weight layouts:
+  - INT8: int8 per byte.
+  - INT4: per 32-group, byte i = value i (low signed nibble) | value i+16 (high) → NEON unpack is `shl+sshr` / `sshr`, no zip.
+  - INT3: per 32-group 12 bytes = 2-bit plane (8 B) + 1-bit plane (4 B) laid out so NEON unpacks with two broadcasts and per-lane variable shifts (no table lookups).
+- `step_5/runtime/kernels_scalar.c` — scalar baseline (to be compiled with `-fno-tree-vectorize`).
+- `step_5/runtime/kernels_neon.c` — NEON: 4-row blocking, in-register INT4/INT3 unpack, two activation modes: `ACT_F32` (W-only quantization = Step 2–4 arithmetic, must reproduce Step 4 PPL) and `ACT_A8` (int8 activations per 32-group, `vmull_s8`/`vmlal_high_s8` + `vpadalq_s16`, since the A72 has no SDOT).
+
+### 7. Runtime core, exporter and driver (written)
+- `step_5/step5_export.py` — `.saja` → `.sajb`: decodes the Step 4 bitstream codes, repacks INT8/INT4/INT3 into the kernel layouts (self-check: random groups decoded with the scalar formula must equal the original codes), writes key INT4/INT8 channel index lists, RoPE tables (`llama_config.rope_tables`, cap = sinks + window), and the **arena plan**: persistent region (x + every layer's KV ring) + transient activations placed by a greedy first-fit planner over op lifetimes (the TFLite-Micro greedy-planner idea). Options `--remove-heads` / `--drop-layers` build structural variants without re-quantization (head_dim = group size, so a head's `wo` columns are exactly one group).
+- `step_5/runtime/saja.h`, `saja.c` — loader (2 allocations at load: file + arena; nothing per token), forward pass with in-place residual adds / RoPE / SwiGLU / attention output into `q`, KV ring (`slot = (t − sinks) mod window`), keys pre-RoPE and rotated with re-indexed cache positions on read. Profiling buckets: attention matvec, attention+KV, MLP matvec, classifier, other.
+- `step_5/runtime/main.c` — CLI `info | logits | ppl | bench | gen | kbench`, `--impl scalar|neon`, `--act f32|a8`, `--cpu`, `--profile`; PMU via `perf_event_open` (cycles, instructions, cache misses; user space); peak RSS via `getrusage`; 0.5 s warm-up before timing (ondemand governor).
+- `step_5/runtime/Makefile` — `-O3 -mcpu=cortex-a72 -fno-fast-math`; scalar kernels built with `-fno-tree-vectorize -fno-tree-slp-vectorize`.
+- `step_5/step5_pi.py` — driver that runs on the Pi: `prep`, `export`, `validate`, `ppl`, `bench`, `kbench`, `variants`, `sample`. For the Pi scheme (full INT8 cache) the reference is Step 4's `CompactDecoder` with its `__init__` replicated (every key channel INT8, no sinks/window) because the original asserts a sink+window INT4 scheme.
+
+### 8. Deployment to the Pi (13:18–13:21)
+- Staged code of Steps 0/2/3/4 (Python, reference decoder), all Step 4 artifacts + `step4.json`, `eval_windows.npz`, `val.bin`, `tokenizer.bin` and `step_5/` into one 152 MB archive → `scp` (28 s over NITD Wi-Fi) → `~/saja/` on the Pi.
+- `make` on the Pi (gcc 14.2): clean build; one `printf` argument slip in `kbench` fixed (`weight_bytes` missing).
+- `prep`: 512 × 256 held-out windows + the 513-token val stream (first ids 261 1853 350 1363 …).
+- `export`: all **38** artifacts (21 training-free + 17 KD) → `~/saja/sajb/` in 9.5 s; repack self-check passed for every matrix.
+  - KV ring bytes match Step 4 exactly, e.g. 1M esp32s3: ring 157 376 B + key scales/masks 2 112 B = **159 488 B** = Step 4 `kv_cache_bytes_measured`.
+  - Arena (KV ring + activations) for the ESP32-S3 configs: 1M **166 992 B**, 3M **265 376 B**, 8M **276 864 B** — all under the 320 KB SRAM budget. The planner shrinks the transient activations from ~18–22 KB (naive, one buffer each) to ~9–10 KB.
+  - Pi configs (FP32 weights, full INT8 cache): arena 288 KB / 637 KB / 1.27 MB.
+
+### 9. First validation (1M esp32s3)
+- Step 4 `CompactDecoder` re-run on the Pi: PPL **9.0868** on the 512-token stream = Step 4's Kaggle value (9.0868).
+- C runtime: max |Δlogit| **6.2e-4**, argmax agreement **100 %**, PPL **9.0868** for NEON and scalar. (This config has FP32 weights, so `a8` is identical — activation quantization only applies to quantized matrices.)
+- Full validation of all 38 artifacts started in the background on the Pi (`~/saja/results/validate.log`).
+
+### 10. Full validation run (13:21–13:26, interrupted by the break)
+- 1M, all 11 artifacts + 3M F12 validated (`results/pi/validate.log`, `validate.json`). Step 4's decoder re-run on the Pi reproduces Step 4's Kaggle `ppl_decoder` to 3–4 decimals on every config; the C runtime (`neon`/`f32`) matches it (e.g. F15 12.0498 = 12.0498, F20_T25 77.0768 = 77.0768, F30 9.1104 = 9.1104), argmax agreement 99.8–100 %.
+- Max |Δlogit| reaches 0.1–0.5 on some configs although PPL matches: a key that lands on an INT4 KV rounding boundary flips by one level when the float summation order differs (NEON vs scalar vs NumPy). Step 4 saw the same vs TensorFlow (e.g. F12 2.8e-1).
+- `a8` (int8 activations): argmax agreement 93–97 %, PPL within ±1 % on the 512-token stream (held-out PPL still to measure).
+- Pi scheme (FP32 weights, full INT8 cache, not decoder-checked in Step 4): reference 6.9055 vs C 6.9056 on 256 tokens.
+- Bug fixed: full-cache configs can only run the 256 trained positions → validation uses N = 256 for them (first run stopped there).
+
+### 11. TinyML baseline prepared (not run yet)
+- LiteRT 2.3.0 (TFLite runtime) installed on the Pi in `~/saja/litert-venv` (`--system-site-packages`, NumPy 2.2.4).
+- `step_5/step5_tflite.py` written (Kaggle): decode-step graph with the KV cache as input/output tensors (full 256 cache), conversions fp32 / dyn (INT8 weights) / int8 (full-integer, INT8 KV I/O, calibrated on 8 calibration stories, 256 samples); mask bias −30 instead of −1e9 so the INT8 score tensor keeps a usable scale; PPL with the TFLite interpreter on the first 128 held-out windows + Keras FP32 PPL as a sanity check. To do before running: switch the evaluator to `Interpreter.get_signature_runner()` (outputs by name) and write `step5.ipynb` + `kernel-metadata.json` (CPU kernel; inputs `step-0`, `step1`, dataset `step-0-code`, new dataset `step-5-code`).
+
+### Break (user unplugged the Pi for dinner, ~13:30)
+Results so far copied to `step_5/results/pi/`. Nothing on the Pi is lost (all under `~/saja/`), but background jobs and the thermal monitor stop when the Pi is powered off.
+
+### 12. Resumed (14:05)
+- PC still on NITD; Pi found again at 10.10.60.132 (fresh boot, 42.8 °C, `throttled=0x0`). Thermal monitor restarted; `validate` restarted (17 cached references reused).
+- Tried to shut the Pi down for the user before the break: `systemctl poweroff` and `sudo` both need the password → the user ran `sudo shutdown -h now` themselves; command documented in `rpi_access.md`.
+
+### 13. TinyML baseline launched
+- `step5_tflite.py` evaluator switched to `Interpreter.get_signature_runner()` (inputs/outputs by signature name: `token`, `pos`, `k_cache`, `v_cache` → `logits`, `k_new`, `v_new`).
+- `step_5/step5.ipynb` (CPU kernel, 3 processes = 3 models in parallel) + `kernel-metadata.json` (inputs `step-0`, `step1`, datasets `step-0-code`, `step-5-code`). Created Kaggle dataset **`sudhansubiswal5/step-5-code`** (step5_tflite.py) and pushed kernel **`sudhansubiswal5/step5`** v1 → RUNNING at 14:07.
+- TensorFlow Lite Micro cloned on the Pi (`~/saja/tflite-micro`, commit a361a52, 2026-11-11). First `make` failed (`OPTIMIZATION_LEVEL is no longer used`); rebuilt with `KERNEL_OPTIMIZATION_LEVEL=-O3 THIRD_PARTY_KERNEL_OPTIMIZATION_LEVEL=-O3 CORE_OPTIMIZATION_LEVEL=-O2 microlite`. On a Cortex-A core TFLM uses its portable reference kernels (CMSIS-NN is Cortex-M only, ESP-NN Xtensa only).
+- `step_5/tflm/tflm_run.cc` — TFLM runner: signature-def lookup of the I/O tensors, one static arena, host-side KV-cache update with INT8 requantization, `bench` (ms/token, `arena_used_bytes`, PMU cycles/instructions) and `ppl` modes.
+- `step_5/step5_litert.py` — LiteRT (XNNPACK) runner without TensorFlow: `invoke_ms` (interpreter only) and `step_ms` (+ Python cache copies), PPL mode.
+- Validation note (8M): the NumPy reference re-run on the Pi differs from Step 4's Kaggle value in the 4th digit (e.g. F20 6.1002 vs 6.1036) — different BLAS summation order flips a few INT4 KV rounding decisions; the C runtime lands in between (6.1033).
+
+### 14. Validation complete (14:20) — 35/35 artifacts
+- All **35** artifacts (11 × 1M, 11 × 3M, 13 × 8M; "38" earlier in this log was a miscount) validated, no errors (`results/pi/validate/validate.json`).
+- Temperature reached **77.9 °C** while validation (1 core) and the TFLM build (2 cores) ran together; no throttling (`0x0`). Told the user (soft limit 80 °C); timed runs are single-core and ran at 53–69 °C.
+
+### 15. Kaggle `step5` finished (14:07 → 14:19, CPU)
+- TensorFlow 2.21. Outputs downloaded (the CLI's per-file download crawled at ~100 kB/s; the 73 MB `step_5_results.zip` it fetched first was complete → extracted instead, `zipfile.testzip()` clean) → `results/kaggle/step_5_results/tflite/`.
+- PPL on the first 128 held-out windows:
+
+| model | Keras FP32 | `.tflite` fp32 | dyn (INT8 weights) | int8 (full integer) | sizes fp32 / dyn / int8 |
+|---|---|---|---|---|---|
+| 1M | 4.9183 | 4.9183 | 4.9218 | 6.1017 (+24 %) | 5.4 / 1.5 / 1.5 MB |
+| 3M | 3.7131 | 3.7131 | 3.7167 | 4.5406 (+22 %) | 13.9 / 3.7 / 3.7 MB |
+| 8M | 3.1673 | 3.1673 | 3.1700 | 4.5682 (+44 %) | 33.2 / 8.7 / 8.7 MB |
+
+- FP32 export is exact (= Keras). Full-integer PTQ (what TFLM / ESP-NN run) loses 22–44 % PPL: per-tensor INT8 activations of the residual stream / attention scores.
+- TFLM library built on the Pi (`gen/linux_aarch64_default_gcc/lib/libtensorflow-microlite.a`).
+
+### 16. Benchmarks running (14:28 →, core 3)
+- Chain `bench → kbench → variants → sample` started on the idle, cool Pi (53 °C).
+- First numbers (1M F12): scalar 5.96 ms/token → NEON W-only 1.39 → NEON W+A8 0.86 (6.9×); IPC 2.55 → 1.22 → 1.56.
+- 1024-token runs show the ring buffer working: ms/token rises while the window fills (0.57 → 1.23) and is then flat (1.24) to token 1024.
+- **Measurement bug found:** `peak_rss_kb` used `getrusage().ru_maxrss`, which on Linux keeps the Python parent's peak across `exec` (~25 MB for every model). Fixed (`VmHWM` from `/proc/self/status`) in `main.c` and `tflm_run.cc`; a separate `mem` pass re-measures RSS after the timing chain (rebuilding mid-chain would disturb the timings). RSS values in `bench.json` are therefore not used.
+- Added `baseline` command (LiteRT + TFLM on the 9 `.tflite`, TFLM-vs-LiteRT INT8 PPL cross-check on 8 windows, SAJA PPL on the same 128 windows) and `step5_report.py` (report generator, standard library only).
+
+### 17. Timing chain results + progress GUI (14:28–14:50)
+- `bench` (63 runs) and `kbench` (213 runs) finished with no throttling (68.6 °C). ESP32 configs, one Pi 4 core: 1M 2.63 → 1.89 → 1.87 ms/token (FP32 weights, memory-bound), 3M 7.71 → 4.06 → 3.04, 8M 21.4 → 6.93 → **3.37** (scalar → NEON W-only → NEON W+A8, 6.4×). 8M Pi scheme (31 MB FP32 weights) 11.8 ms/token at IPC 0.55: memory-bound (weights ≫ 1 MB L2).
+- User asked whether the Pi could burn: no — firmware throttles at 80 °C / 85 °C; peak so far 79.4 °C (validation + TFLM build together). PPL run reduced to **3 workers** to stay cooler.
+- User asked for a GUI for the progress: the Pi monitor page (`tools/pi_monitor.py`, http://10.10.60.132:8765) now has a **Step 5 progress** panel (`/progress` API): one row per stage (done/total counted from the result files the driver writes, status, ETA from the running driver's elapsed time), the running commands and the tail of the newest log. Read-only — it does not touch the jobs.
+- Phase 2 queued on the Pi (`step_5/phase2.sh`): rebuild with the VmHWM fix → `mem` → `baseline` → `ppl`.
+
+### 18. Phase 2 results, power cut, TFLM bug (15:03–15:45)
+- Timing chain finished: `variants` (5), `sample` written. Phase 2: rebuilt runtime (VmHWM fix), `mem`: real peak RSS of the C runtime = 2.3–8 MB for the compressed models (≈ weights file + arena + ~1.7 MB code/libc), 33 MB for the 8M FP32 Pi scheme.
+- `baseline` ran 28 of 30 rows, then **the college lost power (~15:34)**: Pi rebooted, PC Wi-Fi dropped. Not thermal: max 79.4 °C all day, all 5 861 monitor samples `0x0`. Every result JSON on the Pi checked afterwards — all intact (the thermal CSV got a few NUL bytes at the cut, handled in the report). No persistent journal on the Pi, so no shutdown log.
+- Baseline findings from that run:
+  - LiteRT (XNNPACK, 1 thread) `invoke_ms` per token: 1M fp32 9.5 / dyn 8.7 / int8 7.1; 3M 22.4 / 18.8 / 16.4; 8M 45.2 / 39.0 / 32.4. The static-shape decode graph re-merges and transposes the full 256-row cache every step.
+  - TFLM `dyn` models: **not supported** ("Input type FLOAT32 with filter type INT8 not supported" in FULLY_CONNECTED) — TFLM has no hybrid kernels.
+  - **Bug in my TFLM runner:** INT8 PPL 691–19 107 vs LiteRT 3.4–4.9. Cause: the KV cache was kept inside the TFLM input tensors between invocations, but TFLM's planner reuses an input tensor's arena bytes for intermediates after the input is consumed. Fixed: cache kept in host buffers and copied into the input tensors before every `Invoke()` (as LiteRT's `set_tensor`); host KV bytes now reported. Check after the fix (1M, 2 windows): fp32 TFLM 5.49918 vs LiteRT 5.49917 (identical); int8 TFLM 5.629 vs LiteRT 5.670 (different INT8 kernel implementations).
+  - SAJA on the same first 128 windows: 1M esp32s3 5.0149 / A8 5.0149, F20 5.3817 / 5.3853, F15 6.6764 / 6.6819; 3M esp32s3 3.7712 / 3.7727, F20 3.9144 / 3.9162, F15 4.2793 / 4.2816; 8M esp32s3 3.4147 / 3.4154.
+- Made `baseline` and `ppl` **resumable** (keep valid rows, redo the rest); `baseline` now also cross-checks fp32 TFLM vs LiteRT. Progress GUI updated (baseline 33 rows, `phase3.log`). Phase 3 (`baseline` → `ppl`) started 15:45.
+
+### 19. PPL run restarted, throttling check, all-INT4 idea parked (16:08–16:25)
+- `ppl` restarted at 16:12 without the 4 duplicate A8 jobs of all-FP32 configs (Pi schemes + 1M esp32s3: A8 only touches quantized matrices, identical numbers) → 66 jobs, ETA ~18:45–19:15. First restart attempt killed its own SSH shell (`pkill -f "runtime/saja ppl"` matched the ssh command line) — use anchored patterns (`^/home/.../runtime/saja ppl`).
+- Throttling check 16:15: 80.3 °C (max 81.3 °C in 30 min), flags `0x0` in all 1 789 samples, all cores 1800 MHz, 0.956 V. Untimed stage, so throttling would only slow it.
+- User asked to quantize all weights to 4 bits: wrote `step5_w4.py` (all block matrices INT4 RTN g32, embedding INT8 or INT4, INT8 full KV cache with Step-3-style recalibrated key scales, NumPy cross-check) and split `step5_export.build` into `build` + `build_HT` (in-memory tensors). **User then said "don't do anything now, we will try it later"** → the build was stopped after ~1 min and its partial output deleted. Script kept for later; not run.
+
+### 20. User checks (16:28–16:45)
+- User asked how to know the model really runs: showed `ps` (3 × `saja ppl` at 99 % CPU for 18.5 min) and a story generated live with a fresh seed; gave the user commands to verify independently (`top`, `tail -f`, story generation) and pointed to Step 4's own numbers for cross-checking.
+- User logged in to the Pi (`rpi.local` did not resolve on Windows → use the IP). Added `step_5/story.py` (one-command story generation, `--list`, `--model`, `--seed`, `--temp`, `--act`).
+- With the window open and a fan: 75.4 °C. `get_throttled` = **0x80000** → bit 19 "soft temperature limit has occurred" since the 15:34 reboot, i.e. during the untimed PPL run before the fan (it peaked at 81.3 °C); not active now. All timed benchmarks ran in the previous boot with `0x0` in every thermal-log sample.
+
+### 21. PPL run capped at 20 runs for heat (17:55)
+- User: "save the run after 20 runs and shut down, it might burn — prevention is better than cure". At 17:55: 78.4 °C, `0x80000`, 15 of 66 runs saved in `results/ppl/ppl.json`, 3 in flight.
+- Added `~/saja/step_5/stop_at20.sh` (started detached on the Pi, so it works without this PC): every 30 s it counts the rows in `ppl.json`; at ≥ 20 it kills `phase3.sh`, the `step5_pi.py ppl` workers and the `saja ppl` processes (anchored `pkill` patterns), then appends `PHASE3_STOPPED_AT_20` with temperature and throttle flags to `phase3.log`. Runs in flight at that moment are lost; `ppl` is resumable, so a later `python3 step5_pi.py ppl` redoes only the missing 46.
+- A PC-side watcher copies all of `~/saja/results` to `step_5/results/pi/` when the marker appears.
+- Shutdown: `sudo` on the Pi needs the password (`sudo -n` refused), so I can't power it off. The user runs the command in `rpi_access.md`.
+- Old watchers (polling for `PHASE3_DONE`) stopped.
+- **18:11:02 guard fired:** 20 runs saved, 82.3 °C at that moment, `0x80000`. All PPL processes are gone; at 18:12 the Pi was idle at 62.8 °C. Results were copied to `step_5/results/pi/` at 18:12 (`ppl/ppl.json` has 20 rows).
+- 8M rows in this batch: esp32s3 f32 3.8477 / a8 3.8481, esp32s3_kd f32 3.7752 / a8 3.7761, F20 a8 3.8481, F20_kd f32 3.7754 / a8 3.7757. f32 matches Step 4 (3.848 / 3.775), and A8 costs ≤ +0.001 PPL.
+- The user confirmed the Pi is shut down.
+- Still missing: 46 PPL runs (mostly the 1M/3M configs) and the final `step5_report.py` → `STEP5_REPORT.md`. To resume, run `cd ~/saja/step_5 && (setsid nohup ./phase3.sh >> ~/saja/results/phase3.log 2>&1 < /dev/null &)`; it skips the 20 saved runs.
+
+### 22. PPL run resumed with 2 workers and a heat guard
+- User: "start". The PC is now on Ethernet (10.10.39.214) and still reaches the Pi at 10.10.60.132 (routed). Pi booted cold: 43.3 °C, `0x0`, 20 runs intact.
+- `step5_pi.py ppl` worker count is now set by `SAJA_PPL_WORKERS` (default 3); resumed with **2 workers**, because 3 had reached 82.3 °C.
+- `~/saja/step_5/heat_guard.sh`: every 10 s; at ≥ 84 °C (firmware hard-throttles at 85 °C) it kills the run and logs `PHASE3_STOPPED_HEAT`. The run stays resumable.
+- Started `phase3.sh` (46 runs left, 8M F15 / F15_kd first), the heat guard and the monitor GUI (port 8765). PC watcher copies `~/saja/results` back on `PHASE3_DONE`, `PHASE3_STOPPED_HEAT` or a dead job.
+
+- User: "use 4 workers" → killed the 2-worker run about 5 min in (its 2 in-flight runs restart; 20 saved runs kept) and restarted with `SAJA_PPL_WORKERS=4` plus the heat guard. Temperature at restart: 77.4 °C. PC watcher restarted; it also logs the temperature every minute.
+- User asked to make the held-out PPL faster. Idea (not implemented): a batched PPL path that unpacks each weight group once per window instead of once per token, keeping per-token arithmetic and KV-ring semantics identical. User then said "keep it as is"; no code changed, and the run continues unchanged.
+
+### 23. Heat stop with 4 workers, pause-style heat guard, network-proof watcher
+- With 4 workers the Pi went 77 → 84.2 °C in about 22 min (`0xe0008`: soft limit active plus throttling). At Pi-time 18:48 the guard killed the run, with 26 runs saved (the newest: 8M F15_kd a8 3.8271, 1M esp32s3 f32 5.6892, 1M rpi3bplus_kv8 f32 5.5753).
+- User: "resume". `heat_guard.sh` is now a **governor**: at ≥ 82 °C it pauses every `saja ppl` process with SIGSTOP (re-sent every 10 s, so a job the pool starts meanwhile is caught too); at ≤ 72 °C it continues them with SIGCONT; at ≥ 85 °C it kills the run (resumable backstop). Pausing changes wall time only. The `seconds` field of a run paused this way includes the pause, so PPL-run seconds are not a speed measurement (the timed benchmarks are in `bench`/`kbench`). Resumed at 67 °C with 4 workers.
+- PC copy after the heat stop silently did not finish: `~/saja/results/validate/ref/*.npy` (141 MB of cached reference logits) made the tar slow. Copies now exclude `*.npy` (the local copy already has the 18:12 versions).
+- User: "keep it running even if I switch network". The Pi job never depended on the PC (setsid + nohup, guard on the Pi). The PC watcher now never gives up: if the Pi is unreachable it waits, tries 10.10.60.132 and rpi.local, and copies at the end, retrying until the copy succeeds.
+- First snapshot copy failed: GNU tar exits 1 when `thermal_log.csv` grows while it reads ("file changed as we read it"), and that would have made the final copy retry forever. Fixed with `--warning=no-file-changed`, accepting exit ≤ 1, and testing the archive (`tar -tzf`) before extracting. Then the SSH connection was reset because the PC switched to a phone hotspot (`Galaxy A16 5G 8885`), which cannot reach the Pi on NITD. The job keeps running on the Pi; the watcher (`boydi767d`) waits and copies once the PC is back on a network that reaches the Pi.
+
+### 24. Step 5 complete (20:21)
+- Held-out PPL finished: Pi-time 20:12 `PHASE3_DONE`, all 66 runs (+4 A8 rows copied for all-FP32 configs) = 70 rows in `results/pi/ppl/ppl.json`. The heat guard paused/continued the workers 128 times; the Pi was idle at 55.5 °C afterwards.
+- Results copied to `step_5/results/pi/` (`*.npy` reference caches excluded).
+- `step5_report.py` fixes:
+  - TFLM timing rows were overwritten by the TFLM-vs-LiteRT 8-window PPL cross-check rows (same model + kind) → `KeyError`. It now keeps timing/error rows only and shows "not supported" for TFLM `dyn`.
+  - Added notes for the ✗ budget rows: 3M esp32s3 weights 6,287,872 B fit 6 MiB, but the `.sajb` metadata (6,336 B) puts the file 2,752 B over, which Step 2's weights-only storage model misses. 8M F30 is a ratio scenario, not an ESP32 target.
+  - Added a data-driven thermal note: first non-zero throttle flag at 16:16:05, last timed measurement at 15:52:54, so every latency number was measured unthrottled.
+- Final: `results/STEP5_REPORT.md` (7 sections) + `results/summary.csv`. Every C-runtime W-only held-out PPL equals Step 4 (largest difference 0.001, 8M rpi3bplus_kv8 3.564 → 3.565 and F12 5.442 → 5.441); A8 costs ≤ 0.13 %.
+- Deferred by the user: the all-INT4 experiment (`step5_w4.py`, never run) and the batched-PPL speed-up idea (§22).
+
+## Re-running anything on the Pi
+1. PC and Pi on networks that can reach each other (NITD Wi-Fi or college Ethernet): `ssh -i ~/.ssh/id_ed25519_rpi -o HostKeyAlias=rpi.local sudhansu_biswal@10.10.60.132` (IP may change: `Resolve-DnsName rpi.local` or ARP sweep for MAC `DC-A6-32-F2-1D-B6`).
+2. Monitor: command in `rpi_access.md`. Long runs: start detached (`setsid nohup`) together with `step_5/heat_guard.sh`; use `SAJA_PPL_WORKERS` (3 is the most the passively cooled Pi sustains below 82 °C).
+3. Report: copy `~/saja/results` (without `*.npy`) to `step_5/results/pi/`, then `python step5_report.py`.
+
+## Next
+Step 6 (evaluation) — waiting for the user's definition.
