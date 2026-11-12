@@ -1,0 +1,2 @@
+[C3] tinystories-1m off: 60 allocations (30 random after 44 draws), 16 s
+[C3] tinystories-1m on: 60 allocations (30 random after 35 draws), 31 s

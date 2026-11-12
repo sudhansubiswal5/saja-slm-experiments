@@ -1,0 +1,59 @@
+{
+  "device": "kaggle_cpu_zig",
+  "cpu": "85",
+  "machine": "x86_64",
+  "system": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "compiler": "zig cc",
+  "flags": [
+    "-O3",
+    "-DGS=32",
+    "-march=native"
+  ],
+  "group_size": 32,
+  "kernels_profiled": 420,
+  "per_layer_rows_skipped": 0,
+  "attention_ctx_for_per_layer": {
+    "tinystories-1m": 128,
+    "tinystories-3m": 128,
+    "tinystories-8m": 128
+  },
+  "dense_fp32_ms_per_token": {
+    "tinystories-1m": 1.396,
+    "tinystories-3m": 4.051,
+    "tinystories-8m": 10.104
+  },
+  "ms_per_token_by_weight_format": {
+    "tinystories-1m": {
+      "w32": 1.396,
+      "w8": 0.273,
+      "w4": 0.331,
+      "w3": 0.96,
+      "wk16": 0.896,
+      "wk8": 1.663
+    },
+    "tinystories-3m": {
+      "w32": 4.051,
+      "w8": 0.681,
+      "w4": 0.854,
+      "w3": 2.71,
+      "wk16": 2.434,
+      "wk8": 4.692
+    },
+    "tinystories-8m": {
+      "w32": 10.104,
+      "w8": 1.681,
+      "w4": 2.084,
+      "w3": 6.637,
+      "wk16": 5.988,
+      "wk8": 11.9
+    }
+  },
+  "clustered_matvec_kernel_chosen": {
+    "lmatvec2": 48,
+    "cmatvec": 44,
+    "lmatvec": 4
+  },
+  "profiling_seconds": 28.5,
+  "date": "2026-11-12T12:09:13",
+  "note": "single-threaded decode kernels (batch 1); median of 7 repeats of >=10 ms each; clustered matvec = fastest of cmatvec / lmatvec / lmatvec2 per shape"
+}

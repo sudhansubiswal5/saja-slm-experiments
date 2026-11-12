@@ -1,0 +1,721 @@
+[{"stream_name":"stderr","time":7.254577822,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.254642265,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.25465116,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.254654922,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.89737158,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.897415981,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.897421532,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.897425668,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":22.648004694,"data":"STEP0_CODE       /kaggle/working/step_0_code\n"}
+,{"stream_name":"stdout","time":22.648053013,"data":"STEP0_RESULTS    /kaggle/input/notebooks/sudhansubiswal5/step-0/step_0_results\n"}
+,{"stream_name":"stdout","time":22.64805916,"data":"STEP1_RESULTS    /kaggle/input/notebooks/sudhansubiswal5/step1/step_1_results\n"}
+,{"stream_name":"stdout","time":22.648063025,"data":"STEP1_CLUSTER    /kaggle/input/notebooks/sudhansubiswal5/step1cluster/step_1_results/clustering\n"}
+,{"stream_name":"stdout","time":22.648066857,"data":"STEP2_PUBLISHED  /kaggle/input/notebooks/sudhansubiswal5/step2/step_2_results\n"}
+,{"stream_name":"stdout","time":22.648070529,"data":"STEP2_LUT_DIR    /kaggle/working/step_2_results/clustering/lut\n"}
+,{"stream_name":"stdout","time":30.188744329,"data":"ortools install: ok\n"}
+,{"stream_name":"stdout","time":39.083135917,"data":"ziglang install: ok\n"}
+,{"stream_name":"stdout","time":39.083174919,"data":"ortools 9.15.6755\n"}
+,{"stream_name":"stdout","time":39.083178994,"data":"name, memory.total [MiB]\r\n"}
+,{"stream_name":"stdout","time":39.083181935,"data":"Tesla T4, 15360 MiB\r\n"}
+,{"stream_name":"stdout","time":39.083184589,"data":"Tesla T4, 15360 MiB\r\n"}
+,{"stream_name":"stdout","time":39.083187318,"data":"Model name:                              Intel(R) Xeon(R) CPU @ 2.00GHz\r\n"}
+,{"stream_name":"stdout","time":74.00591427,"data":"kaggle_cpu_zig exit 0\n"}
+,{"stream_name":"stdout","time":74.005947181,"data":"selftest cmatvec  bits=3  max|diff| = 3.54e-06  ok\n"}
+,{"stream_name":"stdout","time":74.005954207,"data":"selftest lmatvec  bits=3  max|diff| = 3.73e-06  ok\n"}
+,{"stream_name":"stdout","time":74.005959537,"data":"selftest cmatvec  bits=4  max|diff| = 5.21e-06  ok\n"}
+,{"stream_name":"stdout","time":74.005965181,"data":"    \"tinystories-1m\": 1.396,\n"}
+,{"stream_name":"stdout","time":74.005970556,"data":"    \"tinystories-3m\": 4.051,\n"}
+,{"stream_name":"stdout","time":74.005975438,"data":"    \"tinystories-8m\": 10.104\n"}
+,{"stream_name":"stdout","time":74.005980288,"data":"  },\n"}
+,{"stream_name":"stdout","time":74.005984823,"data":"  \"ms_per_token_by_weight_format\": {\n"}
+,{"stream_name":"stdout","time":74.005989743,"data":"    \"tinystories-1m\": {\n"}
+,{"stream_name":"stdout","time":74.005994313,"data":"      \"w32\": 1.396,\n"}
+,{"stream_name":"stdout","time":74.005999193,"data":"      \"w8\": 0.273,\n"}
+,{"stream_name":"stdout","time":74.006008978,"data":"      \"w4\": 0.331,\n"}
+,{"stream_name":"stdout","time":74.006012406,"data":"      \"w3\": 0.96,\n"}
+,{"stream_name":"stdout","time":74.006024061,"data":"      \"wk16\": 0.896,\n"}
+,{"stream_name":"stdout","time":74.00602683,"data":"      \"wk8\": 1.663\n"}
+,{"stream_name":"stdout","time":74.006029912,"data":"    },\n"}
+,{"stream_name":"stdout","time":74.006033666,"data":"    \"tinystories-3m\": {\n"}
+,{"stream_name":"stdout","time":74.006054871,"data":"      \"w32\": 4.051,\n"}
+,{"stream_name":"stdout","time":74.006059349,"data":"      \"w8\": 0.681,\n"}
+,{"stream_name":"stdout","time":74.0060636,"data":"      \"w4\": 0.854,\n"}
+,{"stream_name":"stdout","time":74.00606765,"data":"      \"w3\": 2.71,\n"}
+,{"stream_name":"stdout","time":74.006072041,"data":"      \"wk16\": 2.434,\n"}
+,{"stream_name":"stdout","time":74.006076443,"data":"      \"wk8\": 4.692\n"}
+,{"stream_name":"stdout","time":74.006080344,"data":"    },\n"}
+,{"stream_name":"stdout","time":74.006084044,"data":"    \"tinystories-8m\": {\n"}
+,{"stream_name":"stdout","time":74.006087769,"data":"      \"w32\": 10.104,\n"}
+,{"stream_name":"stdout","time":74.006091536,"data":"      \"w8\": 1.681,\n"}
+,{"stream_name":"stdout","time":74.006095243,"data":"      \"w4\": 2.084,\n"}
+,{"stream_name":"stdout","time":74.006099036,"data":"      \"w3\": 6.637,\n"}
+,{"stream_name":"stdout","time":74.006102957,"data":"      \"wk16\": 5.988,\n"}
+,{"stream_name":"stdout","time":74.006106723,"data":"      \"wk8\": 11.9\n"}
+,{"stream_name":"stdout","time":74.006110379,"data":"    }\n"}
+,{"stream_name":"stdout","time":74.006114024,"data":"  },\n"}
+,{"stream_name":"stdout","time":74.006117694,"data":"  \"clustered_matvec_kernel_chosen\": {\n"}
+,{"stream_name":"stdout","time":74.006121552,"data":"    \"lmatvec2\": 48,\n"}
+,{"stream_name":"stdout","time":74.006129586,"data":"    \"cmatvec\": 44,\n"}
+,{"stream_name":"stdout","time":74.006132758,"data":"    \"lmatvec\": 4\n"}
+,{"stream_name":"stdout","time":74.006135291,"data":"  },\n"}
+,{"stream_name":"stdout","time":74.006138658,"data":"  \"profiling_seconds\": 28.5,\n"}
+,{"stream_name":"stdout","time":74.006153912,"data":"  \"date\": \"2026-11-12T12:09:13\",\n"}
+,{"stream_name":"stdout","time":74.006158775,"data":"  \"note\": \"single-threaded decode kernels (batch 1); median of 7 repeats of \u003e=10 ms each; clustered matvec = fastest of cmatvec / lmatvec / lmatvec2 per shape\"\n"}
+,{"stream_name":"stdout","time":74.006163916,"data":"}\n"}
+,{"stream_name":"stdout","time":74.006168221,"data":"wrote lut_kaggle_cpu_zig_kernels.csv, lut_kaggle_cpu_zig_per_layer.csv\n"}
+,{"stream_name":"stdout","time":103.862146263,"data":"kaggle_cpu_gcc_rerun exit 0\n"}
+,{"stream_name":"stdout","time":103.862193617,"data":"selftest cmatvec  bits=3  max|diff| = 3.54e-06  ok\n"}
+,{"stream_name":"stdout","time":103.862199907,"data":"selftest lmatvec  bits=3  max|diff| = 3.73e-06  ok\n"}
+,{"stream_name":"stdout","time":103.862203973,"data":"selftest cmatvec  bits=4  max|diff| = 5.21e-06  ok\n"}
+,{"stream_name":"stdout","time":103.862208,"data":"    \"tinystories-1m\": 1.224,\n"}
+,{"stream_name":"stdout","time":103.862212057,"data":"    \"tinystories-3m\": 3.907,\n"}
+,{"stream_name":"stdout","time":103.862215888,"data":"    \"tinystories-8m\": 10.134\n"}
+,{"stream_name":"stdout","time":103.862219707,"data":"  },\n"}
+,{"stream_name":"stdout","time":103.86222406,"data":"  \"ms_per_token_by_weight_format\": {\n"}
+,{"stream_name":"stdout","time":103.862228564,"data":"    \"tinystories-1m\": {\n"}
+,{"stream_name":"stdout","time":103.862232784,"data":"      \"w32\": 1.224,\n"}
+,{"stream_name":"stdout","time":103.862237203,"data":"      \"w8\": 0.342,\n"}
+,{"stream_name":"stdout","time":103.862280387,"data":"      \"w4\": 1.437,\n"}
+,{"stream_name":"stdout","time":103.862285559,"data":"      \"w3\": 1.344,\n"}
+,{"stream_name":"stdout","time":103.862290164,"data":"      \"wk16\": 0.87,\n"}
+,{"stream_name":"stdout","time":103.862294847,"data":"      \"wk8\": 1.885\n"}
+,{"stream_name":"stdout","time":103.862299251,"data":"    },\n"}
+,{"stream_name":"stdout","time":103.862302785,"data":"    \"tinystories-3m\": {\n"}
+,{"stream_name":"stdout","time":103.862306386,"data":"      \"w32\": 3.907,\n"}
+,{"stream_name":"stdout","time":103.86230996,"data":"      \"w8\": 0.921,\n"}
+,{"stream_name":"stdout","time":103.862313445,"data":"      \"w4\": 4.017,\n"}
+,{"stream_name":"stdout","time":103.86231688,"data":"      \"w3\": 3.906,\n"}
+,{"stream_name":"stdout","time":103.862320248,"data":"      \"wk16\": 2.653,\n"}
+,{"stream_name":"stdout","time":103.862323803,"data":"      \"wk8\": 5.063\n"}
+,{"stream_name":"stdout","time":103.86232738,"data":"    },\n"}
+,{"stream_name":"stdout","time":103.862330804,"data":"    \"tinystories-8m\": {\n"}
+,{"stream_name":"stdout","time":103.862334218,"data":"      \"w32\": 10.134,\n"}
+,{"stream_name":"stdout","time":103.862337993,"data":"      \"w8\": 2.271,\n"}
+,{"stream_name":"stdout","time":103.862360779,"data":"      \"w4\": 9.989,\n"}
+,{"stream_name":"stdout","time":103.862369564,"data":"      \"w3\": 10.026,\n"}
+,{"stream_name":"stdout","time":103.862373095,"data":"      \"wk16\": 6.501,\n"}
+,{"stream_name":"stdout","time":103.86238316,"data":"      \"wk8\": 12.553\n"}
+,{"stream_name":"stdout","time":103.862387927,"data":"    }\n"}
+,{"stream_name":"stdout","time":103.86239208800001,"data":"  },\n"}
+,{"stream_name":"stdout","time":103.862396605,"data":"  \"clustered_matvec_kernel_chosen\": {\n"}
+,{"stream_name":"stdout","time":103.862400403,"data":"    \"lmatvec2\": 48,\n"}
+,{"stream_name":"stdout","time":103.862404258,"data":"    \"cmatvec\": 46,\n"}
+,{"stream_name":"stdout","time":103.862408066,"data":"    \"lmatvec\": 2\n"}
+,{"stream_name":"stdout","time":103.862411828,"data":"  },\n"}
+,{"stream_name":"stdout","time":103.862415535,"data":"  \"profiling_seconds\": 28.5,\n"}
+,{"stream_name":"stdout","time":103.86242004,"data":"  \"date\": \"2026-11-12T12:09:43\",\n"}
+,{"stream_name":"stdout","time":103.86242386,"data":"  \"note\": \"single-threaded decode kernels (batch 1); median of 7 repeats of \u003e=10 ms each; clustered matvec = fastest of cmatvec / lmatvec / lmatvec2 per shape\"\n"}
+,{"stream_name":"stdout","time":103.862429135,"data":"}\n"}
+,{"stream_name":"stdout","time":103.862432456,"data":"wrote lut_kaggle_cpu_gcc_rerun_kernels.csv, lut_kaggle_cpu_gcc_rerun_per_layer.csv\n"}
+,{"stream_name":"stdout","time":103.862437575,"data":"['lut_bench', 'lut_kaggle_cpu_gcc_rerun_kernels.csv', 'lut_kaggle_cpu_gcc_rerun_meta.json', 'lut_kaggle_cpu_gcc_rerun_per_layer.csv', 'lut_kaggle_cpu_kernels.csv', 'lut_kaggle_cpu_meta.json', 'lut_kaggle_cpu_per_layer.csv', 'lut_kaggle_cpu_zig_kernels.csv', 'lut_kaggle_cpu_zig_meta.json', 'lut_kaggle_cpu_zig_per_layer.csv']\n"}
+,{"stream_name":"stdout","time":223.935582621,"data":"12:11 task00_gpu0.log     ilp          S=4.9853e-02  storage 5.954 MB  RAM 318.9 KB  lat 3.982 ms  calib PPL 6.4791  val PPL 6.6794 (dPPL +3.1155)  [w8 a4h3_m4 a8h2_m4 a8h2\n"}
+,{"stream_name":"stdout","time":223.936930513,"data":"12:11 task01_gpu1.log     ilp          S=3.1150e-05  storage 8.605 MB  RAM 1195.5 KB  lat 2.657 ms  calib PPL 3.6411  val PPL 3.5644 (dPPL +0.0005)  [w8 a8h8_m8 a8h8_m8 a8h\n"}
+,{"stream_name":"stdout","time":343.938589252,"data":"12:13 task00_gpu0.log     ilp          S=9.2891e-02  storage 5.916 MB  RAM 630.1 KB  lat 2.407 ms  calib PPL 8.4111  val PPL 8.5948 (dPPL +5.0309)  [w8 a8h3_m3 drop a3h5_m8\n"}
+,{"stream_name":"stdout","time":343.938653483,"data":"12:13 task01_gpu1.log     uniform_cluster S=1.5720e-02  storage 3.718 MB  RAM 5002.5 KB  lat 6.358 ms  calib PPL 3.8866  val PPL 3.8147 (dPPL +0.2508)  [k16 ak16h8_mk16 ak1\n"}
+,{"stream_name":"stdout","time":463.939552021,"data":"12:15 task00_gpu0.log     ilp          S=1.1639e-01  storage 5.974 MB  RAM 308.6 KB  lat 2.656 ms  calib PPL 13.7842  val PPL 14.3383 (dPPL +10.7744)  [w8 a8h1_m4 a8h1_m4 a\n"}
+,{"stream_name":"stdout","time":463.940627701,"data":"12:15 task01_gpu1.log     uniform_cluster S=1.5720e-02  storage 3.718 MB  RAM 1195.5 KB  lat 6.358 ms  calib PPL 3.8866  val PPL 3.8147 (dPPL +0.2508)  [k16 ak16h8_mk16 ak1\n"}
+,{"stream_name":"stdout","time":583.944595289,"data":"12:17 task00_gpu0.log     ilp          S=1.9492e-02  storage 3.547 MB  RAM 1163.2 KB  lat 8.118 ms  calib PPL 3.9908  val PPL 3.9258 (dPPL +0.3619)  [w4 a4h6_mk16 ak16h8_mk\n"}
+,{"stream_name":"stdout","time":583.944912269,"data":"12:17 task01_gpu1.log     ilp          S=5.9038e-02  storage 5.889 MB  RAM 598.9 KB  lat 2.403 ms  calib PPL 6.3679  val PPL 6.5298 (dPPL +2.9659)  [w8 a8h3_mk16 a8h2_mk16 \n"}
+,{"stream_name":"stdout","time":596.988855625,"data":"12:17 GPU1 task 1 tinystories-8m --runs R2off R2on -\u003e exit 0 in 493 s\n"}
+,{"stream_name":"stdout","time":624.089159999,"data":"12:18 GPU0 task 0 tinystories-8m --runs R0 R1 --uniform-all -\u003e exit 0 in 520 s\n"}
+,{"stream_name":"stdout","time":703.95046953,"data":"12:19 task00_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":703.950837631,"data":"12:19 task01_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":703.951920276,"data":"12:19 task02_gpu1.log     ilp          S=3.2175e-01  storage 5.970 MB  RAM 318.9 KB  lat 3.956 ms  calib PPL 6.5710  val PPL 6.8807 (dPPL +3.3168)  [w8 a4h2_m4 a8h2_m4 a8h2\n"}
+,{"stream_name":"stdout","time":703.95291959,"data":"12:19 task03_gpu0.log     ilp          S=4.9853e-02  storage 5.954 MB  RAM 318.9 KB  lat 1.436 ms  calib PPL 6.4791  val PPL 6.6794 (dPPL +3.1155)  [w8 a4h3_m4 a8h2_m4 a8h2\n"}
+,{"stream_name":"stdout","time":823.957026747,"data":"12:21 task00_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":823.958407331,"data":"12:21 task01_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":823.959580389,"data":"12:21 task02_gpu1.log     ilp          S=4.8374e-01  storage 5.915 MB  RAM 760.1 KB  lat 2.397 ms  calib PPL 8.4415  val PPL 8.6540 (dPPL +5.0902)  [w8 a3h2_m3 a8h2_m8r128 \n"}
+,{"stream_name":"stdout","time":823.960592945,"data":"12:21 task03_gpu0.log     uniform_cluster  no uniform k16 / k8 setting meets the budget\n"}
+,{"stream_name":"stdout","time":866.308805721,"data":"12:22 GPU0 task 3 tinystories-8m --runs R3off R3on -\u003e exit 0 in 242 s\n"}
+,{"stream_name":"stdout","time":943.964528947,"data":"12:23 task00_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":943.964653986,"data":"12:23 task01_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":943.965887712,"data":"12:23 task02_gpu1.log     ilp          S=6.6677e-01  storage 5.974 MB  RAM 308.6 KB  lat 2.660 ms  calib PPL 12.9234  val PPL 13.7402 (dPPL +10.1763)  [w8 a8h1_m4 a8h1_m4 a\n"}
+,{"stream_name":"stdout","time":943.966932208,"data":"12:23 task03_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":943.968003884,"data":"12:23 task04_gpu0.log     ilp          S=9.6712e-02  storage 1.392 MB  RAM 510.8 KB  lat 3.689 ms  calib PPL 8.1899  val PPL 8.0481 (dPPL +3.8508)  [w3 a3h5_m3 a3h4_m3 a3h5\n"}
+,{"stream_name":"stdout","time":1063.9717448,"data":"12:25 task00_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1063.972757883,"data":"12:25 task01_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1063.974066506,"data":"12:25 task02_gpu1.log     ilp          S=3.2095e-02  storage 4.437 MB  RAM 1195.5 KB  lat 6.852 ms  calib PPL 3.7637  val PPL 3.6942 (dPPL +0.1303)  [w8 a4h8_mk16 a4h8_mk16\n"}
+,{"stream_name":"stdout","time":1063.975248515,"data":"12:25 task03_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1063.976274615,"data":"12:25 task04_gpu0.log     uniform      no uniform setting meets the budget\n"}
+,{"stream_name":"stdout","time":1102.375000404,"data":"12:26 GPU0 task 4 tinystories-3m --runs R0 R1 --uniform-all -\u003e exit 0 in 236 s\n"}
+,{"stream_name":"stdout","time":1183.98099541,"data":"12:27 task00_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1183.98212052,"data":"12:27 task01_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1183.983102535,"data":"12:27 task02_gpu1.log     ilp          S=4.1409e-01  storage 5.896 MB  RAM 711.8 KB  lat 2.409 ms  calib PPL 7.0021  val PPL 7.3715 (dPPL +3.8076)  [w8 a8h2_mk16 a8h2_m8r12\n"}
+,{"stream_name":"stdout","time":1183.984093712,"data":"12:27 task03_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1183.985011641,"data":"12:27 task04_gpu0.log === tinystories-3m done\n"}
+,{"stream_name":"stdout","time":1183.986063559,"data":"12:27 task05_gpu0.log     uniform      no uniform setting meets the budget\n"}
+,{"stream_name":"stdout","time":1257.474809762,"data":"12:28 GPU1 task 2 tinystories-8m --runs R4off R4on -\u003e exit 0 in 660 s\n"}
+,{"stream_name":"stdout","time":1303.99559345,"data":"12:29 task00_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1303.996567322,"data":"12:29 task01_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1304.000472665,"data":"12:29 task02_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1304.001446098,"data":"12:29 task03_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1304.002330532,"data":"12:29 task04_gpu0.log === tinystories-3m done\n"}
+,{"stream_name":"stdout","time":1304.006610709,"data":"12:29 task05_gpu0.log === tinystories-3m R4off: base PPL calib 4.2843, held-out 4.1973 (131,072 tokens); {\"name\": \"R4off\", \"cluster\": false, \"scale_bytes\": 4, \"lut_device\":\n"}
+,{"stream_name":"stdout","time":1402.078085873,"data":"12:31 GPU1 task 6 tinystories-8m --additivity -\u003e exit 0 in 145 s\n"}
+,{"stream_name":"stdout","time":1424.000433446,"data":"12:31 task00_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1424.001778276,"data":"12:31 task01_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1424.001962178,"data":"12:31 task02_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1424.003187985,"data":"12:31 task03_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1424.004066143,"data":"12:31 task04_gpu0.log === tinystories-3m done\n"}
+,{"stream_name":"stdout","time":1424.005046029,"data":"12:31 task05_gpu0.log     uniform      S=0.0000e+00  storage 11.635 MB  RAM 12521.3 KB  lat 3.829 ms  calib PPL 4.2843  val PPL 4.1973 (dPPL -0.0000)  [w32 a32h6_m32 a32h6_\n"}
+,{"stream_name":"stdout","time":1424.00613927,"data":"12:31 task06_gpu1.log [C3] tinystories-8m on: 60 allocations (30 random after 33 draws), 132 s\n"}
+,{"stream_name":"stdout","time":1424.007155196,"data":"12:31 task07_gpu1.log     ilp          S=0.0000e+00  storage 4.067 MB  RAM 150.8 KB  lat 1.175 ms  calib PPL 5.7019  val PPL 5.5753 (dPPL -0.0000)  [w32 a32h4_m32 a32h4_m32\n"}
+,{"stream_name":"stdout","time":1544.016245845,"data":"12:33 task00_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1544.016294362,"data":"12:33 task01_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1544.016801529,"data":"12:33 task02_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1544.017773912,"data":"12:33 task03_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1544.018738536,"data":"12:33 task04_gpu0.log === tinystories-3m done\n"}
+,{"stream_name":"stdout","time":1544.019657846,"data":"12:33 task05_gpu0.log     ilp          S=7.6194e-03  storage 2.295 MB  RAM 607.5 KB  lat 1.034 ms  calib PPL 4.4425  val PPL 4.3591 (dPPL +0.1618)  [w8 a4h6_m4 a4h6_m4 a8h6\n"}
+,{"stream_name":"stdout","time":1544.020636122,"data":"12:33 task06_gpu1.log [C3] tinystories-8m on: 60 allocations (30 random after 33 draws), 132 s\n"}
+,{"stream_name":"stdout","time":1544.02156708,"data":"12:33 task07_gpu1.log     ilp          S=1.5929e-02  storage 0.607 MB  RAM 278.8 KB  lat 1.061 ms  calib PPL 6.3533  val PPL 6.1840 (dPPL +0.6087)  [w4 a4h4_mk16 a8h4_mk16 \n"}
+,{"stream_name":"stdout","time":1592.747248134,"data":"12:34 GPU0 task 5 tinystories-3m --runs R2off R2on R4off R4on R3off R3on -\u003e exit 0 in 490 s\n"}
+,{"stream_name":"stdout","time":1664.023848089,"data":"12:35 task00_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1664.023886751,"data":"12:35 task01_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1664.023892922,"data":"12:35 task02_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1664.024492613,"data":"12:35 task03_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1664.025392528,"data":"12:35 task04_gpu0.log === tinystories-3m done\n"}
+,{"stream_name":"stdout","time":1664.026244781,"data":"12:35 task05_gpu0.log === tinystories-3m done\n"}
+,{"stream_name":"stdout","time":1664.027080079,"data":"12:35 task06_gpu1.log [C3] tinystories-8m on: 60 allocations (30 random after 33 draws), 132 s\n"}
+,{"stream_name":"stdout","time":1664.0280666,"data":"12:35 task07_gpu1.log     ilp          S=1.6515e-02  storage 0.809 MB  RAM 262.6 KB  lat 0.368 ms  calib PPL 6.3175  val PPL 6.2595 (dPPL +0.6841)  [w8 a8h3_m4 a4h4_m4 a4h4\n"}
+,{"stream_name":"stdout","time":1664.028945945,"data":"12:35 task08_gpu0.log [C3] tinystories-3m off: 60 allocations (30 random after 39 draws), 36 s\n"}
+,{"stream_name":"stdout","time":1671.546980021,"data":"12:35 GPU0 task 8 tinystories-3m --additivity -\u003e exit 0 in 79 s\n"}
+,{"stream_name":"stdout","time":1683.653710102,"data":"12:36 GPU1 task 7 tinystories-1m --runs R0 R1 R2off R2on R4off R4on R3off R3on --uniform-all -\u003e exit 0 in 282 s\n"}
+,{"stream_name":"stdout","time":1712.960764821,"data":"12:36 GPU0 task 9 tinystories-1m --additivity -\u003e exit 0 in 41 s\n"}
+,{"stream_name":"stdout","time":1784.032591748,"data":"12:37 task00_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1784.033625662,"data":"12:37 task01_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1784.034488386,"data":"12:37 task02_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1784.035327166,"data":"12:37 task03_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1784.036105162,"data":"12:37 task04_gpu0.log === tinystories-3m done\n"}
+,{"stream_name":"stdout","time":1784.037170581,"data":"12:37 task05_gpu0.log === tinystories-3m done\n"}
+,{"stream_name":"stdout","time":1784.038198529,"data":"12:37 task06_gpu1.log [C3] tinystories-8m on: 60 allocations (30 random after 33 draws), 132 s\n"}
+,{"stream_name":"stdout","time":1784.039556321,"data":"12:37 task07_gpu1.log === tinystories-1m done\n"}
+,{"stream_name":"stdout","time":1784.040325181,"data":"12:37 task08_gpu0.log [C3] tinystories-3m on: 60 allocations (30 random after 34 draws), 67 s\n"}
+,{"stream_name":"stdout","time":1784.041097022,"data":"12:37 task09_gpu0.log [C3] tinystories-1m on: 60 allocations (30 random after 35 draws), 31 s\n"}
+,{"stream_name":"stdout","time":1784.042008921,"data":"0 ('tinystories-8m', '--runs R0 R1 --uniform-all', 0, 520)\n"}
+,{"stream_name":"stdout","time":1784.042022192,"data":"1 ('tinystories-8m', '--runs R2off R2on', 0, 493)\n"}
+,{"stream_name":"stdout","time":1784.04202657,"data":"2 ('tinystories-8m', '--runs R4off R4on', 0, 660)\n"}
+,{"stream_name":"stdout","time":1784.042030451,"data":"3 ('tinystories-8m', '--runs R3off R3on', 0, 242)\n"}
+,{"stream_name":"stdout","time":1784.0420342,"data":"4 ('tinystories-3m', '--runs R0 R1 --uniform-all', 0, 236)\n"}
+,{"stream_name":"stdout","time":1784.042037915,"data":"5 ('tinystories-3m', '--runs R2off R2on R4off R4on R3off R3on', 0, 490)\n"}
+,{"stream_name":"stdout","time":1784.042041808,"data":"6 ('tinystories-8m', '--additivity', 0, 145)\n"}
+,{"stream_name":"stdout","time":1784.042045503,"data":"7 ('tinystories-1m', '--runs R0 R1 R2off R2on R4off R4on R3off R3on --uniform-all', 0, 282)\n"}
+,{"stream_name":"stdout","time":1784.042049407,"data":"8 ('tinystories-3m', '--additivity', 0, 79)\n"}
+,{"stream_name":"stdout","time":1784.042053794,"data":"9 ('tinystories-1m', '--additivity', 0, 41)\n"}
+,{"stream_name":"stdout","time":1791.583963857,"data":"# Step 2 + clustering: report (generated by `step2_allocate.py --cluster-report`)\n"}
+,{"stream_name":"stdout","time":1791.58399811,"data":"\n"}
+,{"stream_name":"stdout","time":1791.584003255,"data":"Paired bootstrap: 1000 resamples of the 512 held-out windows (seed 0), percentile 95 % CI. Method `ilp_refined` = ILP + refinement exactly as published. Plan: `STEP2_CLUSTER_PLAN.md`.\n"}
+,{"stream_name":"stdout","time":1791.584007615,"data":"\n"}
+,{"stream_name":"stdout","time":1791.584011032,"data":"LUTs: `kaggle_cpu` = gcc -O3 -DGS=32 -march=native (CPU 85, 2026-11-12T07:13:25); `kaggle_cpu_zig` = zig cc -O3 -DGS=32 -march=native (CPU 85, 2026-11-12T12:09:13); `kaggle_cpu_gcc_rerun` = gcc -O3 -DGS=32 -march=native (CPU 85, 2026-11-12T12:09:43)\n"}
+,{"stream_name":"stdout","time":1791.584018685,"data":"\n"}
+,{"stream_name":"stdout","time":1791.584021905,"data":"## Checks\n"}
+,{"stream_name":"stdout","time":1791.58402517,"data":"\n"}
+,{"stream_name":"stdout","time":1791.584028424,"data":"- K1 (R0 = published on F30/F20/F15/F12, `ilp_refined`): {'tinystories-1m': True, 'tinystories-3m': True, 'tinystories-8m': True}\n"}
+,{"stream_name":"stdout","time":1791.584032872,"data":"- K2 uniform storage = published: {'tinystories-1m': True, 'tinystories-3m': True, 'tinystories-8m': True}; storage asserts passed in every run (a failing assert stops the run).\n"}
+,{"stream_name":"stdout","time":1791.58403723,"data":"- K3 index mismatches vs `kmeans_1d`: {'tinystories-1m': {'k16/w1.0': 0, 'k8/w1.0': 0}, 'tinystories-3m': {'k16/w1.0': 0, 'k8/w1.0': 0}, 'tinystories-8m': {'k16/w1.0': 0, 'k8/w1.0': 0}}\n"}
+,{"stream_name":"stdout","time":1791.584041404,"data":"- K5 allocations over budget: {'tinystories-1m': [], 'tinystories-3m': [], 'tinystories-8m': []}\n"}
+,{"stream_name":"stdout","time":1791.584044792,"data":"- Base windows identical across runs: {'tinystories-1m': False, 'tinystories-3m': False, 'tinystories-8m': False}\n"}
+,{"stream_name":"stdout","time":1791.584048785,"data":"\n"}
+,{"stream_name":"stdout","time":1791.584052277,"data":"### K1 rows that differ from the published run\n"}
+,{"stream_name":"stdout","time":1791.584055989,"data":"\n"}
+,{"stream_name":"stdout","time":1791.584059187,"data":"| model | scenario | method | same alloc | dPPL | published | R0 |\n"}
+,{"stream_name":"stdout","time":1791.584063012,"data":"|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1791.584079812,"data":"| tinystories-3m | F20_T25 | ilp | False | +0.11751 | `w8 a8h4_m8 a3h3_m8 drop a4h2_m8 a8h3_m8 a3h5_m8` | `w8 a3h4_m8 a3h3_m8 drop a8h2_m8 a4h3_m8 a8h5_m8` |\n"}
+,{"stream_name":"stdout","time":1791.584084267,"data":"| tinystories-3m | F20_T25 | ilp_refined | False | +0.14149 | `w8 a4h2_m8 a3h3_m8 drop a3h5_m8 a8h3_m8 a8h4_m8` | `w8 a3h2_m8 a4h3_m8 drop a8h5_m8 a8h2_m8 a3h5_m8` |\n"}
+,{"stream_name":"stdout","time":1791.584088759,"data":"| tinystories-8m | F20_T25 | ilp | False | +0.02264 | `w8 a8h3_m3 drop a4h5_m8r128 a8h8_m8 a8h6_m8 a8h4_m8 a8h4_m8 a8h1_m8 a8h5_m8` | `w8 a8h3_m3 drop a3h5_m8r128 a8h8_m8 a8h6_m8 a8h5_m8 a8h4_m8 a8h1_m8 a8h5_m8` |\n"}
+,{"stream_name":"stdout","time":1791.584095737,"data":"| tinystories-8m | F20_T25 | ilp_refined | False | +0.49144 | `w8 a8h2_m3 drop a8h5_m8 a8h8_m8 a8h8_m8 a8h4_m8r128 a8h4_m8 a8h1_m8 a3h5_m8` | `w8 a8h1_m3 drop a8h5_m8 a8h8_m8 a8h6_m8 a4h4_m8 a8h4_m8 a8h1_m8 a4h3_m8` |\n"}
+,{"stream_name":"stdout","time":1791.584100025,"data":"\n"}
+,{"stream_name":"stdout","time":1791.584103297,"data":"## K4: uniform formats (512 windows)\n"}
+,{"stream_name":"stdout","time":1791.584107116,"data":"\n"}
+,{"stream_name":"stdout","time":1791.584110467,"data":"| model | pair | PPL a | PPL b | diff [95 % CI] | Step 0 sign | agrees |\n"}
+,{"stream_name":"stdout","time":1791.58411462,"data":"|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1791.584119184,"data":"| tinystories-1m | k16 - w4 | 6.405 | 6.299 | +0.106 [+0.080, +0.132] | above | True |\n"}
+,{"stream_name":"stdout","time":1791.584123584,"data":"| tinystories-1m | k8 - w3 | 10.794 | 12.885 | -2.091 [-2.218, -1.965] | below | True |\n"}
+,{"stream_name":"stdout","time":1791.584127747,"data":"| tinystories-3m | k16 - w4 | 4.612 | 4.512 | +0.100 [+0.083, +0.116] | above | True |\n"}
+,{"stream_name":"stdout","time":1791.58413171,"data":"| tinystories-3m | k8 - w3 | 6.865 | 7.078 | -0.212 [-0.270, -0.158] | below | True |\n"}
+,{"stream_name":"stdout","time":1791.584135935,"data":"| tinystories-8m | k16 - w4 | 3.815 | 3.724 | +0.091 [+0.080, +0.102] | above | True |\n"}
+,{"stream_name":"stdout","time":1791.584140139,"data":"| tinystories-8m | k8 - w3 | 5.291 | 4.837 | +0.454 [+0.417, +0.491] | above | True |\n"}
+,{"stream_name":"stdout","time":1791.584144426,"data":"\n"}
+,{"stream_name":"stdout","time":1791.584148092,"data":"| model | uniform | PPL [95 % CI] | bytes |\n"}
+,{"stream_name":"stdout","time":1791.584152044,"data":"|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1791.584155704,"data":"| tinystories-1m | w32 | 5.575 [5.446, 5.714] | 4,264,476 |\n"}
+,{"stream_name":"stdout","time":1791.584159285,"data":"| tinystories-1m | w8 | 5.578 [5.449, 5.717] | 1,202,716 |\n"}
+,{"stream_name":"stdout","time":1791.58416305,"data":"| tinystories-1m | w4 | 6.299 [6.147, 6.456] | 670,236 |\n"}
+,{"stream_name":"stdout","time":1791.584167647,"data":"| tinystories-1m | w3 | 12.885 [12.565, 13.234] | 537,116 |\n"}
+,{"stream_name":"stdout","time":1791.584171065,"data":"| tinystories-1m | k16 | 6.405 [6.258, 6.576] | 538,972 |\n"}
+,{"stream_name":"stdout","time":1791.584174948,"data":"| tinystories-1m | k8 | 10.794 [10.531, 11.082] | 404,924 |\n"}
+,{"stream_name":"stdout","time":1791.584179119,"data":"| tinystories-3m | w32 | 4.197 [4.100, 4.302] | 12,199,708 |\n"}
+,{"stream_name":"stdout","time":1791.584182753,"data":"| tinystories-3m | w8 | 4.198 [4.101, 4.303] | 3,438,364 |\n"}
+,{"stream_name":"stdout","time":1791.584186233,"data":"| tinystories-3m | w4 | 4.512 [4.407, 4.625] | 1,914,652 |\n"}
+,{"stream_name":"stdout","time":1791.584189956,"data":"| tinystories-3m | w3 | 7.078 [6.909, 7.265] | 1,533,724 |\n"}
+,{"stream_name":"stdout","time":1791.584193619,"data":"| tinystories-3m | k16 | 4.612 [4.505, 4.726] | 1,536,476 |\n"}
+,{"stream_name":"stdout","time":1791.584202243,"data":"| tinystories-3m | k8 | 6.865 [6.706, 7.034] | 1,154,172 |\n"}
+,{"stream_name":"stdout","time":1791.584206264,"data":"| tinystories-8m | w32 | 3.564 [3.485, 3.649] | 31,018,012 |\n"}
+,{"stream_name":"stdout","time":1791.584209894,"data":"| tinystories-8m | w8 | 3.564 [3.485, 3.650] | 8,737,820 |\n"}
+,{"stream_name":"stdout","time":1791.584213052,"data":"| tinystories-8m | w4 | 3.724 [3.643, 3.815] | 4,863,004 |\n"}
+,{"stream_name":"stdout","time":1791.584216835,"data":"| tinystories-8m | w3 | 4.837 [4.722, 4.954] | 3,894,300 |\n"}
+,{"stream_name":"stdout","time":1791.584220844,"data":"| tinystories-8m | k16 | 3.815 [3.730, 3.906] | 3,898,396 |\n"}
+,{"stream_name":"stdout","time":1791.584225017,"data":"| tinystories-8m | k8 | 5.291 [5.170, 5.427] | 2,927,644 |\n"}
+,{"stream_name":"stdout","time":1791.584229129,"data":"\n"}
+,{"stream_name":"stdout","time":1791.584241511,"data":"## Per scenario: R0 (no clustering) vs R1 (clustering), `ilp_refined`\n"}
+,{"stream_name":"stdout","time":1791.584245742,"data":"\n"}
+,{"stream_name":"stdout","time":1791.58424949,"data":"| model | scenario | run | storage MiB | RAM KiB | LUT ms (compiler) | val PPL [95 % CI] | clustered units |\n"}
+,{"stream_name":"stdout","time":1791.584253527,"data":"|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1791.58425759,"data":"| tinystories-1m | rpi3bplus_kv8 | R0 | 4.067 | 4443 | 1.229 (gcc -O3 -DGS=32 -march=native) | 5.575 [5.446, 5.714] | - |\n"}
+,{"stream_name":"stdout","time":1791.584261284,"data":"| tinystories-1m | rpi3bplus_kv8 | R1 | 4.067 | 4443 | 1.229 (gcc -O3 -DGS=32 -march=native) | 5.575 [5.446, 5.714] | - |\n"}
+,{"stream_name":"stdout","time":1791.584265045,"data":"| tinystories-1m | esp32s3_kv8 | R0 | 4.067 | 279 | 1.229 (gcc -O3 -DGS=32 -march=native) | 5.575 [5.446, 5.714] | - |\n"}
+,{"stream_name":"stdout","time":1791.584268899,"data":"| tinystories-1m | esp32s3_kv8 | R1 | 4.067 | 279 | 1.229 (gcc -O3 -DGS=32 -march=native) | 5.575 [5.446, 5.714] | - |\n"}
+,{"stream_name":"stdout","time":1791.584272829,"data":"| tinystories-1m | esp32s3_kv4 | R0 | 4.067 | 151 | 1.175 (gcc -O3 -DGS=32 -march=native) | 5.575 [5.446, 5.714] | - |\n"}
+,{"stream_name":"stdout","time":1791.58427678,"data":"| tinystories-1m | esp32s3_kv4 | R1 | 4.067 | 151 | 1.175 (gcc -O3 -DGS=32 -march=native) | 5.575 [5.446, 5.714] | - |\n"}
+,{"stream_name":"stdout","time":1791.584280617,"data":"| tinystories-1m | F30 | R0 | 1.147 | 279 | 0.434 (gcc -O3 -DGS=32 -march=native) | 5.578 [5.449, 5.717] | - |\n"}
+,{"stream_name":"stdout","time":1791.584284544,"data":"| tinystories-1m | F30 | R1 | 1.147 | 279 | 0.434 (gcc -O3 -DGS=32 -march=native) | 5.578 [5.449, 5.717] | - |\n"}
+,{"stream_name":"stdout","time":1791.584288787,"data":"| tinystories-1m | F20 | R0 | 0.795 | 279 | 1.121 (gcc -O3 -DGS=32 -march=native) | 5.990 [5.848, 6.141] | - |\n"}
+,{"stream_name":"stdout","time":1791.584293017,"data":"| tinystories-1m | F20 | R1 | 0.812 | 279 | 0.812 (gcc -O3 -DGS=32 -march=native) | 5.929 [5.789, 6.081] | L0 mlp k16 L1 mlp k16 L2 mlp k16 |\n"}
+,{"stream_name":"stdout","time":1791.584297259,"data":"| tinystories-1m | F15 | R0 | 0.605 | 263 | 1.389 (gcc -O3 -DGS=32 -march=native) | 7.332 [7.155, 7.516] | - |\n"}
+,{"stream_name":"stdout","time":1791.584301681,"data":"| tinystories-1m | F15 | R1 | 0.607 | 279 | 0.898 (gcc -O3 -DGS=32 -march=native) | 6.242 [6.097, 6.408] | head k16 L0 mlp k16 L1 mlp k16 L2 mlp k16 L3 mlp k16 |\n"}
+,{"stream_name":"stdout","time":1791.584306272,"data":"| tinystories-1m | F12 | R0 | 0.487 | 214 | 1.276 (gcc -O3 -DGS=32 -march=native) | 16.242 [15.842, 16.670] | - |\n"}
+,{"stream_name":"stdout","time":1791.584310472,"data":"| tinystories-1m | F12 | R1 | 0.482 | 279 | 1.107 (gcc -O3 -DGS=32 -march=native) | 6.941 [6.780, 7.123] | head k16 L0 attn k16 L0 mlp k16 L1 attn k16 L1 mlp k8 L2 attn k16 L2 mlp k8 L3 attn k16 L3 mlp k16 |\n"}
+,{"stream_name":"stdout","time":1791.584320805,"data":"| tinystories-1m | F20_T25 | R0 | 0.802 | 116 | 0.301 (gcc -O3 -DGS=32 -march=native) | 55.919 [54.573, 57.447] | - |\n"}
+,{"stream_name":"stdout","time":1791.584339271,"data":"| tinystories-1m | F20_T25 | R1 | 0.804 | 133 | 0.304 (gcc -O3 -DGS=32 -march=native) | 48.483 [47.356, 49.732] | L3 attn k16 |\n"}
+,{"stream_name":"stdout","time":1791.58437607,"data":"| tinystories-3m | rpi3bplus_kv8 | R0 | 11.635 | 12521 | 3.829 (gcc -O3 -DGS=32 -march=native) | 4.197 [4.100, 4.302] | - |\n"}
+,{"stream_name":"stdout","time":1791.584380082,"data":"| tinystories-3m | rpi3bplus_kv8 | R1 | 11.635 | 12521 | 3.829 (gcc -O3 -DGS=32 -march=native) | 4.197 [4.100, 4.302] | - |\n"}
+,{"stream_name":"stdout","time":1791.584388094,"data":"| tinystories-3m | esp32s3_kv8 | R0 | 5.904 | 317 | 1.757 (gcc -O3 -DGS=32 -march=native) | 9.352 [9.163, 9.553] | - |\n"}
+,{"stream_name":"stdout","time":1791.584392749,"data":"| tinystories-3m | esp32s3_kv8 | R1 | 5.904 | 317 | 1.757 (gcc -O3 -DGS=32 -march=native) | 9.352 [9.163, 9.553] | - |\n"}
+,{"stream_name":"stdout","time":1791.584397407,"data":"| tinystories-3m | esp32s3_kv4 | R0 | 5.974 | 320 | 1.836 (gcc -O3 -DGS=32 -march=native) | 4.198 [4.100, 4.303] | - |\n"}
+,{"stream_name":"stdout","time":1791.584401932,"data":"| tinystories-3m | esp32s3_kv4 | R1 | 5.974 | 320 | 1.836 (gcc -O3 -DGS=32 -march=native) | 4.198 [4.100, 4.303] | - |\n"}
+,{"stream_name":"stdout","time":1791.58440669,"data":"| tinystories-3m | F30 | R0 | 3.279 | 608 | 1.162 (gcc -O3 -DGS=32 -march=native) | 4.198 [4.101, 4.303] | - |\n"}
+,{"stream_name":"stdout","time":1791.584410884,"data":"| tinystories-3m | F30 | R1 | 3.279 | 608 | 1.162 (gcc -O3 -DGS=32 -march=native) | 4.198 [4.101, 4.303] | - |\n"}
+,{"stream_name":"stdout","time":1791.584415532,"data":"| tinystories-3m | F20 | R0 | 2.295 | 608 | 3.052 (gcc -O3 -DGS=32 -march=native) | 4.359 [4.259, 4.469] | - |\n"}
+,{"stream_name":"stdout","time":1791.584419884,"data":"| tinystories-3m | F20 | R1 | 2.313 | 608 | 1.974 (gcc -O3 -DGS=32 -march=native) | 4.328 [4.228, 4.434] | L0 mlp k16 L1 mlp k16 L2 mlp k16 L3 mlp k16 L4 attn k16 L4 mlp k16 |\n"}
+,{"stream_name":"stdout","time":1791.584424428,"data":"| tinystories-3m | F15 | R0 | 1.744 | 575 | 3.865 (gcc -O3 -DGS=32 -march=native) | 4.773 [4.663, 4.889] | - |\n"}
+,{"stream_name":"stdout","time":1791.584428676,"data":"| tinystories-3m | F15 | R1 | 1.734 | 608 | 2.610 (gcc -O3 -DGS=32 -march=native) | 4.462 [4.359, 4.571] | L0 mlp k16 L1 mlp k16 L2 attn k16 L2 mlp k16 L3 attn k16 L3 mlp k16 L4 attn k16 L4 mlp k16 L5 attn k16 L5 mlp k16 |\n"}
+,{"stream_name":"stdout","time":1791.584433447,"data":"| tinystories-3m | F12 | R0 | 1.395 | 495 | 3.649 (gcc -O3 -DGS=32 -march=native) | 8.019 [7.829, 8.224] | - |\n"}
+,{"stream_name":"stdout","time":1791.584438496,"data":"| tinystories-3m | F12 | R1 | 1.395 | 608 | 3.132 (gcc -O3 -DGS=32 -march=native) | 4.753 [4.643, 4.871] | head k16 L0 attn k16 L0 mlp k16 L1 attn k16 L1 mlp k8 L2 attn k16 L2 mlp k8 L3 attn k16 L3 mlp k16 L4 attn k16 L4 mlp k16 L5 attn k16 L5 mlp k16 |\n"}
+,{"stream_name":"stdout","time":1791.584442988,"data":"| tinystories-3m | F20_T25 | R0 | 2.323 | 300 | 0.951 (gcc -O3 -DGS=32 -march=native) | 18.854 [18.454, 19.288] | - |\n"}
+,{"stream_name":"stdout","time":1791.584447497,"data":"| tinystories-3m | F20_T25 | R1 | 2.314 | 332 | 0.951 (gcc -O3 -DGS=32 -march=native) | 15.699 [15.355, 16.039] | L4 mlp k16 |\n"}
+,{"stream_name":"stdout","time":1791.584451986,"data":"| tinystories-8m | rpi3bplus_kv8 | R0 | 29.581 | 31487 | 9.639 (gcc -O3 -DGS=32 -march=native) | 3.564 [3.485, 3.649] | - |\n"}
+,{"stream_name":"stdout","time":1791.584460931,"data":"| tinystories-8m | rpi3bplus_kv8 | R1 | 29.581 | 31487 | 9.639 (gcc -O3 -DGS=32 -march=native) | 3.564 [3.485, 3.649] | - |\n"}
+,{"stream_name":"stdout","time":1791.584465128,"data":"| tinystories-8m | esp32s3_kv8 | R0 | 5.974 | 309 | 2.656 (gcc -O3 -DGS=32 -march=native) | 13.774 [13.478, 14.096] | - |\n"}
+,{"stream_name":"stdout","time":1791.584469139,"data":"| tinystories-8m | esp32s3_kv8 | R1 | 5.974 | 309 | 2.656 (gcc -O3 -DGS=32 -march=native) | 13.774 [13.478, 14.096] | - |\n"}
+,{"stream_name":"stdout","time":1791.58447341,"data":"| tinystories-8m | esp32s3_kv4 | R0 | 5.985 | 319 | 3.918 (gcc -O3 -DGS=32 -march=native) | 6.207 [6.085, 6.344] | - |\n"}
+,{"stream_name":"stdout","time":1791.584477555,"data":"| tinystories-8m | esp32s3_kv4 | R1 | 5.937 | 319 | 3.644 (gcc -O3 -DGS=32 -march=native) | 6.679 [6.547, 6.827] | L3 mlp k16 |\n"}
+,{"stream_name":"stdout","time":1791.584481646,"data":"| tinystories-8m | F30 | R0 | 8.333 | 1196 | 2.424 (gcc -O3 -DGS=32 -march=native) | 3.564 [3.485, 3.650] | - |\n"}
+,{"stream_name":"stdout","time":1791.58448599,"data":"| tinystories-8m | F30 | R1 | 8.333 | 1196 | 2.424 (gcc -O3 -DGS=32 -march=native) | 3.564 [3.485, 3.650] | - |\n"}
+,{"stream_name":"stdout","time":1791.584490286,"data":"| tinystories-8m | F20 | R0 | 5.903 | 1196 | 7.316 (gcc -O3 -DGS=32 -march=native) | 3.639 [3.557, 3.726] | - |\n"}
+,{"stream_name":"stdout","time":1791.584494657,"data":"| tinystories-8m | F20 | R1 | 5.896 | 1196 | 5.825 (gcc -O3 -DGS=32 -march=native) | 3.628 [3.547, 3.715] | L3 mlp k16 L4 mlp k16 L5 mlp k16 L6 mlp k16 |\n"}
+,{"stream_name":"stdout","time":1791.584498692,"data":"| tinystories-8m | F15 | R0 | 4.431 | 1179 | 9.793 (gcc -O3 -DGS=32 -march=native) | 3.801 [3.716, 3.893] | - |\n"}
+,{"stream_name":"stdout","time":1791.58450251,"data":"| tinystories-8m | F15 | R1 | 4.437 | 1196 | 6.852 (gcc -O3 -DGS=32 -march=native) | 3.694 [3.613, 3.783] | L0 mlp k16 L1 mlp k16 L3 mlp k16 L4 mlp k16 L5 mlp k16 L6 attn k16 L6 mlp k16 L7 attn k16 L7 mlp k16 L8 mlp k16 |\n"}
+,{"stream_name":"stdout","time":1791.584506597,"data":"| tinystories-8m | F12 | R0 | 3.546 | 889 | 8.774 (gcc -O3 -DGS=32 -march=native) | 5.185 [5.069, 5.306] | - |\n"}
+,{"stream_name":"stdout","time":1791.584512374,"data":"| tinystories-8m | F12 | R1 | 3.549 | 1163 | 7.374 (gcc -O3 -DGS=32 -march=native) | 3.904 [3.815, 3.996] | head k16 L0 mlp k16 L1 attn k16 L1 mlp k16 L2 attn k16 L2 mlp k16 L3 attn k16 L3 mlp k8 L4 attn k16 L4 mlp k16 L5 attn k16 L5 mlp k16 L6 attn k16 L6 mlp k8 L7 attn k16 L7 mlp k16 L8 attn k8 L8 mlp k16 |\n"}
+,{"stream_name":"stdout","time":1791.584516804,"data":"| tinystories-8m | F20_T25 | R0 | 5.913 | 550 | 2.403 (gcc -O3 -DGS=32 -march=native) | 8.239 [8.043, 8.443] | - |\n"}
+,{"stream_name":"stdout","time":1791.584520602,"data":"| tinystories-8m | F20_T25 | R1 | 5.910 | 567 | 2.408 (gcc -O3 -DGS=32 -march=native) | 7.660 [7.492, 7.855] | L0 mlp k16 L3 mlp k16 |\n"}
+,{"stream_name":"stdout","time":1791.584525021,"data":"\n"}
+,{"stream_name":"stdout","time":1791.584528881,"data":"## Paired differences (`ilp_refined`; `ilp` in comparisons.csv)\n"}
+,{"stream_name":"stdout","time":1791.584533115,"data":"\n"}
+,{"stream_name":"stdout","time":1791.58453706,"data":"| claim | comparison | model | scenario | diff [95 % CI] | same alloc | same clustered units |\n"}
+,{"stream_name":"stdout","time":1791.584541116,"data":"|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1791.58454518,"data":"| C1 | R1 - R0 | tinystories-1m | rpi3bplus_kv8 | +0.0000 [+0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584549312,"data":"| C1 | R1 - R0 | tinystories-1m | esp32s3_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584552876,"data":"| C1 | R1 - R0 | tinystories-1m | esp32s3_kv4 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584577394,"data":"| C1 | R1 - R0 | tinystories-1m | F30 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584581587,"data":"| C1 | R1 - R0 | tinystories-1m | F20 | -0.0601 [-0.0777, -0.0430] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584585252,"data":"| C1 | R1 - R0 | tinystories-1m | F15 | -1.0902 [-1.1322, -1.0463] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584588798,"data":"| C1 | R1 - R0 | tinystories-1m | F12 | -9.3007 [-9.5869, -9.0328] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584592452,"data":"| C1 | R1 - R0 | tinystories-1m | F20_T25 | -7.4356 [-7.8173, -7.0934] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584596166,"data":"| C4 | R2on - R2off | tinystories-1m | rpi3bplus_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584599824,"data":"| C4 | R2on - R2off | tinystories-1m | esp32s3_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584603526,"data":"| C4 | R2on - R2off | tinystories-1m | esp32s3_kv4 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584607088,"data":"| C4 | R2on - R2off | tinystories-1m | F30 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.58461071,"data":"| C4 | R2on - R2off | tinystories-1m | F20 | -0.0450 [-0.0606, -0.0303] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584614688,"data":"| C4 | R2on - R2off | tinystories-1m | F15 | -0.0487 [-0.0664, -0.0309] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584618551,"data":"| C4 | R2on - R2off | tinystories-1m | F12 | -2.8406 [-2.9353, -2.7511] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584623688,"data":"| C4 | R2on - R2off | tinystories-1m | F20_T25 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.58462816,"data":"| C6 | R4on - R4off | tinystories-1m | rpi3bplus_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584632382,"data":"| C6 | R4on - R4off | tinystories-1m | esp32s3_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584636064,"data":"| C6 | R4on - R4off | tinystories-1m | esp32s3_kv4 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584640002,"data":"| C6 | R4on - R4off | tinystories-1m | F30 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584643547,"data":"| C6 | R4on - R4off | tinystories-1m | F20 | -0.0835 [-0.0992, -0.0693] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584647086,"data":"| C6 | R4on - R4off | tinystories-1m | F15 | -0.9848 [-1.0211, -0.9473] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584650692,"data":"| C6 | R4on - R4off | tinystories-1m | F12 | -9.2935 [-9.5798, -9.0244] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584654365,"data":"| C6 | R4on - R4off | tinystories-1m | F20_T25 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584657908,"data":"| C5 | R3on - R1 | tinystories-1m | rpi3bplus_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.58466154,"data":"| C5 | R3on - R1 | tinystories-1m | esp32s3_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584665089,"data":"| C5 | R3on - R1 | tinystories-1m | esp32s3_kv4 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.5846686,"data":"| C5 | R3on - R1 | tinystories-1m | F20_T25 | -42.2235 [-43.3824, -41.2250] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584675321,"data":"| C5 | R3off - R0 | tinystories-1m | rpi3bplus_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584679106,"data":"| C5 | R3off - R0 | tinystories-1m | esp32s3_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.5846827,"data":"| C5 | R3off - R0 | tinystories-1m | esp32s3_kv4 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584686298,"data":"| C5 | R3off - R0 | tinystories-1m | F20_T25 | -49.6591 [-51.0573, -48.4027] | False | True |\n"}
+,{"stream_name":"stdout","time":1791.584689752,"data":"| C5 | R3on - R3off | tinystories-1m | rpi3bplus_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584695138,"data":"| C5 | R3on - R3off | tinystories-1m | esp32s3_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584716841,"data":"| C5 | R3on - R3off | tinystories-1m | esp32s3_kv4 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584721299,"data":"| C5 | R3on - R3off | tinystories-1m | F20_T25 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584725727,"data":"| C1 | R1 - R0 | tinystories-3m | rpi3bplus_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.5847304,"data":"| C1 | R1 - R0 | tinystories-3m | esp32s3_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584734653,"data":"| C1 | R1 - R0 | tinystories-3m | esp32s3_kv4 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584741658,"data":"| C1 | R1 - R0 | tinystories-3m | F30 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584745425,"data":"| C1 | R1 - R0 | tinystories-3m | F20 | -0.0308 [-0.0410, -0.0210] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584749854,"data":"| C1 | R1 - R0 | tinystories-3m | F15 | -0.3113 [-0.3305, -0.2925] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584754525,"data":"| C1 | R1 - R0 | tinystories-3m | F12 | -3.2665 [-3.3621, -3.1765] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584758176,"data":"| C1 | R1 - R0 | tinystories-3m | F20_T25 | -3.1553 [-3.2711, -3.0470] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584761743,"data":"| C4 | R2on - R2off | tinystories-3m | rpi3bplus_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.58476539,"data":"| C4 | R2on - R2off | tinystories-3m | esp32s3_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584769236,"data":"| C4 | R2on - R2off | tinystories-3m | esp32s3_kv4 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584772889,"data":"| C4 | R2on - R2off | tinystories-3m | F30 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584776658,"data":"| C4 | R2on - R2off | tinystories-3m | F20 | -0.0056 [-0.0133, +0.0021] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584780423,"data":"| C4 | R2on - R2off | tinystories-3m | F15 | -0.0626 [-0.0733, -0.0520] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584784143,"data":"| C4 | R2on - R2off | tinystories-3m | F12 | -0.8576 [-0.8945, -0.8240] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584787695,"data":"| C4 | R2on - R2off | tinystories-3m | F20_T25 | -2.3150 [-2.5204, -2.1329] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584793146,"data":"| C6 | R4on - R4off | tinystories-3m | rpi3bplus_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584817142,"data":"| C6 | R4on - R4off | tinystories-3m | esp32s3_kv8 | +0.0000 [+0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584822126,"data":"| C6 | R4on - R4off | tinystories-3m | esp32s3_kv4 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584826066,"data":"| C6 | R4on - R4off | tinystories-3m | F30 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584830214,"data":"| C6 | R4on - R4off | tinystories-3m | F20 | -0.0308 [-0.0410, -0.0210] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584834234,"data":"| C6 | R4on - R4off | tinystories-3m | F15 | -0.2958 [-0.3154, -0.2788] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584838791,"data":"| C6 | R4on - R4off | tinystories-3m | F12 | -3.2594 [-3.3531, -3.1676] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584842926,"data":"| C6 | R4on - R4off | tinystories-3m | F20_T25 | -2.3201 [-2.4224, -2.2220] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584847146,"data":"| C5 | R3on - R1 | tinystories-3m | rpi3bplus_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584851013,"data":"| C5 | R3on - R1 | tinystories-3m | esp32s3_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584854587,"data":"| C5 | R3on - R1 | tinystories-3m | esp32s3_kv4 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584858236,"data":"| C5 | R3on - R1 | tinystories-3m | F20_T25 | -11.3396 [-11.6150, -11.0658] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584861846,"data":"| C5 | R3off - R0 | tinystories-3m | rpi3bplus_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584865466,"data":"| C5 | R3off - R0 | tinystories-3m | esp32s3_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584868999,"data":"| C5 | R3off - R0 | tinystories-3m | esp32s3_kv4 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.58487265,"data":"| C5 | R3off - R0 | tinystories-3m | F20_T25 | -14.4949 [-14.8484, -14.1635] | False | True |\n"}
+,{"stream_name":"stdout","time":1791.58487628,"data":"| C5 | R3on - R3off | tinystories-3m | rpi3bplus_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584879976,"data":"| C5 | R3on - R3off | tinystories-3m | esp32s3_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.58488359,"data":"| C5 | R3on - R3off | tinystories-3m | esp32s3_kv4 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584887228,"data":"| C5 | R3on - R3off | tinystories-3m | F20_T25 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584890816,"data":"| C1 | R1 - R0 | tinystories-8m | rpi3bplus_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584894442,"data":"| C1 | R1 - R0 | tinystories-8m | esp32s3_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584899926,"data":"| C1 | R1 - R0 | tinystories-8m | esp32s3_kv4 | +0.4718 [+0.4060, +0.5467] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584907147,"data":"| C1 | R1 - R0 | tinystories-8m | F30 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584921556,"data":"| C1 | R1 - R0 | tinystories-8m | F20 | -0.0104 [-0.0152, -0.0058] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584925686,"data":"| C1 | R1 - R0 | tinystories-8m | F15 | -0.1063 [-0.1157, -0.0961] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584929849,"data":"| C1 | R1 - R0 | tinystories-8m | F12 | -1.2808 [-1.3220, -1.2397] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584937926,"data":"| C1 | R1 - R0 | tinystories-8m | F20_T25 | -0.5789 [-0.6770, -0.4828] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584941784,"data":"| C4 | R2on - R2off | tinystories-8m | rpi3bplus_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584945428,"data":"| C4 | R2on - R2off | tinystories-8m | esp32s3_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584950076,"data":"| C4 | R2on - R2off | tinystories-8m | esp32s3_kv4 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584953831,"data":"| C4 | R2on - R2off | tinystories-8m | F30 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584957298,"data":"| C4 | R2on - R2off | tinystories-8m | F20 | -0.0050 [-0.0083, -0.0018] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584960829,"data":"| C4 | R2on - R2off | tinystories-8m | F15 | -0.0029 [-0.0078, +0.0024] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584964438,"data":"| C4 | R2on - R2off | tinystories-8m | F12 | -0.3113 [-0.3275, -0.2939] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584968024,"data":"| C4 | R2on - R2off | tinystories-8m | F20_T25 | -0.7139 [-0.7816, -0.6598] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.58497171,"data":"| C6 | R4on - R4off | tinystories-8m | rpi3bplus_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584975312,"data":"| C6 | R4on - R4off | tinystories-8m | esp32s3_kv8 | +0.0006 [-0.0110, +0.0126] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584978983,"data":"| C6 | R4on - R4off | tinystories-8m | esp32s3_kv4 | +0.0017 [-0.0046, +0.0086] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.58498268,"data":"| C6 | R4on - R4off | tinystories-8m | F30 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.584986193,"data":"| C6 | R4on - R4off | tinystories-8m | F20 | -0.0050 [-0.0094, -0.0002] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584989758,"data":"| C6 | R4on - R4off | tinystories-8m | F15 | -0.1063 [-0.1157, -0.0961] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.584995172,"data":"| C6 | R4on - R4off | tinystories-8m | F12 | -1.2093 [-1.2482, -1.1702] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.585002221,"data":"| C6 | R4on - R4off | tinystories-8m | F20_T25 | -1.0644 [-1.1383, -0.9952] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.585016563,"data":"| C5 | R3on - R1 | tinystories-8m | rpi3bplus_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.585020993,"data":"| C5 | R3on - R1 | tinystories-8m | esp32s3_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.585025272,"data":"| C5 | R3on - R1 | tinystories-8m | esp32s3_kv4 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.585029604,"data":"| C5 | R3on - R1 | tinystories-8m | F20_T25 | -4.0194 [-4.1760, -3.8831] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.585033761,"data":"| C5 | R3off - R0 | tinystories-8m | rpi3bplus_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.585037629,"data":"| C5 | R3off - R0 | tinystories-8m | esp32s3_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.585041205,"data":"| C5 | R3off - R0 | tinystories-8m | esp32s3_kv4 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.58504479,"data":"| C5 | R3off - R0 | tinystories-8m | F20_T25 | -4.6005 [-4.7524, -4.4641] | False | True |\n"}
+,{"stream_name":"stdout","time":1791.585052462,"data":"| C5 | R3on - R3off | tinystories-8m | rpi3bplus_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.585056225,"data":"| C5 | R3on - R3off | tinystories-8m | esp32s3_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.585060764,"data":"| C5 | R3on - R3off | tinystories-8m | esp32s3_kv4 | +0.4718 [+0.4060, +0.5467] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.585064381,"data":"| C5 | R3on - R3off | tinystories-8m | F20_T25 | +0.0023 [-0.0007, +0.0052] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.585068093,"data":"\n"}
+,{"stream_name":"stdout","time":1791.585071418,"data":"## C2: clustered units chosen (`ilp_refined`, all scenarios)\n"}
+,{"stream_name":"stdout","time":1791.585074956,"data":"\n"}
+,{"stream_name":"stdout","time":1791.585078264,"data":"| run | model | attn k16 | attn k8 | mlp k16 | mlp k8 | head k16 | head k8 |\n"}
+,{"stream_name":"stdout","time":1791.585081846,"data":"|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1791.585085248,"data":"| R1 | tinystories-1m | 5 | 0 | 9 | 2 | 2 | 0 |\n"}
+,{"stream_name":"stdout","time":1791.585090634,"data":"| R1 | tinystories-3m | 11 | 0 | 16 | 2 | 1 | 0 |\n"}
+,{"stream_name":"stdout","time":1791.585097404,"data":"| R1 | tinystories-8m | 9 | 1 | 22 | 2 | 1 | 0 |\n"}
+,{"stream_name":"stdout","time":1791.585112047,"data":"| R2on | tinystories-1m | 4 | 0 | 9 | 2 | 1 | 0 |\n"}
+,{"stream_name":"stdout","time":1791.585116536,"data":"| R2on | tinystories-3m | 6 | 0 | 14 | 2 | 1 | 0 |\n"}
+,{"stream_name":"stdout","time":1791.585120456,"data":"| R2on | tinystories-8m | 6 | 0 | 14 | 3 | 0 | 0 |\n"}
+,{"stream_name":"stdout","time":1791.5851243,"data":"| R3on | tinystories-1m | 0 | 0 | 0 | 0 | 0 | 0 |\n"}
+,{"stream_name":"stdout","time":1791.585128428,"data":"| R3on | tinystories-3m | 0 | 0 | 0 | 0 | 0 | 0 |\n"}
+,{"stream_name":"stdout","time":1791.585132248,"data":"| R3on | tinystories-8m | 1 | 0 | 2 | 0 | 0 | 0 |\n"}
+,{"stream_name":"stdout","time":1791.585135704,"data":"| R4on | tinystories-1m | 4 | 0 | 9 | 2 | 2 | 0 |\n"}
+,{"stream_name":"stdout","time":1791.585139264,"data":"| R4on | tinystories-3m | 11 | 0 | 16 | 2 | 1 | 0 |\n"}
+,{"stream_name":"stdout","time":1791.58514276,"data":"| R4on | tinystories-8m | 9 | 0 | 23 | 3 | 1 | 0 |\n"}
+,{"stream_name":"stdout","time":1791.585146197,"data":"\n"}
+,{"stream_name":"stdout","time":1791.585149488,"data":"## C3: additivity (calibration PPL vs summed S)\n"}
+,{"stream_name":"stdout","time":1791.58515294,"data":"\n"}
+,{"stream_name":"stdout","time":1791.585156253,"data":"| model | n off / on | rho off | rho on | rho on (\u003e= 2 clustered units) | rho on - off [95 % CI] | alpha clustered (n) | alpha other (n) |\n"}
+,{"stream_name":"stdout","time":1791.585160297,"data":"|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1791.585163648,"data":"| tinystories-1m | 60 / 60 | 0.980 | 0.982 | 0.980 (n=58) | +0.002 [-0.019, +0.022] | 1.016 (14) | 1.084 (11) |\n"}
+,{"stream_name":"stdout","time":1791.585167362,"data":"| tinystories-3m | 60 / 60 | 0.972 | 0.979 | 0.979 (n=60) | +0.007 [-0.024, +0.040] | 1.065 (20) | 1.118 (39) |\n"}
+,{"stream_name":"stdout","time":1791.585171082,"data":"| tinystories-8m | 60 / 60 | 0.968 | 0.968 | 0.968 (n=60) | -0.001 [-0.033, +0.035] | 1.015 (34) | 1.092 (56) |\n"}
+,{"stream_name":"stdout","time":1791.585174915,"data":"\n"}
+,{"stream_name":"stdout","time":1791.585178132,"data":"## Verdicts\n"}
+,{"stream_name":"stdout","time":1791.585181542,"data":"\n"}
+,{"stream_name":"stdout","time":1791.585192898,"data":"- **C1: supported** - {\"significant_gains\": [\"tinystories-1m F20 -0.060 [-0.078, -0.043]\", \"tinystories-1m F15 -1.090 [-1.132, -1.046]\", \"tinystories-1m F12 -9.301 [-9.587, -9.033]\", \"tinystories-1m F20_T25 -7.436 [-7.817, -7.093]\", \"tinystories-3m F20 -0.031 [-0.041, -0.021]\", \"tinystories-3m F15 -0.311 [-0.331, -0.293]\", \"tinystories-3m F12 -3.267 [-3.362, -3.177]\", \"tinystories-3m F20_T25 -3.155 [-3.271, -3.047]\", \"tinystories-8m F20 -0.010 [-0.015, -0.006]\", \"tinystories-8m F15 -0.106 [-0.116, -0.096]\", \"tinystories-8m F12 -1.281 [-1.322, -1.240]\", \"tinystories-8m F20_T25 -0.579 [-0.677, -0.483]\"], \"significant_losses\": [\"tinystories-1m rpi3bplus_kv8 +0.000 [+0.000, +0.000]\", \"tinystories-8m esp32s3_kv4 +0.472 [+0.406, +0.547]\"], \"tight\": [\"tinystories-1m F15 -1.090 [-1.132, -1.046]\", \"tinystories-1m F12 -9.301 [-9.587, -9.033]\", \"tinystories-3m F15 -0.311 [-0.331, -0.293]\", \"tinystories-3m F12 -3.267 [-3.362, -3.177]\", \"tinystories-8m F15 -0.106 [-0.116, -0.096]\", \"tinystories-8m F12 -1.281 [-1.322, -1.240]\"]}\n"}
+,{"stream_name":"stdout","time":1791.585219177,"data":"- **C2: supported** - {\"counts_R1_ilp_refined\": {\"mlp k16\": 47, \"head k16\": 4, \"attn k16\": 25, \"mlp k8\": 6, \"attn k8\": 1}, \"total\": 83, \"mlp_or_head\": 57}\n"}
+,{"stream_name":"stdout","time":1791.585224994,"data":"- **C3: supported** - {}\n"}
+,{"stream_name":"stdout","time":1791.585228732,"data":"- **C4: corrected** - {\"significant_gains\": [\"tinystories-1m F20 -0.045 [-0.061, -0.030]\", \"tinystories-1m F15 -0.049 [-0.066, -0.031]\", \"tinystories-1m F12 -2.841 [-2.935, -2.751]\", \"tinystories-3m F15 -0.063 [-0.073, -0.052]\", \"tinystories-3m F12 -0.858 [-0.894, -0.824]\", \"tinystories-3m F20_T25 -2.315 [-2.520, -2.133]\", \"tinystories-8m F20 -0.005 [-0.008, -0.002]\", \"tinystories-8m F12 -0.311 [-0.328, -0.294]\", \"tinystories-8m F20_T25 -0.714 [-0.782, -0.660]\"], \"significant_losses\": [], \"tight\": [\"tinystories-1m F15 -0.049 [-0.066, -0.031]\", \"tinystories-1m F12 -2.841 [-2.935, -2.751]\", \"tinystories-3m F15 -0.063 [-0.073, -0.052]\", \"tinystories-3m F12 -0.858 [-0.894, -0.824]\", \"tinystories-8m F15 -0.003 [-0.008, +0.002]\", \"tinystories-8m F12 -0.311 [-0.328, -0.294]\"], \"same_verdict_as_C1\": false}\n"}
+,{"stream_name":"stdout","time":1791.58523577,"data":"- **C5: corrected** - {\"failing\": [\"tinystories-1m F20_T25: same units False, diff -42.223 [-43.382, -41.225]\", \"tinystories-3m F20_T25: same units False, diff -11.340 [-11.615, -11.066]\", \"tinystories-8m F20_T25: same units False, diff -4.019 [-4.176, -3.883]\"]}\n"}
+,{"stream_name":"stdout","time":1791.58776327,"data":"- **C6: supported** - {\"significant_gains\": [\"tinystories-1m F20 -0.084 [-0.099, -0.069]\", \"tinystories-1m F15 -0.985 [-1.021, -0.947]\", \"tinystories-1m F12 -9.293 [-9.580, -9.024]\", \"tinystories-3m F20 -0.031 [-0.041, -0.021]\", \"tinystories-3m F15 -0.296 [-0.315, -0.279]\", \"tinystories-3m F12 -3.259 [-3.353, -3.168]\", \"tinystories-3m F20_T25 -2.320 [-2.422, -2.222]\", \"tinystories-8m F20 -0.005 [-0.009, -0.000]\", \"tinystories-8m F15 -0.106 [-0.116, -0.096]\", \"tinystories-8m F12 -1.209 [-1.248, -1.170]\", \"tinystories-8m F20_T25 -1.064 [-1.138, -0.995]\"], \"significant_losses\": [\"tinystories-3m esp32s3_kv8 +0.000 [+0.000, +0.000]\"], \"tight\": [\"tinystories-1m F15 -0.985 [-1.021, -0.947]\", \"tinystories-1m F12 -9.293 [-9.580, -9.024]\", \"tinystories-3m F15 -0.296 [-0.315, -0.279]\", \"tinystories-3m F12 -3.259 [-3.353, -3.168]\", \"tinystories-8m F15 -0.106 [-0.116, -0.096]\", \"tinystories-8m F12 -1.209 [-1.248, -1.170]\"], \"same_verdict_as_C1\": true}\n"}
+,{"stream_name":"stdout","time":1791.787436959,"data":"# Step 2 + clustering: report (generated by `step2_allocate.py --cluster-report`)\n"}
+,{"stream_name":"stdout","time":1791.787463089,"data":"\n"}
+,{"stream_name":"stdout","time":1791.787467239,"data":"Paired bootstrap: 1000 resamples of the 512 held-out windows (seed 0), percentile 95 % CI. Method `ilp_refined` = ILP + refinement exactly as published. Plan: `STEP2_CLUSTER_PLAN.md`.\n"}
+,{"stream_name":"stdout","time":1791.78748362,"data":"\n"}
+,{"stream_name":"stdout","time":1791.787487254,"data":"LUTs: `kaggle_cpu` = gcc -O3 -DGS=32 -march=native (CPU 85, 2026-11-12T07:13:25); `kaggle_cpu_zig` = zig cc -O3 -DGS=32 -march=native (CPU 85, 2026-11-12T12:09:13); `kaggle_cpu_gcc_rerun` = gcc -O3 -DGS=32 -march=native (CPU 85, 2026-11-12T12:09:43)\n"}
+,{"stream_name":"stdout","time":1791.787491495,"data":"\n"}
+,{"stream_name":"stdout","time":1791.787494704,"data":"## Checks\n"}
+,{"stream_name":"stdout","time":1791.78749803,"data":"\n"}
+,{"stream_name":"stdout","time":1791.787501345,"data":"- K1 (R0 = published on F30/F20/F15/F12, `ilp_refined`): {'tinystories-1m': True, 'tinystories-3m': True, 'tinystories-8m': True}\n"}
+,{"stream_name":"stdout","time":1791.787504962,"data":"- K2 uniform storage = published: {'tinystories-1m': True, 'tinystories-3m': True, 'tinystories-8m': True}; storage asserts passed in every run (a failing assert stops the run).\n"}
+,{"stream_name":"stdout","time":1791.78750871,"data":"- K3 index mismatches vs `kmeans_1d`: {'tinystories-1m': {'k16/w1.0': 0, 'k8/w1.0': 0}, 'tinystories-3m': {'k16/w1.0': 0, 'k8/w1.0': 0}, 'tinystories-8m': {'k16/w1.0': 0, 'k8/w1.0': 0}}\n"}
+,{"stream_name":"stdout","time":1791.787512544,"data":"- K5 allocations over budget: {'tinystories-1m': [], 'tinystories-3m': [], 'tinystories-8m': []}\n"}
+,{"stream_name":"stdout","time":1791.78751663,"data":"- Base windows identical across runs: {'tinystories-1m': False, 'tinystories-3m': False, 'tinystories-8m': False}\n"}
+,{"stream_name":"stdout","time":1791.787520207,"data":"\n"}
+,{"stream_name":"stdout","time":1791.787523507,"data":"### K1 rows that differ from the published run\n"}
+,{"stream_name":"stdout","time":1791.787526863,"data":"\n"}
+,{"stream_name":"stdout","time":1791.787530039,"data":"| model | scenario | method | same alloc | dPPL | published | R0 |\n"}
+,{"stream_name":"stdout","time":1791.787533958,"data":"|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1791.787537395,"data":"| tinystories-3m | F20_T25 | ilp | False | +0.11751 | `w8 a8h4_m8 a3h3_m8 drop a4h2_m8 a8h3_m8 a3h5_m8` | `w8 a3h4_m8 a3h3_m8 drop a8h2_m8 a4h3_m8 a8h5_m8` |\n"}
+,{"stream_name":"stdout","time":1791.787541398,"data":"| tinystories-3m | F20_T25 | ilp_refined | False | +0.14149 | `w8 a4h2_m8 a3h3_m8 drop a3h5_m8 a8h3_m8 a8h4_m8` | `w8 a3h2_m8 a4h3_m8 drop a8h5_m8 a8h2_m8 a3h5_m8` |\n"}
+,{"stream_name":"stdout","time":1791.787545008,"data":"| tinystories-8m | F20_T25 | ilp | False | +0.02264 | `w8 a8h3_m3 drop a4h5_m8r128 a8h8_m8 a8h6_m8 a8h4_m8 a8h4_m8 a8h1_m8 a8h5_m8` | `w8 a8h3_m3 drop a3h5_m8r128 a8h8_m8 a8h6_m8 a8h5_m8 a8h4_m8 a8h1_m8 a8h5_m8` |\n"}
+,{"stream_name":"stdout","time":1791.787550514,"data":"| tinystories-8m | F20_T25 | ilp_refined | False | +0.49144 | `w8 a8h2_m3 drop a8h5_m8 a8h8_m8 a8h8_m8 a8h4_m8r128 a8h4_m8 a8h1_m8 a3h5_m8` | `w8 a8h1_m3 drop a8h5_m8 a8h8_m8 a8h6_m8 a4h4_m8 a8h4_m8 a8h1_m8 a4h3_m8` |\n"}
+,{"stream_name":"stdout","time":1791.787554974,"data":"\n"}
+,{"stream_name":"stdout","time":1791.787558294,"data":"## K4: uniform formats (512 windows)\n"}
+,{"stream_name":"stdout","time":1791.787561661,"data":"\n"}
+,{"stream_name":"stdout","time":1791.787564622,"data":"| model | pair | PPL a | PPL b | diff [95 % CI] | Step 0 sign | agrees |\n"}
+,{"stream_name":"stdout","time":1791.787568372,"data":"|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1791.78757252,"data":"| tinystories-1m | k16 - w4 | 6.405 | 6.299 | +0.106 [+0.080, +0.132] | above | True |\n"}
+,{"stream_name":"stdout","time":1791.787575962,"data":"| tinystories-1m | k8 - w3 | 10.794 | 12.885 | -2.091 [-2.218, -1.965] | below | True |\n"}
+,{"stream_name":"stdout","time":1791.787583794,"data":"| tinystories-3m | k16 - w4 | 4.612 | 4.512 | +0.100 [+0.083, +0.116] | above | True |\n"}
+,{"stream_name":"stdout","time":1791.787586946,"data":"| tinystories-3m | k8 - w3 | 6.865 | 7.078 | -0.212 [-0.270, -0.158] | below | True |\n"}
+,{"stream_name":"stdout","time":1791.78759027,"data":"| tinystories-8m | k16 - w4 | 3.815 | 3.724 | +0.091 [+0.080, +0.102] | above | True |\n"}
+,{"stream_name":"stdout","time":1791.787593844,"data":"| tinystories-8m | k8 - w3 | 5.291 | 4.837 | +0.454 [+0.417, +0.491] | above | True |\n"}
+,{"stream_name":"stdout","time":1791.787597655,"data":"\n"}
+,{"stream_name":"stdout","time":1791.787601533,"data":"| model | uniform | PPL [95 % CI] | bytes |\n"}
+,{"stream_name":"stdout","time":1791.787604789,"data":"|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1791.787608191,"data":"| tinystories-1m | w32 | 5.575 [5.446, 5.714] | 4,264,476 |\n"}
+,{"stream_name":"stdout","time":1791.787611665,"data":"| tinystories-1m | w8 | 5.578 [5.449, 5.717] | 1,202,716 |\n"}
+,{"stream_name":"stdout","time":1791.787615637,"data":"| tinystories-1m | w4 | 6.299 [6.147, 6.456] | 670,236 |\n"}
+,{"stream_name":"stdout","time":1791.787619059,"data":"| tinystories-1m | w3 | 12.885 [12.565, 13.234] | 537,116 |\n"}
+,{"stream_name":"stdout","time":1791.787622249,"data":"| tinystories-1m | k16 | 6.405 [6.258, 6.576] | 538,972 |\n"}
+,{"stream_name":"stdout","time":1791.787625426,"data":"| tinystories-1m | k8 | 10.794 [10.531, 11.082] | 404,924 |\n"}
+,{"stream_name":"stdout","time":1791.787628569,"data":"| tinystories-3m | w32 | 4.197 [4.100, 4.302] | 12,199,708 |\n"}
+,{"stream_name":"stdout","time":1791.787632002,"data":"| tinystories-3m | w8 | 4.198 [4.101, 4.303] | 3,438,364 |\n"}
+,{"stream_name":"stdout","time":1791.787635281,"data":"| tinystories-3m | w4 | 4.512 [4.407, 4.625] | 1,914,652 |\n"}
+,{"stream_name":"stdout","time":1791.787638635,"data":"| tinystories-3m | w3 | 7.078 [6.909, 7.265] | 1,533,724 |\n"}
+,{"stream_name":"stdout","time":1791.787642547,"data":"| tinystories-3m | k16 | 4.612 [4.505, 4.726] | 1,536,476 |\n"}
+,{"stream_name":"stdout","time":1791.787646732,"data":"| tinystories-3m | k8 | 6.865 [6.706, 7.034] | 1,154,172 |\n"}
+,{"stream_name":"stdout","time":1791.787650187,"data":"| tinystories-8m | w32 | 3.564 [3.485, 3.649] | 31,018,012 |\n"}
+,{"stream_name":"stdout","time":1791.787653817,"data":"| tinystories-8m | w8 | 3.564 [3.485, 3.650] | 8,737,820 |\n"}
+,{"stream_name":"stdout","time":1791.787657127,"data":"| tinystories-8m | w4 | 3.724 [3.643, 3.815] | 4,863,004 |\n"}
+,{"stream_name":"stdout","time":1791.787660417,"data":"| tinystories-8m | w3 | 4.837 [4.722, 4.954] | 3,894,300 |\n"}
+,{"stream_name":"stdout","time":1791.787664412,"data":"| tinystories-8m | k16 | 3.815 [3.730, 3.906] | 3,898,396 |\n"}
+,{"stream_name":"stdout","time":1791.787667899,"data":"| tinystories-8m | k8 | 5.291 [5.170, 5.427] | 2,927,644 |\n"}
+,{"stream_name":"stdout","time":1791.787671362,"data":"\n"}
+,{"stream_name":"stdout","time":1791.787674428,"data":"## Per scenario: R0 (no clustering) vs R1 (clustering), `ilp_refined`\n"}
+,{"stream_name":"stdout","time":1791.787677851,"data":"\n"}
+,{"stream_name":"stdout","time":1791.787681854,"data":"| model | scenario | run | storage MiB | RAM KiB | LUT ms (compiler) | val PPL [95 % CI] | clustered units |\n"}
+,{"stream_name":"stdout","time":1791.787686122,"data":"|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1791.787690214,"data":"| tinystories-1m | rpi3bplus_kv8 | R0 | 4.067 | 4443 | 1.229 (gcc -O3 -DGS=32 -march=native) | 5.575 [5.446, 5.714] | - |\n"}
+,{"stream_name":"stdout","time":1791.787693801,"data":"| tinystories-1m | rpi3bplus_kv8 | R1 | 4.067 | 4443 | 1.229 (gcc -O3 -DGS=32 -march=native) | 5.575 [5.446, 5.714] | - |\n"}
+,{"stream_name":"stdout","time":1791.787701527,"data":"| tinystories-1m | esp32s3_kv8 | R0 | 4.067 | 279 | 1.229 (gcc -O3 -DGS=32 -march=native) | 5.575 [5.446, 5.714] | - |\n"}
+,{"stream_name":"stdout","time":1791.787705357,"data":"| tinystories-1m | esp32s3_kv8 | R1 | 4.067 | 279 | 1.229 (gcc -O3 -DGS=32 -march=native) | 5.575 [5.446, 5.714] | - |\n"}
+,{"stream_name":"stdout","time":1791.787708948,"data":"| tinystories-1m | esp32s3_kv4 | R0 | 4.067 | 151 | 1.175 (gcc -O3 -DGS=32 -march=native) | 5.575 [5.446, 5.714] | - |\n"}
+,{"stream_name":"stdout","time":1791.787712552,"data":"| tinystories-1m | esp32s3_kv4 | R1 | 4.067 | 151 | 1.175 (gcc -O3 -DGS=32 -march=native) | 5.575 [5.446, 5.714] | - |\n"}
+,{"stream_name":"stdout","time":1791.787720214,"data":"| tinystories-1m | F30 | R0 | 1.147 | 279 | 0.434 (gcc -O3 -DGS=32 -march=native) | 5.578 [5.449, 5.717] | - |\n"}
+,{"stream_name":"stdout","time":1791.787723805,"data":"| tinystories-1m | F30 | R1 | 1.147 | 279 | 0.434 (gcc -O3 -DGS=32 -march=native) | 5.578 [5.449, 5.717] | - |\n"}
+,{"stream_name":"stdout","time":1791.787727472,"data":"| tinystories-1m | F20 | R0 | 0.795 | 279 | 1.121 (gcc -O3 -DGS=32 -march=native) | 5.990 [5.848, 6.141] | - |\n"}
+,{"stream_name":"stdout","time":1791.787731131,"data":"| tinystories-1m | F20 | R1 | 0.812 | 279 | 0.812 (gcc -O3 -DGS=32 -march=native) | 5.929 [5.789, 6.081] | L0 mlp k16 L1 mlp k16 L2 mlp k16 |\n"}
+,{"stream_name":"stdout","time":1791.787734806,"data":"| tinystories-1m | F15 | R0 | 0.605 | 263 | 1.389 (gcc -O3 -DGS=32 -march=native) | 7.332 [7.155, 7.516] | - |\n"}
+,{"stream_name":"stdout","time":1791.787738397,"data":"| tinystories-1m | F15 | R1 | 0.607 | 279 | 0.898 (gcc -O3 -DGS=32 -march=native) | 6.242 [6.097, 6.408] | head k16 L0 mlp k16 L1 mlp k16 L2 mlp k16 L3 mlp k16 |\n"}
+,{"stream_name":"stdout","time":1791.787741991,"data":"| tinystories-1m | F12 | R0 | 0.487 | 214 | 1.276 (gcc -O3 -DGS=32 -march=native) | 16.242 [15.842, 16.670] | - |\n"}
+,{"stream_name":"stdout","time":1791.787745605,"data":"| tinystories-1m | F12 | R1 | 0.482 | 279 | 1.107 (gcc -O3 -DGS=32 -march=native) | 6.941 [6.780, 7.123] | head k16 L0 attn k16 L0 mlp k16 L1 attn k16 L1 mlp k8 L2 attn k16 L2 mlp k8 L3 attn k16 L3 mlp k16 |\n"}
+,{"stream_name":"stdout","time":1791.787749319,"data":"| tinystories-1m | F20_T25 | R0 | 0.802 | 116 | 0.301 (gcc -O3 -DGS=32 -march=native) | 55.919 [54.573, 57.447] | - |\n"}
+,{"stream_name":"stdout","time":1791.787754019,"data":"| tinystories-1m | F20_T25 | R1 | 0.804 | 133 | 0.304 (gcc -O3 -DGS=32 -march=native) | 48.483 [47.356, 49.732] | L3 attn k16 |\n"}
+,{"stream_name":"stdout","time":1791.787757567,"data":"| tinystories-3m | rpi3bplus_kv8 | R0 | 11.635 | 12521 | 3.829 (gcc -O3 -DGS=32 -march=native) | 4.197 [4.100, 4.302] | - |\n"}
+,{"stream_name":"stdout","time":1791.787760998,"data":"| tinystories-3m | rpi3bplus_kv8 | R1 | 11.635 | 12521 | 3.829 (gcc -O3 -DGS=32 -march=native) | 4.197 [4.100, 4.302] | - |\n"}
+,{"stream_name":"stdout","time":1791.78776475,"data":"| tinystories-3m | esp32s3_kv8 | R0 | 5.904 | 317 | 1.757 (gcc -O3 -DGS=32 -march=native) | 9.352 [9.163, 9.553] | - |\n"}
+,{"stream_name":"stdout","time":1791.787768361,"data":"| tinystories-3m | esp32s3_kv8 | R1 | 5.904 | 317 | 1.757 (gcc -O3 -DGS=32 -march=native) | 9.352 [9.163, 9.553] | - |\n"}
+,{"stream_name":"stdout","time":1791.787771987,"data":"| tinystories-3m | esp32s3_kv4 | R0 | 5.974 | 320 | 1.836 (gcc -O3 -DGS=32 -march=native) | 4.198 [4.100, 4.303] | - |\n"}
+,{"stream_name":"stdout","time":1791.787775709,"data":"| tinystories-3m | esp32s3_kv4 | R1 | 5.974 | 320 | 1.836 (gcc -O3 -DGS=32 -march=native) | 4.198 [4.100, 4.303] | - |\n"}
+,{"stream_name":"stdout","time":1791.787779354,"data":"| tinystories-3m | F30 | R0 | 3.279 | 608 | 1.162 (gcc -O3 -DGS=32 -march=native) | 4.198 [4.101, 4.303] | - |\n"}
+,{"stream_name":"stdout","time":1791.787786025,"data":"| tinystories-3m | F30 | R1 | 3.279 | 608 | 1.162 (gcc -O3 -DGS=32 -march=native) | 4.198 [4.101, 4.303] | - |\n"}
+,{"stream_name":"stdout","time":1791.787789751,"data":"| tinystories-3m | F20 | R0 | 2.295 | 608 | 3.052 (gcc -O3 -DGS=32 -march=native) | 4.359 [4.259, 4.469] | - |\n"}
+,{"stream_name":"stdout","time":1791.787793332,"data":"| tinystories-3m | F20 | R1 | 2.313 | 608 | 1.974 (gcc -O3 -DGS=32 -march=native) | 4.328 [4.228, 4.434] | L0 mlp k16 L1 mlp k16 L2 mlp k16 L3 mlp k16 L4 attn k16 L4 mlp k16 |\n"}
+,{"stream_name":"stdout","time":1791.787797637,"data":"| tinystories-3m | F15 | R0 | 1.744 | 575 | 3.865 (gcc -O3 -DGS=32 -march=native) | 4.773 [4.663, 4.889] | - |\n"}
+,{"stream_name":"stdout","time":1791.787801607,"data":"| tinystories-3m | F15 | R1 | 1.734 | 608 | 2.610 (gcc -O3 -DGS=32 -march=native) | 4.462 [4.359, 4.571] | L0 mlp k16 L1 mlp k16 L2 attn k16 L2 mlp k16 L3 attn k16 L3 mlp k16 L4 attn k16 L4 mlp k16 L5 attn k16 L5 mlp k16 |\n"}
+,{"stream_name":"stdout","time":1791.787805476,"data":"| tinystories-3m | F12 | R0 | 1.395 | 495 | 3.649 (gcc -O3 -DGS=32 -march=native) | 8.019 [7.829, 8.224] | - |\n"}
+,{"stream_name":"stdout","time":1791.787809143,"data":"| tinystories-3m | F12 | R1 | 1.395 | 608 | 3.132 (gcc -O3 -DGS=32 -march=native) | 4.753 [4.643, 4.871] | head k16 L0 attn k16 L0 mlp k16 L1 attn k16 L1 mlp k8 L2 attn k16 L2 mlp k8 L3 attn k16 L3 mlp k16 L4 attn k16 L4 mlp k16 L5 attn k16 L5 mlp k16 |\n"}
+,{"stream_name":"stdout","time":1791.787813576,"data":"| tinystories-3m | F20_T25 | R0 | 2.323 | 300 | 0.951 (gcc -O3 -DGS=32 -march=native) | 18.854 [18.454, 19.288] | - |\n"}
+,{"stream_name":"stdout","time":1791.787817294,"data":"| tinystories-3m | F20_T25 | R1 | 2.314 | 332 | 0.951 (gcc -O3 -DGS=32 -march=native) | 15.699 [15.355, 16.039] | L4 mlp k16 |\n"}
+,{"stream_name":"stdout","time":1791.787820971,"data":"| tinystories-8m | rpi3bplus_kv8 | R0 | 29.581 | 31487 | 9.639 (gcc -O3 -DGS=32 -march=native) | 3.564 [3.485, 3.649] | - |\n"}
+,{"stream_name":"stdout","time":1791.787824547,"data":"| tinystories-8m | rpi3bplus_kv8 | R1 | 29.581 | 31487 | 9.639 (gcc -O3 -DGS=32 -march=native) | 3.564 [3.485, 3.649] | - |\n"}
+,{"stream_name":"stdout","time":1791.787827871,"data":"| tinystories-8m | esp32s3_kv8 | R0 | 5.974 | 309 | 2.656 (gcc -O3 -DGS=32 -march=native) | 13.774 [13.478, 14.096] | - |\n"}
+,{"stream_name":"stdout","time":1791.78783144,"data":"| tinystories-8m | esp32s3_kv8 | R1 | 5.974 | 309 | 2.656 (gcc -O3 -DGS=32 -march=native) | 13.774 [13.478, 14.096] | - |\n"}
+,{"stream_name":"stdout","time":1791.787835195,"data":"| tinystories-8m | esp32s3_kv4 | R0 | 5.985 | 319 | 3.918 (gcc -O3 -DGS=32 -march=native) | 6.207 [6.085, 6.344] | - |\n"}
+,{"stream_name":"stdout","time":1791.787838803,"data":"| tinystories-8m | esp32s3_kv4 | R1 | 5.937 | 319 | 3.644 (gcc -O3 -DGS=32 -march=native) | 6.679 [6.547, 6.827] | L3 mlp k16 |\n"}
+,{"stream_name":"stdout","time":1791.787842583,"data":"| tinystories-8m | F30 | R0 | 8.333 | 1196 | 2.424 (gcc -O3 -DGS=32 -march=native) | 3.564 [3.485, 3.650] | - |\n"}
+,{"stream_name":"stdout","time":1791.787846269,"data":"| tinystories-8m | F30 | R1 | 8.333 | 1196 | 2.424 (gcc -O3 -DGS=32 -march=native) | 3.564 [3.485, 3.650] | - |\n"}
+,{"stream_name":"stdout","time":1791.787849934,"data":"| tinystories-8m | F20 | R0 | 5.903 | 1196 | 7.316 (gcc -O3 -DGS=32 -march=native) | 3.639 [3.557, 3.726] | - |\n"}
+,{"stream_name":"stdout","time":1791.787853532,"data":"| tinystories-8m | F20 | R1 | 5.896 | 1196 | 5.825 (gcc -O3 -DGS=32 -march=native) | 3.628 [3.547, 3.715] | L3 mlp k16 L4 mlp k16 L5 mlp k16 L6 mlp k16 |\n"}
+,{"stream_name":"stdout","time":1791.787857304,"data":"| tinystories-8m | F15 | R0 | 4.431 | 1179 | 9.793 (gcc -O3 -DGS=32 -march=native) | 3.801 [3.716, 3.893] | - |\n"}
+,{"stream_name":"stdout","time":1791.787864819,"data":"| tinystories-8m | F15 | R1 | 4.437 | 1196 | 6.852 (gcc -O3 -DGS=32 -march=native) | 3.694 [3.613, 3.783] | L0 mlp k16 L1 mlp k16 L3 mlp k16 L4 mlp k16 L5 mlp k16 L6 attn k16 L6 mlp k16 L7 attn k16 L7 mlp k16 L8 mlp k16 |\n"}
+,{"stream_name":"stdout","time":1791.787869394,"data":"| tinystories-8m | F12 | R0 | 3.546 | 889 | 8.774 (gcc -O3 -DGS=32 -march=native) | 5.185 [5.069, 5.306] | - |\n"}
+,{"stream_name":"stdout","time":1791.787873698,"data":"| tinystories-8m | F12 | R1 | 3.549 | 1163 | 7.374 (gcc -O3 -DGS=32 -march=native) | 3.904 [3.815, 3.996] | head k16 L0 mlp k16 L1 attn k16 L1 mlp k16 L2 attn k16 L2 mlp k16 L3 attn k16 L3 mlp k8 L4 attn k16 L4 mlp k16 L5 attn k16 L5 mlp k16 L6 attn k16 L6 mlp k8 L7 attn k16 L7 mlp k16 L8 attn k8 L8 mlp k16 |\n"}
+,{"stream_name":"stdout","time":1791.787877895,"data":"| tinystories-8m | F20_T25 | R0 | 5.913 | 550 | 2.403 (gcc -O3 -DGS=32 -march=native) | 8.239 [8.043, 8.443] | - |\n"}
+,{"stream_name":"stdout","time":1791.787881518,"data":"| tinystories-8m | F20_T25 | R1 | 5.910 | 567 | 2.408 (gcc -O3 -DGS=32 -march=native) | 7.660 [7.492, 7.855] | L0 mlp k16 L3 mlp k16 |\n"}
+,{"stream_name":"stdout","time":1791.787885176,"data":"\n"}
+,{"stream_name":"stdout","time":1791.787888435,"data":"## Paired differences (`ilp_refined`; `ilp` in comparisons.csv)\n"}
+,{"stream_name":"stdout","time":1791.787891925,"data":"\n"}
+,{"stream_name":"stdout","time":1791.78789516,"data":"| claim | comparison | model | scenario | diff [95 % CI] | same alloc | same clustered units |\n"}
+,{"stream_name":"stdout","time":1791.787898723,"data":"|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1791.78790207,"data":"| C1 | R1 - R0 | tinystories-1m | rpi3bplus_kv8 | +0.0000 [+0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.787905562,"data":"| C1 | R1 - R0 | tinystories-1m | esp32s3_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.787909138,"data":"| C1 | R1 - R0 | tinystories-1m | esp32s3_kv4 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.787912912,"data":"| C1 | R1 - R0 | tinystories-1m | F30 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.787916944,"data":"| C1 | R1 - R0 | tinystories-1m | F20 | -0.0601 [-0.0777, -0.0430] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.787920901,"data":"| C1 | R1 - R0 | tinystories-1m | F15 | -1.0902 [-1.1322, -1.0463] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.787924392,"data":"| C1 | R1 - R0 | tinystories-1m | F12 | -9.3007 [-9.5869, -9.0328] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.787927984,"data":"| C1 | R1 - R0 | tinystories-1m | F20_T25 | -7.4356 [-7.8173, -7.0934] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.787931623,"data":"| C4 | R2on - R2off | tinystories-1m | rpi3bplus_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.787935169,"data":"| C4 | R2on - R2off | tinystories-1m | esp32s3_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.787938739,"data":"| C4 | R2on - R2off | tinystories-1m | esp32s3_kv4 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.787942291,"data":"| C4 | R2on - R2off | tinystories-1m | F30 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.787946827,"data":"| C4 | R2on - R2off | tinystories-1m | F20 | -0.0450 [-0.0606, -0.0303] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.787950333,"data":"| C4 | R2on - R2off | tinystories-1m | F15 | -0.0487 [-0.0664, -0.0309] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.787956839,"data":"| C4 | R2on - R2off | tinystories-1m | F12 | -2.8406 [-2.9353, -2.7511] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.787960307,"data":"| C4 | R2on - R2off | tinystories-1m | F20_T25 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.787964259,"data":"| C6 | R4on - R4off | tinystories-1m | rpi3bplus_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.787967788,"data":"| C6 | R4on - R4off | tinystories-1m | esp32s3_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.787971239,"data":"| C6 | R4on - R4off | tinystories-1m | esp32s3_kv4 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.78797475,"data":"| C6 | R4on - R4off | tinystories-1m | F30 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.787978168,"data":"| C6 | R4on - R4off | tinystories-1m | F20 | -0.0835 [-0.0992, -0.0693] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.787981547,"data":"| C6 | R4on - R4off | tinystories-1m | F15 | -0.9848 [-1.0211, -0.9473] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.787984997,"data":"| C6 | R4on - R4off | tinystories-1m | F12 | -9.2935 [-9.5798, -9.0244] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.787988381,"data":"| C6 | R4on - R4off | tinystories-1m | F20_T25 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.787991891,"data":"| C5 | R3on - R1 | tinystories-1m | rpi3bplus_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.787995318,"data":"| C5 | R3on - R1 | tinystories-1m | esp32s3_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.787999033,"data":"| C5 | R3on - R1 | tinystories-1m | esp32s3_kv4 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.78800243,"data":"| C5 | R3on - R1 | tinystories-1m | F20_T25 | -42.2235 [-43.3824, -41.2250] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788005908,"data":"| C5 | R3off - R0 | tinystories-1m | rpi3bplus_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788009317,"data":"| C5 | R3off - R0 | tinystories-1m | esp32s3_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788012918,"data":"| C5 | R3off - R0 | tinystories-1m | esp32s3_kv4 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788016431,"data":"| C5 | R3off - R0 | tinystories-1m | F20_T25 | -49.6591 [-51.0573, -48.4027] | False | True |\n"}
+,{"stream_name":"stdout","time":1791.788020048,"data":"| C5 | R3on - R3off | tinystories-1m | rpi3bplus_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788023645,"data":"| C5 | R3on - R3off | tinystories-1m | esp32s3_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788027058,"data":"| C5 | R3on - R3off | tinystories-1m | esp32s3_kv4 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788030425,"data":"| C5 | R3on - R3off | tinystories-1m | F20_T25 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788033854,"data":"| C1 | R1 - R0 | tinystories-3m | rpi3bplus_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788037324,"data":"| C1 | R1 - R0 | tinystories-3m | esp32s3_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788041821,"data":"| C1 | R1 - R0 | tinystories-3m | esp32s3_kv4 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788048369,"data":"| C1 | R1 - R0 | tinystories-3m | F30 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788051959,"data":"| C1 | R1 - R0 | tinystories-3m | F20 | -0.0308 [-0.0410, -0.0210] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788055463,"data":"| C1 | R1 - R0 | tinystories-3m | F15 | -0.3113 [-0.3305, -0.2925] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788058974,"data":"| C1 | R1 - R0 | tinystories-3m | F12 | -3.2665 [-3.3621, -3.1765] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788062478,"data":"| C1 | R1 - R0 | tinystories-3m | F20_T25 | -3.1553 [-3.2711, -3.0470] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788065942,"data":"| C4 | R2on - R2off | tinystories-3m | rpi3bplus_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.78806956,"data":"| C4 | R2on - R2off | tinystories-3m | esp32s3_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788073014,"data":"| C4 | R2on - R2off | tinystories-3m | esp32s3_kv4 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788076671,"data":"| C4 | R2on - R2off | tinystories-3m | F30 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788080141,"data":"| C4 | R2on - R2off | tinystories-3m | F20 | -0.0056 [-0.0133, +0.0021] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788083733,"data":"| C4 | R2on - R2off | tinystories-3m | F15 | -0.0626 [-0.0733, -0.0520] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788087726,"data":"| C4 | R2on - R2off | tinystories-3m | F12 | -0.8576 [-0.8945, -0.8240] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788091092,"data":"| C4 | R2on - R2off | tinystories-3m | F20_T25 | -2.3150 [-2.5204, -2.1329] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788094752,"data":"| C6 | R4on - R4off | tinystories-3m | rpi3bplus_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788098304,"data":"| C6 | R4on - R4off | tinystories-3m | esp32s3_kv8 | +0.0000 [+0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788101744,"data":"| C6 | R4on - R4off | tinystories-3m | esp32s3_kv4 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788105246,"data":"| C6 | R4on - R4off | tinystories-3m | F30 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788108688,"data":"| C6 | R4on - R4off | tinystories-3m | F20 | -0.0308 [-0.0410, -0.0210] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788112133,"data":"| C6 | R4on - R4off | tinystories-3m | F15 | -0.2958 [-0.3154, -0.2788] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788115585,"data":"| C6 | R4on - R4off | tinystories-3m | F12 | -3.2594 [-3.3531, -3.1676] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788119038,"data":"| C6 | R4on - R4off | tinystories-3m | F20_T25 | -2.3201 [-2.4224, -2.2220] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788122527,"data":"| C5 | R3on - R1 | tinystories-3m | rpi3bplus_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788126484,"data":"| C5 | R3on - R1 | tinystories-3m | esp32s3_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788129926,"data":"| C5 | R3on - R1 | tinystories-3m | esp32s3_kv4 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788133358,"data":"| C5 | R3on - R1 | tinystories-3m | F20_T25 | -11.3396 [-11.6150, -11.0658] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788136793,"data":"| C5 | R3off - R0 | tinystories-3m | rpi3bplus_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788143101,"data":"| C5 | R3off - R0 | tinystories-3m | esp32s3_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788146658,"data":"| C5 | R3off - R0 | tinystories-3m | esp32s3_kv4 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788150093,"data":"| C5 | R3off - R0 | tinystories-3m | F20_T25 | -14.4949 [-14.8484, -14.1635] | False | True |\n"}
+,{"stream_name":"stdout","time":1791.788153652,"data":"| C5 | R3on - R3off | tinystories-3m | rpi3bplus_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788157248,"data":"| C5 | R3on - R3off | tinystories-3m | esp32s3_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788160721,"data":"| C5 | R3on - R3off | tinystories-3m | esp32s3_kv4 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788164208,"data":"| C5 | R3on - R3off | tinystories-3m | F20_T25 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788167718,"data":"| C1 | R1 - R0 | tinystories-8m | rpi3bplus_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788171264,"data":"| C1 | R1 - R0 | tinystories-8m | esp32s3_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788174698,"data":"| C1 | R1 - R0 | tinystories-8m | esp32s3_kv4 | +0.4718 [+0.4060, +0.5467] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788178592,"data":"| C1 | R1 - R0 | tinystories-8m | F30 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788182239,"data":"| C1 | R1 - R0 | tinystories-8m | F20 | -0.0104 [-0.0152, -0.0058] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788185903,"data":"| C1 | R1 - R0 | tinystories-8m | F15 | -0.1063 [-0.1157, -0.0961] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788189835,"data":"| C1 | R1 - R0 | tinystories-8m | F12 | -1.2808 [-1.3220, -1.2397] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.78819354,"data":"| C1 | R1 - R0 | tinystories-8m | F20_T25 | -0.5789 [-0.6770, -0.4828] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788196969,"data":"| C4 | R2on - R2off | tinystories-8m | rpi3bplus_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788200359,"data":"| C4 | R2on - R2off | tinystories-8m | esp32s3_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788204153,"data":"| C4 | R2on - R2off | tinystories-8m | esp32s3_kv4 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788208575,"data":"| C4 | R2on - R2off | tinystories-8m | F30 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788212353,"data":"| C4 | R2on - R2off | tinystories-8m | F20 | -0.0050 [-0.0083, -0.0018] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788215801,"data":"| C4 | R2on - R2off | tinystories-8m | F15 | -0.0029 [-0.0078, +0.0024] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788219149,"data":"| C4 | R2on - R2off | tinystories-8m | F12 | -0.3113 [-0.3275, -0.2939] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788222743,"data":"| C4 | R2on - R2off | tinystories-8m | F20_T25 | -0.7139 [-0.7816, -0.6598] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788226639,"data":"| C6 | R4on - R4off | tinystories-8m | rpi3bplus_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788230323,"data":"| C6 | R4on - R4off | tinystories-8m | esp32s3_kv8 | +0.0006 [-0.0110, +0.0126] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788238436,"data":"| C6 | R4on - R4off | tinystories-8m | esp32s3_kv4 | +0.0017 [-0.0046, +0.0086] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788242693,"data":"| C6 | R4on - R4off | tinystories-8m | F30 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788245965,"data":"| C6 | R4on - R4off | tinystories-8m | F20 | -0.0050 [-0.0094, -0.0002] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788249422,"data":"| C6 | R4on - R4off | tinystories-8m | F15 | -0.1063 [-0.1157, -0.0961] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788252841,"data":"| C6 | R4on - R4off | tinystories-8m | F12 | -1.2093 [-1.2482, -1.1702] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788256243,"data":"| C6 | R4on - R4off | tinystories-8m | F20_T25 | -1.0644 [-1.1383, -0.9952] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788260001,"data":"| C5 | R3on - R1 | tinystories-8m | rpi3bplus_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788264063,"data":"| C5 | R3on - R1 | tinystories-8m | esp32s3_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788268518,"data":"| C5 | R3on - R1 | tinystories-8m | esp32s3_kv4 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788272534,"data":"| C5 | R3on - R1 | tinystories-8m | F20_T25 | -4.0194 [-4.1760, -3.8831] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788276215,"data":"| C5 | R3off - R0 | tinystories-8m | rpi3bplus_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788279904,"data":"| C5 | R3off - R0 | tinystories-8m | esp32s3_kv8 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788283851,"data":"| C5 | R3off - R0 | tinystories-8m | esp32s3_kv4 | +0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.78828736,"data":"| C5 | R3off - R0 | tinystories-8m | F20_T25 | -4.6005 [-4.7524, -4.4641] | False | True |\n"}
+,{"stream_name":"stdout","time":1791.788290904,"data":"| C5 | R3on - R3off | tinystories-8m | rpi3bplus_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788295406,"data":"| C5 | R3on - R3off | tinystories-8m | esp32s3_kv8 | -0.0000 [-0.0000, +0.0000] | True | True |\n"}
+,{"stream_name":"stdout","time":1791.788298991,"data":"| C5 | R3on - R3off | tinystories-8m | esp32s3_kv4 | +0.4718 [+0.4060, +0.5467] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788302739,"data":"| C5 | R3on - R3off | tinystories-8m | F20_T25 | +0.0023 [-0.0007, +0.0052] | False | False |\n"}
+,{"stream_name":"stdout","time":1791.788306838,"data":"\n"}
+,{"stream_name":"stdout","time":1791.78831018,"data":"## C2: clustered units chosen (`ilp_refined`, all scenarios)\n"}
+,{"stream_name":"stdout","time":1791.788313821,"data":"\n"}
+,{"stream_name":"stdout","time":1791.788317067,"data":"| run | model | attn k16 | attn k8 | mlp k16 | mlp k8 | head k16 | head k8 |\n"}
+,{"stream_name":"stdout","time":1791.788320641,"data":"|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1791.788333707,"data":"| R1 | tinystories-1m | 5 | 0 | 9 | 2 | 2 | 0 |\n"}
+,{"stream_name":"stdout","time":1791.788337216,"data":"| R1 | tinystories-3m | 11 | 0 | 16 | 2 | 1 | 0 |\n"}
+,{"stream_name":"stdout","time":1791.788340638,"data":"| R1 | tinystories-8m | 9 | 1 | 22 | 2 | 1 | 0 |\n"}
+,{"stream_name":"stdout","time":1791.788362889,"data":"| R2on | tinystories-1m | 4 | 0 | 9 | 2 | 1 | 0 |\n"}
+,{"stream_name":"stdout","time":1791.788367226,"data":"| R2on | tinystories-3m | 6 | 0 | 14 | 2 | 1 | 0 |\n"}
+,{"stream_name":"stdout","time":1791.788375178,"data":"| R2on | tinystories-8m | 6 | 0 | 14 | 3 | 0 | 0 |\n"}
+,{"stream_name":"stdout","time":1791.788378597,"data":"| R3on | tinystories-1m | 0 | 0 | 0 | 0 | 0 | 0 |\n"}
+,{"stream_name":"stdout","time":1791.788382063,"data":"| R3on | tinystories-3m | 0 | 0 | 0 | 0 | 0 | 0 |\n"}
+,{"stream_name":"stdout","time":1791.788385377,"data":"| R3on | tinystories-8m | 1 | 0 | 2 | 0 | 0 | 0 |\n"}
+,{"stream_name":"stdout","time":1791.788388748,"data":"| R4on | tinystories-1m | 4 | 0 | 9 | 2 | 2 | 0 |\n"}
+,{"stream_name":"stdout","time":1791.788392502,"data":"| R4on | tinystories-3m | 11 | 0 | 16 | 2 | 1 | 0 |\n"}
+,{"stream_name":"stdout","time":1791.788395811,"data":"| R4on | tinystories-8m | 9 | 0 | 23 | 3 | 1 | 0 |\n"}
+,{"stream_name":"stdout","time":1791.788399138,"data":"\n"}
+,{"stream_name":"stdout","time":1791.788402279,"data":"## C3: additivity (calibration PPL vs summed S)\n"}
+,{"stream_name":"stdout","time":1791.788405725,"data":"\n"}
+,{"stream_name":"stdout","time":1791.788408983,"data":"| model | n off / on | rho off | rho on | rho on (\u003e= 2 clustered units) | rho on - off [95 % CI] | alpha clustered (n) | alpha other (n) |\n"}
+,{"stream_name":"stdout","time":1791.788413278,"data":"|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1791.788417001,"data":"| tinystories-1m | 60 / 60 | 0.980 | 0.982 | 0.980 (n=58) | +0.002 [-0.019, +0.022] | 1.016 (14) | 1.084 (11) |\n"}
+,{"stream_name":"stdout","time":1791.788421447,"data":"| tinystories-3m | 60 / 60 | 0.972 | 0.979 | 0.979 (n=60) | +0.007 [-0.024, +0.040] | 1.065 (20) | 1.118 (39) |\n"}
+,{"stream_name":"stdout","time":1791.788425013,"data":"| tinystories-8m | 60 / 60 | 0.968 | 0.968 | 0.968 (n=60) | -0.001 [-0.033, +0.035] | 1.015 (34) | 1.092 (56) |\n"}
+,{"stream_name":"stdout","time":1791.788428474,"data":"\n"}
+,{"stream_name":"stdout","time":1791.788432004,"data":"## Verdicts\n"}
+,{"stream_name":"stdout","time":1791.788435681,"data":"\n"}
+,{"stream_name":"stdout","time":1791.788439913,"data":"- **C1: supported** - {\"significant_gains\": [\"tinystories-1m F20 -0.060 [-0.078, -0.043]\", \"tinystories-1m F15 -1.090 [-1.132, -1.046]\", \"tinystories-1m F12 -9.301 [-9.587, -9.033]\", \"tinystories-1m F20_T25 -7.436 [-7.817, -7.093]\", \"tinystories-3m F20 -0.031 [-0.041, -0.021]\", \"tinystories-3m F15 -0.311 [-0.331, -0.293]\", \"tinystories-3m F12 -3.267 [-3.362, -3.177]\", \"tinystories-3m F20_T25 -3.155 [-3.271, -3.047]\", \"tinystories-8m F20 -0.010 [-0.015, -0.006]\", \"tinystories-8m F15 -0.106 [-0.116, -0.096]\", \"tinystories-8m F12 -1.281 [-1.322, -1.240]\", \"tinystories-8m F20_T25 -0.579 [-0.677, -0.483]\"], \"significant_losses\": [\"tinystories-1m rpi3bplus_kv8 +0.000 [+0.000, +0.000]\", \"tinystories-8m esp32s3_kv4 +0.472 [+0.406, +0.547]\"], \"tight\": [\"tinystories-1m F15 -1.090 [-1.132, -1.046]\", \"tinystories-1m F12 -9.301 [-9.587, -9.033]\", \"tinystories-3m F15 -0.311 [-0.331, -0.293]\", \"tinystories-3m F12 -3.267 [-3.362, -3.177]\", \"tinystories-8m F15 -0.106 [-0.116, -0.096]\", \"tinystories-8m F12 -1.281 [-1.322, -1.240]\"]}\n"}
+,{"stream_name":"stdout","time":1791.788449179,"data":"- **C2: supported** - {\"counts_R1_ilp_refined\": {\"mlp k16\": 47, \"head k16\": 4, \"attn k16\": 25, \"mlp k8\": 6, \"attn k8\": 1}, \"total\": 83, \"mlp_or_head\": 57}\n"}
+,{"stream_name":"stdout","time":1791.788454219,"data":"- **C3: supported** - {}\n"}
+,{"stream_name":"stdout","time":1791.788457696,"data":"- **C4: corrected** - {\"significant_gains\": [\"tinystories-1m F20 -0.045 [-0.061, -0.030]\", \"tinystories-1m F15 -0.049 [-0.066, -0.031]\", \"tinystories-1m F12 -2.841 [-2.935, -2.751]\", \"tinystories-3m F15 -0.063 [-0.073, -0.052]\", \"tinystories-3m F12 -0.858 [-0.894, -0.824]\", \"tinystories-3m F20_T25 -2.315 [-2.520, -2.133]\", \"tinystories-8m F20 -0.005 [-0.008, -0.002]\", \"tinystories-8m F12 -0.311 [-0.328, -0.294]\", \"tinystories-8m F20_T25 -0.714 [-0.782, -0.660]\"], \"significant_losses\": [], \"tight\": [\"tinystories-1m F15 -0.049 [-0.066, -0.031]\", \"tinystories-1m F12 -2.841 [-2.935, -2.751]\", \"tinystories-3m F15 -0.063 [-0.073, -0.052]\", \"tinystories-3m F12 -0.858 [-0.894, -0.824]\", \"tinystories-8m F15 -0.003 [-0.008, +0.002]\", \"tinystories-8m F12 -0.311 [-0.328, -0.294]\"], \"same_verdict_as_C1\": false}\n"}
+,{"stream_name":"stdout","time":1791.788468889,"data":"- **C5: corrected** - {\"failing\": [\"tinystories-1m F20_T25: same units False, diff -42.223 [-43.382, -41.225]\", \"tinystories-3m F20_T25: same units False, diff -11.340 [-11.615, -11.066]\", \"tinystories-8m F20_T25: same units False, diff -4.019 [-4.176, -3.883]\"]}\n"}
+,{"stream_name":"stdout","time":1791.788474756,"data":"- **C6: supported** - {\"significant_gains\": [\"tinystories-1m F20 -0.084 [-0.099, -0.069]\", \"tinystories-1m F15 -0.985 [-1.021, -0.947]\", \"tinystories-1m F12 -9.293 [-9.580, -9.024]\", \"tinystories-3m F20 -0.031 [-0.041, -0.021]\", \"tinystories-3m F15 -0.296 [-0.315, -0.279]\", \"tinystories-3m F12 -3.259 [-3.353, -3.168]\", \"tinystories-3m F20_T25 -2.320 [-2.422, -2.222]\", \"tinystories-8m F20 -0.005 [-0.009, -0.000]\", \"tinystories-8m F15 -0.106 [-0.116, -0.096]\", \"tinystories-8m F12 -1.209 [-1.248, -1.170]\", \"tinystories-8m F20_T25 -1.064 [-1.138, -0.995]\"], \"significant_losses\": [\"tinystories-3m esp32s3_kv8 +0.000 [+0.000, +0.000]\"], \"tight\": [\"tinystories-1m F15 -0.985 [-1.021, -0.947]\", \"tinystories-1m F12 -9.293 [-9.580, -9.024]\", \"tinystories-3m F15 -0.296 [-0.315, -0.279]\", \"tinystories-3m F12 -3.259 [-3.353, -3.168]\", \"tinystories-8m F15 -0.106 [-0.116, -0.096]\", \"tinystories-8m F12 -1.209 [-1.248, -1.170]\"], \"same_verdict_as_C1\": true}\n"}
+,{"stream_name":"stdout","time":1791.819540964,"data":"download /kaggle/working/step2cluster_results.zip\n"}
+,{"stream_name":"stderr","time":1794.599561267,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1794.599595325,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1794.769762202,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1794.769792759,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1795.600483317,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1795.701719204,"data":"[NbConvertApp] Writing 54405 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1798.621822122,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1799.214573434,"data":"[NbConvertApp] Writing 352197 bytes to __results__.html\n"}
+]

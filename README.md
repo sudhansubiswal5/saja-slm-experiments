@@ -70,7 +70,15 @@ kernel. In Step 1 (single options, `step_1/results/clustering/STEP1_CLUSTER_RESU
 - **k16 is never better than w4.**
 - **S predicts the cluster rows' ΔPPL** with ρ 0.994 / 0.979 / 0.965.
 
-Clustering is not yet part of Steps 2–6. The Step 2 spec is `step_2/clusturing_changes_prompt_2.md`.
+In Step 2 (joint allocation with clustered options, `step_2/results/clustering/STEP2_CLUSTER_RESULTS.md`):
+- **Lower held-out PPL at tight storage budgets** on all three models, with paired 95 % CIs below 0. For example,
+  8M at F12 goes from 5.19 to 3.90, and 3M at F15 from 4.77 to 4.46.
+- **No change** at F30, on the Pi budget, or on the MCU budget, where RAM / KV binds.
+- **Format used:** mostly MLP k16 (47 of 83 clustered units), and attention k16 in 25.
+- **With float16 INT scales:** the gain is 5–22× smaller at F15 (lost for 8M) and survives at F12.
+- **With a zig cc LUT:** clustering gives no latency-scenario gain. The gcc gains come from gcc's slow INT4 kernel.
+
+Clustering is not yet part of Steps 3–6.
 
 ### Step 2: joint ILP vs uniform quantization (held-out PPL)
 
@@ -181,7 +189,7 @@ Timing protocol: core 3 pinned, 0.5 s warm-up, median of 5 runs of 256 greedy to
 | Trained models (llama2.c `.bin`) + tokenizer | `step_0/results/models/`, `step_0/results/data/` |
 | Latency LUTs | `step_0/results/latency_lut/` |
 | Sensitivity tables | `step_1/results/<model>/sensitivity_table.csv` |
-| Weight clustering (Step 0 whole-model, Step 1 single options; codebooks, per-window NLL) | `step_0/results/clustering/`, `step_1/results/clustering/` |
+| Weight clustering (Step 0 whole-model, Step 1 single options, Step 2 allocation runs R0–R4; codebooks, per-window NLL) | `step_0/results/clustering/`, `step_1/results/clustering/`, `step_2/results/clustering/` |
 | Allocations per scenario | `step_2/results/<model>/<scenario>.json` |
 | KV schemes for assembly | `step_3/results/<model>/kv_for_step4_esp32s3.json` |
 | Packed compressed models | `step_4/results/<model>/artifacts/*.saja`, `step_6/results/<model>/artifacts/*_v6.saja` |

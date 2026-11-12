@@ -1,0 +1,48 @@
+{
+  "model": "tinystories-8m",
+  "config": {
+    "name": "tinystories-8m",
+    "dim": 256,
+    "n_layers": 9,
+    "n_heads": 8,
+    "vocab_size": 2048,
+    "max_seq_len": 256,
+    "n_kv_heads": 8,
+    "multiple_of": 32,
+    "hidden_dim": 704,
+    "norm_eps": 1e-05,
+    "rope_theta": 10000.0,
+    "head_dim": 32,
+    "n_params": 7754496
+  },
+  "base_ppl": {
+    "calib": 3.64051296391995,
+    "eval": 3.563890482494059
+  },
+  "evals": {
+    "calib": 215,
+    "eval": 27
+  },
+  "tokens": {
+    "calib": 54539,
+    "eval": 131072
+  },
+  "run": {
+    "name": "R0",
+    "cluster": false,
+    "scale_bytes": 4,
+    "lut_device": "kaggle_cpu",
+    "score": "out_err"
+  },
+  "checks": {
+    "K2_storage": {
+      "scale_bytes": 4,
+      "all_k16": 3898396,
+      "all_k8": 2927644,
+      "uniform_w32": 31018012,
+      "uniform_w8": 8737820,
+      "uniform_w4": 4863004,
+      "uniform_w3": 3894300
+    }
+  }
+}

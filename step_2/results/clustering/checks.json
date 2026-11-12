@@ -1,0 +1,920 @@
+{
+  "base_windows_identical_across_runs": {
+    "tinystories-1m": false,
+    "tinystories-3m": false,
+    "tinystories-8m": false
+  },
+  "K1": {
+    "tinystories-1m": {
+      "rows": [
+        {
+          "scenario": "F20",
+          "method": "uniform",
+          "same_allocation": true,
+          "dppl_vs_published": 6.453547030105256e-08,
+          "storage_equal": true,
+          "published": "w4 a4h4_m4 a4h4_m4 a4h4_m4 a4h4_m4",
+          "r0": "w4 a4h4_m4 a4h4_m4 a4h4_m4 a4h4_m4"
+        },
+        {
+          "scenario": "F20",
+          "method": "ilp",
+          "same_allocation": true,
+          "dppl_vs_published": -1.3685353472681072e-07,
+          "storage_equal": true,
+          "published": "w8 a4h4_m4 a4h4_m4 a4h4_m4 a8h4_m4",
+          "r0": "w8 a4h4_m4 a4h4_m4 a4h4_m4 a8h4_m4"
+        },
+        {
+          "scenario": "F20",
+          "method": "ilp_refined",
+          "same_allocation": true,
+          "dppl_vs_published": 1.143539263281923e-07,
+          "storage_equal": true,
+          "published": "w8 a4h4_m4 a8h4_m4 a4h4_m4 a4h4_m4",
+          "r0": "w8 a4h4_m4 a8h4_m4 a4h4_m4 a4h4_m4"
+        },
+        {
+          "scenario": "rpi3bplus_kv8",
+          "method": "uniform",
+          "same_allocation": true,
+          "dppl_vs_published": -9.086756058707124e-08,
+          "storage_equal": true,
+          "published": "w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32",
+          "r0": "w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32"
+        },
+        {
+          "scenario": "rpi3bplus_kv8",
+          "method": "ilp",
+          "same_allocation": true,
+          "dppl_vs_published": -9.865620853588553e-08,
+          "storage_equal": true,
+          "published": "w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32",
+          "r0": "w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32"
+        },
+        {
+          "scenario": "rpi3bplus_kv8",
+          "method": "ilp_refined",
+          "same_allocation": true,
+          "dppl_vs_published": -1.6875404185157095e-08,
+          "storage_equal": true,
+          "published": "w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32",
+          "r0": "w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32"
+        },
+        {
+          "scenario": "F12",
+          "method": "uniform",
+          "both_none": true
+        },
+        {
+          "scenario": "F12",
+          "method": "ilp",
+          "same_allocation": true,
+          "dppl_vs_published": 2.708649908811367e-07,
+          "storage_equal": true,
+          "published": "w3 a3h3_m3 a4h2_m3 a3h3_m3 a3h4_m3",
+          "r0": "w3 a3h3_m3 a4h2_m3 a3h3_m3 a3h4_m3"
+        },
+        {
+          "scenario": "F12",
+          "method": "ilp_refined",
+          "same_allocation": true,
+          "dppl_vs_published": 6.958193630168807e-07,
+          "storage_equal": true,
+          "published": "w3 a4h3_m3 a3h2_m3 a3h3_m3 a3h4_m3",
+          "r0": "w3 a4h3_m3 a3h2_m3 a3h3_m3 a3h4_m3"
+        },
+        {
+          "scenario": "F20_T25",
+          "method": "uniform",
+          "both_none": true
+        },
+        {
+          "scenario": "F20_T25",
+          "method": "ilp",
+          "same_allocation": true,
+          "dppl_vs_published": 7.926013481096561e-07,
+          "storage_equal": true,
+          "published": "w8 a4h2_m8 a8h1_m8 drop a8h3_m8",
+          "r0": "w8 a4h2_m8 a8h1_m8 drop a8h3_m8"
+        },
+        {
+          "scenario": "F20_T25",
+          "method": "ilp_refined",
+          "same_allocation": true,
+          "dppl_vs_published": 3.3069650910988457e-06,
+          "storage_equal": true,
+          "published": "w8 a8h2_m8 a8h1_m8 drop a4h3_m8",
+          "r0": "w8 a8h2_m8 a8h1_m8 drop a4h3_m8"
+        },
+        {
+          "scenario": "esp32s3_kv8",
+          "method": "uniform",
+          "same_allocation": true,
+          "dppl_vs_published": -9.086756058707124e-08,
+          "storage_equal": true,
+          "published": "w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32",
+          "r0": "w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32"
+        },
+        {
+          "scenario": "esp32s3_kv8",
+          "method": "ilp",
+          "same_allocation": true,
+          "dppl_vs_published": -7.269404900256404e-08,
+          "storage_equal": true,
+          "published": "w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32",
+          "r0": "w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32"
+        },
+        {
+          "scenario": "esp32s3_kv8",
+          "method": "ilp_refined",
+          "same_allocation": true,
+          "dppl_vs_published": 2.5962156868786224e-09,
+          "storage_equal": true,
+          "published": "w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32",
+          "r0": "w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32"
+        },
+        {
+          "scenario": "esp32s3_kv4",
+          "method": "uniform",
+          "same_allocation": true,
+          "dppl_vs_published": 3.894323974407143e-09,
+          "storage_equal": true,
+          "published": "w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32",
+          "r0": "w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32"
+        },
+        {
+          "scenario": "esp32s3_kv4",
+          "method": "ilp",
+          "same_allocation": true,
+          "dppl_vs_published": -1.6875404185157095e-08,
+          "storage_equal": true,
+          "published": "w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32",
+          "r0": "w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32"
+        },
+        {
+          "scenario": "esp32s3_kv4",
+          "method": "ilp_refined",
+          "same_allocation": true,
+          "dppl_vs_published": -9.086756058707124e-08,
+          "storage_equal": true,
+          "published": "w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32",
+          "r0": "w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32"
+        },
+        {
+          "scenario": "F15",
+          "method": "uniform",
+          "same_allocation": true,
+          "dppl_vs_published": -8.100095527652229e-08,
+          "storage_equal": true,
+          "published": "w3 a3h4_m3 a3h4_m3 a3h4_m3 a3h4_m3",
+          "r0": "w3 a3h4_m3 a3h4_m3 a3h4_m3 a3h4_m3"
+        },
+        {
+          "scenario": "F15",
+          "method": "ilp",
+          "same_allocation": true,
+          "dppl_vs_published": 1.0925404403394623e-07,
+          "storage_equal": true,
+          "published": "w4 a4h3_m4 a4h2_m4 a4h4_m4 a4h4_m4",
+          "r0": "w4 a4h3_m4 a4h2_m4 a4h4_m4 a4h4_m4"
+        },
+        {
+          "scenario": "F15",
+          "method": "ilp_refined",
+          "same_allocation": true,
+          "dppl_vs_published": 1.5706269440585174e-07,
+          "storage_equal": true,
+          "published": "w4 a4h3_m4 a4h4_m4 a3h4_m3 a4h4_m4",
+          "r0": "w4 a4h3_m4 a4h4_m4 a3h4_m3 a4h4_m4"
+        },
+        {
+          "scenario": "F30",
+          "method": "uniform",
+          "same_allocation": true,
+          "dppl_vs_published": 1.519501040547766e-07,
+          "storage_equal": true,
+          "published": "w8 a8h4_m8 a8h4_m8 a8h4_m8 a8h4_m8",
+          "r0": "w8 a8h4_m8 a8h4_m8 a8h4_m8 a8h4_m8"
+        },
+        {
+          "scenario": "F30",
+          "method": "ilp",
+          "same_allocation": true,
+          "dppl_vs_published": 4.1559003349789236e-08,
+          "storage_equal": true,
+          "published": "w8 a8h4_m8 a8h4_m8 a8h4_m8 a8h4_m8",
+          "r0": "w8 a8h4_m8 a8h4_m8 a8h4_m8 a8h4_m8"
+        },
+        {
+          "scenario": "F30",
+          "method": "ilp_refined",
+          "same_allocation": true,
+          "dppl_vs_published": 6.493594284506798e-08,
+          "storage_equal": true,
+          "published": "w8 a8h4_m8 a8h4_m8 a8h4_m8 a8h4_m8",
+          "r0": "w8 a8h4_m8 a8h4_m8 a8h4_m8 a8h4_m8"
+        }
+      ],
+      "pass_storage_sweeps": true
+    },
+    "tinystories-3m": {
+      "rows": [
+        {
+          "scenario": "F20",
+          "method": "uniform",
+          "same_allocation": true,
+          "dppl_vs_published": -1.2081230238436547e-08,
+          "storage_equal": true,
+          "published": "w4 a4h6_m4 a4h6_m4 a4h6_m4 a4h6_m4 a4h6_m4 a4h6_m4",
+          "r0": "w4 a4h6_m4 a4h6_m4 a4h6_m4 a4h6_m4 a4h6_m4 a4h6_m4"
+        },
+        {
+          "scenario": "F20",
+          "method": "ilp",
+          "same_allocation": true,
+          "dppl_vs_published": -8.880683655121402e-08,
+          "storage_equal": true,
+          "published": "w8 a4h6_m4 a4h6_m4 a8h6_m4 a4h6_m4 a4h6_m4 a8h6_m8",
+          "r0": "w8 a4h6_m4 a4h6_m4 a8h6_m4 a4h6_m4 a4h6_m4 a8h6_m8"
+        },
+        {
+          "scenario": "F20",
+          "method": "ilp_refined",
+          "same_allocation": true,
+          "dppl_vs_published": -3.958247507540591e-08,
+          "storage_equal": true,
+          "published": "w8 a4h6_m4 a4h6_m4 a8h6_m4 a4h6_m4 a4h6_m4 a8h6_m8",
+          "r0": "w8 a4h6_m4 a4h6_m4 a8h6_m4 a4h6_m4 a4h6_m4 a8h6_m8"
+        },
+        {
+          "scenario": "rpi3bplus_kv8",
+          "method": "uniform",
+          "same_allocation": true,
+          "dppl_vs_published": 5.472700426167876e-08,
+          "storage_equal": true,
+          "published": "w32 a32h6_m32 a32h6_m32 a32h6_m32 a32h6_m32 a32h6_m32 a32h6_m32",
+          "r0": "w32 a32h6_m32 a32h6_m32 a32h6_m32 a32h6_m32 a32h6_m32 a32h6_m32"
+        },
+        {
+          "scenario": "rpi3bplus_kv8",
+          "method": "ilp",
+          "same_allocation": true,
+          "dppl_vs_published": 6.059061252727815e-08,
+          "storage_equal": true,
+          "published": "w32 a32h6_m32 a32h6_m32 a32h6_m32 a32h6_m32 a32h6_m32 a32h6_m32",
+          "r0": "w32 a32h6_m32 a32h6_m32 a32h6_m32 a32h6_m32 a32h6_m32 a32h6_m32"
+        },
+        {
+          "scenario": "rpi3bplus_kv8",
+          "method": "ilp_refined",
+          "same_allocation": true,
+          "dppl_vs_published": -2.4920333352440593e-08,
+          "storage_equal": true,
+          "published": "w32 a32h6_m32 a32h6_m32 a32h6_m32 a32h6_m32 a32h6_m32 a32h6_m32",
+          "r0": "w32 a32h6_m32 a32h6_m32 a32h6_m32 a32h6_m32 a32h6_m32 a32h6_m32"
+        },
+        {
+          "scenario": "F12",
+          "method": "uniform",
+          "both_none": true
+        },
+        {
+          "scenario": "F12",
+          "method": "ilp",
+          "same_allocation": true,
+          "dppl_vs_published": -4.8720094625309684e-08,
+          "storage_equal": true,
+          "published": "w3 a3h5_m3 a3h4_m3 a3h5_m3 a3h5_m3 a3h5_m3 a3h6_m3",
+          "r0": "w3 a3h5_m3 a3h4_m3 a3h5_m3 a3h5_m3 a3h5_m3 a3h6_m3"
+        },
+        {
+          "scenario": "F12",
+          "method": "ilp_refined",
+          "same_allocation": true,
+          "dppl_vs_published": 1.1202444483160434e-07,
+          "storage_equal": true,
+          "published": "w3 a3h5_m3 a3h4_m3 a4h5_m3 a3h5_m3 a3h4_m3 a3h6_m3",
+          "r0": "w3 a3h5_m3 a3h4_m3 a4h5_m3 a3h5_m3 a3h4_m3 a3h6_m3"
+        },
+        {
+          "scenario": "F20_T25",
+          "method": "uniform",
+          "both_none": true
+        },
+        {
+          "scenario": "F20_T25",
+          "method": "ilp",
+          "same_allocation": false,
+          "dppl_vs_published": 0.1175067572151356,
+          "storage_equal": false,
+          "published": "w8 a8h4_m8 a3h3_m8 drop a4h2_m8 a8h3_m8 a3h5_m8",
+          "r0": "w8 a3h4_m8 a3h3_m8 drop a8h2_m8 a4h3_m8 a8h5_m8"
+        },
+        {
+          "scenario": "F20_T25",
+          "method": "ilp_refined",
+          "same_allocation": false,
+          "dppl_vs_published": 0.1414904196900153,
+          "storage_equal": false,
+          "published": "w8 a4h2_m8 a3h3_m8 drop a3h5_m8 a8h3_m8 a8h4_m8",
+          "r0": "w8 a3h2_m8 a4h3_m8 drop a8h5_m8 a8h2_m8 a3h5_m8"
+        },
+        {
+          "scenario": "esp32s3_kv8",
+          "method": "uniform",
+          "both_none": true
+        },
+        {
+          "scenario": "esp32s3_kv8",
+          "method": "ilp",
+          "same_allocation": true,
+          "dppl_vs_published": -6.269656438462334e-08,
+          "storage_equal": true,
+          "published": "w32 a32h2_m8 a32h3_m8 a32h3_m8 a32h2_m8 a32h3_m8 a32h5_m32",
+          "r0": "w32 a32h2_m8 a32h3_m8 a32h3_m8 a32h2_m8 a32h3_m8 a32h5_m32"
+        },
+        {
+          "scenario": "esp32s3_kv8",
+          "method": "ilp_refined",
+          "same_allocation": true,
+          "dppl_vs_published": 5.421952327111512e-07,
+          "storage_equal": true,
+          "published": "w32 a32h2_m8 a32h3_m32 a32h4_m8 a32h2_m8 a32h2_m8 a32h5_m8",
+          "r0": "w32 a32h2_m8 a32h3_m32 a32h4_m8 a32h2_m8 a32h2_m8 a32h5_m8"
+        },
+        {
+          "scenario": "esp32s3_kv4",
+          "method": "uniform",
+          "same_allocation": true,
+          "dppl_vs_published": 3.958733607589693e-08,
+          "storage_equal": true,
+          "published": "w8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8",
+          "r0": "w8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8"
+        },
+        {
+          "scenario": "esp32s3_kv4",
+          "method": "ilp",
+          "same_allocation": true,
+          "dppl_vs_published": 9.138826850829673e-08,
+          "storage_equal": true,
+          "published": "w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32",
+          "r0": "w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32"
+        },
+        {
+          "scenario": "esp32s3_kv4",
+          "method": "ilp_refined",
+          "same_allocation": true,
+          "dppl_vs_published": 9.920758525794326e-08,
+          "storage_equal": true,
+          "published": "w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32",
+          "r0": "w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32"
+        },
+        {
+          "scenario": "F15",
+          "method": "uniform",
+          "same_allocation": true,
+          "dppl_vs_published": 6.92107686717236e-08,
+          "storage_equal": true,
+          "published": "w3 a3h6_m3 a3h6_m3 a3h6_m3 a3h6_m3 a3h6_m3 a3h6_m3",
+          "r0": "w3 a3h6_m3 a3h6_m3 a3h6_m3 a3h6_m3 a3h6_m3 a3h6_m3"
+        },
+        {
+          "scenario": "F15",
+          "method": "ilp",
+          "same_allocation": true,
+          "dppl_vs_published": -1.2447454533770497e-07,
+          "storage_equal": true,
+          "published": "w4 a4h5_m4 a3h6_m3 a4h5_m4 a4h6_m4 a4h6_m4 a4h6_m4",
+          "r0": "w4 a4h5_m4 a3h6_m3 a4h5_m4 a4h6_m4 a4h6_m4 a4h6_m4"
+        },
+        {
+          "scenario": "F15",
+          "method": "ilp_refined",
+          "same_allocation": true,
+          "dppl_vs_published": -1.3225420403273347e-07,
+          "storage_equal": true,
+          "published": "w4 a4h5_m4 a3h6_m3 a4h5_m4 a4h6_m4 a4h6_m4 a4h6_m4",
+          "r0": "w4 a4h5_m4 a3h6_m3 a4h5_m4 a4h6_m4 a4h6_m4 a4h6_m4"
+        },
+        {
+          "scenario": "F30",
+          "method": "uniform",
+          "same_allocation": true,
+          "dppl_vs_published": 3.274508042494517e-08,
+          "storage_equal": true,
+          "published": "w8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8",
+          "r0": "w8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8"
+        },
+        {
+          "scenario": "F30",
+          "method": "ilp",
+          "same_allocation": true,
+          "dppl_vs_published": -8.5528197857343e-08,
+          "storage_equal": true,
+          "published": "w8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8",
+          "r0": "w8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8"
+        },
+        {
+          "scenario": "F30",
+          "method": "ilp_refined",
+          "same_allocation": true,
+          "dppl_vs_published": -8.112960436790217e-08,
+          "storage_equal": true,
+          "published": "w8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8",
+          "r0": "w8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8 a8h6_m8"
+        }
+      ],
+      "pass_storage_sweeps": true
+    },
+    "tinystories-8m": {
+      "rows": [
+        {
+          "scenario": "F20",
+          "method": "uniform",
+          "same_allocation": true,
+          "dppl_vs_published": -5.202268837933843e-09,
+          "storage_equal": true,
+          "published": "w4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4",
+          "r0": "w4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4"
+        },
+        {
+          "scenario": "F20",
+          "method": "ilp",
+          "same_allocation": true,
+          "dppl_vs_published": 7.836677262673675e-08,
+          "storage_equal": true,
+          "published": "w8 a4h8_m4 a4h8_m4 a4h8_m4 a8h8_m4 a8h8_m4 a8h8_m4 a4h8_m4 a4h8_m8 a8h8_m8",
+          "r0": "w8 a4h8_m4 a4h8_m4 a4h8_m4 a8h8_m4 a8h8_m4 a8h8_m4 a4h8_m4 a4h8_m8 a8h8_m8"
+        },
+        {
+          "scenario": "F20",
+          "method": "ilp_refined",
+          "same_allocation": true,
+          "dppl_vs_published": 8.810966889427618e-08,
+          "storage_equal": true,
+          "published": "w8 a4h8_m4 a4h8_m4 a4h8_m4 a8h8_m4 a8h8_m4 a8h8_m4 a4h8_m4 a4h8_m8 a8h8_m8",
+          "r0": "w8 a4h8_m4 a4h8_m4 a4h8_m4 a8h8_m4 a8h8_m4 a8h8_m4 a4h8_m4 a4h8_m8 a8h8_m8"
+        },
+        {
+          "scenario": "rpi3bplus_kv8",
+          "method": "uniform",
+          "same_allocation": true,
+          "dppl_vs_published": -1.949989902882976e-07,
+          "storage_equal": true,
+          "published": "w32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32",
+          "r0": "w32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32"
+        },
+        {
+          "scenario": "rpi3bplus_kv8",
+          "method": "ilp",
+          "same_allocation": true,
+          "dppl_vs_published": -1.3815885768764247e-07,
+          "storage_equal": true,
+          "published": "w32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32",
+          "r0": "w32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32"
+        },
+        {
+          "scenario": "rpi3bplus_kv8",
+          "method": "ilp_refined",
+          "same_allocation": true,
+          "dppl_vs_published": -2.4686042543464737e-07,
+          "storage_equal": true,
+          "published": "w32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32",
+          "r0": "w32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32"
+        },
+        {
+          "scenario": "F12",
+          "method": "uniform",
+          "both_none": true
+        },
+        {
+          "scenario": "F12",
+          "method": "ilp",
+          "same_allocation": true,
+          "dppl_vs_published": -3.33341567682055e-08,
+          "storage_equal": true,
+          "published": "w4 a3h4_m3 a3h4_m3 a3h6_m3 a4h8_m3 a4h7_m3 a4h6_m3 a4h5_m3 a4h3_m3 a3h7_m3",
+          "r0": "w4 a3h4_m3 a3h4_m3 a3h6_m3 a4h8_m3 a4h7_m3 a4h6_m3 a4h5_m3 a4h3_m3 a3h7_m3"
+        },
+        {
+          "scenario": "F12",
+          "method": "ilp_refined",
+          "same_allocation": true,
+          "dppl_vs_published": 2.0642839348994357e-07,
+          "storage_equal": true,
+          "published": "w4 a3h4_m3 a3h4_m3 a3h7_m3 a3h8_m3 a4h7_m3 a4h5_m3 a4h5_m3 a3h7_m3 a3h6_m3",
+          "r0": "w4 a3h4_m3 a3h4_m3 a3h7_m3 a3h8_m3 a4h7_m3 a4h5_m3 a4h5_m3 a3h7_m3 a3h6_m3"
+        },
+        {
+          "scenario": "F20_T25",
+          "method": "uniform",
+          "both_none": true
+        },
+        {
+          "scenario": "F20_T25",
+          "method": "ilp",
+          "same_allocation": false,
+          "dppl_vs_published": 0.022641336686858082,
+          "storage_equal": false,
+          "published": "w8 a8h3_m3 drop a4h5_m8r128 a8h8_m8 a8h6_m8 a8h4_m8 a8h4_m8 a8h1_m8 a8h5_m8",
+          "r0": "w8 a8h3_m3 drop a3h5_m8r128 a8h8_m8 a8h6_m8 a8h5_m8 a8h4_m8 a8h1_m8 a8h5_m8"
+        },
+        {
+          "scenario": "F20_T25",
+          "method": "ilp_refined",
+          "same_allocation": false,
+          "dppl_vs_published": 0.491436485874587,
+          "storage_equal": false,
+          "published": "w8 a8h2_m3 drop a8h5_m8 a8h8_m8 a8h8_m8 a8h4_m8r128 a8h4_m8 a8h1_m8 a3h5_m8",
+          "r0": "w8 a8h1_m3 drop a8h5_m8 a8h8_m8 a8h6_m8 a4h4_m8 a8h4_m8 a8h1_m8 a4h3_m8"
+        },
+        {
+          "scenario": "esp32s3_kv8",
+          "method": "uniform",
+          "both_none": true
+        },
+        {
+          "scenario": "esp32s3_kv8",
+          "method": "ilp",
+          "same_allocation": true,
+          "dppl_vs_published": -1.14172849485783e-06,
+          "storage_equal": true,
+          "published": "w8 a8h1_m4 a8h1_m4 a8h1_m8 a8h4_m8 a8h4_m8 a32h1_m8 a8h2_m8 a8h1_m8 a8h2_m8",
+          "r0": "w8 a8h1_m4 a8h1_m4 a8h1_m8 a8h4_m8 a8h4_m8 a32h1_m8 a8h2_m8 a8h1_m8 a8h2_m8"
+        },
+        {
+          "scenario": "esp32s3_kv8",
+          "method": "ilp_refined",
+          "same_allocation": true,
+          "dppl_vs_published": -3.33535286500819e-07,
+          "storage_equal": true,
+          "published": "w8 a8h1_m4 a8h1_m4 a32h1_m8 a8h4_m8 a8h4_m8 a8h2_m8 a8h2_m8 a8h1_m8 a8h1_m8",
+          "r0": "w8 a8h1_m4 a8h1_m4 a32h1_m8 a8h4_m8 a8h4_m8 a8h2_m8 a8h2_m8 a8h1_m8 a8h1_m8"
+        },
+        {
+          "scenario": "esp32s3_kv4",
+          "method": "uniform",
+          "both_none": true
+        },
+        {
+          "scenario": "esp32s3_kv4",
+          "method": "ilp",
+          "same_allocation": true,
+          "dppl_vs_published": -1.104170168630958e-07,
+          "storage_equal": true,
+          "published": "w8 a4h3_m4 a8h2_m4 a8h2_m4 a8h8_m4 a8h6_m8 a8h4_m8 a8h4_m8 a8h1_m8 a8h5_m8",
+          "r0": "w8 a4h3_m4 a8h2_m4 a8h2_m4 a8h8_m4 a8h6_m8 a8h4_m8 a8h4_m8 a8h1_m8 a8h5_m8"
+        },
+        {
+          "scenario": "esp32s3_kv4",
+          "method": "ilp_refined",
+          "same_allocation": true,
+          "dppl_vs_published": 1.1560991719505864e-07,
+          "storage_equal": true,
+          "published": "w8 a4h1_m4 a8h3_m4 a8h6_m4 a8h5_m4 a8h6_m8 a8h4_m8 a8h4_m8 a8h1_m8 a8h5_m8",
+          "r0": "w8 a4h1_m4 a8h3_m4 a8h6_m4 a8h5_m4 a8h6_m8 a8h4_m8 a8h4_m8 a8h1_m8 a8h5_m8"
+        },
+        {
+          "scenario": "F15",
+          "method": "uniform",
+          "same_allocation": true,
+          "dppl_vs_published": 1.126093884806778e-09,
+          "storage_equal": true,
+          "published": "w3 a3h8_m3 a3h8_m3 a3h8_m3 a3h8_m3 a3h8_m3 a3h8_m3 a3h8_m3 a3h8_m3 a3h8_m3",
+          "r0": "w3 a3h8_m3 a3h8_m3 a3h8_m3 a3h8_m3 a3h8_m3 a3h8_m3 a3h8_m3 a3h8_m3 a3h8_m3"
+        },
+        {
+          "scenario": "F15",
+          "method": "ilp",
+          "same_allocation": true,
+          "dppl_vs_published": 2.2121851017686822e-09,
+          "storage_equal": true,
+          "published": "w4 a3h7_m3 a3h8_m3 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4",
+          "r0": "w4 a3h7_m3 a3h8_m3 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4"
+        },
+        {
+          "scenario": "F15",
+          "method": "ilp_refined",
+          "same_allocation": true,
+          "dppl_vs_published": 4.866807401526785e-08,
+          "storage_equal": true,
+          "published": "w4 a3h7_m3 a3h8_m3 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4",
+          "r0": "w4 a3h7_m3 a3h8_m3 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4"
+        },
+        {
+          "scenario": "F30",
+          "method": "uniform",
+          "same_allocation": true,
+          "dppl_vs_published": -1.3278547150719078e-08,
+          "storage_equal": true,
+          "published": "w8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8",
+          "r0": "w8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8"
+        },
+        {
+          "scenario": "F30",
+          "method": "ilp",
+          "same_allocation": true,
+          "dppl_vs_published": -1.4938365655581265e-08,
+          "storage_equal": true,
+          "published": "w8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8",
+          "r0": "w8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8"
+        },
+        {
+          "scenario": "F30",
+          "method": "ilp_refined",
+          "same_allocation": true,
+          "dppl_vs_published": -1.1203774352708251e-08,
+          "storage_equal": true,
+          "published": "w8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8",
+          "r0": "w8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8"
+        }
+      ],
+      "pass_storage_sweeps": true
+    }
+  },
+  "K2_uniform_vs_published": {
+    "tinystories-1m": true,
+    "tinystories-3m": true,
+    "tinystories-8m": true
+  },
+  "K2_storage_asserts": {
+    "tinystories-1m": {
+      "R0": {
+        "scale_bytes": 4,
+        "all_k16": 538972,
+        "all_k8": 404924,
+        "uniform_w32": 4264476,
+        "uniform_w8": 1202716,
+        "uniform_w4": 670236,
+        "uniform_w3": 537116
+      },
+      "R1": {
+        "scale_bytes": 4,
+        "all_k16": 538972,
+        "all_k8": 404924,
+        "uniform_w32": 4264476,
+        "uniform_w8": 1202716,
+        "uniform_w4": 670236,
+        "uniform_w3": 537116
+      },
+      "R2off": {
+        "scale_bytes": 2,
+        "all_k16": 538972,
+        "all_k8": 404924,
+        "uniform_w32": 4264476,
+        "uniform_w8": 1136156,
+        "uniform_w4": 603676,
+        "uniform_w3": 470556
+      },
+      "R2on": {
+        "scale_bytes": 2,
+        "all_k16": 538972,
+        "all_k8": 404924,
+        "uniform_w32": 4264476,
+        "uniform_w8": 1136156,
+        "uniform_w4": 603676,
+        "uniform_w3": 470556
+      },
+      "R3off": {
+        "scale_bytes": 4,
+        "all_k16": 538972,
+        "all_k8": 404924,
+        "uniform_w32": 4264476,
+        "uniform_w8": 1202716,
+        "uniform_w4": 670236,
+        "uniform_w3": 537116
+      },
+      "R3on": {
+        "scale_bytes": 4,
+        "all_k16": 538972,
+        "all_k8": 404924,
+        "uniform_w32": 4264476,
+        "uniform_w8": 1202716,
+        "uniform_w4": 670236,
+        "uniform_w3": 537116
+      },
+      "R4off": {
+        "scale_bytes": 4,
+        "all_k16": 538972,
+        "all_k8": 404924,
+        "uniform_w32": 4264476,
+        "uniform_w8": 1202716,
+        "uniform_w4": 670236,
+        "uniform_w3": 537116
+      },
+      "R4on": {
+        "scale_bytes": 4,
+        "all_k16": 538972,
+        "all_k8": 404924,
+        "uniform_w32": 4264476,
+        "uniform_w8": 1202716,
+        "uniform_w4": 670236,
+        "uniform_w3": 537116
+      }
+    },
+    "tinystories-3m": {
+      "R0": {
+        "scale_bytes": 4,
+        "all_k16": 1536476,
+        "all_k8": 1154172,
+        "uniform_w32": 12199708,
+        "uniform_w8": 3438364,
+        "uniform_w4": 1914652,
+        "uniform_w3": 1533724
+      },
+      "R1": {
+        "scale_bytes": 4,
+        "all_k16": 1536476,
+        "all_k8": 1154172,
+        "uniform_w32": 12199708,
+        "uniform_w8": 3438364,
+        "uniform_w4": 1914652,
+        "uniform_w3": 1533724
+      },
+      "R2off": {
+        "scale_bytes": 2,
+        "all_k16": 1536476,
+        "all_k8": 1154172,
+        "uniform_w32": 12199708,
+        "uniform_w8": 3247900,
+        "uniform_w4": 1724188,
+        "uniform_w3": 1343260
+      },
+      "R2on": {
+        "scale_bytes": 2,
+        "all_k16": 1536476,
+        "all_k8": 1154172,
+        "uniform_w32": 12199708,
+        "uniform_w8": 3247900,
+        "uniform_w4": 1724188,
+        "uniform_w3": 1343260
+      },
+      "R3off": {
+        "scale_bytes": 4,
+        "all_k16": 1536476,
+        "all_k8": 1154172,
+        "uniform_w32": 12199708,
+        "uniform_w8": 3438364,
+        "uniform_w4": 1914652,
+        "uniform_w3": 1533724
+      },
+      "R3on": {
+        "scale_bytes": 4,
+        "all_k16": 1536476,
+        "all_k8": 1154172,
+        "uniform_w32": 12199708,
+        "uniform_w8": 3438364,
+        "uniform_w4": 1914652,
+        "uniform_w3": 1533724
+      },
+      "R4off": {
+        "scale_bytes": 4,
+        "all_k16": 1536476,
+        "all_k8": 1154172,
+        "uniform_w32": 12199708,
+        "uniform_w8": 3438364,
+        "uniform_w4": 1914652,
+        "uniform_w3": 1533724
+      },
+      "R4on": {
+        "scale_bytes": 4,
+        "all_k16": 1536476,
+        "all_k8": 1154172,
+        "uniform_w32": 12199708,
+        "uniform_w8": 3438364,
+        "uniform_w4": 1914652,
+        "uniform_w3": 1533724
+      }
+    },
+    "tinystories-8m": {
+      "R0": {
+        "scale_bytes": 4,
+        "all_k16": 3898396,
+        "all_k8": 2927644,
+        "uniform_w32": 31018012,
+        "uniform_w8": 8737820,
+        "uniform_w4": 4863004,
+        "uniform_w3": 3894300
+      },
+      "R1": {
+        "scale_bytes": 4,
+        "all_k16": 3898396,
+        "all_k8": 2927644,
+        "uniform_w32": 31018012,
+        "uniform_w8": 8737820,
+        "uniform_w4": 4863004,
+        "uniform_w3": 3894300
+      },
+      "R2off": {
+        "scale_bytes": 2,
+        "all_k16": 3898396,
+        "all_k8": 2927644,
+        "uniform_w32": 31018012,
+        "uniform_w8": 8253468,
+        "uniform_w4": 4378652,
+        "uniform_w3": 3409948
+      },
+      "R2on": {
+        "scale_bytes": 2,
+        "all_k16": 3898396,
+        "all_k8": 2927644,
+        "uniform_w32": 31018012,
+        "uniform_w8": 8253468,
+        "uniform_w4": 4378652,
+        "uniform_w3": 3409948
+      },
+      "R3off": {
+        "scale_bytes": 4,
+        "all_k16": 3898396,
+        "all_k8": 2927644,
+        "uniform_w32": 31018012,
+        "uniform_w8": 8737820,
+        "uniform_w4": 4863004,
+        "uniform_w3": 3894300
+      },
+      "R3on": {
+        "scale_bytes": 4,
+        "all_k16": 3898396,
+        "all_k8": 2927644,
+        "uniform_w32": 31018012,
+        "uniform_w8": 8737820,
+        "uniform_w4": 4863004,
+        "uniform_w3": 3894300
+      },
+      "R4off": {
+        "scale_bytes": 4,
+        "all_k16": 3898396,
+        "all_k8": 2927644,
+        "uniform_w32": 31018012,
+        "uniform_w8": 8737820,
+        "uniform_w4": 4863004,
+        "uniform_w3": 3894300
+      },
+      "R4on": {
+        "scale_bytes": 4,
+        "all_k16": 3898396,
+        "all_k8": 2927644,
+        "uniform_w32": 31018012,
+        "uniform_w8": 8737820,
+        "uniform_w4": 4863004,
+        "uniform_w3": 3894300
+      }
+    }
+  },
+  "K3_codebooks": {
+    "tinystories-1m": {
+      "k16/w1.0": {
+        "weights": 45056,
+        "index_mismatches": 0,
+        "max_abs_codebook_diff": 0.0,
+        "kmeans_iters": 167,
+        "dequantized_max_abs_diff": 0.0
+      },
+      "k8/w1.0": {
+        "weights": 45056,
+        "index_mismatches": 0,
+        "max_abs_codebook_diff": 0.0,
+        "kmeans_iters": 88,
+        "dequantized_max_abs_diff": 0.0
+      }
+    },
+    "tinystories-3m": {
+      "k16/w1.0": {
+        "weights": 98304,
+        "index_mismatches": 0,
+        "max_abs_codebook_diff": 0.0,
+        "kmeans_iters": 124,
+        "dequantized_max_abs_diff": 0.0
+      },
+      "k8/w1.0": {
+        "weights": 98304,
+        "index_mismatches": 0,
+        "max_abs_codebook_diff": 0.0,
+        "kmeans_iters": 62,
+        "dequantized_max_abs_diff": 0.0
+      }
+    },
+    "tinystories-8m": {
+      "k16/w1.0": {
+        "weights": 180224,
+        "index_mismatches": 0,
+        "max_abs_codebook_diff": 0.0,
+        "kmeans_iters": 311,
+        "dequantized_max_abs_diff": 0.0
+      },
+      "k8/w1.0": {
+        "weights": 180224,
+        "index_mismatches": 0,
+        "max_abs_codebook_diff": 0.0,
+        "kmeans_iters": 61,
+        "dequantized_max_abs_diff": 0.0
+      }
+    }
+  },
+  "K5_infeasible": {
+    "tinystories-1m": [],
+    "tinystories-3m": [],
+    "tinystories-8m": []
+  }
+}

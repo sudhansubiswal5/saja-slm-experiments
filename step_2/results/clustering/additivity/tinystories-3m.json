@@ -1,0 +1,1935 @@
+{
+  "model": "tinystories-3m",
+  "pools": {
+    "off": {
+      "allocations": [
+        {
+          "pool": "ilp_F20",
+          "names": [
+            "w8",
+            "a4h6_m4",
+            "a4h6_m4",
+            "a8h6_m4",
+            "a4h6_m4",
+            "a4h6_m4",
+            "a8h6_m8"
+          ],
+          "sum_S": 0.0076194202716014904,
+          "storage_bytes": 2406172,
+          "n_cluster": 0,
+          "calib_ppl": 4.442534326207328
+        },
+        {
+          "pool": "ilp_F20",
+          "names": [
+            "w8",
+            "a4h6_m4",
+            "a4h6_m4",
+            "a8h6_m4",
+            "a4h6_m4",
+            "a4h6_m8",
+            "a8h6_m4"
+          ],
+          "sum_S": 0.007788891107178635,
+          "storage_bytes": 2406172,
+          "n_cluster": 0,
+          "calib_ppl": 4.43868350075048
+        },
+        {
+          "pool": "ilp_F20",
+          "names": [
+            "w8",
+            "a4h6_m4",
+            "a4h6_m4",
+            "a4h6_m4",
+            "a4h6_m4",
+            "a8h6_m4",
+            "a8h6_m8"
+          ],
+          "sum_S": 0.007844695620890884,
+          "storage_bytes": 2406172,
+          "n_cluster": 0,
+          "calib_ppl": 4.446702818801937
+        },
+        {
+          "pool": "ilp_F20",
+          "names": [
+            "w8",
+            "a4h6_m4",
+            "a4h6_m4",
+            "a4h6_m4",
+            "a8h6_m4",
+            "a4h6_m4",
+            "a8h6_m8"
+          ],
+          "sum_S": 0.007867159813672859,
+          "storage_bytes": 2406172,
+          "n_cluster": 0,
+          "calib_ppl": 4.447085356151641
+        },
+        {
+          "pool": "ilp_F20",
+          "names": [
+            "w8",
+            "a4h6_m4",
+            "a8h6_m4",
+            "a4h6_m4",
+            "a4h6_m4",
+            "a4h6_m4",
+            "a8h6_m8"
+          ],
+          "sum_S": 0.007900103295543985,
+          "storage_bytes": 2406172,
+          "n_cluster": 0,
+          "calib_ppl": 4.449740771253332
+        },
+        {
+          "pool": "ilp_F20",
+          "names": [
+            "w8",
+            "a8h6_m4",
+            "a4h6_m4",
+            "a4h6_m4",
+            "a4h6_m4",
+            "a4h6_m4",
+            "a8h6_m8"
+          ],
+          "sum_S": 0.007936209633371976,
+          "storage_bytes": 2406172,
+          "n_cluster": 0,
+          "calib_ppl": 4.446068972050434
+        },
+        {
+          "pool": "ilp_F20",
+          "names": [
+            "w8",
+            "a4h6_m4",
+            "a4h6_m4",
+            "a8h6_m4",
+            "a8h6_m4",
+            "a8h6_m4",
+            "a8h6_m4"
+          ],
+          "sum_S": 0.007968811938287034,
+          "storage_bytes": 2406172,
+          "n_cluster": 0,
+          "calib_ppl": 4.446673780023163
+        },
+        {
+          "pool": "ilp_F20",
+          "names": [
+            "w8",
+            "a4h6_m4",
+            "a4h6_m4",
+            "a8h6_m4",
+            "a4h6_m8",
+            "a4h6_m4",
+            "a8h6_m4"
+          ],
+          "sum_S": 0.007971384800073474,
+          "storage_bytes": 2406172,
+          "n_cluster": 0,
+          "calib_ppl": 4.445050465439062
+        },
+        {
+          "pool": "ilp_F20",
+          "names": [
+            "w8",
+            "a4h6_m4",
+            "a8h6_m4",
+            "a8h6_m4",
+            "a4h6_m4",
+            "a8h6_m4",
+            "a8h6_m4"
+          ],
+          "sum_S": 0.008001755420158163,
+          "storage_bytes": 2406172,
+          "n_cluster": 0,
+          "calib_ppl": 4.44718007272972
+        },
+        {
+          "pool": "ilp_F20",
+          "names": [
+            "w8",
+            "a4h6_m4",
+            "a4h6_m4",
+            "a4h6_m4",
+            "a4h6_m4",
+            "a8h6_m8",
+            "a8h6_m4"
+          ],
+          "sum_S": 0.00801416645646803,
+          "storage_bytes": 2406172,
+          "n_cluster": 0,
+          "calib_ppl": 4.444144622016423
+        },
+        {
+          "pool": "ilp_F15",
+          "names": [
+            "w4",
+            "a4h5_m4",
+            "a3h6_m3",
+            "a4h5_m4",
+            "a4h6_m4",
+            "a4h6_m4",
+            "a4h6_m4"
+          ],
+          "sum_S": 0.024322094960472784,
+          "storage_bytes": 1828636,
+          "n_cluster": 0,
+          "calib_ppl": 4.85450329468566
+        },
+        {
+          "pool": "ilp_F15",
+          "names": [
+            "w4",
+            "a4h5_m3",
+            "a4h6_m3",
+            "a4h6_m4",
+            "a4h6_m4",
+            "a4h6_m4",
+            "a4h6_m4"
+          ],
+          "sum_S": 0.02438993576543919,
+          "storage_bytes": 1825564,
+          "n_cluster": 0,
+          "calib_ppl": 4.877244393153355
+        },
+        {
+          "pool": "ilp_F15",
+          "names": [
+            "w4",
+            "a4h5_m4",
+            "a4h6_m3",
+            "a4h5_m4",
+            "a4h6_m4",
+            "a3h6_m4",
+            "a4h6_m4"
+          ],
+          "sum_S": 0.024544087104652473,
+          "storage_bytes": 1828636,
+          "n_cluster": 0,
+          "calib_ppl": 4.868781630000823
+        },
+        {
+          "pool": "ilp_F15",
+          "names": [
+            "w4",
+            "a4h5_m3",
+            "a3h6_m4",
+            "a4h5_m4",
+            "a4h6_m4",
+            "a4h6_m4",
+            "a4h6_m4"
+          ],
+          "sum_S": 0.024574191462101214,
+          "storage_bytes": 1828636,
+          "n_cluster": 0,
+          "calib_ppl": 4.85565843817749
+        },
+        {
+          "pool": "ilp_F15",
+          "names": [
+            "w4",
+            "a4h5_m4",
+            "a4h6_m3",
+            "a4h5_m4",
+            "a3h6_m4",
+            "a4h6_m4",
+            "a4h6_m4"
+          ],
+          "sum_S": 0.02460979151685155,
+          "storage_bytes": 1828636,
+          "n_cluster": 0,
+          "calib_ppl": 4.862606010314669
+        },
+        {
+          "pool": "ilp_F15",
+          "names": [
+            "w4",
+            "a4h5_m3",
+            "a4h6_m4",
+            "a4h5_m4",
+            "a4h6_m4",
+            "a3h6_m4",
+            "a4h6_m4"
+          ],
+          "sum_S": 0.024796183606280907,
+          "storage_bytes": 1828636,
+          "n_cluster": 0,
+          "calib_ppl": 4.891594277845096
+        },
+        {
+          "pool": "ilp_F15",
+          "names": [
+            "w4",
+            "a4h6_m3",
+            "a4h6_m3",
+            "a4h5_m4",
+            "a4h6_m4",
+            "a4h6_m4",
+            "a4h6_m4"
+          ],
+          "sum_S": 0.024817989090913588,
+          "storage_bytes": 1825564,
+          "n_cluster": 0,
+          "calib_ppl": 4.872086726674927
+        },
+        {
+          "pool": "ilp_F15",
+          "names": [
+            "w4",
+            "a4h5_m3",
+            "a4h6_m4",
+            "a4h5_m4",
+            "a3h6_m4",
+            "a4h6_m4",
+            "a4h6_m4"
+          ],
+          "sum_S": 0.02486188801847998,
+          "storage_bytes": 1828636,
+          "n_cluster": 0,
+          "calib_ppl": 4.881894447287434
+        },
+        {
+          "pool": "ilp_F15",
+          "names": [
+            "w4",
+            "a4h5_m4",
+            "a4h5_m3",
+            "a4h6_m4",
+            "a4h6_m4",
+            "a3h6_m4",
+            "a4h6_m4"
+          ],
+          "sum_S": 0.024991340654251012,
+          "storage_bytes": 1828636,
+          "n_cluster": 0,
+          "calib_ppl": 4.888820450722841
+        },
+        {
+          "pool": "ilp_F15",
+          "names": [
+            "w4",
+            "a4h5_m4",
+            "a4h6_m3",
+            "a4h6_m3",
+            "a4h6_m4",
+            "a4h6_m4",
+            "a4h6_m4"
+          ],
+          "sum_S": 0.024991590173704132,
+          "storage_bytes": 1825564,
+          "n_cluster": 0,
+          "calib_ppl": 4.880430467108097
+        },
+        {
+          "pool": "ilp_F12",
+          "names": [
+            "w3",
+            "a3h5_m3",
+            "a3h4_m3",
+            "a3h5_m3",
+            "a3h5_m3",
+            "a3h5_m3",
+            "a3h6_m3"
+          ],
+          "sum_S": 0.0967116974408036,
+          "storage_bytes": 1459996,
+          "n_cluster": 0,
+          "calib_ppl": 8.189900192718287
+        },
+        {
+          "pool": "ilp_F12",
+          "names": [
+            "w3",
+            "a3h5_m3",
+            "a3h4_m3",
+            "a4h4_m3",
+            "a3h5_m3",
+            "a3h5_m3",
+            "a3h6_m3"
+          ],
+          "sum_S": 0.09710229914239486,
+          "storage_bytes": 1459996,
+          "n_cluster": 0,
+          "calib_ppl": 8.272375688146065
+        },
+        {
+          "pool": "ilp_F12",
+          "names": [
+            "w3",
+            "a3h5_m3",
+            "a3h4_m3",
+            "a4h5_m3",
+            "a3h5_m3",
+            "a3h4_m3",
+            "a3h6_m3"
+          ],
+          "sum_S": 0.09712683425542934,
+          "storage_bytes": 1463068,
+          "n_cluster": 0,
+          "calib_ppl": 8.148967470324049
+        },
+        {
+          "pool": "ilp_F12",
+          "names": [
+            "w3",
+            "a3h5_m3",
+            "a3h5_m3",
+            "a3h4_m3",
+            "a3h5_m3",
+            "a3h5_m3",
+            "a3h6_m3"
+          ],
+          "sum_S": 0.09724949661581907,
+          "storage_bytes": 1459996,
+          "n_cluster": 0,
+          "calib_ppl": 8.251817414756138
+        },
+        {
+          "pool": "ilp_F12",
+          "names": [
+            "w3",
+            "a3h5_m3",
+            "a3h5_m3",
+            "a3h5_m3",
+            "a3h5_m3",
+            "a3h4_m3",
+            "a3h6_m3"
+          ],
+          "sum_S": 0.09727403172885353,
+          "storage_bytes": 1459996,
+          "n_cluster": 0,
+          "calib_ppl": 8.212722549276366
+        },
+        {
+          "pool": "ilp_F12",
+          "names": [
+            "w3",
+            "a3h5_m3",
+            "a3h4_m3",
+            "a3h5_m3",
+            "a3h5_m3",
+            "a3h5_m3",
+            "a4h5_m3"
+          ],
+          "sum_S": 0.09738439481381941,
+          "storage_bytes": 1463068,
+          "n_cluster": 0,
+          "calib_ppl": 8.31956828150185
+        },
+        {
+          "pool": "ilp_F12",
+          "names": [
+            "w3",
+            "a3h5_m3",
+            "a3h4_m3",
+            "a4h5_m3",
+            "a3h4_m3",
+            "a3h5_m3",
+            "a3h6_m3"
+          ],
+          "sum_S": 0.09738677247794865,
+          "storage_bytes": 1463068,
+          "n_cluster": 0,
+          "calib_ppl": 8.206649959403066
+        },
+        {
+          "pool": "ilp_F12",
+          "names": [
+            "w3",
+            "a3h5_m3",
+            "a3h5_m3",
+            "a3h5_m3",
+            "a3h4_m3",
+            "a3h5_m3",
+            "a3h6_m3"
+          ],
+          "sum_S": 0.09753396995137284,
+          "storage_bytes": 1459996,
+          "n_cluster": 0,
+          "calib_ppl": 8.269499822837671
+        },
+        {
+          "pool": "ilp_F12",
+          "names": [
+            "w3",
+            "a3h5_m3",
+            "a3h5_m3",
+            "a4h4_m3",
+            "a3h5_m3",
+            "a3h4_m3",
+            "a3h6_m3"
+          ],
+          "sum_S": 0.0976646334304448,
+          "storage_bytes": 1459996,
+          "n_cluster": 0,
+          "calib_ppl": 8.29688003619812
+        },
+        {
+          "pool": "ilp_F12",
+          "names": [
+            "w3",
+            "a3h5_m3",
+            "a3h4_m3",
+            "a3h4_m3",
+            "a3h5_m3",
+            "a3h6_m3",
+            "a3h6_m3"
+          ],
+          "sum_S": 0.09773329598823326,
+          "storage_bytes": 1459996,
+          "n_cluster": 0,
+          "calib_ppl": 8.345767734087392
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w3",
+            "a4h3_m8r32",
+            "a4h6_m8",
+            "a8h6_m8r96",
+            "a8h5_m8r64",
+            "a32h6_m3r96",
+            "a32h5_m3"
+          ],
+          "sum_S": 0.2618086304414186,
+          "storage_bytes": 2767132,
+          "n_cluster": 0,
+          "calib_ppl": 68.98122921342842
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w32",
+            "a32h2_m32r96",
+            "a3h5_m4r32",
+            "a4h3_m4r64",
+            "a3h3_m3r96",
+            "a4h6_m32r32",
+            "a4h4_m4r32"
+          ],
+          "sum_S": 0.39291264064129494,
+          "storage_bytes": 3429148,
+          "n_cluster": 0,
+          "calib_ppl": 280.5790282213553
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w3",
+            "a4h1_m4",
+            "a4h3_m32r96",
+            "a4h5_m32r32",
+            "a4h5_m8r96",
+            "a3h2_m4",
+            "a8h6_m4r64"
+          ],
+          "sum_S": 0.26007784882226237,
+          "storage_bytes": 2374684,
+          "n_cluster": 0,
+          "calib_ppl": 35.68206568307623
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w3",
+            "a4h2_m32r64",
+            "a32h6_m32r32",
+            "a8h3_m8r96",
+            "a3h4_m4r64",
+            "a4h5_m8r32",
+            "a32h6_m3"
+          ],
+          "sum_S": 0.3478119420274519,
+          "storage_bytes": 2972956,
+          "n_cluster": 0,
+          "calib_ppl": 501.01803960993516
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w3",
+            "a4h1_m4",
+            "a3h4_m8r32",
+            "a32h2_m32r96",
+            "a32h4_m32r64",
+            "a3h4_m3",
+            "a32h6_m4"
+          ],
+          "sum_S": 0.2529585228494008,
+          "storage_bytes": 3443740,
+          "n_cluster": 0,
+          "calib_ppl": 49.15473707491652
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w4",
+            "a32h5_m3r64",
+            "a8h5_m32r96",
+            "a8h1_m4r32",
+            "a8h2_m32r64",
+            "a8h3_m4r96",
+            "a32h6_m4r64"
+          ],
+          "sum_S": 0.351556582255135,
+          "storage_bytes": 3313948,
+          "n_cluster": 0,
+          "calib_ppl": 128.25342066047756
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w4",
+            "a3h6_m8r64",
+            "a8h3_m32r96",
+            "a8h1_m32r32",
+            "a3h1_m3r96",
+            "a3h5_m8r32",
+            "a3h1_m4r32"
+          ],
+          "sum_S": 0.4811341789685456,
+          "storage_bytes": 1979164,
+          "n_cluster": 0,
+          "calib_ppl": 293.3722654741655
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w8",
+            "a4h2_m8r96",
+            "a3h2_m3r32",
+            "a4h3_m4r64",
+            "a3h4_m32r96",
+            "a4h2_m4r32",
+            "a4h2_m3r96"
+          ],
+          "sum_S": 0.41579205048910645,
+          "storage_bytes": 1965340,
+          "n_cluster": 0,
+          "calib_ppl": 324.0144770021528
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w8",
+            "a3h3_m32",
+            "a32h3_m8",
+            "a4h5_m3r64",
+            "a4h1_m8r32",
+            "a3h4_m8r32",
+            "a4h6_m4r64"
+          ],
+          "sum_S": 0.29877226893874054,
+          "storage_bytes": 2833180,
+          "n_cluster": 0,
+          "calib_ppl": 70.67885824304207
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w8",
+            "a8h5_m8r96",
+            "a8h2_m32r64",
+            "a8h1_m4r96",
+            "a4h1_m8",
+            "a3h3_m8r64",
+            "a32h5_m3"
+          ],
+          "sum_S": 0.2579236137986763,
+          "storage_bytes": 2744092,
+          "n_cluster": 0,
+          "calib_ppl": 52.15560811937057
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w3",
+            "a4h6_m3",
+            "a8h4_m4r32",
+            "a4h2_m32r96",
+            "a4h5_m3",
+            "a8h6_m32r64",
+            "a8h5_m4r96"
+          ],
+          "sum_S": 0.24698597410341186,
+          "storage_bytes": 2636572,
+          "n_cluster": 0,
+          "calib_ppl": 33.362689493102884
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w4",
+            "a4h4_m8",
+            "a4h6_m32r64",
+            "a8h4_m32r64",
+            "a3h6_m8",
+            "a8h3_m8r64",
+            "a8h5_m3r64"
+          ],
+          "sum_S": 0.23180464300337816,
+          "storage_bytes": 2779420,
+          "n_cluster": 0,
+          "calib_ppl": 29.436212483420025
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w3",
+            "a32h5_m3r64",
+            "a32h5_m8r64",
+            "a4h2_m32r64",
+            "a8h4_m32r32",
+            "a4h5_m3",
+            "a32h3_m4r32"
+          ],
+          "sum_S": 0.3968436618188235,
+          "storage_bytes": 2923036,
+          "n_cluster": 0,
+          "calib_ppl": 313.74143304478685
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w3",
+            "a8h2_m3r32",
+            "a3h3_m4",
+            "a3h5_m32r64",
+            "a4h2_m3r96",
+            "a32h1_m4",
+            "a3h6_m8r96"
+          ],
+          "sum_S": 0.3371208473052418,
+          "storage_bytes": 1835548,
+          "n_cluster": 0,
+          "calib_ppl": 109.92300408423131
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w32",
+            "a4h5_m4r96",
+            "a8h3_m4r96",
+            "a3h1_m3r96",
+            "a32h2_m3",
+            "a3h2_m3",
+            "a32h4_m32r64"
+          ],
+          "sum_S": 0.2606607882630701,
+          "storage_bytes": 3559708,
+          "n_cluster": 0,
+          "calib_ppl": 44.88512511501106
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w4",
+            "a4h5_m3r96",
+            "a3h3_m4r64",
+            "a8h5_m32r64",
+            "a3h3_m4r96",
+            "a4h2_m32r64",
+            "a3h3_m8r64"
+          ],
+          "sum_S": 0.33722991090939014,
+          "storage_bytes": 2158108,
+          "n_cluster": 0,
+          "calib_ppl": 123.62395149996723
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w4",
+            "a4h3_m32r64",
+            "a3h6_m8r64",
+            "a3h2_m8",
+            "a8h3_m3r32",
+            "a8h2_m4r32",
+            "a8h1_m8r64"
+          ],
+          "sum_S": 0.4491487485249783,
+          "storage_bytes": 1818652,
+          "n_cluster": 0,
+          "calib_ppl": 197.88584613708466
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w8",
+            "a3h1_m3r96",
+            "a4h4_m4",
+            "a3h2_m3r32",
+            "a32h6_m8r64",
+            "a8h1_m32r32",
+            "a3h4_m32r32"
+          ],
+          "sum_S": 0.4143067062073353,
+          "storage_bytes": 2229532,
+          "n_cluster": 0,
+          "calib_ppl": 126.5082789349555
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w3",
+            "a8h3_m3",
+            "a8h1_m3r96",
+            "a8h2_m32r32",
+            "a4h6_m4r96",
+            "a32h1_m4",
+            "a3h6_m3r64"
+          ],
+          "sum_S": 0.31019780079670217,
+          "storage_bytes": 1534492,
+          "n_cluster": 0,
+          "calib_ppl": 51.40476937531527
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w3",
+            "a32h2_m8r96",
+            "a32h4_m3",
+            "a32h3_m32r64",
+            "a4h1_m4",
+            "a3h1_m8r32",
+            "a3h2_m8r32"
+          ],
+          "sum_S": 0.3878954823172962,
+          "storage_bytes": 2396188,
+          "n_cluster": 0,
+          "calib_ppl": 89.40891638538216
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w4",
+            "a3h1_m8",
+            "a3h4_m3r96",
+            "a32h6_m8r32",
+            "a32h4_m3r32",
+            "a3h4_m3",
+            "a32h5_m3r96"
+          ],
+          "sum_S": 0.2824756140309046,
+          "storage_bytes": 2632732,
+          "n_cluster": 0,
+          "calib_ppl": 62.921794617959186
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w3",
+            "a3h5_m3r64",
+            "a3h1_m32",
+            "a8h4_m4r64",
+            "a32h3_m4r32",
+            "a4h6_m8r64",
+            "a3h1_m8r64"
+          ],
+          "sum_S": 0.42171078590237043,
+          "storage_bytes": 2468380,
+          "n_cluster": 0,
+          "calib_ppl": 124.86105141264242
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w8",
+            "a3h3_m8r64",
+            "a8h3_m32r96",
+            "a3h5_m3",
+            "a32h1_m4",
+            "a8h1_m4",
+            "a8h5_m3r32"
+          ],
+          "sum_S": 0.28559398910664785,
+          "storage_bytes": 2410780,
+          "n_cluster": 0,
+          "calib_ppl": 46.63427046536294
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w8",
+            "a4h6_m3r96",
+            "a4h3_m3",
+            "a8h2_m4r64",
+            "a32h3_m4r32",
+            "a3h2_m8r64",
+            "a4h2_m4r64"
+          ],
+          "sum_S": 0.36369155723162044,
+          "storage_bytes": 1608220,
+          "n_cluster": 0,
+          "calib_ppl": 95.40522980464752
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w32",
+            "a3h5_m4r32",
+            "a4h1_m4r32",
+            "a32h2_m8r64",
+            "a4h4_m3",
+            "a4h6_m32r32",
+            "a32h6_m4r64"
+          ],
+          "sum_S": 0.41917216056538603,
+          "storage_bytes": 3338524,
+          "n_cluster": 0,
+          "calib_ppl": 546.318123097438
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w4",
+            "a3h3_m4r64",
+            "a3h2_m8r32",
+            "a8h6_m8r96",
+            "a32h5_m4r32",
+            "a8h1_m3r64",
+            "a3h4_m32r96"
+          ],
+          "sum_S": 0.4151115651389268,
+          "storage_bytes": 2360860,
+          "n_cluster": 0,
+          "calib_ppl": 512.8335212643094
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w4",
+            "a32h5_m4r32",
+            "a4h3_m4r64",
+            "a8h4_m8",
+            "a32h1_m8r96",
+            "a8h2_m8r32",
+            "a3h3_m32"
+          ],
+          "sum_S": 0.3458402369155132,
+          "storage_bytes": 3036700,
+          "n_cluster": 0,
+          "calib_ppl": 172.659116884522
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w3",
+            "a32h3_m8r64",
+            "a4h5_m4",
+            "a3h6_m8r32",
+            "a8h6_m32r96",
+            "a8h6_m4",
+            "a32h1_m3r32"
+          ],
+          "sum_S": 0.34441750404506283,
+          "storage_bytes": 2523676,
+          "n_cluster": 0,
+          "calib_ppl": 61.52872399807315
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w8",
+            "a3h5_m8",
+            "a4h4_m32r32",
+            "a3h4_m4r64",
+            "a4h5_m8r32",
+            "a3h6_m8r64",
+            "a3h5_m8r96"
+          ],
+          "sum_S": 0.2949568858416828,
+          "storage_bytes": 1979164,
+          "n_cluster": 0,
+          "calib_ppl": 127.12658407470443
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w32",
+            "a4h5_m8r96",
+            "a8h2_m3r96",
+            "a8h6_m3r96",
+            "a8h2_m3r64",
+            "a8h3_m3r64",
+            "a8h1_m3r32"
+          ],
+          "sum_S": 0.39644468182393644,
+          "storage_bytes": 2646556,
+          "n_cluster": 0,
+          "calib_ppl": 101.38662746964899
+        }
+      ],
+      "random_tries": 39
+    },
+    "on": {
+      "allocations": [
+        {
+          "pool": "ilp_F20",
+          "names": [
+            "w8",
+            "a8h6_mk16",
+            "a8h6_mk16",
+            "a8h6_mk16",
+            "a8h6_mk16",
+            "ak16h6_mk16",
+            "a8h6_m8"
+          ],
+          "sum_S": 0.006362533173431233,
+          "storage_bytes": 2425820,
+          "n_cluster": 6,
+          "calib_ppl": 4.41340850849079
+        },
+        {
+          "pool": "ilp_F20",
+          "names": [
+            "w8",
+            "a8h6_mk16",
+            "a8h6_mk16",
+            "a8h6_mk16",
+            "ak16h6_mk16",
+            "a8h6_mk16",
+            "a8h6_m8"
+          ],
+          "sum_S": 0.0064034213546177105,
+          "storage_bytes": 2425820,
+          "n_cluster": 6,
+          "calib_ppl": 4.419821675290705
+        },
+        {
+          "pool": "ilp_F20",
+          "names": [
+            "w8",
+            "a8h6_mk16",
+            "ak16h6_mk16",
+            "a8h6_mk16",
+            "a8h6_mk16",
+            "a8h6_mk16",
+            "a8h6_m8"
+          ],
+          "sum_S": 0.006445078448870951,
+          "storage_bytes": 2425820,
+          "n_cluster": 6,
+          "calib_ppl": 4.422053763574371
+        },
+        {
+          "pool": "ilp_F20",
+          "names": [
+            "w8",
+            "a4h6_m4",
+            "a4h6_mk16",
+            "a8h6_mk16",
+            "a4h6_mk16",
+            "ak16h6_m8",
+            "a8h6_m8"
+          ],
+          "sum_S": 0.00645647077608172,
+          "storage_bytes": 2425436,
+          "n_cluster": 4,
+          "calib_ppl": 4.414999321303793
+        },
+        {
+          "pool": "ilp_F20",
+          "names": [
+            "w8",
+            "a4h6_mk16",
+            "a4h6_mk16",
+            "a8h6_mk16",
+            "a4h6_mk16",
+            "a4h6_m8",
+            "a8h6_m8"
+          ],
+          "sum_S": 0.00646476549546467,
+          "storage_bytes": 2406940,
+          "n_cluster": 4,
+          "calib_ppl": 4.419556729589388
+        },
+        {
+          "pool": "ilp_F20",
+          "names": [
+            "w8",
+            "a4h6_m4",
+            "a4h6_mk16",
+            "a8h6_mk16",
+            "a8h6_mk16",
+            "a8h6_mk16",
+            "a8h6_m8"
+          ],
+          "sum_S": 0.006478022182372533,
+          "storage_bytes": 2406940,
+          "n_cluster": 4,
+          "calib_ppl": 4.415399514184686
+        },
+        {
+          "pool": "ilp_F20",
+          "names": [
+            "w8",
+            "a4h6_m4",
+            "a8h6_mk16",
+            "a8h6_mk16",
+            "a4h6_mk16",
+            "a8h6_mk16",
+            "a8h6_m8"
+          ],
+          "sum_S": 0.0065109656642436614,
+          "storage_bytes": 2406940,
+          "n_cluster": 4,
+          "calib_ppl": 4.4132613803647756
+        },
+        {
+          "pool": "ilp_F20",
+          "names": [
+            "w8",
+            "a4h6_m4",
+            "a4h6_mk16",
+            "a8h6_mk16",
+            "ak16h6_mk16",
+            "a4h6_m8",
+            "a8h6_m8"
+          ],
+          "sum_S": 0.006519823150050171,
+          "storage_bytes": 2425436,
+          "n_cluster": 4,
+          "calib_ppl": 4.421800539381825
+        },
+        {
+          "pool": "ilp_F20",
+          "names": [
+            "w8",
+            "a4h6_m4",
+            "a8h6_mk16",
+            "a8h6_mk16",
+            "a8h6_mk16",
+            "a4h6_mk16",
+            "a8h6_m8"
+          ],
+          "sum_S": 0.006533429857025635,
+          "storage_bytes": 2406940,
+          "n_cluster": 4,
+          "calib_ppl": 4.4145826661816745
+        },
+        {
+          "pool": "ilp_F20",
+          "names": [
+            "w8",
+            "a8h6_m4",
+            "a4h6_mk16",
+            "a8h6_mk16",
+            "a4h6_mk16",
+            "a8h6_mk16",
+            "a8h6_m8"
+          ],
+          "sum_S": 0.00654707200207165,
+          "storage_bytes": 2406940,
+          "n_cluster": 4,
+          "calib_ppl": 4.412745358184397
+        },
+        {
+          "pool": "ilp_F15",
+          "names": [
+            "w8",
+            "a4h6_mk16",
+            "a4h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk16"
+          ],
+          "sum_S": 0.01192971168134633,
+          "storage_bytes": 1818524,
+          "n_cluster": 10,
+          "calib_ppl": 4.535513985194665
+        },
+        {
+          "pool": "ilp_F15",
+          "names": [
+            "w8",
+            "a4h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk16",
+            "a4h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk16"
+          ],
+          "sum_S": 0.012004312257470697,
+          "storage_bytes": 1818524,
+          "n_cluster": 10,
+          "calib_ppl": 4.536308514739747
+        },
+        {
+          "pool": "ilp_F15",
+          "names": [
+            "w8",
+            "a4h6_mk16",
+            "ak16h6_mk16",
+            "a4h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk16"
+          ],
+          "sum_S": 0.012038937235023976,
+          "storage_bytes": 1818524,
+          "n_cluster": 10,
+          "calib_ppl": 4.547337953324215
+        },
+        {
+          "pool": "ilp_F15",
+          "names": [
+            "w8",
+            "a4h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk16",
+            "a4h6_mk16",
+            "ak16h6_mk16"
+          ],
+          "sum_S": 0.012067664631439148,
+          "storage_bytes": 1818524,
+          "n_cluster": 10,
+          "calib_ppl": 4.5449213253899865
+        },
+        {
+          "pool": "ilp_F15",
+          "names": [
+            "w8",
+            "a4h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk16",
+            "a4h6_mk16"
+          ],
+          "sum_S": 0.012123323554242001,
+          "storage_bytes": 1818524,
+          "n_cluster": 10,
+          "calib_ppl": 4.546415110888024
+        },
+        {
+          "pool": "ilp_F15",
+          "names": [
+            "w8",
+            "ak16h6_mk16",
+            "a4h6_mk16",
+            "ak16h6_mk16",
+            "a4h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk16"
+          ],
+          "sum_S": 0.012211996304589785,
+          "storage_bytes": 1818524,
+          "n_cluster": 10,
+          "calib_ppl": 4.547395588849865
+        },
+        {
+          "pool": "ilp_F15",
+          "names": [
+            "w8",
+            "a4h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk16"
+          ],
+          "sum_S": 0.012228740762409767,
+          "storage_bytes": 1800348,
+          "n_cluster": 11,
+          "calib_ppl": 4.549119024548053
+        },
+        {
+          "pool": "ilp_F15",
+          "names": [
+            "w8",
+            "ak16h6_mk16",
+            "a4h6_mk16",
+            "a4h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk16"
+          ],
+          "sum_S": 0.012246621282143065,
+          "storage_bytes": 1818524,
+          "n_cluster": 10,
+          "calib_ppl": 4.547818258120859
+        },
+        {
+          "pool": "ilp_F15",
+          "names": [
+            "w8",
+            "ak16h6_mk16",
+            "a4h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk16",
+            "a4h6_mk16",
+            "ak16h6_mk16"
+          ],
+          "sum_S": 0.012275348678558236,
+          "storage_bytes": 1818524,
+          "n_cluster": 10,
+          "calib_ppl": 4.55877946825796
+        },
+        {
+          "pool": "ilp_F15",
+          "names": [
+            "w8",
+            "ak16h6_mk16",
+            "ak16h6_mk16",
+            "a4h6_mk16",
+            "a4h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk16"
+          ],
+          "sum_S": 0.012321221858267433,
+          "storage_bytes": 1818524,
+          "n_cluster": 10,
+          "calib_ppl": 4.554612692520434
+        },
+        {
+          "pool": "ilp_F12",
+          "names": [
+            "k16",
+            "ak16h6_mk16",
+            "ak16h6_mk8",
+            "ak16h6_mk8",
+            "ak16h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk16"
+          ],
+          "sum_S": 0.02192603746047712,
+          "storage_bytes": 1462556,
+          "n_cluster": 13,
+          "calib_ppl": 4.832850029502174
+        },
+        {
+          "pool": "ilp_F12",
+          "names": [
+            "k16",
+            "ak16h6_mk16",
+            "ak16h6_mk8",
+            "ak16h6_mk16",
+            "ak16h6_mk8",
+            "ak16h6_mk16",
+            "ak16h6_mk16"
+          ],
+          "sum_S": 0.022133858561092935,
+          "storage_bytes": 1462556,
+          "n_cluster": 13,
+          "calib_ppl": 4.851273946964909
+        },
+        {
+          "pool": "ilp_F12",
+          "names": [
+            "k16",
+            "ak16h6_mk8",
+            "ak16h6_mk8",
+            "ak16h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk16"
+          ],
+          "sum_S": 0.022407407172481568,
+          "storage_bytes": 1462556,
+          "n_cluster": 13,
+          "calib_ppl": 4.883989453493103
+        },
+        {
+          "pool": "ilp_F12",
+          "names": [
+            "k16",
+            "ak16h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk8",
+            "ak16h6_mk8",
+            "ak16h6_mk16",
+            "ak16h6_mk16"
+          ],
+          "sum_S": 0.022449751658115698,
+          "storage_bytes": 1462556,
+          "n_cluster": 13,
+          "calib_ppl": 4.846862064329295
+        },
+        {
+          "pool": "ilp_F12",
+          "names": [
+            "k16",
+            "ak16h6_mk16",
+            "ak16h6_mk8",
+            "ak16h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk8",
+            "ak16h6_mk16"
+          ],
+          "sum_S": 0.022712623419092394,
+          "storage_bytes": 1462556,
+          "n_cluster": 13,
+          "calib_ppl": 4.854463081145621
+        },
+        {
+          "pool": "ilp_F12",
+          "names": [
+            "k16",
+            "ak16h6_mk8",
+            "ak16h6_mk16",
+            "ak16h6_mk8",
+            "ak16h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk16"
+          ],
+          "sum_S": 0.02272330026950433,
+          "storage_bytes": 1462556,
+          "n_cluster": 13,
+          "calib_ppl": 4.868428948869877
+        },
+        {
+          "pool": "ilp_F12",
+          "names": [
+            "k16",
+            "ak16h6_mk8",
+            "ak16h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk8",
+            "ak16h6_mk16",
+            "ak16h6_mk16"
+          ],
+          "sum_S": 0.022931121370120145,
+          "storage_bytes": 1462556,
+          "n_cluster": 13,
+          "calib_ppl": 4.890671009599824
+        },
+        {
+          "pool": "ilp_F12",
+          "names": [
+            "k16",
+            "ak16h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk8",
+            "ak16h6_mk16",
+            "ak16h6_mk8",
+            "ak16h6_mk16"
+          ],
+          "sum_S": 0.023028516516115156,
+          "storage_bytes": 1462556,
+          "n_cluster": 13,
+          "calib_ppl": 4.853472455694686
+        },
+        {
+          "pool": "ilp_F12",
+          "names": [
+            "k16",
+            "ak16h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk8",
+            "ak16h6_mk8",
+            "ak16h6_mk16"
+          ],
+          "sum_S": 0.023236337616730968,
+          "storage_bytes": 1462556,
+          "n_cluster": 13,
+          "calib_ppl": 4.868114740731095
+        },
+        {
+          "pool": "ilp_F12",
+          "names": [
+            "k16",
+            "ak8h6_mk16",
+            "ak8h6_mk8",
+            "ak16h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk16",
+            "ak16h6_mk16"
+          ],
+          "sum_S": 0.02343883583812747,
+          "storage_bytes": 1462396,
+          "n_cluster": 13,
+          "calib_ppl": 4.911232074261508
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "k16",
+            "a4h2_m4r64",
+            "a8h3_m4r96",
+            "a32h6_m3",
+            "ak8h6_m8r32",
+            "a32h5_mk8",
+            "ak8h6_m4r64"
+          ],
+          "sum_S": 0.27300215607893547,
+          "storage_bytes": 2142396,
+          "n_cluster": 4,
+          "calib_ppl": 60.57950689338823
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "k16",
+            "a8h2_m3r64",
+            "a32h2_mk16",
+            "a4h3_mk16",
+            "a4h5_m4r96",
+            "a8h5_m32r64",
+            "a3h4_m4"
+          ],
+          "sum_S": 0.2300697717931203,
+          "storage_bytes": 1983452,
+          "n_cluster": 3,
+          "calib_ppl": 27.966927263821013
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "k8",
+            "ak8h6_mk8",
+            "a8h2_mk16",
+            "a32h5_m8",
+            "ak16h6_m3",
+            "ak8h6_m4r32",
+            "a3h1_m3"
+          ],
+          "sum_S": 0.2010854247569352,
+          "storage_bytes": 1828700,
+          "n_cluster": 6,
+          "calib_ppl": 16.60111145048511
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "k16",
+            "a32h1_m32r32",
+            "a8h5_mk8",
+            "a32h4_m8r32",
+            "a8h1_m4r96",
+            "a32h6_m32r96",
+            "a4h5_m3r64"
+          ],
+          "sum_S": 0.36203500035787917,
+          "storage_bytes": 2993084,
+          "n_cluster": 2,
+          "calib_ppl": 127.75430345582537
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "k8",
+            "a4h3_mk16",
+            "ak16h6_m4",
+            "a3h1_mk8",
+            "a4h3_m3",
+            "a3h3_mk16",
+            "a4h5_m32"
+          ],
+          "sum_S": 0.1161797193465659,
+          "storage_bytes": 2367004,
+          "n_cluster": 5,
+          "calib_ppl": 11.134474045007346
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "k8",
+            "a4h2_mk16",
+            "a8h5_m32r32",
+            "a32h3_mk8",
+            "a8h6_m32",
+            "a4h6_m8r32",
+            "ak16h6_m32r32"
+          ],
+          "sum_S": 0.2736904040617811,
+          "storage_bytes": 3008092,
+          "n_cluster": 4,
+          "calib_ppl": 35.09890370432752
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "k8",
+            "a32h1_mk16",
+            "a32h5_m3r64",
+            "ak8h6_m3",
+            "a3h4_mk8",
+            "a8h3_m8r32",
+            "a8h4_m8r32"
+          ],
+          "sum_S": 0.3023680387053807,
+          "storage_bytes": 1670876,
+          "n_cluster": 4,
+          "calib_ppl": 38.584801294595515
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "k8",
+            "a4h5_m8",
+            "a32h4_mk16",
+            "ak16h6_m32",
+            "ak16h6_m3r96",
+            "a4h6_m3r32",
+            "a8h2_mk8"
+          ],
+          "sum_S": 0.1796124830547575,
+          "storage_bytes": 2827868,
+          "n_cluster": 5,
+          "calib_ppl": 15.550495381105728
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "k8",
+            "ak8h6_m8",
+            "a3h3_m32r96",
+            "a4h6_m4r96",
+            "ak8h6_m4r64",
+            "a32h4_m32r96",
+            "a4h2_mk16"
+          ],
+          "sum_S": 0.21103599740807602,
+          "storage_bytes": 3133948,
+          "n_cluster": 4,
+          "calib_ppl": 25.720096578425135
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w4",
+            "ak16h6_mk8",
+            "a32h6_mk8",
+            "ak8h6_m8r96",
+            "a8h5_m3r96",
+            "a3h4_m4r64",
+            "ak16h6_m32r64"
+          ],
+          "sum_S": 0.1875182121979841,
+          "storage_bytes": 2412380,
+          "n_cluster": 5,
+          "calib_ppl": 18.552636531150554
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "k8",
+            "ak16h6_m4r64",
+            "a8h2_m3r96",
+            "ak8h6_m4r96",
+            "a4h1_mk16",
+            "a8h5_m3",
+            "ak8h6_m8r32"
+          ],
+          "sum_S": 0.2869168291637747,
+          "storage_bytes": 1234940,
+          "n_cluster": 5,
+          "calib_ppl": 57.15314958624997
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w4",
+            "a3h1_m3r32",
+            "a8h5_m4r96",
+            "a3h1_m32",
+            "a32h3_mk8",
+            "a3h5_mk16",
+            "a3h5_mk8"
+          ],
+          "sum_S": 0.2620455532545932,
+          "storage_bytes": 2545564,
+          "n_cluster": 3,
+          "calib_ppl": 77.82305828719718
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "k16",
+            "ak16h6_m32r32",
+            "a8h5_m3r32",
+            "a4h1_m3r64",
+            "a4h2_m4r64",
+            "ak16h6_m32",
+            "a4h2_m4r96"
+          ],
+          "sum_S": 0.41366978428892803,
+          "storage_bytes": 2332252,
+          "n_cluster": 3,
+          "calib_ppl": 782.3996333809778
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w3",
+            "a8h6_m4r96",
+            "a3h3_m32r96",
+            "ak8h6_m32r32",
+            "a8h5_mk16",
+            "a3h4_m4r32",
+            "a8h1_m8r96"
+          ],
+          "sum_S": 0.3354374688196374,
+          "storage_bytes": 2305884,
+          "n_cluster": 2,
+          "calib_ppl": 87.43960319553389
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "k16",
+            "ak16h6_m3",
+            "ak8h6_mk8",
+            "a3h2_m4",
+            "ak16h6_m32r96",
+            "ak8h6_m4r32",
+            "a32h1_m8r64"
+          ],
+          "sum_S": 0.25818735183518565,
+          "storage_bytes": 2036156,
+          "n_cluster": 6,
+          "calib_ppl": 25.198474081170907
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "k16",
+            "a32h1_mk16",
+            "a4h3_mk16",
+            "a8h3_m4r32",
+            "a32h1_m32r96",
+            "ak16h6_m8r64",
+            "a32h2_m8"
+          ],
+          "sum_S": 0.2588996347956002,
+          "storage_bytes": 2435292,
+          "n_cluster": 4,
+          "calib_ppl": 38.156225883858816
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w8",
+            "ak16h6_m8",
+            "ak8h6_m3r96",
+            "a4h3_mk16",
+            "a4h3_m8r64",
+            "a8h5_mk16",
+            "a8h4_m32r64"
+          ],
+          "sum_S": 0.17585471515782788,
+          "storage_bytes": 2343964,
+          "n_cluster": 4,
+          "calib_ppl": 14.993897806148054
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w8",
+            "a4h4_mk16",
+            "a8h5_m3",
+            "ak16h6_m32r32",
+            "a8h3_mk16",
+            "a32h3_mk16",
+            "a8h1_m4"
+          ],
+          "sum_S": 0.16576279117196768,
+          "storage_bytes": 2176604,
+          "n_cluster": 4,
+          "calib_ppl": 14.204839075351138
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w8",
+            "ak16h6_m3r96",
+            "a3h6_mk8",
+            "ak16h6_m32r32",
+            "a3h5_m4r32",
+            "a8h5_mk16",
+            "a32h3_mk16"
+          ],
+          "sum_S": 0.2087502685473012,
+          "storage_bytes": 1988604,
+          "n_cluster": 5,
+          "calib_ppl": 44.33935753819922
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "k16",
+            "a4h1_mk8",
+            "a4h2_mk16",
+            "ak8h6_m3r32",
+            "a32h6_m32r96",
+            "ak8h6_m32r96",
+            "ak16h6_m4r64"
+          ],
+          "sum_S": 0.2461042469695342,
+          "storage_bytes": 3026044,
+          "n_cluster": 6,
+          "calib_ppl": 26.59890307095352
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "k16",
+            "a3h6_m4r32",
+            "a3h5_m3r32",
+            "a4h4_m4r32",
+            "ak8h6_m32r96",
+            "ak16h6_m3r64",
+            "a32h3_mk8"
+          ],
+          "sum_S": 0.38004030486472357,
+          "storage_bytes": 1935164,
+          "n_cluster": 4,
+          "calib_ppl": 1067.3324773040515
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "k8",
+            "a32h1_m8",
+            "a8h6_mk16",
+            "a32h6_mk16",
+            "a3h3_m3r96",
+            "a8h6_mk16",
+            "ak8h6_m3r32"
+          ],
+          "sum_S": 0.19131028835662375,
+          "storage_bytes": 2179580,
+          "n_cluster": 5,
+          "calib_ppl": 14.586110038031809
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w3",
+            "a3h2_m8r64",
+            "ak8h6_m4r32",
+            "a8h1_m3r32",
+            "a3h3_m3r64",
+            "a8h4_m3r96",
+            "ak16h6_m8r32"
+          ],
+          "sum_S": 0.4688647588877551,
+          "storage_bytes": 1008796,
+          "n_cluster": 2,
+          "calib_ppl": 1545.9361363938576
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "k8",
+            "a32h1_mk16",
+            "a8h3_mk16",
+            "a4h3_m32",
+            "a8h4_m32r96",
+            "ak16h6_m3r96",
+            "a32h2_m4r32"
+          ],
+          "sum_S": 0.2654730530772328,
+          "storage_bytes": 3195580,
+          "n_cluster": 4,
+          "calib_ppl": 28.901536933657425
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "w4",
+            "a8h4_m8",
+            "a4h3_m8",
+            "a4h3_m32r64",
+            "a3h5_mk16",
+            "a3h3_mk16",
+            "a3h6_m32r64"
+          ],
+          "sum_S": 0.15874866043752905,
+          "storage_bytes": 2670748,
+          "n_cluster": 2,
+          "calib_ppl": 12.783908269875422
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "k16",
+            "ak8h6_m8r32",
+            "a32h4_m8",
+            "ak8h6_m8",
+            "ak16h6_m3r32",
+            "a8h2_mk8",
+            "a3h4_m8r64"
+          ],
+          "sum_S": 0.2983590222211764,
+          "storage_bytes": 1925308,
+          "n_cluster": 5,
+          "calib_ppl": 41.68781609014432
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "k8",
+            "a4h3_mk8",
+            "a4h3_m32",
+            "a3h2_m32r96",
+            "a4h2_mk16",
+            "ak16h6_m32r96",
+            "ak8h6_m4r32"
+          ],
+          "sum_S": 0.22876402577880825,
+          "storage_bytes": 3536604,
+          "n_cluster": 5,
+          "calib_ppl": 23.028410241273377
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "k16",
+            "a4h2_m4r64",
+            "a4h2_m8r96",
+            "a8h4_mk16",
+            "a32h3_m3r96",
+            "ak8h6_m32r64",
+            "a3h1_mk16"
+          ],
+          "sum_S": 0.3068234664752269,
+          "storage_bytes": 1991260,
+          "n_cluster": 4,
+          "calib_ppl": 68.97482234147019
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "k8",
+            "ak16h6_m3r64",
+            "a3h4_m32r64",
+            "a3h6_mk8",
+            "a4h6_mk16",
+            "ak8h6_mk8",
+            "a4h3_m32"
+          ],
+          "sum_S": 0.18993382544111578,
+          "storage_bytes": 2704956,
+          "n_cluster": 6,
+          "calib_ppl": 56.08516200726032
+        },
+        {
+          "pool": "random_F30",
+          "names": [
+            "k8",
+            "a4h2_m4r64",
+            "a32h5_m8r96",
+            "a8h2_m32r32",
+            "a4h6_mk8",
+            "a4h4_mk16",
+            "ak8h6_m3r32"
+          ],
+          "sum_S": 0.32023986911410673,
+          "storage_bytes": 1819100,
+          "n_cluster": 4,
+          "calib_ppl": 80.7778925439686
+        }
+      ],
+      "random_tries": 34
+    }
+  }
+}

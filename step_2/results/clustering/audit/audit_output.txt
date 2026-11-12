@@ -1,0 +1,8 @@
+[1] held-out PPL recomputed from window NLL for 506 records
+[1] independent bootstrap on 44 non-zero comparisons; max bound shift 0.08 x CI width
+[2] totals and budgets re-added for 506 records
+[2b] per-layer LUT latency checked for 1232 chosen layers
+[2c] clustered storage recomputed from first principles for 75 options
+
+no problems found
+91 quoted values checked, 0 not found verbatim:

@@ -32,7 +32,9 @@ import argparse
 import csv
 import json
 import math
+import os
 import time
+from pathlib import Path
 
 import numpy as np
 
@@ -49,22 +51,66 @@ HEADER_BYTES = 28  # llama2.c .bin header
 
 
 # ------------------------------------------------------------------------------ inputs
-def load_scores(name):
-    S = {(int(r["layer"]), r["component"], r["option"]): float(r["out_err"])
-         for r in csv.DictReader(open(C.STEP1_RESULTS / name / "sensitivity_table.csv"))}
+def _key(r):
+    return int(r["layer"]), r["component"], r["option"]
+
+
+def required_score_keys(cfg, cluster):
+    """Every (layer, component, option) score the option space reads."""
+    keys = [(-1, "head", f"w{b}") for b in C.WEIGHT_BITS if b < 32]
+    for l in range(cfg.n_layers):
+        keys += [(l, c, f"w{b}") for c in ("attn", "mlp") for b in C.WEIGHT_BITS if b < 32]
+        keys += [(l, "attn", f"heads{h}") for h in range(1, cfg.n_heads)]
+        keys += [(l, "mlp", f"svd{r}") for r in svd_ranks(cfg)] + [(l, "block", "drop")]
+        if cluster:
+            keys += [(l, c, f"k{k}") for c in ("attn", "mlp") for k in C.CLUSTER_KS]
+    if cluster:
+        keys += [(-1, "head", f"k{k}") for k in C.CLUSTER_KS]
+    return keys
+
+
+def load_scores(name, cluster=None, score=None):
+    """S(l, o) and the head order. Defaults reproduce the published run (S = out_err, no cluster rows).
+
+    cluster=True merges the Step 1 cluster rows (k16 / k8); score="kl" takes KL(logits) for every row:
+    the Step 6 part A proxies for the published rows and the `kl` column of the cluster rows."""
+    cluster = C.USE_CLUSTER if cluster is None else cluster
+    score = score or C.SCORE
+    rows = list(csv.DictReader(open(C.STEP1_RESULTS / name / "sensitivity_table.csv")))
+    if score == "out_err":
+        S = {_key(r): float(r["out_err"]) for r in rows}
+    else:
+        prox = {_key(r): float(r[score]) for r in csv.DictReader(open(C.STEP6_PROXIES / name / "proxies.csv"))}
+        missing = [_key(r) for r in rows if _key(r) not in prox]
+        assert not missing, f"{name}: {len(missing)} published rows have no {score} in the Step 6 proxies: {missing[:3]}"
+        S = {_key(r): prox[_key(r)] for r in rows}
+    if cluster:
+        crow = [r for r in csv.DictReader(open(C.STEP1_CLUSTER / name / "sensitivity_table_cluster.csv"))
+                if r["model"] == name]
+        S.update({_key(r): float(r[score]) for r in crow})
+    need = required_score_keys(C0.MODELS[name], cluster)
+    missing = [k for k in need if k not in S]
+    assert not missing, f"{name}: option space needs scores that are missing: {missing[:5]}"
     summ = json.loads((C.STEP1_RESULTS / name / "summary.json").read_text())
     order = {int(k): v for k, v in summ["head_order_least_sensitive_first"].items()}
     return S, order
 
 
+def _lut_path(dev):
+    dirs = ([C.EXTRA_LUT_DIR] if C.EXTRA_LUT_DIR else []) + [C.STEP0_RESULTS / "latency_lut"]
+    for d in dirs:
+        if (d / f"lut_{dev}_per_layer.csv").exists():
+            return d / f"lut_{dev}_per_layer.csv"
+    return None
+
+
 def lut_device_for(dev):
-    return dev if (C.STEP0_RESULTS / "latency_lut" / f"lut_{dev}_per_layer.csv").exists() else C.FALLBACK_LUT_DEVICE
+    return dev if _lut_path(dev) else C.FALLBACK_LUT_DEVICE
 
 
 def load_lut(dev, name):
     return {(int(r["layer"]), r["component"], r["option"]): float(r["latency_us"])
-            for r in csv.DictReader(open(C.STEP0_RESULTS / "latency_lut" / f"lut_{dev}_per_layer.csv"))
-            if r["model"] == name}
+            for r in csv.DictReader(open(_lut_path(dev))) if r["model"] == name}
 
 
 # ------------------------------------------------------------------------------ option space
@@ -82,42 +128,87 @@ def act_bytes(cfg, ctx):  # run.c RunState buffers (Step 0)
     return 4 * (4 * cfg.dim + 2 * cfg.hidden_dim + cfg.n_heads * ctx + cfg.vocab_size)
 
 
-def build_groups(cfg, S, lut, kv):
+def cmat_bytes(rows, cols, k):
+    """k-means clustered matrix: log2(k)-bit index per weight + one float32 codebook of k values."""
+    return rows * cols * C.CLUSTER_INDEX_BITS[k] // 8 + 4 * k
+
+
+def build_groups(cfg, S, lut, kv, cluster=None):
     """groups[0] = tied embedding / classifier (layer -1), groups[1 + l] = transformer layer l.
-    Every option: S (additive Step 1 cost), storage (bytes), lat (ms/token), kv (bytes)."""
+    Every option: S (additive Step 1 cost), storage (bytes), lat (ms/token), kv (bytes).
+    cluster=True (default C.USE_CLUSTER) adds attention ak16 / ak8 (all heads only), MLP mk16 / mk8 (full rank
+    only) and head k16 / k8; `n_cluster` counts the clustered components of an option."""
+    cluster = C.USE_CLUSTER if cluster is None else cluster
     d, hd, hid, H, V = cfg.dim, cfg.head_dim, cfg.hidden_dim, cfg.n_heads, cfg.vocab_size
     kv_bits, ctx = C.KV_SCHEMES[kv]
     ranks = svd_ranks(cfg)
+    ks = C.CLUSTER_KS if cluster else ()
     assert all(r % C.GS == 0 for r in ranks) and hid % C.GS == 0 and d % C.GS == 0 and hd % C.GS == 0
-    head = [dict(name=f"w{b}", layer=-1, head_bits=b, S=0.0 if b == 32 else S[(-1, "head", f"w{b}")],
+    head = [dict(name=f"w{b}", layer=-1, head_bits=b, head_k=0, n_cluster=0,
+                 S=0.0 if b == 32 else S[(-1, "head", f"w{b}")],
                  storage=mat_bytes(V, d, b) + 4 * d, lat=lut[(-1, "head", f"w{b}")] / 1000, kv=0)
             for b in C.WEIGHT_BITS]
+    head += [dict(name=f"k{k}", layer=-1, head_bits=None, head_k=k, n_cluster=1, S=S[(-1, "head", f"k{k}")],
+                  storage=cmat_bytes(V, d, k) + 4 * d, lat=lut[(-1, "head", f"wk{k}")] / 1000, kv=0) for k in ks]
     groups = [head]
     for l in range(cfg.n_layers):
         attn = []
         for b in C.WEIGHT_BITS:
             for h in range(H, 0, -1):
                 w = h * hd
-                attn.append(dict(attn_bits=b, heads=h,
+                attn.append(dict(tag=f"a{b}h{h}", attn_bits=b, attn_k=0, heads=h,
                                  S=(0.0 if b == 32 else S[(l, "attn", f"w{b}")]) + (0.0 if h == H else S[(l, "attn", f"heads{h}")]),
                                  storage=3 * mat_bytes(w, d, b) + mat_bytes(d, w, b),
                                  lat=lut[(l, "attn", f"w{b}_kv{kv_bits}_heads{h}")] / 1000,
                                  kv=kv_bytes(h, hd, kv_bits, ctx)))
+        for k in ks:  # all heads only: the LUT has no clustered rows with fewer heads
+            attn.append(dict(tag=f"ak{k}h{H}", attn_bits=None, attn_k=k, heads=H, S=S[(l, "attn", f"k{k}")],
+                             storage=3 * cmat_bytes(H * hd, d, k) + cmat_bytes(d, H * hd, k),
+                             lat=lut[(l, "attn", f"wk{k}_kv{kv_bits}_heads{H}")] / 1000,
+                             kv=kv_bytes(H, hd, kv_bits, ctx)))
         mlp = []
         for b in C.WEIGHT_BITS:
             for r in [0, *ranks]:
                 st = (2 * mat_bytes(hid, d, b) + mat_bytes(d, hid, b) if r == 0 else
                       2 * (mat_bytes(hid, r, b) + mat_bytes(r, d, b)) + mat_bytes(d, r, b) + mat_bytes(r, hid, b))
-                mlp.append(dict(mlp_bits=b, svd=r,
+                mlp.append(dict(tag=f"m{b}" + (f"r{r}" if r else ""), mlp_bits=b, mlp_k=0, svd=r,
                                 S=(0.0 if b == 32 else S[(l, "mlp", f"w{b}")]) + (0.0 if r == 0 else S[(l, "mlp", f"svd{r}")]),
                                 storage=st, lat=lut[(l, "mlp", f"w{b}_full" if r == 0 else f"w{b}_svd{r}")] / 1000))
-        opts = [dict(name=f"a{a['attn_bits']}h{a['heads']}_m{m['mlp_bits']}" + (f"r{m['svd']}" if m["svd"] else ""),
-                     layer=l, drop=False, attn_bits=a["attn_bits"], heads=a["heads"], mlp_bits=m["mlp_bits"], svd=m["svd"],
+        for k in ks:  # full rank only: the LUT has no clustered SVD rows
+            mlp.append(dict(tag=f"mk{k}", mlp_bits=None, mlp_k=k, svd=0, S=S[(l, "mlp", f"k{k}")],
+                            storage=2 * cmat_bytes(hid, d, k) + cmat_bytes(d, hid, k),
+                            lat=lut[(l, "mlp", f"wk{k}_full")] / 1000))
+        opts = [dict(name=f"{a['tag']}_{m['tag']}", layer=l, drop=False, attn_bits=a["attn_bits"], heads=a["heads"],
+                     mlp_bits=m["mlp_bits"], svd=m["svd"], attn_k=a["attn_k"], mlp_k=m["mlp_k"],
+                     n_cluster=int(a["attn_k"] > 0) + int(m["mlp_k"] > 0),
                      S=a["S"] + m["S"], storage=a["storage"] + m["storage"] + 2 * d * 4,
                      lat=a["lat"] + m["lat"], kv=a["kv"]) for a in attn for m in mlp]
-        opts.append(dict(name="drop", layer=l, drop=True, S=S[(l, "block", "drop")], storage=0, lat=0.0, kv=0))
+        opts.append(dict(name="drop", layer=l, drop=True, attn_k=0, mlp_k=0, n_cluster=0,
+                         S=S[(l, "block", "drop")], storage=0, lat=0.0, kv=0))
         groups.append(opts)
     return groups
+
+
+def storage_checks(cfg, S, lut):
+    """K2 asserts: the per-option storage model against Step 0's whole-model formulas (no NumPy needed)."""
+    from step0_budget_check import clustered_bytes, storage_bytes
+
+    full = build_groups(cfg, S, lut, "kv8", cluster=True)
+    by = [{o["name"]: o for o in g} for g in full]
+    H, L = cfg.n_heads, cfg.n_layers
+    total = lambda names: HEADER_BYTES + sum(by[g][n]["storage"] for g, n in enumerate(names))  # noqa: E731
+    mats = cfg.vocab_size * cfg.dim + L * (2 * cfg.dim * cfg.dim + 2 * cfg.dim * cfg.kv_dim + 3 * cfg.dim * cfg.hidden_dim)
+    out = {"scale_bytes": C.SCALE_BYTES}
+    for k in C.CLUSTER_KS:
+        got, want = total([f"k{k}"] + [f"ak{k}h{H}_mk{k}"] * L), clustered_bytes(cfg, k)
+        assert got == want, f"all-k{k} storage {got} != Step 0 clustered_bytes {want}"
+        out[f"all_k{k}"] = got
+    for b in C.WEIGHT_BITS:
+        got = total([f"w{b}"] + [f"a{b}h{H}_m{b}"] * L)
+        want = storage_bytes(cfg, b) - (0 if b == 32 else mats // C.GS * (4 - C.SCALE_BYTES))
+        assert got == want, f"uniform w{b} storage {got} != Step 0 storage_bytes rule {want} (scale bytes {C.SCALE_BYTES})"
+        out[f"uniform_w{b}"] = got
+    return out
 
 
 def prune_dominated(opts):
@@ -136,8 +227,9 @@ def prune_dominated(opts):
 
 
 class Problem:
-    def __init__(self, cfg, S, lut, kv, F, ram, T, weights_in_ram):
-        self.full = full = build_groups(cfg, S, lut, kv)
+    def __init__(self, cfg, S, lut, kv, F, ram, T, weights_in_ram, cluster=None):
+        # build_groups is called with 4 arguments unless `cluster` is given (Step 6 replaces it with a 4-argument wrapper)
+        self.full = full = build_groups(cfg, S, lut, kv) if cluster is None else build_groups(cfg, S, lut, kv, cluster=cluster)
         self.identity = [g[0] for g in full]  # w32 / a32h{H}_m32: the uncompressed layer
         assert self.identity[0]["name"] == "w32" and self.identity[1]["name"] == f"a32h{cfg.n_heads}_m32"
         self.n_options_full = sum(len(g) for g in full)
@@ -213,17 +305,26 @@ def quantize(w, bits, g=C.GS):
     return (np.clip(np.round(wg / s), -qmax, qmax) * s).reshape(w.shape).astype(np.float32)
 
 
+def assign_nearest(w, cb):
+    """Index of the nearest codebook value for every weight (1-D: midpoints of the sorted codebook, as the last
+    assignment step of Step 0 kmeans_1d)."""
+    c = np.sort(cb.astype(np.float64))
+    return np.searchsorted((c[:-1] + c[1:]) / 2, w.astype(np.float64).ravel()).reshape(w.shape), c.astype(np.float32)
+
+
 class Evaluator:
     def __init__(self, name, head_order):
         import tensorflow as tf
         from llama2c_format import read_model_bin
         from llama_tf import LlamaTF
 
-        self.tf, self.order = tf, head_order
+        self.tf, self.order, self.name = tf, head_order, name
         self.cfg, self.w = read_model_bin(C.STEP0_RESULTS / "models" / f"{name}.bin", name)
         self.model = LlamaTF(self.cfg).from_numpy(self.w)
         self.current = {}       # layer -> option name currently assigned
         self.factors = {}       # (layer, matrix, r) -> SVD factors
+        self._cb, self._clustered = None, {}   # Step 1 codebooks; (layer, matrix, k) -> cb[idx]
+        self.last_win = None    # per-window mean NLL of the last held-out evaluation
         self.n_evals = {"calib": 0, "eval": 0}
         B = C.PPL_BATCH
         z = np.load(C.STEP0_RESULTS / "data" / "calibration.npz")
@@ -237,10 +338,20 @@ class Evaluator:
         self.tokens = {k: int(sum(float(tf.reduce_sum(b[2])) for b in v)) for k, v in self.data.items()}
 
         @tf.function(reduce_retracing=True)
-        def nll(x, y, msk):
+        def nll(x, y, msk):  # per-sequence sums; PPL = exp(sum / tokens) as before
             ce = tf.nn.sparse_softmax_cross_entropy_with_logits(y, self.model(x))
-            return tf.reduce_sum(ce * msk)
+            return tf.reduce_sum(ce * msk, axis=1)
         self._nll = nll
+
+    def clustered(self, l, mat, k):
+        """cb[idx] of one matrix (l = -1: tied embedding) with the exact Step 1 codebook, nearest-centroid indices."""
+        if (l, mat, k) not in self._clustered:
+            if self._cb is None:
+                self._cb = np.load(C.STEP1_CLUSTER / self.name / "codebooks.npz")
+            w = self.w["tok_embeddings"] if l < 0 else self.w[mat][l]
+            idx, cb = assign_nearest(w, self._cb[f"k{k}/{mat}" + ("" if l < 0 else f".{l}")])
+            self._clustered[l, mat, k] = cb[idx].astype(np.float32)
+        return self._clustered[l, mat, k]
 
     def _svd(self, l, k, r):
         if (l, k, r) not in self.factors:
@@ -259,10 +370,16 @@ class Evaluator:
             a["wq"][sl] = a["wk"][sl] = a["wv"][sl] = 0.0
             a["wo"][:, sl] = 0.0
         for k in ATTN:
-            out[k] = a[k] if o["attn_bits"] == 32 else quantize(a[k], o["attn_bits"])
+            if o.get("attn_k"):  # clustered attention keeps all heads (asserted by the option space)
+                assert o["heads"] == cfg.n_heads
+                out[k] = self.clustered(l, k, o["attn_k"])
+            else:
+                out[k] = a[k] if o["attn_bits"] == 32 else quantize(a[k], o["attn_bits"])
         for k in MLP:
             b, r = o["mlp_bits"], o["svd"]
-            if r:
+            if o.get("mlp_k"):
+                out[k] = self.clustered(l, k, o["mlp_k"])
+            elif r:
                 us, vt = self._svd(l, k, r)
                 out[k] = (us @ vt) if b == 32 else (quantize(us, b) @ quantize(vt, b))
             else:
@@ -275,7 +392,10 @@ class Evaluator:
                 continue
             if o["layer"] < 0:
                 e = self.w["tok_embeddings"]
-                self.model.tok_embeddings.assign(e if o["head_bits"] == 32 else quantize(e, o["head_bits"]))
+                if o.get("head_k"):
+                    self.model.tok_embeddings.assign(self.clustered(-1, "tok_embeddings", o["head_k"]))
+                else:
+                    self.model.tok_embeddings.assign(e if o["head_bits"] == 32 else quantize(e, o["head_bits"]))
             else:
                 blk = self.model.blocks[o["layer"]]
                 for k, v in self.layer_mats(o).items():
@@ -283,9 +403,18 @@ class Evaluator:
             self.current[o["layer"]] = o["name"]
 
     def ppl(self, opts, which="calib"):
+        """PPL = exp(total NLL / tokens). For the held-out windows (equal length) the per-window mean NLL is kept
+        in self.last_win (paired bootstrap). Works with a scalar-returning _nll too (Step 6 subclasses)."""
         self.apply(opts)
-        tot = sum(float(self._nll(x, y, m)) for x, y, m in self.data[which])
+        tot, win = 0.0, []
+        for x, y, m in self.data[which]:
+            v = np.atleast_1d(np.asarray(self._nll(x, y, m), np.float64))
+            tot += float(v.sum())
+            if v.size == int(x.shape[0]):
+                win.append(v / float(m.shape[1]))
         self.n_evals[which] += 1
+        if which == "eval":
+            self.last_win = np.concatenate(win) if win else None
         return math.exp(tot / self.tokens[which])
 
 
@@ -353,6 +482,8 @@ def describe(P, opts, order, cfg):
     rows = []
     for o in opts:
         r = {k: o.get(k, "") for k in ("layer", "name", "attn_bits", "heads", "mlp_bits", "svd", "head_bits")}
+        if "n_cluster" in o:  # clustering fields only when the option space has them
+            r.update({k: o.get(k, 0) for k in ("attn_k", "mlp_k", "head_k", "n_cluster")})
         r["drop"] = o.get("drop", False)
         if o["layer"] >= 0 and not o["drop"]:
             r["heads_removed"] = sorted(order[o["layer"]][:cfg.n_heads - o["heads"]])
@@ -379,35 +510,89 @@ def scenarios(name, cfg, S):
     return out
 
 
-def uniform_baseline(P, cfg):
-    """Best uniform setting (same bits everywhere, all heads, full MLP, no drop) that meets the budget."""
+def uniform_names(cfg, fmt):
+    """Names of the uniform allocation `fmt` (w32 / w8 / w4 / w3 / k16 / k8): same format everywhere, all heads."""
+    H = cfg.n_heads
+    if fmt.startswith("k"):
+        return [fmt] + [f"a{fmt}h{H}_m{fmt}"] * cfg.n_layers
+    b = fmt[1:]
+    return [fmt] + [f"a{b}h{H}_m{b}"] * cfg.n_layers
+
+
+def uniform_baseline(P, cfg, formats=None):
+    """Best uniform setting (same bits everywhere, all heads, full MLP, no drop) that meets the budget.
+    Default = the published rule (FP32 / INT8 / INT4 / INT3); formats=("k16", "k8") for the clustered uniform."""
     best = None
-    for b in C.WEIGHT_BITS:
-        nm = [f"w{b}"] + [f"a{b}h{cfg.n_heads}_m{b}"] * cfg.n_layers
-        opts = [next(o for o in grp if o["name"] == n) for grp, n in zip(P.full, nm)]
+    for fmt in formats or [f"w{b}" for b in C.WEIGHT_BITS]:
+        by = [{o["name"]: o for o in g} for g in P.full]
+        opts = [b_[n] for b_, n in zip(by, uniform_names(cfg, fmt))]
         t = P.totals(opts)
         if P.feasible(t) and (best is None or t["S"] < best[1]["S"]):
-            best = (opts, t, b)
+            best = (opts, t, int(fmt[1:]) if fmt.startswith("w") else fmt)
     return best
 
 
-def run_model(name):
+def set_run(run):
+    """Apply one run configuration (STEP2_CLUSTER_PLAN.md) to the module settings."""
+    C.USE_CLUSTER, C.SCALE_BYTES = run["cluster"], run["scale_bytes"]
+    C.FALLBACK_LUT_DEVICE, C.SCORE = run["lut_device"], run["score"]
+
+
+def kmeans_check(E, cfg):
+    """K3: nearest-centroid indices with the Step 1 codebook = Step 0 kmeans_1d(w, k, 1000) (one matrix per k)."""
+    from step0_cluster import kmeans_1d
+
+    out = {}
+    for k in C.CLUSTER_KS:
+        w = E.w["w1"][0]
+        cb0, idx0, it, shift = kmeans_1d(w, k, 1000)
+        idx, cb = assign_nearest(w, np.load(C.STEP1_CLUSTER / E.name / "codebooks.npz")[f"k{k}/w1.0"])
+        out[f"k{k}/w1.0"] = {"weights": int(w.size), "index_mismatches": int((idx != idx0).sum()),
+                             "max_abs_codebook_diff": float(np.abs(cb - cb0).max()), "kmeans_iters": int(it),
+                             "dequantized_max_abs_diff": float(np.abs(cb[idx] - cb0[idx0]).max())}
+    return out
+
+
+def run_model(name, run=None, uniform_all=False):
+    """One model under one run configuration. run=None reproduces the published Step 2 into C.OUT."""
     cfg = C0.MODELS[name]
+    if run:
+        set_run(run)
     S, order = load_scores(name)
     E = Evaluator(name, order)
-    out_dir = C.OUT / name
+    out_dir = (C.CLUSTER_OUT / run["name"] / name) if run else (C.OUT / name)
     out_dir.mkdir(parents=True, exist_ok=True)
     ident_lut = load_lut(C.FALLBACK_LUT_DEVICE, name)
+    checks = {"K2_storage": storage_checks(cfg, load_scores(name, cluster=True, score="out_err")[0], ident_lut)} if run else {}
     ident = Problem(cfg, S, ident_lut, "kv32", INF, INF, INF, False).identity
     base = {"calib": E.ppl(ident, "calib"), "eval": E.ppl(ident, "eval")}
-    print(f"=== {name}: base PPL calib {base['calib']:.4f}, held-out {base['eval']:.4f} "
-          f"({E.tokens['eval']:,} tokens)", flush=True)
+    wins = {"base": E.last_win}
+    print(f"=== {name} {run['name'] if run else 'published'}: base PPL calib {base['calib']:.4f}, held-out "
+          f"{base['eval']:.4f} ({E.tokens['eval']:,} tokens); {json.dumps(run or {})}", flush=True)
+    if run and C.USE_CLUSTER:
+        checks["K3_codebooks"] = kmeans_check(E, cfg)
+        print(f"    K3 {checks['K3_codebooks']}", flush=True)
+    if uniform_all:  # K4: every uniform format once, on the 512 held-out windows
+        Pu = Problem(cfg, load_scores(name, cluster=True)[0], ident_lut, "kv8", INF, INF, INF, False, cluster=True)
+        by = [{o["name"]: o for o in g} for g in Pu.full]
+        uni = {}
+        for fmt in [f"w{b}" for b in C.WEIGHT_BITS] + [f"k{k}" for k in C.CLUSTER_KS]:
+            opts = [b_[n] for b_, n in zip(by, uniform_names(cfg, fmt))]
+            pv = E.ppl(opts, "eval")
+            wins[f"uniform/{fmt}"] = E.last_win
+            uni[fmt] = {"val_ppl": pv, "storage_bytes": Pu.totals(opts)["storage"]}
+            print(f"    uniform {fmt}: val PPL {pv:.4f}  storage {uni[fmt]['storage_bytes']:,} B", flush=True)
+        (out_dir / "uniform_formats.json").write_text(json.dumps(uni, indent=2))
     records = []
     for sc in scenarios(name, cfg, S):
+        if run and run.get("scenarios") and sc["scenario"] not in run["scenarios"]:
+            continue
         t0 = time.time()
         P = Problem(cfg, S, load_lut(sc["lut_device"], name), sc["kv"], sc["F"], sc["ram"], sc["T"], sc["weights_in_ram"])
         rec = dict(model=name, **sc, n_options=P.n_options_full, n_options_after_pruning=sum(len(g) for g in P.groups),
                    act_bytes=P.act, base_calib_ppl=base["calib"], base_val_ppl=base["eval"], methods={})
+        if run:
+            rec["run"] = run
         ram_s = "inf" if sc["ram"] == INF else f"{sc['ram'] / 1024:.0f} KB"
         print(f"--- {name} {sc['scenario']}: F {sc['F'] / 2**20:.3f} MB, RAM {ram_s}, T {sc['T']:.3f} ms "
               f"({sc['lut_device']} LUT), {sc['kv']}; options {rec['n_options']} -> "
@@ -417,6 +602,7 @@ def run_model(name):
             opts = list(a) if isinstance(a[0], dict) else P.opts(a)
             t = P.totals(opts)
             pc, pv = E.ppl(opts, "calib"), E.ppl(opts, "eval")
+            wins[f"{sc['scenario']}/{method}"] = E.last_win
             rec["methods"][method] = dict(storage_bytes=t["storage"], ram_bytes=t["ram"], latency_ms=t["lat"],
                                           S_pred=t["S"], calib_ppl=pc, val_ppl=pv, dppl=pv - base["eval"],
                                           feasible=P.feasible(t), layers=describe(P, opts, order, cfg), **(extra or {}))
@@ -430,6 +616,13 @@ def run_model(name):
         else:
             rec["methods"]["uniform"] = None
             print("    uniform      no uniform setting meets the budget", flush=True)
+        if C.USE_CLUSTER:
+            uc = uniform_baseline(P, cfg, [f"k{k}" for k in C.CLUSTER_KS])
+            if uc:
+                record("uniform_cluster", uc[0], {"bits": uc[2]})
+            else:
+                rec["methods"]["uniform_cluster"] = None
+                print("    uniform_cluster  no uniform k16 / k8 setting meets the budget", flush=True)
         sol = solve_ilp(P, [[o["S"] for o in g] for g in P.groups])[0]
         rec["ilp"] = {k: v for k, v in sol.items() if k != "alloc"}
         if sol["alloc"] is None:
@@ -449,9 +642,437 @@ def run_model(name):
         rec["scenario_s"] = time.time() - t0
         (out_dir / f"{sc['scenario']}.json").write_text(json.dumps(rec, indent=2, default=float))
         records.append(rec)
-    (out_dir / "summary.json").write_text(json.dumps(dict(model=name, config=cfg.to_dict(), base_ppl=base,
-                                                          evals=E.n_evals, tokens=E.tokens), indent=2))
+    summ = dict(model=name, config=cfg.to_dict(), base_ppl=base, evals=E.n_evals, tokens=E.tokens)
+    if run:
+        summ.update(run=run, checks=checks)
+        np.savez_compressed(out_dir / "window_nll.npz", **{k: v for k, v in wins.items() if v is not None})
+    (out_dir / "summary.json").write_text(json.dumps(summ, indent=2))
     print(f"=== {name} done", flush=True)
+
+
+# ------------------------------------------------------------------------------ C3: additivity with clustering
+def additivity(name):
+    """Spearman rho(sum S, calibration PPL) over ILP K-best + random allocations, without and with clustering
+    (STEP2_CLUSTER_PLAN.md, C3). Writes CLUSTER_OUT/additivity/<model>.json."""
+    set_run(dict(cluster=True, scale_bytes=4, lut_device=C.FALLBACK_LUT_DEVICE, score="out_err"))
+    cfg = C0.MODELS[name]
+    S, order = load_scores(name, cluster=True)
+    E = Evaluator(name, order)
+    lut = load_lut(C.FALLBACK_LUT_DEVICE, name)
+    rng = np.random.default_rng(C.SEED)
+    out = {"model": name, "pools": {}}
+    t0 = time.time()
+    for setting, cl in (("off", False), ("on", True)):
+        ref = Problem(cfg, S, lut, "kv8", INF, INF, INF, False, cluster=cl)
+        fp32 = ref.totals(ref.identity)["storage"]
+        allocs, seen = [], set()
+        for frac in C.ADD_ILP_BUDGETS:
+            P = Problem(cfg, S, lut, "kv8", frac * fp32, INF, INF, False, cluster=cl)
+            for s in solve_ilp(P, [[o["S"] for o in g] for g in P.groups], k=C.ADD_ILP_K):
+                if s["alloc"] is not None:
+                    nm = tuple(o["name"] for o in P.opts(s["alloc"]))
+                    if nm not in seen:
+                        seen.add(nm)
+                        allocs.append(dict(pool=f"ilp_F{round(frac * 100)}", names=list(nm)))
+        Pf = Problem(cfg, S, lut, "kv8", C.ADD_RANDOM_F * fp32, INF, INF, False, cluster=cl)
+        n, tries = 0, 0
+        while n < C.ADD_RANDOM and tries < 500_000:
+            tries += 1
+            opts = []
+            for g in Pf.full:
+                pool = g
+                if cl and rng.random() < 0.5:
+                    pool = [o for o in g if o.get("n_cluster", 0) > 0] or g
+                opts.append(pool[int(rng.integers(len(pool)))])
+            nm = tuple(o["name"] for o in opts)
+            if nm in seen or not Pf.feasible(Pf.totals(opts)):
+                continue
+            seen.add(nm)
+            allocs.append(dict(pool="random_F30", names=list(nm)))
+            n += 1
+        by = [{o["name"]: o for o in g} for g in ref.full]
+        for a in allocs:
+            opts = [by[g][nm] for g, nm in enumerate(a["names"])]
+            t = ref.totals(opts)
+            a.update(sum_S=t["S"], storage_bytes=t["storage"], n_cluster=sum(o.get("n_cluster", 0) for o in opts),
+                     calib_ppl=E.ppl(opts, "calib"))
+        out["pools"][setting] = dict(allocations=allocs, random_tries=tries)
+        print(f"[C3] {name} {setting}: {len(allocs)} allocations ({n} random after {tries} draws), "
+              f"{time.time() - t0:.0f} s", flush=True)
+    d = C.CLUSTER_OUT / "additivity"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / f"{name}.json").write_text(json.dumps(out, indent=2))
+
+
+# ------------------------------------------------------------------------------ clustering report
+RUNS = {  # STEP2_CLUSTER_PLAN.md, "Runs"
+    "R0": dict(cluster=False, scale_bytes=4, lut_device="kaggle_cpu", score="out_err"),
+    "R1": dict(cluster=True, scale_bytes=4, lut_device="kaggle_cpu", score="out_err"),
+    "R2off": dict(cluster=False, scale_bytes=2, lut_device="kaggle_cpu", score="out_err"),
+    "R2on": dict(cluster=True, scale_bytes=2, lut_device="kaggle_cpu", score="out_err"),
+    "R3off": dict(cluster=False, scale_bytes=4, lut_device="kaggle_cpu_zig", score="out_err",
+                  scenarios=list(C.LATENCY_SCENARIOS)),
+    "R3on": dict(cluster=True, scale_bytes=4, lut_device="kaggle_cpu_zig", score="out_err",
+                 scenarios=list(C.LATENCY_SCENARIOS)),
+    "R4off": dict(cluster=False, scale_bytes=4, lut_device="kaggle_cpu", score="kl"),
+    "R4on": dict(cluster=True, scale_bytes=4, lut_device="kaggle_cpu", score="kl"),
+}
+COMPARISONS = [  # (claim, label, run a, run b): PPL(a) - PPL(b), paired over the same windows
+    ("C1", "R1 - R0", "R1", "R0"), ("C4", "R2on - R2off", "R2on", "R2off"), ("C6", "R4on - R4off", "R4on", "R4off"),
+    ("C5", "R3on - R1", "R3on", "R1"), ("C5", "R3off - R0", "R3off", "R0"), ("C5", "R3on - R3off", "R3on", "R3off")]
+SCEN_ORDER = ["rpi3bplus_kv8", "esp32s3_kv8", "esp32s3_kv4", "F30", "F20", "F15", "F12", "F20_T25"]
+TIGHT = ("F15", "F12")
+
+
+def clustered_units(layers):
+    """['L0 mlp k8', 'head k16', ...] of one allocation (describe() rows)."""
+    out = []
+    for r in layers:
+        if r.get("head_k"):
+            out.append(f"head k{r['head_k']}")
+        if r.get("attn_k"):
+            out.append(f"L{r['layer']} attn k{r['attn_k']}")
+        if r.get("mlp_k"):
+            out.append(f"L{r['layer']} mlp k{r['mlp_k']}")
+    return out
+
+
+def _lut_meta(dev):
+    p = _lut_path(dev)
+    if p is None:
+        return {}
+    m = p.with_name(p.name.replace("_per_layer.csv", "_meta.json"))
+    return json.loads(m.read_text()) if m.exists() else {}
+
+
+def cluster_report():
+    from scipy.stats import spearmanr
+
+    root, B = C.CLUSTER_OUT, C.BOOT_RESAMPLES
+    pub_dir = Path(os.environ.get("STEP2_PUBLISHED", C.OUT))
+    ci = lambda a: (float(np.percentile(a, 2.5)), float(np.percentile(a, 97.5)))  # noqa: E731
+    f3 = lambda x: "-" if x is None else f"{x:.3f}"  # noqa: E731
+    cmp_rows, run_rows, choice_rows, k_rows, add_rows, V, checks = [], [], [], [], [], {}, {}
+    data = {}
+    for name in C.MODELS:
+        D = {}
+        for run in RUNS:
+            d = root / run / name
+            if not (d / "summary.json").exists():
+                continue
+            recs = {p.stem: json.loads(p.read_text()) for p in d.glob("*.json")
+                    if p.stem not in ("summary", "uniform_formats")}
+            D[run] = dict(summary=json.loads((d / "summary.json").read_text()), recs=recs,
+                          win=dict(np.load(d / "window_nll.npz")),
+                          uniform=json.loads((d / "uniform_formats.json").read_text())
+                          if (d / "uniform_formats.json").exists() else None)
+        if D:
+            data[name] = D
+    lut_meta = {dev: _lut_meta(dev) for dev in ("kaggle_cpu", "kaggle_cpu_zig", "kaggle_cpu_gcc_rerun")}
+    comp = {dev: f"{m.get('compiler', '?')} {' '.join(m.get('flags', []))}".strip() for dev, m in lut_meta.items()}
+
+    for name, D in data.items():
+        W = len(next(iter(D.values()))["win"]["base"])
+        idx = np.random.default_rng(C.SEED).integers(0, W, size=(B, W))
+        boot = lambda v: np.exp(v[idx].mean(axis=1))  # noqa: E731
+        ppl = lambda v: float(np.exp(v.mean()))  # noqa: E731
+        bases = [r["win"]["base"] for r in D.values()]
+        checks.setdefault("base_windows_identical_across_runs", {})[name] = bool(
+            all(np.array_equal(bases[0], b) for b in bases))
+
+        # per-run rows (every scenario / method)
+        for run, R in D.items():
+            for sc, rec in R["recs"].items():
+                for m, v in rec["methods"].items():
+                    if not v:
+                        run_rows.append(dict(model=name, run=run, scenario=sc, method=m, status="none fits"))
+                        continue
+                    w = R["win"].get(f"{sc}/{m}")
+                    lo, hi = ci(boot(w)) if w is not None else (None, None)
+                    units = clustered_units(v["layers"])
+                    run_rows.append(dict(model=name, run=run, scenario=sc, method=m, status="ok",
+                                         lut=rec["lut_device"], compiler=comp.get(rec["lut_device"], "?"),
+                                         F_bytes=rec["F"], ram_bytes=rec["ram"], T_ms=rec["T"],
+                                         storage_bytes=v["storage_bytes"], ram_used=v["ram_bytes"],
+                                         latency_ms=v["latency_ms"], S_pred=v["S_pred"], calib_ppl=v["calib_ppl"],
+                                         val_ppl=v["val_ppl"], ci_lo=lo, ci_hi=hi, feasible=v["feasible"],
+                                         n_clustered=len(units), clustered=" ".join(units),
+                                         allocation=" ".join(x["name"] for x in v["layers"])))
+                    if m == "ilp_refined":
+                        for u in units:
+                            parts = u.split()
+                            choice_rows.append(dict(model=name, run=run, scenario=sc,
+                                                    component=parts[-2], k=parts[-1],
+                                                    layer=-1 if parts[0] == "head" else int(parts[0][1:])))
+
+        # paired comparisons
+        for claim, label, a, b in COMPARISONS:
+            if a not in D or b not in D:
+                continue
+            for sc in SCEN_ORDER:
+                if sc not in D[a]["recs"] or sc not in D[b]["recs"]:
+                    continue
+                for m in ("ilp", "ilp_refined"):
+                    va, vb = D[a]["recs"][sc]["methods"].get(m), D[b]["recs"][sc]["methods"].get(m)
+                    if not va or not vb:
+                        continue
+                    wa, wb = D[a]["win"][f"{sc}/{m}"], D[b]["win"][f"{sc}/{m}"]
+                    dd = boot(wa) - boot(wb)
+                    lo, hi = ci(dd)
+                    ua, ub = clustered_units(va["layers"]), clustered_units(vb["layers"])
+                    cmp_rows.append(dict(claim=claim, comparison=label, model=name, scenario=sc, method=m,
+                                         ppl_a=ppl(wa), ppl_b=ppl(wb), diff=ppl(wa) - ppl(wb), ci_lo=lo, ci_hi=hi,
+                                         share_below_0=float((dd < 0).mean()),
+                                         same_allocation=[x["name"] for x in va["layers"]] == [x["name"] for x in vb["layers"]],
+                                         same_clustered_units=sorted(ua) == sorted(ub),
+                                         clustered_a=" ".join(ua), clustered_b=" ".join(ub),
+                                         storage_a=va["storage_bytes"], storage_b=vb["storage_bytes"],
+                                         latency_a=va["latency_ms"], latency_b=vb["latency_ms"],
+                                         T_a=D[a]["recs"][sc]["T"], T_b=D[b]["recs"][sc]["T"]))
+
+        # K1: R0 vs the published Step 2
+        if "R0" in D:
+            k1 = []
+            for sc, rec in D["R0"]["recs"].items():
+                p = pub_dir / name / f"{sc}.json"
+                if not p.exists():
+                    continue
+                pub = json.loads(p.read_text())
+                for m in ("uniform", "ilp", "ilp_refined"):
+                    v, pv = rec["methods"].get(m), pub["methods"].get(m)
+                    if not v or not pv:
+                        k1.append(dict(scenario=sc, method=m, both_none=(not v and not pv)))
+                        continue
+                    k1.append(dict(scenario=sc, method=m,
+                                   same_allocation=[x["name"] for x in v["layers"]] == [x["name"] for x in pv["layers"]],
+                                   dppl_vs_published=v["val_ppl"] - pv["val_ppl"],
+                                   storage_equal=v["storage_bytes"] == pv["storage_bytes"],
+                                   published=" ".join(x["name"] for x in pv["layers"]),
+                                   r0=" ".join(x["name"] for x in v["layers"])))
+            sweeps = [r for r in k1 if r["scenario"] in ("F30", "F20", "F15", "F12") and r["method"] == "ilp_refined"]
+            checks.setdefault("K1", {})[name] = dict(
+                rows=k1, pass_storage_sweeps=bool(sweeps) and all(
+                    r.get("same_allocation") and abs(r["dppl_vs_published"]) <= 1e-4 for r in sweeps))
+            uni = [r for r in k1 if r["method"] == "uniform" and "storage_equal" in r]
+            checks.setdefault("K2_uniform_vs_published", {})[name] = bool(uni) and all(r["storage_equal"] for r in uni)
+        checks.setdefault("K2_storage_asserts", {})[name] = {run: R["summary"]["checks"].get("K2_storage")
+                                                            for run, R in D.items()}
+        if "R1" in D:
+            checks.setdefault("K3_codebooks", {})[name] = D["R1"]["summary"]["checks"].get("K3_codebooks")
+        # K4: uniform formats on the 512 windows
+        UR = next((R for R in D.values() if R["uniform"]), None)  # the run that evaluated every uniform format
+        if UR:
+            u, w = UR["uniform"], UR["win"]
+            expect = {"k16 - w4": {n: "above" for n in C.MODELS},
+                      "k8 - w3": {"tinystories-1m": "below", "tinystories-3m": "below", "tinystories-8m": "above"}}
+            for a, b in (("k16", "w4"), ("k8", "w3")):
+                dd = boot(w[f"uniform/{a}"]) - boot(w[f"uniform/{b}"])
+                lo, hi = ci(dd)
+                diff = u[a]["val_ppl"] - u[b]["val_ppl"]
+                exp_ = expect[f"{a} - {b}"][name]
+                k_rows.append(dict(model=name, pair=f"{a} - {b}", ppl_a=u[a]["val_ppl"], ppl_b=u[b]["val_ppl"],
+                                   bytes_a=u[a]["storage_bytes"], bytes_b=u[b]["storage_bytes"], diff=diff, ci_lo=lo,
+                                   ci_hi=hi, step0_sign=exp_,
+                                   sign_agrees=(diff > 0) == (exp_ == "above"),
+                                   ci_excludes_0=(lo > 0 or hi < 0)))
+            for fmt, v in u.items():
+                lo, hi = ci(boot(w[f"uniform/{fmt}"]))
+                k_rows.append(dict(model=name, pair=f"uniform {fmt}", ppl_a=v["val_ppl"], bytes_a=v["storage_bytes"],
+                                   ci_lo=lo, ci_hi=hi))
+        # K5
+        bad = [(run, sc, m) for run, R in D.items() for sc, rec in R["recs"].items()
+               for m, v in rec["methods"].items() if v and not v["feasible"]]
+        checks.setdefault("K5_infeasible", {})[name] = bad
+
+        # C3: additivity
+        af = root / "additivity" / f"{name}.json"
+        if af.exists():
+            A = json.loads(af.read_text())["pools"]
+            res = {}
+            for st in ("off", "on"):
+                al = A[st]["allocations"]
+                res[st] = (np.array([x["sum_S"] for x in al]), np.array([x["calib_ppl"] for x in al]),
+                           np.array([x["n_cluster"] for x in al]), [x["pool"] for x in al])
+            rho = lambda s, p: float(spearmanr(s, p)[0]) if len(s) >= 3 else float("nan")  # noqa: E731
+            rng = np.random.default_rng(C.SEED)
+            diffs = []
+            for _ in range(B):
+                i0 = rng.integers(0, len(res["off"][0]), len(res["off"][0]))
+                i1 = rng.integers(0, len(res["on"][0]), len(res["on"][0]))
+                diffs.append(rho(res["on"][0][i1], res["on"][1][i1]) - rho(res["off"][0][i0], res["off"][1][i0]))
+            multi = res["on"][2] >= 2
+            row = dict(model=name, n_off=len(res["off"][0]), n_on=len(res["on"][0]),
+                       rho_off=rho(*res["off"][:2]), rho_on=rho(*res["on"][:2]),
+                       n_on_multi=int(multi.sum()), rho_on_multi=rho(res["on"][0][multi], res["on"][1][multi]),
+                       on_mean_clustered_units=float(res["on"][2].mean()))
+            row["diff"] = row["rho_on"] - row["rho_off"]
+            row["ci_lo"], row["ci_hi"] = ci(np.array(diffs))
+            for st in ("off", "on"):
+                for pool in sorted(set(res[st][3])):
+                    sel = np.array([p == pool for p in res[st][3]])
+                    row[f"rho_{st}_{pool}"] = rho(res[st][0][sel], res[st][1][sel])
+            # refinement alpha on clustered vs other compressed units (R1 logs)
+            if "R1" in D:
+                ac, an = [], []
+                H = C0.MODELS[name].n_heads
+                for rec in D["R1"]["recs"].values():
+                    log = rec.get("refine_log") or []
+                    if not log:
+                        continue
+                    cur = log[0]["alloc"]
+                    for e in log[1:]:
+                        for nm, al in zip(cur, e["alpha"]):
+                            if nm in ("w32", f"a32h{H}_m32"):  # uncompressed: alpha not measured
+                                continue
+                            (ac if (nm.startswith("k") or "ak" in nm or "mk" in nm) else an).append(al)
+                        if "alloc" in e:
+                            cur = e["alloc"]
+                row.update(alpha_clustered_mean=float(np.mean(ac)) if ac else None, alpha_clustered_n=len(ac),
+                           alpha_other_mean=float(np.mean(an)) if an else None, alpha_other_n=len(an))
+            add_rows.append(row)
+
+    # ---------------- verdicts
+    def gain_verdict(label):
+        rows = [r for r in cmp_rows if r["comparison"] == label and r["method"] == "ilp_refined"]
+        if not rows:
+            return None
+        tight = [r for r in rows if r["scenario"] in TIGHT]
+        sig = [r for r in rows if r["ci_hi"] < 0]
+        worse = [r for r in rows if r["ci_lo"] > 0]
+        if tight and len(tight) == 3 * len(TIGHT) and all(r["ci_hi"] < 0 for r in tight):
+            v = "supported"
+        elif sig:
+            v = "corrected"
+        else:
+            v = "rejected"
+        return dict(verdict=v, significant_gains=[f"{r['model']} {r['scenario']} {r['diff']:+.3f} "
+                                                  f"[{r['ci_lo']:+.3f}, {r['ci_hi']:+.3f}]" for r in sig],
+                    significant_losses=[f"{r['model']} {r['scenario']} {r['diff']:+.3f} "
+                                        f"[{r['ci_lo']:+.3f}, {r['ci_hi']:+.3f}]" for r in worse],
+                    tight=[f"{r['model']} {r['scenario']} {r['diff']:+.3f} [{r['ci_lo']:+.3f}, {r['ci_hi']:+.3f}]"
+                           for r in tight])
+
+    V["C1"] = gain_verdict("R1 - R0")
+    for cl, label in (("C4", "R2on - R2off"), ("C6", "R4on - R4off")):
+        g = gain_verdict(label)
+        if g and V["C1"]:
+            g["same_verdict_as_C1"] = g["verdict"] == V["C1"]["verdict"]
+            g["verdict"] = "supported" if g["same_verdict_as_C1"] else "corrected"
+        V[cl] = g
+    r1 = [r for r in choice_rows if r["run"] == "R1"]
+    counts = {}
+    for r in r1:
+        counts[f"{r['component']} {r['k']}"] = counts.get(f"{r['component']} {r['k']}", 0) + 1
+    mh = sum(v for k, v in counts.items() if not k.startswith("attn"))
+    V["C2"] = dict(counts_R1_ilp_refined=counts, total=len(r1), mlp_or_head=mh,
+                   verdict="supported" if r1 and mh > len(r1) / 2 else "corrected")
+    if add_rows:
+        ok = all(r["rho_on"] >= 0.8 and r["ci_hi"] >= 0 for r in add_rows)
+        V["C3"] = dict(verdict="supported" if ok else ("rejected" if all(r["rho_on"] < 0.8 for r in add_rows)
+                                                       else "corrected"),
+                       rows=[{k: r[k] for k in ("model", "rho_off", "rho_on", "diff", "ci_lo", "ci_hi", "rho_on_multi")}
+                             for r in add_rows])
+    c5 = [r for r in cmp_rows if r["comparison"] == "R3on - R1" and r["method"] == "ilp_refined"]
+    if c5:
+        ok = all(r["same_clustered_units"] and r["ci_lo"] <= 0 <= r["ci_hi"] for r in c5)
+        V["C5"] = dict(verdict="supported" if ok else "corrected",
+                       failing=[f"{r['model']} {r['scenario']}: same units {r['same_clustered_units']}, "
+                                f"diff {r['diff']:+.3f} [{r['ci_lo']:+.3f}, {r['ci_hi']:+.3f}]"
+                                for r in c5 if not (r["same_clustered_units"] and r["ci_lo"] <= 0 <= r["ci_hi"])])
+    V["checks"] = {"K1_pass": {n: c["pass_storage_sweeps"] for n, c in checks.get("K1", {}).items()},
+                   "K2_uniform_vs_published": checks.get("K2_uniform_vs_published"),
+                   "K3_index_mismatches": {n: {k: v["index_mismatches"] for k, v in (c or {}).items()}
+                                           for n, c in checks.get("K3_codebooks", {}).items()},
+                   "K4": [{k: r[k] for k in ("model", "pair", "diff", "ci_lo", "ci_hi", "sign_agrees")}
+                          for r in k_rows if "sign_agrees" in r],
+                   "K5_infeasible": checks.get("K5_infeasible"),
+                   "base_windows_identical": checks.get("base_windows_identical_across_runs")}
+
+    # ---------------- files
+    root.mkdir(parents=True, exist_ok=True)
+    for fn, rows in (("comparisons.csv", cmp_rows), ("runs.csv", run_rows), ("choices.csv", choice_rows),
+                     ("uniform_k4.csv", k_rows), ("additivity.csv", add_rows)):
+        if rows:
+            keys = list(dict.fromkeys(k for r in rows for k in r))
+            with open(root / fn, "w", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=keys)
+                w.writeheader()
+                w.writerows(rows)
+    (root / "verdicts.json").write_text(json.dumps(V, indent=2, default=str))
+    (root / "checks.json").write_text(json.dumps(checks, indent=2, default=str))
+    (root / "lut_meta.json").write_text(json.dumps(lut_meta, indent=2))
+
+    # ---------------- markdown
+    md = ["# Step 2 + clustering: report (generated by `step2_allocate.py --cluster-report`)", "",
+          f"Paired bootstrap: {B} resamples of the 512 held-out windows (seed {C.SEED}), percentile 95 % CI. "
+          "Method `ilp_refined` = ILP + refinement exactly as published. Plan: `STEP2_CLUSTER_PLAN.md`.", "",
+          "LUTs: " + "; ".join(f"`{d}` = {c} (CPU {lut_meta[d].get('cpu', '?')}, {lut_meta[d].get('date', '?')})"
+                               for d, c in comp.items() if lut_meta[d]), "",
+          "## Checks", "",
+          f"- K1 (R0 = published on F30/F20/F15/F12, `ilp_refined`): {V['checks']['K1_pass']}",
+          f"- K2 uniform storage = published: {V['checks']['K2_uniform_vs_published']}; storage asserts passed in every "
+          "run (a failing assert stops the run).",
+          f"- K3 index mismatches vs `kmeans_1d`: {V['checks']['K3_index_mismatches']}",
+          f"- K5 allocations over budget: {V['checks']['K5_infeasible']}",
+          f"- Base windows identical across runs: {V['checks']['base_windows_identical']}", ""]
+    md += ["### K1 rows that differ from the published run", "", "| model | scenario | method | same alloc | dPPL | published | R0 |",
+           "|---|---|---|---|---|---|---|"]
+    for n, c in checks.get("K1", {}).items():
+        for r in c["rows"]:
+            if not r.get("both_none") and not (r.get("same_allocation") and abs(r.get("dppl_vs_published", 0)) <= 1e-4):
+                md.append(f"| {n} | {r['scenario']} | {r['method']} | {r.get('same_allocation')} | "
+                          f"{r.get('dppl_vs_published', float('nan')):+.5f} | `{r.get('published', '')}` | `{r.get('r0', '')}` |")
+    md += ["", "## K4: uniform formats (512 windows)", "", "| model | pair | PPL a | PPL b | diff [95 % CI] | Step 0 sign | agrees |",
+           "|---|---|---|---|---|---|---|"]
+    for r in k_rows:
+        if "sign_agrees" in r:
+            md.append(f"| {r['model']} | {r['pair']} | {r['ppl_a']:.3f} | {r['ppl_b']:.3f} | {r['diff']:+.3f} "
+                      f"[{r['ci_lo']:+.3f}, {r['ci_hi']:+.3f}] | {r['step0_sign']} | {r['sign_agrees']} |")
+    md += ["", "| model | uniform | PPL [95 % CI] | bytes |", "|---|---|---|---|"]
+    for r in k_rows:
+        if "sign_agrees" not in r:
+            md.append(f"| {r['model']} | {r['pair'][8:]} | {r['ppl_a']:.3f} [{r['ci_lo']:.3f}, {r['ci_hi']:.3f}] | "
+                      f"{r['bytes_a']:,} |")
+    md += ["", "## Per scenario: R0 (no clustering) vs R1 (clustering), `ilp_refined`", "",
+           "| model | scenario | run | storage MiB | RAM KiB | LUT ms (compiler) | val PPL [95 % CI] | clustered units |",
+           "|---|---|---|---|---|---|---|---|"]
+    for r in sorted((r for r in run_rows if r["status"] == "ok" and r["method"] == "ilp_refined" and r["run"] in ("R0", "R1")),
+                    key=lambda r: (C.MODELS.index(r["model"]), SCEN_ORDER.index(r["scenario"]), r["run"])):
+        md.append(f"| {r['model']} | {r['scenario']} | {r['run']} | {r['storage_bytes'] / 2**20:.3f} | "
+                  f"{r['ram_used'] / 1024:.0f} | {r['latency_ms']:.3f} ({r['compiler']}) | {r['val_ppl']:.3f} "
+                  f"[{r['ci_lo']:.3f}, {r['ci_hi']:.3f}] | {r['clustered'] or '-'} |")
+    md += ["", "## Paired differences (`ilp_refined`; `ilp` in comparisons.csv)", "",
+           "| claim | comparison | model | scenario | diff [95 % CI] | same alloc | same clustered units |",
+           "|---|---|---|---|---|---|---|"]
+    for r in cmp_rows:
+        if r["method"] == "ilp_refined":
+            md.append(f"| {r['claim']} | {r['comparison']} | {r['model']} | {r['scenario']} | {r['diff']:+.4f} "
+                      f"[{r['ci_lo']:+.4f}, {r['ci_hi']:+.4f}] | {r['same_allocation']} | {r['same_clustered_units']} |")
+    md += ["", "## C2: clustered units chosen (`ilp_refined`, all scenarios)", "",
+           "| run | model | attn k16 | attn k8 | mlp k16 | mlp k8 | head k16 | head k8 |", "|---|---|---|---|---|---|---|---|"]
+    for run in ("R1", "R2on", "R3on", "R4on"):
+        for n in C.MODELS:
+            sel = [r for r in choice_rows if r["run"] == run and r["model"] == n]
+            if any(r["run"] == run for r in choice_rows) or run in data.get(n, {}):
+                cnt = lambda c, k: sum(1 for r in sel if r["component"] == c and r["k"] == k)  # noqa: E731
+                md.append(f"| {run} | {n} | " + " | ".join(str(cnt(c, k)) for c in ("attn", "mlp", "head")
+                                                             for k in ("k16", "k8")) + " |")
+    if add_rows:
+        md += ["", "## C3: additivity (calibration PPL vs summed S)", "",
+               "| model | n off / on | rho off | rho on | rho on (>= 2 clustered units) | rho on - off [95 % CI] | "
+               "alpha clustered (n) | alpha other (n) |", "|---|---|---|---|---|---|---|---|"]
+        for r in add_rows:
+            md.append(f"| {r['model']} | {r['n_off']} / {r['n_on']} | {r['rho_off']:.3f} | {r['rho_on']:.3f} | "
+                      f"{r['rho_on_multi']:.3f} (n={r['n_on_multi']}) | {r['diff']:+.3f} [{r['ci_lo']:+.3f}, "
+                      f"{r['ci_hi']:+.3f}] | {f3(r.get('alpha_clustered_mean'))} ({r.get('alpha_clustered_n')}) | "
+                      f"{f3(r.get('alpha_other_mean'))} ({r.get('alpha_other_n')}) |")
+    md += ["", "## Verdicts", ""]
+    for k in ("C1", "C2", "C3", "C4", "C5", "C6"):
+        if V.get(k):
+            md.append(f"- **{k}: {V[k]['verdict']}** - " + json.dumps({a: b for a, b in V[k].items()
+                                                                        if a not in ("verdict", "rows")}, default=str))
+    (root / "STEP2_CLUSTER_REPORT.md").write_text("\n".join(md))
+    print("\n".join(md))
 
 
 # ------------------------------------------------------------------------------ report
@@ -517,13 +1138,35 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="+", default=C.MODELS)
     ap.add_argument("--report", action="store_true")
+    ap.add_argument("--runs", nargs="+", choices=list(RUNS), help="clustering runs (STEP2_CLUSTER_PLAN.md) -> CLUSTER_OUT")
+    ap.add_argument("--scale-bytes", type=int, choices=(2, 4), help="override the run's scale bytes")
+    ap.add_argument("--lut-device", help="override the run's LUT device (lut_<device>_per_layer.csv)")
+    ap.add_argument("--score", choices=("out_err", "kl"), help="override the run's score")
+    ap.add_argument("--uniform-all", action="store_true", help="K4: evaluate every uniform format (with the first run)")
+    ap.add_argument("--additivity", action="store_true", help="C3: summed S vs calibration PPL, with / without clustering")
+    ap.add_argument("--cluster-report", action="store_true", help="checks, paired CIs and verdicts of the runs")
     a = ap.parse_args()
     C.OUT.mkdir(parents=True, exist_ok=True)
     if a.report:
         return report()
+    if a.cluster_report:
+        return cluster_report()
     import tensorflow as tf
     for g in tf.config.list_physical_devices("GPU"):
         tf.config.experimental.set_memory_growth(g, True)
+    if a.additivity:
+        for name in a.models:
+            additivity(name)
+        return
+    if a.runs:
+        for name in a.models:
+            for i, rn in enumerate(a.runs):
+                run = dict(name=rn, **RUNS[rn])
+                for k, v in (("scale_bytes", a.scale_bytes), ("lut_device", a.lut_device), ("score", a.score)):
+                    if v is not None:
+                        run[k] = v
+                run_model(name, run, uniform_all=a.uniform_all and i == 0)
+        return
     for name in a.models:
         run_model(name)
 
