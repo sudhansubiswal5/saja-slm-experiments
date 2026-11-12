@@ -121,10 +121,16 @@ def all_kernels():
 
 
 # ------------------------------------------------------------------ 2. build + run benchmark
-def find_compiler():
-    for cc in (os.environ.get("CC"), "gcc", "cc", "clang"):
-        if cc and shutil.which(cc):
-            return [cc]
+def find_compiler(prefer="auto"):
+    """auto: $CC, gcc, cc, clang, then zig cc (published behaviour). gcc / zig: that compiler or exit."""
+    if prefer == "gcc":
+        if shutil.which("gcc"):
+            return ["gcc"]
+        sys.exit("--compiler gcc: gcc not found")
+    if prefer != "zig":
+        for cc in (os.environ.get("CC"), "gcc", "cc", "clang"):
+            if cc and shutil.which(cc):
+                return [cc]
     try:  # pip install ziglang  ->  portable clang (used on Windows)
         import ziglang  # noqa: F401
         return [sys.executable, "-m", "ziglang", "cc"]
@@ -132,9 +138,9 @@ def find_compiler():
         sys.exit("no C compiler found: install gcc (Linux / Pi) or `pip install ziglang`")
 
 
-def build_bench(out_dir: Path):
+def build_bench(out_dir: Path, prefer="auto"):
     exe = out_dir / ("lut_bench.exe" if os.name == "nt" else "lut_bench")
-    cc = find_compiler()
+    cc = find_compiler(prefer)
     libm = [] if os.name == "nt" else ["-lm"]
     for arch in (["-march=native"], ["-mcpu=native"], []):
         flags = ["-O3", f"-DGS={GS}", *arch]
@@ -159,12 +165,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--device", default="kaggle_cpu" if C.ON_KAGGLE else platform.node().lower() or "host")
     ap.add_argument("--limit", type=int, default=None, help="profile only the first N kernels (smoke test)")
+    ap.add_argument("--compiler", choices=("auto", "gcc", "zig"), default="auto",
+                    help="auto = $CC / gcc / cc / clang / zig cc (published); gcc or zig = that compiler only")
+    ap.add_argument("--out-dir", default=None, help="write the LUT files here instead of <STEP0_OUT>/latency_lut")
     args = ap.parse_args()
-    C.ensure_dirs()
+    if args.out_dir:
+        C.LUT_DIR = Path(args.out_dir)
+        C.LUT_DIR.mkdir(parents=True, exist_ok=True)
+    else:
+        C.ensure_dirs()
     dev = args.device
 
     kernels = all_kernels()[:args.limit] if args.limit else all_kernels()
-    exe, compiler, flags = build_bench(C.LUT_DIR)
+    exe, compiler, flags = build_bench(C.LUT_DIR, args.compiler)
     st = subprocess.run([str(exe), "--selftest"], capture_output=True, text=True)  # clustered kernels = plain W x
     print(st.stdout.strip())
     if st.returncode != 0:

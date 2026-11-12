@@ -27,7 +27,26 @@ import step0_config as C0  # noqa: E402
 MODELS = list(C0.MODELS)
 GS = C0.LUT_GROUP_SIZE            # 32, group size of every quantized matrix (and of its scales)
 WEIGHT_BITS = (32, 8, 4, 3)       # 32 = left in FP32
-SCALE_BYTES = 4                   # one FP32 scale per group of GS weights (same as Step 0 storage_bytes)
+SCALE_BYTES = 4                   # one FP32 scale per group of GS weights (same as Step 0 storage_bytes);
+                                  # --scale-bytes 2 = float16 scales (clustering run R2)
+
+# ---------------------------------------------------------------- k-means weight clustering (STEP2_CLUSTER_PLAN.md)
+# Off by default: the published run is reproduced unchanged. On (--cluster): attention ak16 / ak8 (all heads only),
+# MLP mk16 / mk8 (full rank only) and head k16 / k8, one float32 codebook of k values per matrix (Step 1 codebooks).
+USE_CLUSTER = False
+CLUSTER_KS = (16, 8)
+CLUSTER_INDEX_BITS = {16: 4, 8: 3}
+CLUSTER_OUT = OUT / "clustering"
+STEP1_CLUSTER = Path(os.environ.get("STEP1_CLUSTER", STEP1_RESULTS / "clustering"))   # <model>/codebooks.npz + table
+STEP6_PROXIES = Path(os.environ.get("STEP6_PROXIES", HERE.parent / "step_6" / "results" / "proxies"))
+EXTRA_LUT_DIR = Path(os.environ["STEP2_LUT_DIR"]) if os.environ.get("STEP2_LUT_DIR") else None  # searched first
+SCORE = "out_err"                 # S (published); "kl" = KL(logits) for every row (Step 6 proxies + cluster rows)
+BOOT_RESAMPLES = 1000             # paired bootstrap over the 512 held-out windows (Step 1 clustering rule)
+ADD_ILP_BUDGETS = (0.20, 0.15, 0.12)   # C3: K-best ILP allocations per storage fraction
+ADD_ILP_K = 10
+ADD_RANDOM = 30                   # C3: random allocations that meet ADD_RANDOM_F
+ADD_RANDOM_F = 0.30
+LATENCY_SCENARIOS = ("rpi3bplus_kv8", "esp32s3_kv8", "esp32s3_kv4", "F20_T25")   # run R3
 
 # ---------------------------------------------------------------- option space of one layer l
 # One option per layer = (attention bits, heads kept) x (MLP bits, full or SVD rank r), or "drop".
