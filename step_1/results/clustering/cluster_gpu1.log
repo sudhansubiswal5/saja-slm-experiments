@@ -1,0 +1,98 @@
+=== tinystories-1m: dim 128, layers 4, heads 4, hidden 352
+base PPL 5.5753 on 512 held-out windows; 54795 calibration tokens; instrumented forward max |dlogit| 0.00e+00
+K1 base PPL matches the published value (5.575331, |diff| 8.31e-08)
+  L 0 attn  w4            S=9.325e-04  sal=4.659e+04  BI=1.473e-03  dPPL=+0.0314
+  L 0 attn  w3            S=5.836e-03  sal=1.093e+05  BI=9.096e-03  dPPL=+0.1933
+  L 0 attn  k16           S=1.036e-03  sal=4.962e+04  BI=1.617e-03  dPPL=+0.0291
+  L 0 attn  k8            S=3.974e-03  sal=9.400e+04  BI=6.290e-03  dPPL=+0.1432
+  L 0 mlp   w4            S=2.037e-03  sal=6.368e+04  BI=3.433e-03  dPPL=+0.0675
+  L 0 mlp   w3            S=1.129e-02  sal=1.483e+05  BI=1.867e-02  dPPL=+0.4350
+  L 0 mlp   k16           S=2.064e-03  sal=6.067e+04  BI=3.519e-03  dPPL=+0.0730
+  L 0 mlp   k8            S=7.979e-03  sal=1.161e+05  BI=1.319e-02  dPPL=+0.2962
+  L 1 attn  w4            S=1.188e-03  sal=5.429e+04  BI=1.766e-03  dPPL=+0.0432
+  L 1 attn  w3            S=6.241e-03  sal=1.262e+05  BI=9.689e-03  dPPL=+0.2369
+  L 1 attn  k16           S=1.469e-03  sal=6.034e+04  BI=2.150e-03  dPPL=+0.0581
+  L 1 attn  k8            S=5.302e-03  sal=1.150e+05  BI=7.816e-03  dPPL=+0.2072
+  L 1 mlp   w4            S=2.088e-03  sal=7.532e+04  BI=3.611e-03  dPPL=+0.0667
+  L 1 mlp   w3            S=1.174e-02  sal=1.748e+05  BI=1.993e-02  dPPL=+0.4296
+  L 1 mlp   k16           S=2.037e-03  sal=7.249e+04  BI=3.570e-03  dPPL=+0.0698
+  L 1 mlp   k8            S=7.412e-03  sal=1.386e+05  BI=1.302e-02  dPPL=+0.2617
+  L 2 attn  w4            S=1.066e-03  sal=5.252e+04  BI=1.755e-03  dPPL=+0.0374
+  L 2 attn  w3            S=5.867e-03  sal=1.224e+05  BI=1.035e-02  dPPL=+0.2295
+  L 2 attn  k16           S=1.100e-03  sal=5.986e+04  BI=2.007e-03  dPPL=+0.0438
+  L 2 attn  k8            S=5.445e-03  sal=1.149e+05  BI=9.777e-03  dPPL=+0.2110
+  L 2 mlp   w4            S=2.138e-03  sal=8.906e+04  BI=3.938e-03  dPPL=+0.0725
+  L 2 mlp   w3            S=1.222e-02  sal=2.081e+05  BI=2.200e-02  dPPL=+0.4532
+  L 2 mlp   k16           S=2.037e-03  sal=8.567e+04  BI=3.836e-03  dPPL=+0.0710
+  L 2 mlp   k8            S=7.913e-03  sal=1.633e+05  BI=1.441e-02  dPPL=+0.2803
+  L 3 attn  w4            S=1.549e-03  sal=6.783e+04  BI=3.676e-03  dPPL=+0.0500
+  L 3 attn  w3            S=9.253e-03  sal=1.576e+05  BI=2.073e-02  dPPL=+0.3268
+  L 3 attn  k16           S=1.586e-03  sal=7.431e+04  BI=3.727e-03  dPPL=+0.0625
+  L 3 attn  k8            S=6.113e-03  sal=1.427e+05  BI=1.441e-02  dPPL=+0.2331
+  L 3 mlp   w4            S=2.520e-03  sal=1.136e+05  BI=4.978e-03  dPPL=+0.0658
+  L 3 mlp   w3            S=1.640e-02  sal=2.659e+05  BI=2.844e-02  dPPL=+0.4567
+  L 3 mlp   k16           S=2.404e-03  sal=1.087e+05  BI=4.931e-03  dPPL=+0.0780
+  L 3 mlp   k8            S=9.548e-03  sal=2.096e+05  BI=1.815e-02  dPPL=+0.2875
+  L-1 head  w4            S=5.380e-03  sal=1.247e+06  BI=3.375e-03  dPPL=+0.2047
+  L-1 head  w3            S=2.785e-02  sal=2.885e+06  BI=1.660e-02  dPPL=+1.2535
+  L-1 head  k16           S=6.378e-03  sal=1.260e+06  BI=4.121e-03  dPPL=+0.2652
+  L-1 head  k8            S=2.511e-02  sal=2.490e+06  BI=1.527e-02  dPPL=+1.0788
+Hessian traces (re-run as a check) ...
+=== tinystories-1m cluster done: 18 new rows, 18 reference rows; checks {"K1_base_ppl": {"published": 5.575331438700856, "measured": 5.575331521779769, "abs_diff": 8.307891263825695e-08, "tol": 0.0001}, "K2_ref_rows": {"n_rows": 18, "max_abs_dppl_diff": 2.628479611743728e-07, "max_rel_out_err_diff": 0.0, "max_rel_hessian_score_diff": 2.0919121873065487e-16}, "K3_hessian_traces": {"n_matrices": 29, "max_rel_diff": 5.5484190499820785e-08, "median_rel_diff": 8.128520576800056e-09, "median_diff_in_published_sem": 4.642174461038145e-07, "max_diff_in_published_sem": 1.248297940493623e-06}, "K4_kmeans": {"matrices": 58, "not_converged": [], "max_iters": 292}, "K5_codeboo
+=== tinystories-3m: dim 192, layers 6, heads 6, hidden 512
+base PPL 4.1973 on 512 held-out windows; 54795 calibration tokens; instrumented forward max |dlogit| 0.00e+00
+K1 base PPL matches the published value (4.197334, |diff| 0.00e+00)
+  L 0 attn  w4            S=5.029e-04  sal=7.208e+04  BI=1.172e-03  dPPL=+0.0105
+  L 0 attn  w3            S=3.060e-03  sal=1.687e+05  BI=6.972e-03  dPPL=+0.0499
+  L 0 attn  k16           S=1.010e-03  sal=7.534e+04  BI=2.670e-03  dPPL=+0.0205
+  L 0 attn  k8            S=2.924e-03  sal=1.430e+05  BI=7.403e-03  dPPL=+0.0633
+  L 0 mlp   w4            S=9.359e-04  sal=1.002e+05  BI=2.512e-03  dPPL=+0.0173
+  L 0 mlp   w3            S=5.318e-03  sal=2.339e+05  BI=1.386e-02  dPPL=+0.1068
+  L 0 mlp   k16           S=1.105e-03  sal=9.639e+04  BI=3.046e-03  dPPL=+0.0241
+  L 0 mlp   k8            S=4.398e-03  sal=1.840e+05  BI=1.157e-02  dPPL=+0.0992
+  L 1 attn  w4            S=5.392e-04  sal=8.365e+04  BI=1.298e-03  dPPL=+0.0128
+  L 1 attn  w3            S=3.016e-03  sal=1.942e+05  BI=6.833e-03  dPPL=+0.0687
+  L 1 attn  k16           S=8.382e-04  sal=9.536e+04  BI=1.979e-03  dPPL=+0.0202
+  L 1 attn  k8            S=3.249e-03  sal=1.786e+05  BI=7.580e-03  dPPL=+0.0785
+  L 1 mlp   w4            S=8.892e-04  sal=1.156e+05  BI=2.110e-03  dPPL=+0.0182
+  L 1 mlp   w3            S=5.020e-03  sal=2.698e+05  BI=1.176e-02  dPPL=+0.0991
+  L 1 mlp   k16           S=8.830e-04  sal=1.110e+05  BI=2.113e-03  dPPL=+0.0164
+  L 1 mlp   k8            S=3.379e-03  sal=2.124e+05  BI=7.826e-03  dPPL=+0.0687
+  L 2 attn  w4            S=8.206e-04  sal=9.150e+04  BI=1.698e-03  dPPL=+0.0176
+  L 2 attn  w3            S=4.659e-03  sal=2.137e+05  BI=9.764e-03  dPPL=+0.0983
+  L 2 attn  k16           S=1.010e-03  sal=1.028e+05  BI=2.329e-03  dPPL=+0.0224
+  L 2 attn  k8            S=6.127e-03  sal=1.907e+05  BI=1.378e-02  dPPL=+0.1543
+  L 2 mlp   w4            S=1.053e-03  sal=1.429e+05  BI=2.515e-03  dPPL=+0.0212
+  L 2 mlp   w3            S=6.037e-03  sal=3.337e+05  BI=1.391e-02  dPPL=+0.1265
+  L 2 mlp   k16           S=1.059e-03  sal=1.374e+05  BI=2.508e-03  dPPL=+0.0217
+  L 2 mlp   k8            S=3.870e-03  sal=2.626e+05  BI=9.062e-03  dPPL=+0.0770
+  L 3 attn  w4            S=5.720e-04  sal=9.821e+04  BI=1.114e-03  dPPL=+0.0131
+  L 3 attn  w3            S=3.336e-03  sal=2.288e+05  BI=6.502e-03  dPPL=+0.0750
+  L 3 attn  k16           S=7.964e-04  sal=1.078e+05  BI=1.572e-03  dPPL=+0.0201
+  L 3 attn  k8            S=4.257e-03  sal=2.012e+05  BI=8.032e-03  dPPL=+0.1041
+  L 3 mlp   w4            S=1.164e-03  sal=1.670e+05  BI=2.645e-03  dPPL=+0.0222
+  L 3 mlp   w3            S=6.509e-03  sal=3.897e+05  BI=1.476e-02  dPPL=+0.1334
+  L 3 mlp   k16           S=1.184e-03  sal=1.609e+05  BI=2.631e-03  dPPL=+0.0224
+  L 3 mlp   k8            S=4.204e-03  sal=3.075e+05  BI=9.574e-03  dPPL=+0.0906
+  L 4 attn  w4            S=5.948e-04  sal=1.108e+05  BI=1.154e-03  dPPL=+0.0113
+  L 4 attn  w3            S=3.293e-03  sal=2.590e+05  BI=6.457e-03  dPPL=+0.0638
+  L 4 attn  k16           S=7.559e-04  sal=1.216e+05  BI=1.536e-03  dPPL=+0.0138
+  L 4 attn  k8            S=3.237e-03  sal=2.275e+05  BI=6.418e-03  dPPL=+0.0696
+  L 4 mlp   w4            S=1.347e-03  sal=1.990e+05  BI=2.829e-03  dPPL=+0.0259
+  L 4 mlp   w3            S=7.511e-03  sal=4.658e+05  BI=1.592e-02  dPPL=+0.1470
+  L 4 mlp   k16           S=1.350e-03  sal=1.915e+05  BI=2.823e-03  dPPL=+0.0269
+  L 4 mlp   k8            S=4.948e-03  sal=3.655e+05  BI=1.025e-02  dPPL=+0.0945
+  L 5 attn  w4            S=1.006e-03  sal=1.377e+05  BI=2.124e-03  dPPL=+0.0202
+  L 5 attn  w3            S=5.456e-03  sal=3.216e+05  BI=1.188e-02  dPPL=+0.1015
+  L 5 attn  k16           S=1.111e-03  sal=1.487e+05  BI=2.379e-03  dPPL=+0.0268
+  L 5 attn  k8            S=4.190e-03  sal=2.794e+05  BI=8.878e-03  dPPL=+0.1007
+  L 5 mlp   w4            S=1.518e-03  sal=2.382e+05  BI=3.149e-03  dPPL=+0.0292
+  L 5 mlp   w3            S=8.856e-03  sal=5.576e+05  BI=1.746e-02  dPPL=+0.1593
+  L 5 mlp   k16           S=1.622e-03  sal=2.311e+05  BI=3.150e-03  dPPL=+0.0283
+  L 5 mlp   k8            S=6.017e-03  sal=4.402e+05  BI=1.152e-02  dPPL=+0.1133
+  L-1 head  w4            S=3.524e-03  sal=1.379e+06  BI=2.353e-03  dPPL=+0.0776
+  L-1 head  w3            S=1.945e-02  sal=3.201e+06  BI=1.253e-02  dPPL=+0.4460
+  L-1 head  k16           S=3.894e-03  sal=1.379e+06  BI=2.582e-03  dPPL=+0.0957
+  L-1 head  k8            S=1.563e-02  sal=2.633e+06  BI=9.601e-03  dPPL=+0.3466
+Hessian traces (re-run as a check) ...
+=== tinystories-3m cluster done: 26 new rows, 26 reference rows; checks {"K1_base_ppl": {"published": 4.197333902414483, "measured": 4.197333902414483, "abs_diff": 0.0, "tol": 0.0001}, "K2_ref_rows": {"n_rows": 26, "max_abs_dppl_diff": 6.442973088383042e-08, "max_rel_out_err_diff": 0.0, "max_rel_hessian_score_diff": 1.6655970923849355e-16}, "K3_hessian_traces": {"n_matrices": 43, "max_rel_diff": 3.347546266776196e-07, "median_rel_diff": 1.5513961246435084e-08, "median_diff_in_published_sem": 5.947526601100364e-07, "max_diff_in_published_sem": 1.8829350590281518e-06}, "K4_kmeans": {"matrices": 86, "not_converged": [], "max_iters": 420}, "K5_codebooks_vs_step0": {"c

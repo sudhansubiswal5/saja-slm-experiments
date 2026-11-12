@@ -63,6 +63,15 @@ The output-logit error S(l, o) ranks the single-option damage almost exactly lik
 With only 8–16 calibration stories, S keeps ρ ≥ 0.98. That costs 6–8× less than the Hessian traces and 7–36× less
 than measuring ΔPPL.
 
+**Weight clustering (k-means, one float32 codebook per matrix).** In Step 0 (whole model), k16 trails INT4 by +0.08
+to +0.13 PPL at about 11 % less storage than INT4 with float16 scales. It is not faster than a well-compiled INT4
+kernel. In Step 1 (single options, `step_1/results/clustering/STEP1_CLUSTER_RESULTS.md`):
+- **k8 beats w3** in the MLP and the head on all three models; in attention it loses on 3M and 8M.
+- **k16 is never better than w4.**
+- **S predicts the cluster rows' ΔPPL** with ρ 0.994 / 0.979 / 0.965.
+
+Clustering is not yet part of Steps 2–6. The Step 2 spec is `step_2/clusturing_changes_prompt_2.md`.
+
 ### Step 2: joint ILP vs uniform quantization (held-out PPL)
 
 | Model | Budget | Uniform | ILP + refine |
@@ -172,6 +181,7 @@ Timing protocol: core 3 pinned, 0.5 s warm-up, median of 5 runs of 256 greedy to
 | Trained models (llama2.c `.bin`) + tokenizer | `step_0/results/models/`, `step_0/results/data/` |
 | Latency LUTs | `step_0/results/latency_lut/` |
 | Sensitivity tables | `step_1/results/<model>/sensitivity_table.csv` |
+| Weight clustering (Step 0 whole-model, Step 1 single options; codebooks, per-window NLL) | `step_0/results/clustering/`, `step_1/results/clustering/` |
 | Allocations per scenario | `step_2/results/<model>/<scenario>.json` |
 | KV schemes for assembly | `step_3/results/<model>/kv_for_step4_esp32s3.json` |
 | Packed compressed models | `step_4/results/<model>/artifacts/*.saja`, `step_6/results/<model>/artifacts/*_v6.saja` |

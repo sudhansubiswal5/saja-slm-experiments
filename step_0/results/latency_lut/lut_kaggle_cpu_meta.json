@@ -10,7 +10,7 @@
     "-march=native"
   ],
   "group_size": 32,
-  "kernels_profiled": 354,
+  "kernels_profiled": 420,
   "per_layer_rows_skipped": 0,
   "attention_ctx_for_per_layer": {
     "tinystories-1m": 128,
@@ -18,11 +18,41 @@
     "tinystories-8m": 128
   },
   "dense_fp32_ms_per_token": {
-    "tinystories-1m": 1.129,
-    "tinystories-3m": 3.561,
-    "tinystories-8m": 9.416
+    "tinystories-1m": 1.131,
+    "tinystories-3m": 3.547,
+    "tinystories-8m": 9.302
   },
-  "profiling_seconds": 22.7,
-  "date": "2026-11-10T09:39:20",
-  "note": "single-threaded decode kernels (batch 1); median of 7 repeats of >=10 ms each"
+  "ms_per_token_by_weight_format": {
+    "tinystories-1m": {
+      "w32": 1.131,
+      "w8": 0.337,
+      "w4": 1.329,
+      "w3": 1.298,
+      "wk16": 0.801,
+      "wk8": 1.658
+    },
+    "tinystories-3m": {
+      "w32": 3.547,
+      "w8": 0.879,
+      "w4": 3.674,
+      "w3": 3.662,
+      "wk16": 2.426,
+      "wk8": 4.658
+    },
+    "tinystories-8m": {
+      "w32": 9.302,
+      "w8": 2.087,
+      "w4": 9.572,
+      "w3": 9.061,
+      "wk16": 6.022,
+      "wk8": 11.691
+    }
+  },
+  "clustered_matvec_kernel_chosen": {
+    "lmatvec2": 48,
+    "cmatvec": 48
+  },
+  "profiling_seconds": 27.1,
+  "date": "2026-11-12T07:13:25",
+  "note": "single-threaded decode kernels (batch 1); median of 7 repeats of >=10 ms each; clustered matvec = fastest of cmatvec / lmatvec / lmatvec2 per shape"
 }

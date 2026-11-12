@@ -1,0 +1,504 @@
+{
+  "verdicts": {
+    "C1": [
+      "corrected",
+      {
+        "attn": "supported",
+        "mlp": "corrected",
+        "head": "supported"
+      }
+    ],
+    "C2": [
+      "corrected",
+      {
+        "attn": "corrected",
+        "mlp": "corrected",
+        "head": "corrected"
+      }
+    ],
+    "C3": [
+      "corrected",
+      0.5157894736842105
+    ],
+    "C4": [
+      "supported",
+      [
+        0.965422912791334,
+        0.9756300813171237
+      ]
+    ],
+    "C5": [
+      "corrected",
+      [
+        0.0021,
+        0.0191,
+        0.0149
+      ]
+    ],
+    "C6": [
+      "supported",
+      0.9234051865630812
+    ]
+  },
+  "per_model": {
+    "tinystories-1m": {
+      "checks": {
+        "K1_base_ppl": {
+          "published": 5.575331438700856,
+          "measured": 5.575331521779769,
+          "abs_diff": 8.307891263825695e-08,
+          "tol": 0.0001
+        },
+        "K2_ref_rows": {
+          "n_rows": 18,
+          "max_abs_dppl_diff": 2.628479611743728e-07,
+          "max_rel_out_err_diff": 0.0,
+          "max_rel_hessian_score_diff": 2.0919121873065487e-16
+        },
+        "K3_hessian_traces": {
+          "n_matrices": 29,
+          "max_rel_diff": 5.5484190499820785e-08,
+          "median_rel_diff": 8.128520576800056e-09,
+          "median_diff_in_published_sem": 4.642174461038145e-07,
+          "max_diff_in_published_sem": 1.248297940493623e-06
+        },
+        "K4_kmeans": {
+          "matrices": 58,
+          "not_converged": [],
+          "max_iters": 292
+        },
+        "K5_codebooks_vs_step0": {
+          "compared": 58,
+          "of": 58,
+          "max_abs_diff": 0.0,
+          "source": "/kaggle/input/notebooks/sudhansubiswal5/step0cluster/step_0_results/clustering"
+        },
+        "K6_all_finite": true
+      },
+      "base_ppl": 5.575331521779769,
+      "attn:k16-w4": {
+        "model": "tinystories-1m",
+        "component": "attn",
+        "what": "k16 - w4",
+        "n_layers": 4,
+        "mean_dppl": 0.007853724061865464,
+        "ci_lo": 0.004953854510953576,
+        "ci_hi": 0.01072000582790309,
+        "share_above_0": 1.0
+      },
+      "attn:k8-w3": {
+        "model": "tinystories-1m",
+        "component": "attn",
+        "what": "k8 - w3",
+        "n_layers": 4,
+        "mean_dppl": -0.04800254170948737,
+        "ci_lo": -0.05510482850206373,
+        "ci_hi": -0.04114339916481745,
+        "share_above_0": 0.0
+      },
+      "mlp:k16-w4": {
+        "model": "tinystories-1m",
+        "component": "mlp",
+        "what": "k16 - w4",
+        "n_layers": 4,
+        "mean_dppl": 0.004829580755099316,
+        "ci_lo": 0.001202187289075829,
+        "ci_hi": 0.008516312792878794,
+        "share_above_0": 0.994
+      },
+      "mlp:k8-w3": {
+        "model": "tinystories-1m",
+        "component": "mlp",
+        "what": "k8 - w3",
+        "n_layers": 4,
+        "mean_dppl": -0.16217509145253195,
+        "ci_lo": -0.17152604682909764,
+        "ci_hi": -0.15343323778436463,
+        "share_above_0": 0.0
+      },
+      "head:k16-w4": {
+        "model": "tinystories-1m",
+        "component": "head",
+        "what": "k16 - w4",
+        "n_layers": 1,
+        "mean_dppl": 0.060516972741647024,
+        "ci_lo": 0.04762303167690411,
+        "ci_hi": 0.07405626154871854,
+        "share_above_0": 1.0
+      },
+      "head:k8-w3": {
+        "model": "tinystories-1m",
+        "component": "head",
+        "what": "k8 - w3",
+        "n_layers": 1,
+        "mean_dppl": -0.17469073011243008,
+        "ci_lo": -0.21100575719852693,
+        "ci_hi": -0.13805671506191564,
+        "share_above_0": 0.0
+      },
+      "rank:k16-w4": 0.8833333333333333,
+      "rank:k8-w3": 0.9333333333333332,
+      "rho:out_err:dppl:new rows": 0.9938080495356036,
+      "rho:out_err:dppl:all rows": 0.9899254424581195,
+      "rho:out_err:hessian_score:new rows": 0.9752321981424149,
+      "rho:out_err:hessian_score:all rows": 0.9548741400875547,
+      "rho:out_err_local:dppl:new rows": 0.8390092879256965,
+      "rho:out_err_local:dppl:all rows": 0.9607277915582236,
+      "rho:out_err_local:hessian_score:new rows": 0.7812177502579979,
+      "rho:out_err_local:hessian_score:all rows": 0.9236827704815509,
+      "rho:saliency:dppl:new rows": 0.9422084623323013,
+      "rho:saliency:dppl:all rows": 0.8833559710008688,
+      "rho:saliency:hessian_score:new rows": 0.977296181630547,
+      "rho:saliency:hessian_score:all rows": 0.8848108192620388,
+      "rho:block_influence:dppl:new rows": 0.9133126934984519,
+      "rho:block_influence:dppl:all rows": 0.9671379853300882,
+      "rho:block_influence:hessian_score:new rows": 0.8988648090815273,
+      "rho:block_influence:hessian_score:all rows": 0.9310506566604126,
+      "rho:kl:dppl:new rows": 0.9958720330237358,
+      "rho:kl:dppl:all rows": 0.997762295209698,
+      "rho:kl:hessian_score:new rows": 0.9669762641898865,
+      "rho:kl:hessian_score:all rows": 0.9716424327704815,
+      "rho:hessian_score:dppl:new rows": 0.9690402476780186,
+      "rho:hessian_score:dppl:all rows": 0.9725123855961335,
+      "C5": {
+        "diff": 0.002063983488132193,
+        "ci": [
+          0.0,
+          0.03115345755532661
+        ]
+      },
+      "most_least": {
+        "attn k16": [
+          3,
+          0.06249035592067553,
+          0,
+          0.029064145539288155
+        ],
+        "attn k8": [
+          3,
+          0.23311286209202464,
+          0,
+          0.14322476033419118
+        ],
+        "mlp k16": [
+          3,
+          0.0780006386256673,
+          1,
+          0.06975654372146955
+        ],
+        "mlp k8": [
+          0,
+          0.2962080488108594,
+          1,
+          0.2617363924639786
+        ]
+      }
+    },
+    "tinystories-3m": {
+      "checks": {
+        "K1_base_ppl": {
+          "published": 4.197333902414483,
+          "measured": 4.197333902414483,
+          "abs_diff": 0.0,
+          "tol": 0.0001
+        },
+        "K2_ref_rows": {
+          "n_rows": 26,
+          "max_abs_dppl_diff": 6.442973088383042e-08,
+          "max_rel_out_err_diff": 0.0,
+          "max_rel_hessian_score_diff": 1.6655970923849355e-16
+        },
+        "K3_hessian_traces": {
+          "n_matrices": 43,
+          "max_rel_diff": 3.347546266776196e-07,
+          "median_rel_diff": 1.5513961246435084e-08,
+          "median_diff_in_published_sem": 5.947526601100364e-07,
+          "max_diff_in_published_sem": 1.8829350590281518e-06
+        },
+        "K4_kmeans": {
+          "matrices": 86,
+          "not_converged": [],
+          "max_iters": 420
+        },
+        "K5_codebooks_vs_step0": {
+          "compared": 86,
+          "of": 86,
+          "max_abs_diff": 0.0,
+          "source": "/kaggle/input/notebooks/sudhansubiswal5/step0cluster/step_0_results/clustering"
+        },
+        "K6_all_finite": true
+      },
+      "base_ppl": 4.197333902414483,
+      "attn:k16-w4": {
+        "model": "tinystories-3m",
+        "component": "attn",
+        "what": "k16 - w4",
+        "n_layers": 6,
+        "mean_dppl": 0.006366912529310653,
+        "ci_lo": 0.004964881611079223,
+        "ci_hi": 0.00786888849019202,
+        "share_above_0": 1.0
+      },
+      "attn:k8-w3": {
+        "model": "tinystories-3m",
+        "component": "attn",
+        "what": "k8 - w3",
+        "n_layers": 6,
+        "mean_dppl": 0.018900589369101734,
+        "ci_lo": 0.016144967061094667,
+        "ci_hi": 0.02199544427906334,
+        "share_above_0": 1.0
+      },
+      "mlp:k16-w4": {
+        "model": "tinystories-3m",
+        "component": "mlp",
+        "what": "k16 - w4",
+        "n_layers": 6,
+        "mean_dppl": 0.0009586957468193565,
+        "ci_lo": -0.0005284014020123647,
+        "ci_hi": 0.0024623802285477334,
+        "share_above_0": 0.908
+      },
+      "mlp:k8-w3": {
+        "model": "tinystories-3m",
+        "component": "mlp",
+        "what": "k8 - w3",
+        "n_layers": 6,
+        "mean_dppl": -0.038115212487960015,
+        "ci_lo": -0.04103926245502068,
+        "ci_hi": -0.03504521875708518,
+        "share_above_0": 0.0
+      },
+      "head:k16-w4": {
+        "model": "tinystories-3m",
+        "component": "head",
+        "what": "k16 - w4",
+        "n_layers": 1,
+        "mean_dppl": 0.018100806202987485,
+        "ci_lo": 0.010809129838551267,
+        "ci_hi": 0.025544152507584614,
+        "share_above_0": 1.0
+      },
+      "head:k8-w3": {
+        "model": "tinystories-3m",
+        "component": "head",
+        "what": "k8 - w3",
+        "n_layers": 1,
+        "mean_dppl": -0.09938009922827717,
+        "ci_lo": -0.11565499018147289,
+        "ci_hi": -0.08247077373552868,
+        "share_above_0": 0.0
+      },
+      "rank:k16-w4": 0.7857142857142857,
+      "rank:k8-w3": 0.5384615384615384,
+      "rho:out_err:dppl:new rows": 0.9788034188034187,
+      "rho:out_err:dppl:all rows": 0.9887385899483522,
+      "rho:out_err:hessian_score:new rows": 0.937094017094017,
+      "rho:out_err:hessian_score:all rows": 0.93427798921713,
+      "rho:out_err_local:dppl:new rows": 0.8023931623931623,
+      "rho:out_err_local:dppl:all rows": 0.9674822555058764,
+      "rho:out_err_local:hessian_score:new rows": 0.7244444444444444,
+      "rho:out_err_local:hessian_score:all rows": 0.9053227932337975,
+      "rho:saliency:dppl:new rows": 0.8064957264957264,
+      "rho:saliency:dppl:all rows": 0.8380139055625068,
+      "rho:saliency:hessian_score:new rows": 0.937094017094017,
+      "rho:saliency:hessian_score:all rows": 0.8100042860779808,
+      "rho:block_influence:dppl:new rows": 0.8871794871794871,
+      "rho:block_influence:dppl:all rows": 0.9725127494514048,
+      "rho:block_influence:hessian_score:new rows": 0.8119658119658119,
+      "rho:block_influence:hessian_score:all rows": 0.9147457195615953,
+      "rho:kl:dppl:new rows": 0.9979487179487179,
+      "rho:kl:dppl:all rows": 0.9974911982481951,
+      "rho:kl:hessian_score:new rows": 0.9179487179487179,
+      "rho:kl:hessian_score:all rows": 0.9551315310321712,
+      "rho:hessian_score:dppl:new rows": 0.9199999999999999,
+      "rho:hessian_score:dppl:all rows": 0.9505861121641692,
+      "C5": {
+        "diff": 0.019145299145299166,
+        "ci": [
+          -0.0013945038909125647,
+          0.07628626028456996
+        ]
+      },
+      "most_least": {
+        "attn k16": [
+          5,
+          0.02676685884133967,
+          4,
+          0.013813317891753663
+        ],
+        "attn k8": [
+          2,
+          0.15430133287404768,
+          0,
+          0.06331528145800736
+        ],
+        "mlp k16": [
+          5,
+          0.02827149440087684,
+          1,
+          0.016410242661201835
+        ],
+        "mlp k8": [
+          5,
+          0.11333946994212063,
+          1,
+          0.06865629713970112
+        ]
+      }
+    },
+    "tinystories-8m": {
+      "checks": {
+        "K1_base_ppl": {
+          "published": 3.563890673759026,
+          "measured": 3.563890673759026,
+          "abs_diff": 0.0,
+          "tol": 0.0001
+        },
+        "K2_ref_rows": {
+          "n_rows": 38,
+          "max_abs_dppl_diff": 1.0811798611953805e-07,
+          "max_rel_out_err_diff": 0.0,
+          "max_rel_hessian_score_diff": 1.618277004519273e-16
+        },
+        "K3_hessian_traces": {
+          "n_matrices": 64,
+          "max_rel_diff": 2.4707820497602713e-07,
+          "median_rel_diff": 1.1655880745067657e-08,
+          "median_diff_in_published_sem": 3.8270095446816943e-07,
+          "max_diff_in_published_sem": 2.131582987807127e-06
+        },
+        "K4_kmeans": {
+          "matrices": 128,
+          "not_converged": [],
+          "max_iters": 507
+        },
+        "K5_codebooks_vs_step0": {
+          "compared": 128,
+          "of": 128,
+          "max_abs_diff": 0.0,
+          "source": "/kaggle/input/notebooks/sudhansubiswal5/step0cluster/step_0_results/clustering"
+        },
+        "K6_all_finite": true
+      },
+      "base_ppl": 3.563890673759026,
+      "attn:k16-w4": {
+        "model": "tinystories-8m",
+        "component": "attn",
+        "what": "k16 - w4",
+        "n_layers": 9,
+        "mean_dppl": 0.0033464433018384693,
+        "ci_lo": 0.0027433719790172875,
+        "ci_hi": 0.003962546105715799,
+        "share_above_0": 1.0
+      },
+      "attn:k8-w3": {
+        "model": "tinystories-8m",
+        "component": "attn",
+        "what": "k8 - w3",
+        "n_layers": 9,
+        "mean_dppl": 0.010614223868977282,
+        "ci_lo": 0.009221757612284193,
+        "ci_hi": 0.012134672704901362,
+        "share_above_0": 1.0
+      },
+      "mlp:k16-w4": {
+        "model": "tinystories-8m",
+        "component": "mlp",
+        "what": "k16 - w4",
+        "n_layers": 9,
+        "mean_dppl": 0.0012119623027829146,
+        "ci_lo": 0.0005260115143708117,
+        "ci_hi": 0.0019484415220162802,
+        "share_above_0": 1.0
+      },
+      "mlp:k8-w3": {
+        "model": "tinystories-8m",
+        "component": "mlp",
+        "what": "k8 - w3",
+        "n_layers": 9,
+        "mean_dppl": -0.007176918865993216,
+        "ci_lo": -0.008680924823119773,
+        "ci_hi": -0.005716888196755605,
+        "share_above_0": 0.0
+      },
+      "head:k16-w4": {
+        "model": "tinystories-8m",
+        "component": "head",
+        "what": "k16 - w4",
+        "n_layers": 1,
+        "mean_dppl": 0.014031222506960095,
+        "ci_lo": 0.009678034465717689,
+        "ci_hi": 0.018574484338365015,
+        "share_above_0": 1.0
+      },
+      "head:k8-w3": {
+        "model": "tinystories-8m",
+        "component": "head",
+        "what": "k8 - w3",
+        "n_layers": 1,
+        "mean_dppl": -0.040774306182036923,
+        "ci_lo": -0.050073528679420234,
+        "ci_hi": -0.030812235890704368,
+        "share_above_0": 0.0
+      },
+      "rank:k16-w4": 0.6385964912280702,
+      "rank:k8-w3": 0.5157894736842105,
+      "rho:out_err:dppl:new rows": 0.965422912791334,
+      "rho:out_err:dppl:all rows": 0.9756300813171237,
+      "rho:out_err:hessian_score:new rows": 0.9234051865630812,
+      "rho:out_err:hessian_score:all rows": 0.9018661079649426,
+      "rho:out_err_local:dppl:new rows": 0.891891891891892,
+      "rho:out_err_local:dppl:all rows": 0.953902826051201,
+      "rho:out_err_local:hessian_score:new rows": 0.7378268957216325,
+      "rho:out_err_local:hessian_score:all rows": 0.8683650450969717,
+      "rho:saliency:dppl:new rows": 0.6340956340956341,
+      "rho:saliency:dppl:all rows": 0.8113676448671905,
+      "rho:saliency:hessian_score:new rows": 0.8551263814421708,
+      "rho:saliency:hessian_score:all rows": 0.7551833144393197,
+      "rho:block_influence:dppl:new rows": 0.9352226720647772,
+      "rho:block_influence:dppl:all rows": 0.9583175196997396,
+      "rho:block_influence:hessian_score:new rows": 0.7820330451909397,
+      "rho:block_influence:hessian_score:all rows": 0.8752599786533777,
+      "rho:kl:dppl:new rows": 0.9803041908305066,
+      "rho:kl:dppl:all rows": 0.9963888328782324,
+      "rho:kl:hessian_score:new rows": 0.8739468213152424,
+      "rho:kl:hessian_score:all rows": 0.9341327902738975,
+      "rho:hessian_score:dppl:new rows": 0.8864208337892548,
+      "rho:hessian_score:dppl:all rows": 0.9327366525892521,
+      "C5": {
+        "diff": 0.014881278039172607,
+        "ci": [
+          -0.005489822676871608,
+          0.051518988579068746
+        ]
+      },
+      "most_least": {
+        "attn k16": [
+          4,
+          0.01368051382111668,
+          0,
+          0.0028334337338655757
+        ],
+        "attn k8": [
+          3,
+          0.07444052842241211,
+          0,
+          0.013653192986311513
+        ],
+        "mlp k16": [
+          8,
+          0.012319487899005832,
+          1,
+          0.006744422099632441
+        ],
+        "mlp k8": [
+          0,
+          0.07297379555495809,
+          1,
+          0.024434530793232323
+        ]
+      }
+    }
+  }
+}

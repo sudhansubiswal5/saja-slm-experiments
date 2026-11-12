@@ -1,0 +1,202 @@
+{
+  "device": "local_pc",
+  "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "system": "Windows-10-10.0.26300-SP0",
+  "runs": 5,
+  "kernels_per_run": 138,
+  "compilers": {
+    "zig cc": {
+      "flags": [
+        "-O3",
+        "-DGS=32",
+        "-march=native"
+      ],
+      "selftest_ok": true
+    }
+  },
+  "summary": {
+    "zig cc": {
+      "tinystories-1m": {
+        "w32": {
+          "mean": 1.5384,
+          "sd": 0.732,
+          "min": 1.0969,
+          "max": 2.8099,
+          "n": 5
+        },
+        "w8": {
+          "mean": 0.245,
+          "sd": 0.0161,
+          "min": 0.2171,
+          "max": 0.2583,
+          "n": 5
+        },
+        "w4": {
+          "mean": 0.3065,
+          "sd": 0.0313,
+          "min": 0.2535,
+          "max": 0.337,
+          "n": 5
+        },
+        "w3": {
+          "mean": 0.7415,
+          "sd": 0.1034,
+          "min": 0.5627,
+          "max": 0.8186,
+          "n": 5
+        },
+        "wk16": {
+          "mean": 0.8442,
+          "sd": 0.1232,
+          "min": 0.6442,
+          "max": 0.976,
+          "n": 5
+        },
+        "wk8": {
+          "mean": 1.2617,
+          "sd": 0.0917,
+          "min": 1.1535,
+          "max": 1.364,
+          "n": 5
+        },
+        "ratio_k16_over_int4": {
+          "per_run": [
+            2.595,
+            3.131,
+            2.816,
+            2.661,
+            2.541
+          ],
+          "min": 2.541,
+          "max": 3.131,
+          "k16_faster_in_all_runs": false,
+          "k16_slower_in_all_runs": true
+        }
+      },
+      "tinystories-3m": {
+        "w32": {
+          "mean": 3.798,
+          "sd": 0.1728,
+          "min": 3.604,
+          "max": 4.0568,
+          "n": 5
+        },
+        "w8": {
+          "mean": 0.6274,
+          "sd": 0.0417,
+          "min": 0.586,
+          "max": 0.6855,
+          "n": 5
+        },
+        "w4": {
+          "mean": 0.8001,
+          "sd": 0.0819,
+          "min": 0.656,
+          "max": 0.8589,
+          "n": 5
+        },
+        "w3": {
+          "mean": 2.0944,
+          "sd": 0.1696,
+          "min": 1.9507,
+          "max": 2.2862,
+          "n": 5
+        },
+        "wk16": {
+          "mean": 2.389,
+          "sd": 0.3508,
+          "min": 1.773,
+          "max": 2.6106,
+          "n": 5
+        },
+        "wk8": {
+          "mean": 3.5642,
+          "sd": 0.2224,
+          "min": 3.3528,
+          "max": 3.8505,
+          "n": 5
+        },
+        "ratio_k16_over_int4": {
+          "per_run": [
+            2.911,
+            3.104,
+            3.184,
+            2.971,
+            2.703
+          ],
+          "min": 2.703,
+          "max": 3.184,
+          "k16_faster_in_all_runs": false,
+          "k16_slower_in_all_runs": true
+        }
+      },
+      "tinystories-8m": {
+        "w32": {
+          "mean": 9.5303,
+          "sd": 0.7705,
+          "min": 8.7022,
+          "max": 10.4528,
+          "n": 5
+        },
+        "w8": {
+          "mean": 1.431,
+          "sd": 0.1032,
+          "min": 1.2959,
+          "max": 1.5326,
+          "n": 5
+        },
+        "w4": {
+          "mean": 2.1348,
+          "sd": 0.4641,
+          "min": 1.562,
+          "max": 2.8587,
+          "n": 5
+        },
+        "w3": {
+          "mean": 4.8391,
+          "sd": 0.4879,
+          "min": 4.0233,
+          "max": 5.2716,
+          "n": 5
+        },
+        "wk16": {
+          "mean": 5.9181,
+          "sd": 0.974,
+          "min": 4.1854,
+          "max": 6.5107,
+          "n": 5
+        },
+        "wk8": {
+          "mean": 9.3779,
+          "sd": 0.766,
+          "min": 8.4408,
+          "max": 10.342,
+          "n": 5
+        },
+        "ratio_k16_over_int4": {
+          "per_run": [
+            3.014,
+            3.08,
+            3.039,
+            2.227,
+            2.68
+          ],
+          "min": 2.227,
+          "max": 3.08,
+          "k16_faster_in_all_runs": false,
+          "k16_slower_in_all_runs": true
+        }
+      },
+      "fastest_clustered_kernel_count": {
+        "3-bit": {
+          "cmatvec": 43,
+          "lmatvec": 17
+        },
+        "4-bit": {
+          "lmatvec2": 57,
+          "cmatvec": 3
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,459 @@
+[{"stream_name":"stderr","time":6.722889097,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.722958504,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.684616843,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.684647497,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.68465316,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.684657628,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.288354355,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.288390077,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.288395597,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.288399283,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":15.013408911,"data":"/kaggle/input/datasets/sudhansubiswal5/step-1-code\n"}
+,{"stream_name":"stdout","time":15.013439763,"data":"/kaggle/input/datasets/sudhansubiswal5/step-0-code\n"}
+,{"stream_name":"stdout","time":15.01344458,"data":"/kaggle/input/notebooks/sudhansubiswal5/step-0/step_0_results\n"}
+,{"stream_name":"stdout","time":15.01344806,"data":"/kaggle/input/notebooks/sudhansubiswal5/step1/step_1_results\n"}
+,{"stream_name":"stdout","time":15.01345164,"data":"/kaggle/input/notebooks/sudhansubiswal5/step0cluster/step_0_results/clustering\n"}
+,{"stream_name":"stdout","time":34.683476745,"data":"k16 wq.0: 117 iterations, last shift 0.0e+00, max |cb - Step 0 k16x| = 0.0\n"}
+,{"stream_name":"stdout","time":34.683512651,"data":"k8 wq.0: 40 iterations, last shift 0.0e+00, max |cb - Step 0 k8x| = 0.0\n"}
+,{"stream_name":"stdout","time":34.70256626,"data":"eval windows identical to the first 512 x 256 tokens of val.bin: (512, 256)\n"}
+,{"stream_name":"stdout","time":34.908142172,"data":"2 GPU(s): {'0': ['tinystories-8m'], '1': ['tinystories-1m', 'tinystories-3m']}\n"}
+,{"stream_name":"stdout","time":94.764718022,"data":"11:12 GPU0: L 1 attn  w3            S=1.088e-03  sal=2.341e+05  BI=3.686e-03  dPPL=+0.0169 | L 1 attn  k16           S=6.066e-04  sal=1.132e+05  BI=2.276e-03  dPPL=+0.0111\n"}
+,{"stream_name":"stdout","time":94.765545622,"data":"11:12 GPU1: L-1 head  k8            S=2.511e-02  sal=2.490e+06  BI=1.527e-02  dPPL=+1.0788 | Hessian traces (re-run as a check) ...\n"}
+,{"stream_name":"stdout","time":154.767694802,"data":"11:13 GPU0: L 3 mlp   w4            S=5.928e-04  sal=2.308e+05  BI=1.557e-03  dPPL=+0.0093 | L 3 mlp   w3            S=3.387e-03  sal=5.392e+05  BI=8.734e-03  dPPL=+0.0489\n"}
+,{"stream_name":"stdout","time":154.768855963,"data":"11:13 GPU1: L 3 attn  w3            S=3.336e-03  sal=2.288e+05  BI=6.502e-03  dPPL=+0.0750 | L 3 attn  k16           S=7.964e-04  sal=1.078e+05  BI=1.572e-03  dPPL=+0.0201\n"}
+,{"stream_name":"stdout","time":214.770408232,"data":"11:14 GPU0: L 5 mlp   w3            S=3.823e-03  sal=6.960e+05  BI=1.020e-02  dPPL=+0.0567 | L 5 mlp   k16           S=6.814e-04  sal=2.879e+05  BI=1.814e-03  dPPL=+0.0085\n"}
+,{"stream_name":"stdout","time":214.771316857,"data":"11:14 GPU1: L-1 head  k8            S=1.563e-02  sal=2.633e+06  BI=9.601e-03  dPPL=+0.3466 | Hessian traces (re-run as a check) ...\n"}
+,{"stream_name":"stdout","time":274.772386843,"data":"11:15 GPU0: L 8 attn  w4            S=3.640e-04  sal=2.025e+05  BI=7.106e-04  dPPL=+0.0038 | L 8 attn  w3            S=1.938e-03  sal=4.725e+05  BI=4.040e-03  dPPL=+0.0236\n"}
+,{"stream_name":"stdout","time":274.7732148,"data":"11:15 GPU1: Hessian traces (re-run as a check) ... | === tinystories-3m cluster done: 26 new rows, 26 reference rows; checks {\"K1_base_ppl\": {\"published\": 4.197333902414483,\n"}
+,{"stream_name":"stdout","time":334.774705494,"data":"11:16 GPU0: L-1 head  k8            S=1.601e-02  sal=2.800e+06  BI=7.956e-03  dPPL=+0.1663 | Hessian traces (re-run as a check) ...\n"}
+,{"stream_name":"stdout","time":334.775569585,"data":"11:16 GPU1: Hessian traces (re-run as a check) ... | === tinystories-3m cluster done: 26 new rows, 26 reference rows; checks {\"K1_base_ppl\": {\"published\": 4.197333902414483,\n"}
+,{"stream_name":"stdout","time":394.777501815,"data":"11:17 GPU0: Hessian traces (re-run as a check) ... | === tinystories-8m cluster done: 38 new rows, 38 reference rows; checks {\"K1_base_ppl\": {\"published\": 3.563890673759026,\n"}
+,{"stream_name":"stdout","time":394.778590585,"data":"11:17 GPU1: Hessian traces (re-run as a check) ... | === tinystories-3m cluster done: 26 new rows, 26 reference rows; checks {\"K1_base_ppl\": {\"published\": 4.197333902414483,\n"}
+,{"stream_name":"stdout","time":394.779681504,"data":"--- GPU0 log tail ---\n"}
+,{"stream_name":"stdout","time":394.779701405,"data":"  L 7 mlp   k8            S=2.871e-03  sal=6.801e+05  BI=6.852e-03  dPPL=+0.0345\n"}
+,{"stream_name":"stdout","time":394.779707974,"data":"  L 8 attn  w4            S=3.640e-04  sal=2.025e+05  BI=7.106e-04  dPPL=+0.0038\n"}
+,{"stream_name":"stdout","time":394.779713628,"data":"  L 8 attn  w3            S=1.938e-03  sal=4.725e+05  BI=4.040e-03  dPPL=+0.0236\n"}
+,{"stream_name":"stdout","time":394.779718868,"data":"  L 8 attn  k16           S=4.614e-04  sal=2.155e+05  BI=9.410e-04  dPPL=+0.0063\n"}
+,{"stream_name":"stdout","time":394.779723424,"data":"  L 8 attn  k8            S=2.003e-03  sal=4.048e+05  BI=3.961e-03  dPPL=+0.0243\n"}
+,{"stream_name":"stdout","time":394.779727922,"data":"  L 8 mlp   w4            S=9.327e-04  sal=4.062e+05  BI=1.869e-03  dPPL=+0.0126\n"}
+,{"stream_name":"stdout","time":394.779732408,"data":"  L 8 mlp   w3            S=5.192e-03  sal=9.506e+05  BI=1.054e-02  dPPL=+0.0639\n"}
+,{"stream_name":"stdout","time":394.779736854,"data":"  L 8 mlp   k16           S=1.212e-03  sal=3.930e+05  BI=2.016e-03  dPPL=+0.0123\n"}
+,{"stream_name":"stdout","time":394.779741514,"data":"  L 8 mlp   k8            S=4.261e-03  sal=7.477e+05  BI=7.380e-03  dPPL=+0.0462\n"}
+,{"stream_name":"stdout","time":394.779757096,"data":"  L-1 head  w4            S=2.511e-03  sal=1.439e+06  BI=1.763e-03  dPPL=+0.0352\n"}
+,{"stream_name":"stdout","time":394.779760944,"data":"  L-1 head  w3            S=1.378e-02  sal=3.353e+06  BI=9.171e-03  dPPL=+0.2071\n"}
+,{"stream_name":"stdout","time":394.779763983,"data":"  L-1 head  k16           S=4.401e-03  sal=1.476e+06  BI=2.239e-03  dPPL=+0.0493\n"}
+,{"stream_name":"stdout","time":394.77976699,"data":"  L-1 head  k8            S=1.601e-02  sal=2.800e+06  BI=7.956e-03  dPPL=+0.1663\n"}
+,{"stream_name":"stdout","time":394.77977016,"data":"Hessian traces (re-run as a check) ...\n"}
+,{"stream_name":"stdout","time":394.7797759,"data":"=== tinystories-8m cluster done: 38 new rows, 38 reference rows; checks {\"K1_base_ppl\": {\"published\": 3.563890673759026, \"measured\": 3.563890673759026, \"abs_diff\": 0.0, \"tol\": 0.0001}, \"K2_ref_rows\": {\"n_rows\": 38, \"max_abs_dppl_diff\": 1.0811798611953805e-07, \"max_rel_out_err_diff\": 0.0, \"max_rel_hessian_score_diff\": 1.618277004519273e-16}, \"K3_hessian_traces\": {\"n_matrices\": 64, \"max_rel_diff\": 2.4707820497602713e-07, \"median_rel_diff\": 1.1655880745067657e-08, \"median_diff_in_published_sem\": 3.8270095446816943e-07, \"max_diff_in_published_sem\": 2.131582987807127e-06}, \"K4_kmeans\": {\"matrices\": 128, \"not_converged\": [], \"max_iters\": 507}, \"K5_codebooks_vs_step0\": {\n"}
+,{"stream_name":"stdout","time":394.779816697,"data":"--- GPU1 log tail ---\n"}
+,{"stream_name":"stdout","time":394.779821108,"data":"  L 4 mlp   k8            S=4.948e-03  sal=3.655e+05  BI=1.025e-02  dPPL=+0.0945\n"}
+,{"stream_name":"stdout","time":394.779824727,"data":"  L 5 attn  w4            S=1.006e-03  sal=1.377e+05  BI=2.124e-03  dPPL=+0.0202\n"}
+,{"stream_name":"stdout","time":394.779829131,"data":"  L 5 attn  w3            S=5.456e-03  sal=3.216e+05  BI=1.188e-02  dPPL=+0.1015\n"}
+,{"stream_name":"stdout","time":394.779832813,"data":"  L 5 attn  k16           S=1.111e-03  sal=1.487e+05  BI=2.379e-03  dPPL=+0.0268\n"}
+,{"stream_name":"stdout","time":394.779836454,"data":"  L 5 attn  k8            S=4.190e-03  sal=2.794e+05  BI=8.878e-03  dPPL=+0.1007\n"}
+,{"stream_name":"stdout","time":394.779839994,"data":"  L 5 mlp   w4            S=1.518e-03  sal=2.382e+05  BI=3.149e-03  dPPL=+0.0292\n"}
+,{"stream_name":"stdout","time":394.779843567,"data":"  L 5 mlp   w3            S=8.856e-03  sal=5.576e+05  BI=1.746e-02  dPPL=+0.1593\n"}
+,{"stream_name":"stdout","time":394.779847082,"data":"  L 5 mlp   k16           S=1.622e-03  sal=2.311e+05  BI=3.150e-03  dPPL=+0.0283\n"}
+,{"stream_name":"stdout","time":394.779850628,"data":"  L 5 mlp   k8            S=6.017e-03  sal=4.402e+05  BI=1.152e-02  dPPL=+0.1133\n"}
+,{"stream_name":"stdout","time":394.779854202,"data":"  L-1 head  w4            S=3.524e-03  sal=1.379e+06  BI=2.353e-03  dPPL=+0.0776\n"}
+,{"stream_name":"stdout","time":394.779857794,"data":"  L-1 head  w3            S=1.945e-02  sal=3.201e+06  BI=1.253e-02  dPPL=+0.4460\n"}
+,{"stream_name":"stdout","time":394.779863042,"data":"  L-1 head  k16           S=3.894e-03  sal=1.379e+06  BI=2.582e-03  dPPL=+0.0957\n"}
+,{"stream_name":"stdout","time":394.779869864,"data":"  L-1 head  k8            S=1.563e-02  sal=2.633e+06  BI=9.601e-03  dPPL=+0.3466\n"}
+,{"stream_name":"stdout","time":394.77987227,"data":"Hessian traces (re-run as a check) ...\n"}
+,{"stream_name":"stdout","time":394.77987476,"data":"=== tinystories-3m cluster done: 26 new rows, 26 reference rows; checks {\"K1_base_ppl\": {\"published\": 4.197333902414483, \"measured\": 4.197333902414483, \"abs_diff\": 0.0, \"tol\": 0.0001}, \"K2_ref_rows\": {\"n_rows\": 26, \"max_abs_dppl_diff\": 6.442973088383042e-08, \"max_rel_out_err_diff\": 0.0, \"max_rel_hessian_score_diff\": 1.6655970923849355e-16}, \"K3_hessian_traces\": {\"n_matrices\": 43, \"max_rel_diff\": 3.347546266776196e-07, \"median_rel_diff\": 1.5513961246435084e-08, \"median_diff_in_published_sem\": 5.947526601100364e-07, \"max_diff_in_published_sem\": 1.8829350590281518e-06}, \"K4_kmeans\": {\"matrices\": 86, \"not_converged\": [], \"max_iters\": 420}, \"K5_codebooks_vs_step0\": {\"c\n"}
+,{"stream_name":"stdout","time":403.398146013,"data":"# Step 1 - clustering options: report (generated by `step1_profile.py --cluster-report`)\n"}
+,{"stream_name":"stdout","time":403.398177162,"data":"\n"}
+,{"stream_name":"stdout","time":403.398181926,"data":"Paired bootstrap: 1000 resamples of the held-out windows, percentile 95 % CI; one index set per model, shared by every option. dPPL = PPL(option) - PPL(base). Claims and pass rules: `STEP1_CLUSTER_PLAN.md`.\n"}
+,{"stream_name":"stdout","time":403.398187644,"data":"\n"}
+,{"stream_name":"stdout","time":403.398190965,"data":"## tinystories-1m\n"}
+,{"stream_name":"stdout","time":403.398202551,"data":"\n"}
+,{"stream_name":"stdout","time":403.398205871,"data":"- K1 base PPL 5.575332 (published 5.575331, |diff| 8.3e-08)\n"}
+,{"stream_name":"stdout","time":403.398209366,"data":"- K2 re-measured w4 / w3 (18 rows) vs published: max |dPPL diff| 2.6e-07, max rel. S diff 0.0e+00, max rel. Hessian-score diff 2.1e-16\n"}
+,{"stream_name":"stdout","time":403.398213333,"data":"- K3 re-run Hutchinson traces vs published: median rel. diff 8.1e-09 (median 0.00 SEM)\n"}
+,{"stream_name":"stdout","time":403.398216928,"data":"- K4 k-means: 58 codebooks, max 292 iterations, 0 not converged\n"}
+,{"stream_name":"stdout","time":403.398220698,"data":"- K5 codebooks vs Step 0 k16x / k8x: 58 compared, max |diff| 0.0\n"}
+,{"stream_name":"stdout","time":403.3982243,"data":"- K6 all new rows finite: True\n"}
+,{"stream_name":"stdout","time":403.398227493,"data":"\n"}
+,{"stream_name":"stdout","time":403.398230665,"data":"Mean dPPL over layers per component (95 % CI):\n"}
+,{"stream_name":"stdout","time":403.398234001,"data":"\n"}
+,{"stream_name":"stdout","time":403.398237072,"data":"| component | k16 | w4 | k16 - w4 | k8 | w3 | k8 - w3 |\n"}
+,{"stream_name":"stdout","time":403.398240581,"data":"|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":403.398244198,"data":"| attn | +0.0483 [+0.0462, +0.0505] | +0.0405 [+0.0380, +0.0431] | +0.0079 [+0.0050, +0.0107] | +0.1986 [+0.1926, +0.2052] | +0.2466 [+0.2389, +0.2551] | -0.0480 [-0.0551, -0.0411] |\n"}
+,{"stream_name":"stdout","time":403.398248005,"data":"| mlp | +0.0730 [+0.0696, +0.0765] | +0.0681 [+0.0650, +0.0713] | +0.0048 [+0.0012, +0.0085] | +0.2814 [+0.2722, +0.2913] | +0.4436 [+0.4301, +0.4586] | -0.1622 [-0.1715, -0.1534] |\n"}
+,{"stream_name":"stdout","time":403.398251766,"data":"| head | +0.2652 [+0.2525, +0.2790] | +0.2047 [+0.1948, +0.2148] | +0.0605 [+0.0476, +0.0741] | +1.0788 [+1.0404, +1.1177] | +1.2535 [+1.2093, +1.3027] | -0.1747 [-0.2110, -0.1381] |\n"}
+,{"stream_name":"stdout","time":403.398255548,"data":"\n"}
+,{"stream_name":"stdout","time":403.398258706,"data":"Per (layer, component): dPPL and the paired difference (95 % CI):\n"}
+,{"stream_name":"stdout","time":403.398262091,"data":"\n"}
+,{"stream_name":"stdout","time":403.398265373,"data":"| unit | k16 | w4 | k16 - w4 [CI] | k8 | w3 | k8 - w3 [CI] |\n"}
+,{"stream_name":"stdout","time":403.398268849,"data":"|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":403.398271986,"data":"| L0 attn | +0.0291 | +0.0314 | -0.0023 [-0.0069, +0.0022] | +0.1432 | +0.1933 | -0.0501 [-0.0611, -0.0392] |\n"}
+,{"stream_name":"stdout","time":403.398275554,"data":"| L0 mlp | +0.0730 | +0.0675 | +0.0055 [-0.0028, +0.0122] | +0.2962 | +0.4350 | -0.1388 [-0.1564, -0.1212] |\n"}
+,{"stream_name":"stdout","time":403.398279097,"data":"| L1 attn | +0.0581 | +0.0432 | +0.0148 [+0.0080, +0.0210] | +0.2072 | +0.2369 | -0.0297 [-0.0408, -0.0185] |\n"}
+,{"stream_name":"stdout","time":403.398282871,"data":"| L1 mlp | +0.0698 | +0.0667 | +0.0031 [-0.0042, +0.0100] | +0.2617 | +0.4296 | -0.1678 [-0.1839, -0.1508] |\n"}
+,{"stream_name":"stdout","time":403.398287614,"data":"| L2 attn | +0.0438 | +0.0374 | +0.0063 [+0.0010, +0.0114] | +0.2110 | +0.2296 | -0.0185 [-0.0304, -0.0060] |\n"}
+,{"stream_name":"stdout","time":403.398291271,"data":"| L2 mlp | +0.0710 | +0.0725 | -0.0015 [-0.0087, +0.0057] | +0.2803 | +0.4532 | -0.1729 [-0.1890, -0.1563] |\n"}
+,{"stream_name":"stdout","time":403.398294937,"data":"| L3 attn | +0.0625 | +0.0500 | +0.0125 [+0.0059, +0.0194] | +0.2331 | +0.3268 | -0.0936 [-0.1112, -0.0784] |\n"}
+,{"stream_name":"stdout","time":403.398298597,"data":"| L3 mlp | +0.0780 | +0.0658 | +0.0122 [+0.0050, +0.0201] | +0.2875 | +0.4567 | -0.1692 [-0.1849, -0.1522] |\n"}
+,{"stream_name":"stdout","time":403.398305913,"data":"| L-1 head | +0.2652 | +0.2047 | +0.0605 [+0.0476, +0.0741] | +1.0788 | +1.2535 | -0.1747 [-0.2110, -0.1381] |\n"}
+,{"stream_name":"stdout","time":403.398309688,"data":"\n"}
+,{"stream_name":"stdout","time":403.398313232,"data":"Layer-rank agreement (Spearman rho of dPPL):\n"}
+,{"stream_name":"stdout","time":403.39831676,"data":"\n"}
+,{"stream_name":"stdout","time":403.398320117,"data":"| scope | pair | n | rho | most sensitive (a / b) |\n"}
+,{"stream_name":"stdout","time":403.398323699,"data":"|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":403.398344756,"data":"| all units | k16 vs w4 | 9 | 0.883 | L-1 head / L-1 head |\n"}
+,{"stream_name":"stdout","time":403.398348619,"data":"| attn | k16 vs w4 | 4 | 1.000 | L3 / L3 |\n"}
+,{"stream_name":"stdout","time":403.39835247,"data":"| mlp | k16 vs w4 | 4 | -0.400 | L3 / L2 |\n"}
+,{"stream_name":"stdout","time":403.398356299,"data":"| all units | k8 vs w3 | 9 | 0.933 | L-1 head / L-1 head |\n"}
+,{"stream_name":"stdout","time":403.398360727,"data":"| attn | k8 vs w3 | 4 | 0.800 | L3 / L3 |\n"}
+,{"stream_name":"stdout","time":403.398364519,"data":"| mlp | k8 vs w3 | 4 | 0.400 | L0 / L3 |\n"}
+,{"stream_name":"stdout","time":403.398368254,"data":"\n"}
+,{"stream_name":"stdout","time":403.398371824,"data":"Spearman rho vs dPPL (new rows / all rows):\n"}
+,{"stream_name":"stdout","time":403.398375616,"data":"\n"}
+,{"stream_name":"stdout","time":403.398379274,"data":"| metric | new rows | all rows |\n"}
+,{"stream_name":"stdout","time":403.398382977,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":403.398387053,"data":"| out_err | 0.994 | 0.990 |\n"}
+,{"stream_name":"stdout","time":403.398390842,"data":"| out_err_local | 0.839 | 0.961 |\n"}
+,{"stream_name":"stdout","time":403.398394564,"data":"| saliency | 0.942 | 0.883 |\n"}
+,{"stream_name":"stdout","time":403.398398402,"data":"| block_influence | 0.913 | 0.967 |\n"}
+,{"stream_name":"stdout","time":403.398402307,"data":"| kl | 0.996 | 0.998 |\n"}
+,{"stream_name":"stdout","time":403.398406056,"data":"| hessian_score | 0.969 | 0.973 |\n"}
+,{"stream_name":"stdout","time":403.398409945,"data":"\n"}
+,{"stream_name":"stdout","time":403.398413616,"data":"S vs Hessian score, new rows: 0.975. rho(KL) - rho(S) on new rows: +0.002 [+0.000, +0.031].\n"}
+,{"stream_name":"stdout","time":403.398417456,"data":"\n"}
+,{"stream_name":"stdout","time":403.398421122,"data":"## tinystories-3m\n"}
+,{"stream_name":"stdout","time":403.398424989,"data":"\n"}
+,{"stream_name":"stdout","time":403.398428724,"data":"- K1 base PPL 4.197334 (published 4.197334, |diff| 0.0e+00)\n"}
+,{"stream_name":"stdout","time":403.398432811,"data":"- K2 re-measured w4 / w3 (26 rows) vs published: max |dPPL diff| 6.4e-08, max rel. S diff 0.0e+00, max rel. Hessian-score diff 1.7e-16\n"}
+,{"stream_name":"stdout","time":403.398437076,"data":"- K3 re-run Hutchinson traces vs published: median rel. diff 1.6e-08 (median 0.00 SEM)\n"}
+,{"stream_name":"stdout","time":403.398441,"data":"- K4 k-means: 86 codebooks, max 420 iterations, 0 not converged\n"}
+,{"stream_name":"stdout","time":403.398449656,"data":"- K5 codebooks vs Step 0 k16x / k8x: 86 compared, max |diff| 0.0\n"}
+,{"stream_name":"stdout","time":403.398453479,"data":"- K6 all new rows finite: True\n"}
+,{"stream_name":"stdout","time":403.398457255,"data":"\n"}
+,{"stream_name":"stdout","time":403.398460919,"data":"Mean dPPL over layers per component (95 % CI):\n"}
+,{"stream_name":"stdout","time":403.398467681,"data":"\n"}
+,{"stream_name":"stdout","time":403.398472789,"data":"| component | k16 | w4 | k16 - w4 | k8 | w3 | k8 - w3 |\n"}
+,{"stream_name":"stdout","time":403.398480932,"data":"|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":403.398485348,"data":"| attn | +0.0206 [+0.0195, +0.0219] | +0.0143 [+0.0134, +0.0151] | +0.0064 [+0.0050, +0.0079] | +0.0951 [+0.0921, +0.0985] | +0.0762 [+0.0732, +0.0789] | +0.0189 [+0.0161, +0.0220] |\n"}
+,{"stream_name":"stdout","time":403.398489816,"data":"| mlp | +0.0233 [+0.0221, +0.0245] | +0.0223 [+0.0212, +0.0235] | +0.0010 [-0.0005, +0.0025] | +0.0906 [+0.0875, +0.0936] | +0.1287 [+0.1245, +0.1326] | -0.0381 [-0.0410, -0.0350] |\n"}
+,{"stream_name":"stdout","time":403.39849433,"data":"| head | +0.0957 [+0.0894, +0.1021] | +0.0776 [+0.0724, +0.0825] | +0.0181 [+0.0108, +0.0255] | +0.3466 [+0.3325, +0.3602] | +0.4460 [+0.4286, +0.4648] | -0.0994 [-0.1157, -0.0825] |\n"}
+,{"stream_name":"stdout","time":403.39849909,"data":"\n"}
+,{"stream_name":"stdout","time":403.398502704,"data":"Per (layer, component): dPPL and the paired difference (95 % CI):\n"}
+,{"stream_name":"stdout","time":403.398506758,"data":"\n"}
+,{"stream_name":"stdout","time":403.398510451,"data":"| unit | k16 | w4 | k16 - w4 [CI] | k8 | w3 | k8 - w3 [CI] |\n"}
+,{"stream_name":"stdout","time":403.3985144,"data":"|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":403.398518529,"data":"| L0 attn | +0.0205 | +0.0105 | +0.0100 [+0.0073, +0.0131] | +0.0633 | +0.0499 | +0.0134 [+0.0071, +0.0197] |\n"}
+,{"stream_name":"stdout","time":403.398522519,"data":"| L0 mlp | +0.0241 | +0.0173 | +0.0068 [+0.0032, +0.0101] | +0.0992 | +0.1068 | -0.0075 [-0.0146, -0.0003] |\n"}
+,{"stream_name":"stdout","time":403.398526533,"data":"| L1 attn | +0.0202 | +0.0128 | +0.0074 [+0.0044, +0.0104] | +0.0785 | +0.0687 | +0.0098 [+0.0030, +0.0167] |\n"}
+,{"stream_name":"stdout","time":403.398530585,"data":"| L1 mlp | +0.0164 | +0.0182 | -0.0018 [-0.0050, +0.0014] | +0.0687 | +0.0991 | -0.0304 [-0.0368, -0.0236] |\n"}
+,{"stream_name":"stdout","time":403.398547678,"data":"| L2 attn | +0.0224 | +0.0176 | +0.0048 [+0.0014, +0.0081] | +0.1543 | +0.0983 | +0.0560 [+0.0482, +0.0639] |\n"}
+,{"stream_name":"stdout","time":403.398551656,"data":"| L2 mlp | +0.0217 | +0.0212 | +0.0004 [-0.0030, +0.0036] | +0.0770 | +0.1265 | -0.0494 [-0.0572, -0.0417] |\n"}
+,{"stream_name":"stdout","time":403.398555683,"data":"| L3 attn | +0.0201 | +0.0131 | +0.0070 [+0.0040, +0.0099] | +0.1041 | +0.0750 | +0.0292 [+0.0228, +0.0361] |\n"}
+,{"stream_name":"stdout","time":403.398559539,"data":"| L3 mlp | +0.0224 | +0.0222 | +0.0002 [-0.0034, +0.0036] | +0.0906 | +0.1334 | -0.0429 [-0.0504, -0.0352] |\n"}
+,{"stream_name":"stdout","time":403.398563552,"data":"| L4 attn | +0.0138 | +0.0113 | +0.0025 [-0.0004, +0.0053] | +0.0696 | +0.0638 | +0.0058 [+0.0001, +0.0121] |\n"}
+,{"stream_name":"stdout","time":403.398567639,"data":"| L4 mlp | +0.0269 | +0.0259 | +0.0010 [-0.0026, +0.0047] | +0.0945 | +0.1470 | -0.0524 [-0.0600, -0.0445] |\n"}
+,{"stream_name":"stdout","time":403.398571582,"data":"| L5 attn | +0.0268 | +0.0202 | +0.0065 [+0.0028, +0.0103] | +0.1007 | +0.1015 | -0.0008 [-0.0086, +0.0069] |\n"}
+,{"stream_name":"stdout","time":403.398575546,"data":"| L5 mlp | +0.0283 | +0.0292 | -0.0009 [-0.0049, +0.0027] | +0.1133 | +0.1593 | -0.0460 [-0.0549, -0.0376] |\n"}
+,{"stream_name":"stdout","time":403.398579636,"data":"| L-1 head | +0.0957 | +0.0776 | +0.0181 [+0.0108, +0.0255] | +0.3466 | +0.4460 | -0.0994 [-0.1157, -0.0825] |\n"}
+,{"stream_name":"stdout","time":403.398583679,"data":"\n"}
+,{"stream_name":"stdout","time":403.398587227,"data":"Layer-rank agreement (Spearman rho of dPPL):\n"}
+,{"stream_name":"stdout","time":403.398592093,"data":"\n"}
+,{"stream_name":"stdout","time":403.398596987,"data":"| scope | pair | n | rho | most sensitive (a / b) |\n"}
+,{"stream_name":"stdout","time":403.398605197,"data":"|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":403.398609556,"data":"| all units | k16 vs w4 | 13 | 0.786 | L-1 head / L-1 head |\n"}
+,{"stream_name":"stdout","time":403.398614019,"data":"| attn | k16 vs w4 | 6 | 0.600 | L5 / L5 |\n"}
+,{"stream_name":"stdout","time":403.398617948,"data":"| mlp | k16 vs w4 | 6 | 0.657 | L5 / L5 |\n"}
+,{"stream_name":"stdout","time":403.398622021,"data":"| all units | k8 vs w3 | 13 | 0.538 | L-1 head / L-1 head |\n"}
+,{"stream_name":"stdout","time":403.398626232,"data":"| attn | k8 vs w3 | 6 | 0.829 | L2 / L5 |\n"}
+,{"stream_name":"stdout","time":403.398630556,"data":"| mlp | k8 vs w3 | 6 | 0.657 | L5 / L5 |\n"}
+,{"stream_name":"stdout","time":403.398634744,"data":"\n"}
+,{"stream_name":"stdout","time":403.398639163,"data":"Spearman rho vs dPPL (new rows / all rows):\n"}
+,{"stream_name":"stdout","time":403.398643394,"data":"\n"}
+,{"stream_name":"stdout","time":403.398647642,"data":"| metric | new rows | all rows |\n"}
+,{"stream_name":"stdout","time":403.398652104,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":403.39865669,"data":"| out_err | 0.979 | 0.989 |\n"}
+,{"stream_name":"stdout","time":403.398661259,"data":"| out_err_local | 0.802 | 0.967 |\n"}
+,{"stream_name":"stdout","time":403.398665194,"data":"| saliency | 0.806 | 0.838 |\n"}
+,{"stream_name":"stdout","time":403.398668639,"data":"| block_influence | 0.887 | 0.973 |\n"}
+,{"stream_name":"stdout","time":403.398672293,"data":"| kl | 0.998 | 0.997 |\n"}
+,{"stream_name":"stdout","time":403.398676479,"data":"| hessian_score | 0.920 | 0.951 |\n"}
+,{"stream_name":"stdout","time":403.398680479,"data":"\n"}
+,{"stream_name":"stdout","time":403.398684787,"data":"S vs Hessian score, new rows: 0.937. rho(KL) - rho(S) on new rows: +0.019 [-0.001, +0.076].\n"}
+,{"stream_name":"stdout","time":403.398688902,"data":"\n"}
+,{"stream_name":"stdout","time":403.39869246,"data":"## tinystories-8m\n"}
+,{"stream_name":"stdout","time":403.398696098,"data":"\n"}
+,{"stream_name":"stdout","time":403.398699622,"data":"- K1 base PPL 3.563891 (published 3.563891, |diff| 0.0e+00)\n"}
+,{"stream_name":"stdout","time":403.398703562,"data":"- K2 re-measured w4 / w3 (38 rows) vs published: max |dPPL diff| 1.1e-07, max rel. S diff 0.0e+00, max rel. Hessian-score diff 1.6e-16\n"}
+,{"stream_name":"stdout","time":403.398707334,"data":"- K3 re-run Hutchinson traces vs published: median rel. diff 1.2e-08 (median 0.00 SEM)\n"}
+,{"stream_name":"stdout","time":403.398711785,"data":"- K4 k-means: 128 codebooks, max 507 iterations, 0 not converged\n"}
+,{"stream_name":"stdout","time":403.398715493,"data":"- K5 codebooks vs Step 0 k16x / k8x: 128 compared, max |diff| 0.0\n"}
+,{"stream_name":"stdout","time":403.398719043,"data":"- K6 all new rows finite: True\n"}
+,{"stream_name":"stdout","time":403.398723014,"data":"\n"}
+,{"stream_name":"stdout","time":403.398726456,"data":"Mean dPPL over layers per component (95 % CI):\n"}
+,{"stream_name":"stdout","time":403.398730126,"data":"\n"}
+,{"stream_name":"stdout","time":403.39873351,"data":"| component | k16 | w4 | k16 - w4 | k8 | w3 | k8 - w3 |\n"}
+,{"stream_name":"stdout","time":403.39873725,"data":"|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":403.398740832,"data":"| attn | +0.0083 [+0.0078, +0.0089] | +0.0050 [+0.0046, +0.0054] | +0.0033 [+0.0027, +0.0040] | +0.0402 [+0.0386, +0.0419] | +0.0296 [+0.0284, +0.0308] | +0.0106 [+0.0092, +0.0121] |\n"}
+,{"stream_name":"stdout","time":403.398744944,"data":"| mlp | +0.0093 [+0.0088, +0.0099] | +0.0081 [+0.0076, +0.0086] | +0.0012 [+0.0005, +0.0019] | +0.0385 [+0.0371, +0.0399] | +0.0457 [+0.0442, +0.0472] | -0.0072 [-0.0087, -0.0057] |\n"}
+,{"stream_name":"stdout","time":403.398755053,"data":"| head | +0.0493 [+0.0458, +0.0526] | +0.0352 [+0.0320, +0.0385] | +0.0140 [+0.0097, +0.0186] | +0.1663 [+0.1583, +0.1749] | +0.2071 [+0.1969, +0.2168] | -0.0408 [-0.0501, -0.0308] |\n"}
+,{"stream_name":"stdout","time":403.398759802,"data":"\n"}
+,{"stream_name":"stdout","time":403.398763542,"data":"Per (layer, component): dPPL and the paired difference (95 % CI):\n"}
+,{"stream_name":"stdout","time":403.398767338,"data":"\n"}
+,{"stream_name":"stdout","time":403.398770893,"data":"| unit | k16 | w4 | k16 - w4 [CI] | k8 | w3 | k8 - w3 [CI] |\n"}
+,{"stream_name":"stdout","time":403.398774959,"data":"|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":403.398780124,"data":"| L0 attn | +0.0028 | +0.0020 | +0.0008 [-0.0004, +0.0019] | +0.0137 | +0.0095 | +0.0042 [+0.0018, +0.0067] |\n"}
+,{"stream_name":"stdout","time":403.398784083,"data":"| L0 mlp | +0.0092 | +0.0058 | +0.0034 [+0.0014, +0.0053] | +0.0730 | +0.0268 | +0.0462 [+0.0408, +0.0514] |\n"}
+,{"stream_name":"stdout","time":403.398788084,"data":"| L1 attn | +0.0111 | +0.0032 | +0.0079 [+0.0059, +0.0098] | +0.0536 | +0.0169 | +0.0367 [+0.0322, +0.0414] |\n"}
+,{"stream_name":"stdout","time":403.398791942,"data":"| L1 mlp | +0.0067 | +0.0040 | +0.0027 [+0.0010, +0.0044] | +0.0244 | +0.0217 | +0.0028 [-0.0005, +0.0062] |\n"}
+,{"stream_name":"stdout","time":403.398795741,"data":"| L2 attn | +0.0091 | +0.0053 | +0.0037 [+0.0018, +0.0057] | +0.0452 | +0.0317 | +0.0135 [+0.0090, +0.0182] |\n"}
+,{"stream_name":"stdout","time":403.39879959,"data":"| L2 mlp | +0.0079 | +0.0060 | +0.0020 [-0.0000, +0.0038] | +0.0311 | +0.0314 | -0.0003 [-0.0048, +0.0038] |\n"}
+,{"stream_name":"stdout","time":403.398803474,"data":"| L3 attn | +0.0124 | +0.0074 | +0.0050 [+0.0027, +0.0075] | +0.0744 | +0.0468 | +0.0276 [+0.0226, +0.0330] |\n"}
+,{"stream_name":"stdout","time":403.398807313,"data":"| L3 mlp | +0.0087 | +0.0093 | -0.0006 [-0.0028, +0.0013] | +0.0336 | +0.0489 | -0.0152 [-0.0193, -0.0111] |\n"}
+,{"stream_name":"stdout","time":403.398811007,"data":"| L4 attn | +0.0137 | +0.0076 | +0.0061 [+0.0038, +0.0083] | +0.0695 | +0.0515 | +0.0180 [+0.0126, +0.0229] |\n"}
+,{"stream_name":"stdout","time":403.398814962,"data":"| L4 mlp | +0.0081 | +0.0092 | -0.0011 [-0.0031, +0.0010] | +0.0347 | +0.0520 | -0.0173 [-0.0217, -0.0131] |\n"}
+,{"stream_name":"stdout","time":403.398818832,"data":"| L5 attn | +0.0073 | +0.0061 | +0.0012 [-0.0005, +0.0030] | +0.0334 | +0.0309 | +0.0025 [-0.0013, +0.0066] |\n"}
+,{"stream_name":"stdout","time":403.398822717,"data":"| L5 mlp | +0.0085 | +0.0077 | +0.0008 [-0.0015, +0.0030] | +0.0341 | +0.0567 | -0.0226 [-0.0270, -0.0184] |\n"}
+,{"stream_name":"stdout","time":403.398826756,"data":"| L6 attn | +0.0065 | +0.0054 | +0.0011 [-0.0005, +0.0028] | +0.0268 | +0.0335 | -0.0067 [-0.0106, -0.0030] |\n"}
+,{"stream_name":"stdout","time":403.398830604,"data":"| L6 mlp | +0.0108 | +0.0097 | +0.0011 [-0.0010, +0.0031] | +0.0353 | +0.0543 | -0.0190 [-0.0235, -0.0148] |\n"}
+,{"stream_name":"stdout","time":403.398834297,"data":"| L7 attn | +0.0055 | +0.0038 | +0.0017 [+0.0003, +0.0031] | +0.0209 | +0.0218 | -0.0009 [-0.0038, +0.0025] |\n"}
+,{"stream_name":"stdout","time":403.398838173,"data":"| L7 mlp | +0.0116 | +0.0086 | +0.0030 [+0.0010, +0.0050] | +0.0345 | +0.0559 | -0.0214 [-0.0259, -0.0171] |\n"}
+,{"stream_name":"stdout","time":403.398842004,"data":"| L8 attn | +0.0063 | +0.0038 | +0.0025 [+0.0010, +0.0040] | +0.0243 | +0.0236 | +0.0006 [-0.0022, +0.0035] |\n"}
+,{"stream_name":"stdout","time":403.398846404,"data":"| L8 mlp | +0.0123 | +0.0126 | -0.0003 [-0.0027, +0.0020] | +0.0462 | +0.0639 | -0.0177 [-0.0227, -0.0130] |\n"}
+,{"stream_name":"stdout","time":403.398855622,"data":"| L-1 head | +0.0493 | +0.0352 | +0.0140 [+0.0097, +0.0186] | +0.1663 | +0.2071 | -0.0408 [-0.0501, -0.0308] |\n"}
+,{"stream_name":"stdout","time":403.398859913,"data":"\n"}
+,{"stream_name":"stdout","time":403.398863359,"data":"Layer-rank agreement (Spearman rho of dPPL):\n"}
+,{"stream_name":"stdout","time":403.398867073,"data":"\n"}
+,{"stream_name":"stdout","time":403.39887041,"data":"| scope | pair | n | rho | most sensitive (a / b) |\n"}
+,{"stream_name":"stdout","time":403.398874186,"data":"|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":403.398877794,"data":"| all units | k16 vs w4 | 19 | 0.639 | L-1 head / L-1 head |\n"}
+,{"stream_name":"stdout","time":403.398881616,"data":"| attn | k16 vs w4 | 9 | 0.683 | L4 / L4 |\n"}
+,{"stream_name":"stdout","time":403.398885067,"data":"| mlp | k16 vs w4 | 9 | 0.667 | L8 / L8 |\n"}
+,{"stream_name":"stdout","time":403.398888947,"data":"| all units | k8 vs w3 | 19 | 0.516 | L-1 head / L-1 head |\n"}
+,{"stream_name":"stdout","time":403.39889291,"data":"| attn | k8 vs w3 | 9 | 0.683 | L3 / L4 |\n"}
+,{"stream_name":"stdout","time":403.398896743,"data":"| mlp | k8 vs w3 | 9 | 0.383 | L0 / L8 |\n"}
+,{"stream_name":"stdout","time":403.398900774,"data":"\n"}
+,{"stream_name":"stdout","time":403.39890449,"data":"Spearman rho vs dPPL (new rows / all rows):\n"}
+,{"stream_name":"stdout","time":403.398908133,"data":"\n"}
+,{"stream_name":"stdout","time":403.398912362,"data":"| metric | new rows | all rows |\n"}
+,{"stream_name":"stdout","time":403.398937072,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":403.398946819,"data":"| out_err | 0.965 | 0.976 |\n"}
+,{"stream_name":"stdout","time":403.398951214,"data":"| out_err_local | 0.892 | 0.954 |\n"}
+,{"stream_name":"stdout","time":403.398954887,"data":"| saliency | 0.634 | 0.811 |\n"}
+,{"stream_name":"stdout","time":403.398958455,"data":"| block_influence | 0.935 | 0.958 |\n"}
+,{"stream_name":"stdout","time":403.398962204,"data":"| kl | 0.980 | 0.996 |\n"}
+,{"stream_name":"stdout","time":403.398965536,"data":"| hessian_score | 0.886 | 0.933 |\n"}
+,{"stream_name":"stdout","time":403.398968816,"data":"\n"}
+,{"stream_name":"stdout","time":403.398972365,"data":"S vs Hessian score, new rows: 0.923. rho(KL) - rho(S) on new rows: +0.015 [-0.005, +0.052].\n"}
+,{"stream_name":"stdout","time":403.39897667,"data":"\n"}
+,{"stream_name":"stdout","time":403.39898325,"data":"## Rule-based verdicts\n"}
+,{"stream_name":"stdout","time":403.398987279,"data":"\n"}
+,{"stream_name":"stdout","time":403.398990896,"data":"| claim | verdict | detail |\n"}
+,{"stream_name":"stdout","time":403.398994538,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":403.398998286,"data":"| C1 | corrected | {'attn': 'supported', 'mlp': 'corrected', 'head': 'supported'} |\n"}
+,{"stream_name":"stdout","time":403.399002108,"data":"| C2 | corrected | {'attn': 'corrected', 'mlp': 'corrected', 'head': 'corrected'} |\n"}
+,{"stream_name":"stdout","time":403.399006039,"data":"| C3 | corrected | 0.5157894736842105 |\n"}
+,{"stream_name":"stdout","time":403.399009776,"data":"| C4 | supported | (0.965422912791334, 0.9756300813171237) |\n"}
+,{"stream_name":"stdout","time":403.399013752,"data":"| C5 | corrected | [0.0021, 0.0191, 0.0149] |\n"}
+,{"stream_name":"stdout","time":403.39901761,"data":"| C6 | supported | 0.9234051865630812 |\n"}
+,{"stream_name":"stdout","time":403.601179849,"data":"# Step 1 - clustering options: report (generated by `step1_profile.py --cluster-report`)\n"}
+,{"stream_name":"stdout","time":403.601209724,"data":"\n"}
+,{"stream_name":"stdout","time":403.601243494,"data":"Paired bootstrap: 1000 resamples of the held-out windows, percentile 95 % CI; one index set per model, shared by every option. dPPL = PPL(option) - PPL(base). Claims and pass rules: `STEP1_CLUSTER_PLAN.md`.\n"}
+,{"stream_name":"stdout","time":403.601248329,"data":"\n"}
+,{"stream_name":"stdout","time":403.601251617,"data":"## tinystories-1m\n"}
+,{"stream_name":"stdout","time":403.601254897,"data":"\n"}
+,{"stream_name":"stdout","time":403.601258106,"data":"- K1 base PPL 5.575332 (published 5.575331, |diff| 8.3e-08)\n"}
+,{"stream_name":"stdout","time":403.601261467,"data":"- K2 re-measured w4 / w3 (18 rows) vs published: max |dPPL diff| 2.6e-07, max rel. S diff 0.0e+00, max rel. Hessian-score diff 2.1e-16\n"}
+,{"stream_name":"stdout","time":403.601265117,"data":"- K3 re-run Hutchinson traces vs published: median rel. diff 8.1e-09 (median 0.00 SEM)\n"}
+,{"stream_name":"stdout","time":403.601268737,"data":"- K4 k-means: 58 codebooks, max 292 iterations, 0 not converged\n"}
+,{"stream_name":"stdout","time":403.601277397,"data":"- K5 codebooks vs Step 0 k16x / k8x: 58 compared, max |diff| 0.0\n"}
+,{"stream_name":"stdout","time":403.601280284,"data":"- K6 all new rows finite: True\n"}
+,{"stream_name":"stdout","time":403.601282493,"data":"\n"}
+,{"stream_name":"stdout","time":403.60128499,"data":"Mean dPPL over layers per component (95 % CI):\n"}
+,{"stream_name":"stdout","time":403.60128721,"data":"\n"}
+,{"stream_name":"stdout","time":403.601289363,"data":"| component | k16 | w4 | k16 - w4 | k8 | w3 | k8 - w3 |\n"}
+,{"stream_name":"stdout","time":403.601291611,"data":"|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":403.601293856,"data":"| attn | +0.0483 [+0.0462, +0.0505] | +0.0405 [+0.0380, +0.0431] | +0.0079 [+0.0050, +0.0107] | +0.1986 [+0.1926, +0.2052] | +0.2466 [+0.2389, +0.2551] | -0.0480 [-0.0551, -0.0411] |\n"}
+,{"stream_name":"stdout","time":403.601296305,"data":"| mlp | +0.0730 [+0.0696, +0.0765] | +0.0681 [+0.0650, +0.0713] | +0.0048 [+0.0012, +0.0085] | +0.2814 [+0.2722, +0.2913] | +0.4436 [+0.4301, +0.4586] | -0.1622 [-0.1715, -0.1534] |\n"}
+,{"stream_name":"stdout","time":403.60129874,"data":"| head | +0.2652 [+0.2525, +0.2790] | +0.2047 [+0.1948, +0.2148] | +0.0605 [+0.0476, +0.0741] | +1.0788 [+1.0404, +1.1177] | +1.2535 [+1.2093, +1.3027] | -0.1747 [-0.2110, -0.1381] |\n"}
+,{"stream_name":"stdout","time":403.601301179,"data":"\n"}
+,{"stream_name":"stdout","time":403.601303669,"data":"Per (layer, component): dPPL and the paired difference (95 % CI):\n"}
+,{"stream_name":"stdout","time":403.601305946,"data":"\n"}
+,{"stream_name":"stdout","time":403.601308692,"data":"| unit | k16 | w4 | k16 - w4 [CI] | k8 | w3 | k8 - w3 [CI] |\n"}
+,{"stream_name":"stdout","time":403.601323939,"data":"|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":403.601328185,"data":"| L0 attn | +0.0291 | +0.0314 | -0.0023 [-0.0069, +0.0022] | +0.1432 | +0.1933 | -0.0501 [-0.0611, -0.0392] |\n"}
+,{"stream_name":"stdout","time":403.601332042,"data":"| L0 mlp | +0.0730 | +0.0675 | +0.0055 [-0.0028, +0.0122] | +0.2962 | +0.4350 | -0.1388 [-0.1564, -0.1212] |\n"}
+,{"stream_name":"stdout","time":403.601336239,"data":"| L1 attn | +0.0581 | +0.0432 | +0.0148 [+0.0080, +0.0210] | +0.2072 | +0.2369 | -0.0297 [-0.0408, -0.0185] |\n"}
+,{"stream_name":"stdout","time":403.60134032,"data":"| L1 mlp | +0.0698 | +0.0667 | +0.0031 [-0.0042, +0.0100] | +0.2617 | +0.4296 | -0.1678 [-0.1839, -0.1508] |\n"}
+,{"stream_name":"stdout","time":403.601345195,"data":"| L2 attn | +0.0438 | +0.0374 | +0.0063 [+0.0010, +0.0114] | +0.2110 | +0.2296 | -0.0185 [-0.0304, -0.0060] |\n"}
+,{"stream_name":"stdout","time":403.601348802,"data":"| L2 mlp | +0.0710 | +0.0725 | -0.0015 [-0.0087, +0.0057] | +0.2803 | +0.4532 | -0.1729 [-0.1890, -0.1563] |\n"}
+,{"stream_name":"stdout","time":403.601356267,"data":"| L3 attn | +0.0625 | +0.0500 | +0.0125 [+0.0059, +0.0194] | +0.2331 | +0.3268 | -0.0936 [-0.1112, -0.0784] |\n"}
+,{"stream_name":"stdout","time":403.601360252,"data":"| L3 mlp | +0.0780 | +0.0658 | +0.0122 [+0.0050, +0.0201] | +0.2875 | +0.4567 | -0.1692 [-0.1849, -0.1522] |\n"}
+,{"stream_name":"stdout","time":403.601363764,"data":"| L-1 head | +0.2652 | +0.2047 | +0.0605 [+0.0476, +0.0741] | +1.0788 | +1.2535 | -0.1747 [-0.2110, -0.1381] |\n"}
+,{"stream_name":"stdout","time":403.601367254,"data":"\n"}
+,{"stream_name":"stdout","time":403.60137034,"data":"Layer-rank agreement (Spearman rho of dPPL):\n"}
+,{"stream_name":"stdout","time":403.601373627,"data":"\n"}
+,{"stream_name":"stdout","time":403.601376837,"data":"| scope | pair | n | rho | most sensitive (a / b) |\n"}
+,{"stream_name":"stdout","time":403.60138013,"data":"|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":403.601383401,"data":"| all units | k16 vs w4 | 9 | 0.883 | L-1 head / L-1 head |\n"}
+,{"stream_name":"stdout","time":403.601388376,"data":"| attn | k16 vs w4 | 4 | 1.000 | L3 / L3 |\n"}
+,{"stream_name":"stdout","time":403.601394705,"data":"| mlp | k16 vs w4 | 4 | -0.400 | L3 / L2 |\n"}
+,{"stream_name":"stdout","time":403.601396965,"data":"| all units | k8 vs w3 | 9 | 0.933 | L-1 head / L-1 head |\n"}
+,{"stream_name":"stdout","time":403.60139923,"data":"| attn | k8 vs w3 | 4 | 0.800 | L3 / L3 |\n"}
+,{"stream_name":"stdout","time":403.601401422,"data":"| mlp | k8 vs w3 | 4 | 0.400 | L0 / L3 |\n"}
+,{"stream_name":"stdout","time":403.601403714,"data":"\n"}
+,{"stream_name":"stdout","time":403.601406569,"data":"Spearman rho vs dPPL (new rows / all rows):\n"}
+,{"stream_name":"stdout","time":403.601420901,"data":"\n"}
+,{"stream_name":"stdout","time":403.601424674,"data":"| metric | new rows | all rows |\n"}
+,{"stream_name":"stdout","time":403.601428487,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":403.601432287,"data":"| out_err | 0.994 | 0.990 |\n"}
+,{"stream_name":"stdout","time":403.601436139,"data":"| out_err_local | 0.839 | 0.961 |\n"}
+,{"stream_name":"stdout","time":403.601439572,"data":"| saliency | 0.942 | 0.883 |\n"}
+,{"stream_name":"stdout","time":403.60144279,"data":"| block_influence | 0.913 | 0.967 |\n"}
+,{"stream_name":"stdout","time":403.601446024,"data":"| kl | 0.996 | 0.998 |\n"}
+,{"stream_name":"stdout","time":403.601449151,"data":"| hessian_score | 0.969 | 0.973 |\n"}
+,{"stream_name":"stdout","time":403.601452382,"data":"\n"}
+,{"stream_name":"stdout","time":403.601455496,"data":"S vs Hessian score, new rows: 0.975. rho(KL) - rho(S) on new rows: +0.002 [+0.000, +0.031].\n"}
+,{"stream_name":"stdout","time":403.601458867,"data":"\n"}
+,{"stream_name":"stdout","time":403.601461906,"data":"## tinystories-3m\n"}
+,{"stream_name":"stdout","time":403.601465047,"data":"\n"}
+,{"stream_name":"stdout","time":403.601468096,"data":"- K1 base PPL 4.197334 (published 4.197334, |diff| 0.0e+00)\n"}
+,{"stream_name":"stdout","time":403.601471522,"data":"- K2 re-measured w4 / w3 (26 rows) vs published: max |dPPL diff| 6.4e-08, max rel. S diff 0.0e+00, max rel. Hessian-score diff 1.7e-16\n"}
+,{"stream_name":"stdout","time":403.601475022,"data":"- K3 re-run Hutchinson traces vs published: median rel. diff 1.6e-08 (median 0.00 SEM)\n"}
+,{"stream_name":"stdout","time":403.601478337,"data":"- K4 k-means: 86 codebooks, max 420 iterations, 0 not converged\n"}
+,{"stream_name":"stdout","time":403.601481607,"data":"- K5 codebooks vs Step 0 k16x / k8x: 86 compared, max |diff| 0.0\n"}
+,{"stream_name":"stdout","time":403.601488744,"data":"- K6 all new rows finite: True\n"}
+,{"stream_name":"stdout","time":403.601492291,"data":"\n"}
+,{"stream_name":"stdout","time":403.601500501,"data":"Mean dPPL over layers per component (95 % CI):\n"}
+,{"stream_name":"stdout","time":403.601515021,"data":"\n"}
+,{"stream_name":"stdout","time":403.601518577,"data":"| component | k16 | w4 | k16 - w4 | k8 | w3 | k8 - w3 |\n"}
+,{"stream_name":"stdout","time":403.601522483,"data":"|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":403.601526762,"data":"| attn | +0.0206 [+0.0195, +0.0219] | +0.0143 [+0.0134, +0.0151] | +0.0064 [+0.0050, +0.0079] | +0.0951 [+0.0921, +0.0985] | +0.0762 [+0.0732, +0.0789] | +0.0189 [+0.0161, +0.0220] |\n"}
+,{"stream_name":"stdout","time":403.601531422,"data":"| mlp | +0.0233 [+0.0221, +0.0245] | +0.0223 [+0.0212, +0.0235] | +0.0010 [-0.0005, +0.0025] | +0.0906 [+0.0875, +0.0936] | +0.1287 [+0.1245, +0.1326] | -0.0381 [-0.0410, -0.0350] |\n"}
+,{"stream_name":"stdout","time":403.601535393,"data":"| head | +0.0957 [+0.0894, +0.1021] | +0.0776 [+0.0724, +0.0825] | +0.0181 [+0.0108, +0.0255] | +0.3466 [+0.3325, +0.3602] | +0.4460 [+0.4286, +0.4648] | -0.0994 [-0.1157, -0.0825] |\n"}
+,{"stream_name":"stdout","time":403.601539055,"data":"\n"}
+,{"stream_name":"stdout","time":403.601542079,"data":"Per (layer, component): dPPL and the paired difference (95 % CI):\n"}
+,{"stream_name":"stdout","time":403.601545323,"data":"\n"}
+,{"stream_name":"stdout","time":403.60154839,"data":"| unit | k16 | w4 | k16 - w4 [CI] | k8 | w3 | k8 - w3 [CI] |\n"}
+,{"stream_name":"stdout","time":403.601551705,"data":"|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":403.601554836,"data":"| L0 attn | +0.0205 | +0.0105 | +0.0100 [+0.0073, +0.0131] | +0.0633 | +0.0499 | +0.0134 [+0.0071, +0.0197] |\n"}
+,{"stream_name":"stdout","time":403.601558233,"data":"| L0 mlp | +0.0241 | +0.0173 | +0.0068 [+0.0032, +0.0101] | +0.0992 | +0.1068 | -0.0075 [-0.0146, -0.0003] |\n"}
+,{"stream_name":"stdout","time":403.601561647,"data":"| L1 attn | +0.0202 | +0.0128 | +0.0074 [+0.0044, +0.0104] | +0.0785 | +0.0687 | +0.0098 [+0.0030, +0.0167] |\n"}
+,{"stream_name":"stdout","time":403.601565088,"data":"| L1 mlp | +0.0164 | +0.0182 | -0.0018 [-0.0050, +0.0014] | +0.0687 | +0.0991 | -0.0304 [-0.0368, -0.0236] |\n"}
+,{"stream_name":"stdout","time":403.601568503,"data":"| L2 attn | +0.0224 | +0.0176 | +0.0048 [+0.0014, +0.0081] | +0.1543 | +0.0983 | +0.0560 [+0.0482, +0.0639] |\n"}
+,{"stream_name":"stdout","time":403.601571916,"data":"| L2 mlp | +0.0217 | +0.0212 | +0.0004 [-0.0030, +0.0036] | +0.0770 | +0.1265 | -0.0494 [-0.0572, -0.0417] |\n"}
+,{"stream_name":"stdout","time":403.60157532,"data":"| L3 attn | +0.0201 | +0.0131 | +0.0070 [+0.0040, +0.0099] | +0.1041 | +0.0750 | +0.0292 [+0.0228, +0.0361] |\n"}
+,{"stream_name":"stdout","time":403.601578783,"data":"| L3 mlp | +0.0224 | +0.0222 | +0.0002 [-0.0034, +0.0036] | +0.0906 | +0.1334 | -0.0429 [-0.0504, -0.0352] |\n"}
+,{"stream_name":"stdout","time":403.601582168,"data":"| L4 attn | +0.0138 | +0.0113 | +0.0025 [-0.0004, +0.0053] | +0.0696 | +0.0638 | +0.0058 [+0.0001, +0.0121] |\n"}
+,{"stream_name":"stdout","time":403.601585658,"data":"| L4 mlp | +0.0269 | +0.0259 | +0.0010 [-0.0026, +0.0047] | +0.0945 | +0.1470 | -0.0524 [-0.0600, -0.0445] |\n"}
+,{"stream_name":"stdout","time":403.601611057,"data":"| L5 attn | +0.0268 | +0.0202 | +0.0065 [+0.0028, +0.0103] | +0.1007 | +0.1015 | -0.0008 [-0.0086, +0.0069] |\n"}
+,{"stream_name":"stdout","time":403.601615817,"data":"| L5 mlp | +0.0283 | +0.0292 | -0.0009 [-0.0049, +0.0027] | +0.1133 | +0.1593 | -0.0460 [-0.0549, -0.0376] |\n"}
+,{"stream_name":"stdout","time":403.601619841,"data":"| L-1 head | +0.0957 | +0.0776 | +0.0181 [+0.0108, +0.0255] | +0.3466 | +0.4460 | -0.0994 [-0.1157, -0.0825] |\n"}
+,{"stream_name":"stdout","time":403.601627899,"data":"\n"}
+,{"stream_name":"stdout","time":403.601631315,"data":"Layer-rank agreement (Spearman rho of dPPL):\n"}
+,{"stream_name":"stdout","time":403.601634645,"data":"\n"}
+,{"stream_name":"stdout","time":403.6016387,"data":"| scope | pair | n | rho | most sensitive (a / b) |\n"}
+,{"stream_name":"stdout","time":403.601642029,"data":"|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":403.601645287,"data":"| all units | k16 vs w4 | 13 | 0.786 | L-1 head / L-1 head |\n"}
+,{"stream_name":"stdout","time":403.601648628,"data":"| attn | k16 vs w4 | 6 | 0.600 | L5 / L5 |\n"}
+,{"stream_name":"stdout","time":403.601651909,"data":"| mlp | k16 vs w4 | 6 | 0.657 | L5 / L5 |\n"}
+,{"stream_name":"stdout","time":403.601655119,"data":"| all units | k8 vs w3 | 13 | 0.538 | L-1 head / L-1 head |\n"}
+,{"stream_name":"stdout","time":403.601658508,"data":"| attn | k8 vs w3 | 6 | 0.829 | L2 / L5 |\n"}
+,{"stream_name":"stdout","time":403.601661822,"data":"| mlp | k8 vs w3 | 6 | 0.657 | L5 / L5 |\n"}
+,{"stream_name":"stdout","time":403.601665041,"data":"\n"}
+,{"stream_name":"stdout","time":403.601668059,"data":"Spearman rho vs dPPL (new rows / all rows):\n"}
+,{"stream_name":"stdout","time":403.60167132,"data":"\n"}
+,{"stream_name":"stdout","time":403.601674322,"data":"| metric | new rows | all rows |\n"}
+,{"stream_name":"stdout","time":403.601677482,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":403.601680818,"data":"| out_err | 0.979 | 0.989 |\n"}
+,{"stream_name":"stdout","time":403.601685685,"data":"| out_err_local | 0.802 | 0.967 |\n"}
+,{"stream_name":"stdout","time":403.601692205,"data":"| saliency | 0.806 | 0.838 |\n"}
+,{"stream_name":"stdout","time":403.60170784,"data":"| block_influence | 0.887 | 0.973 |\n"}
+,{"stream_name":"stdout","time":403.60171182,"data":"| kl | 0.998 | 0.997 |\n"}
+,{"stream_name":"stdout","time":403.601715644,"data":"| hessian_score | 0.920 | 0.951 |\n"}
+,{"stream_name":"stdout","time":403.60171896,"data":"\n"}
+,{"stream_name":"stdout","time":403.601722635,"data":"S vs Hessian score, new rows: 0.937. rho(KL) - rho(S) on new rows: +0.019 [-0.001, +0.076].\n"}
+,{"stream_name":"stdout","time":403.601726378,"data":"\n"}
+,{"stream_name":"stdout","time":403.601730062,"data":"## tinystories-8m\n"}
+,{"stream_name":"stdout","time":403.601733655,"data":"\n"}
+,{"stream_name":"stdout","time":403.601736938,"data":"- K1 base PPL 3.563891 (published 3.563891, |diff| 0.0e+00)\n"}
+,{"stream_name":"stdout","time":403.601740439,"data":"- K2 re-measured w4 / w3 (38 rows) vs published: max |dPPL diff| 1.1e-07, max rel. S diff 0.0e+00, max rel. Hessian-score diff 1.6e-16\n"}
+,{"stream_name":"stdout","time":403.601744534,"data":"- K3 re-run Hutchinson traces vs published: median rel. diff 1.2e-08 (median 0.00 SEM)\n"}
+,{"stream_name":"stdout","time":403.601748145,"data":"- K4 k-means: 128 codebooks, max 507 iterations, 0 not converged\n"}
+,{"stream_name":"stdout","time":403.601751452,"data":"- K5 codebooks vs Step 0 k16x / k8x: 128 compared, max |diff| 0.0\n"}
+,{"stream_name":"stdout","time":403.601754822,"data":"- K6 all new rows finite: True\n"}
+,{"stream_name":"stdout","time":403.60175802,"data":"\n"}
+,{"stream_name":"stdout","time":403.601761082,"data":"Mean dPPL over layers per component (95 % CI):\n"}
+,{"stream_name":"stdout","time":403.601764236,"data":"\n"}
+,{"stream_name":"stdout","time":403.60176724,"data":"| component | k16 | w4 | k16 - w4 | k8 | w3 | k8 - w3 |\n"}
+,{"stream_name":"stdout","time":403.601770465,"data":"|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":403.601777807,"data":"| attn | +0.0083 [+0.0078, +0.0089] | +0.0050 [+0.0046, +0.0054] | +0.0033 [+0.0027, +0.0040] | +0.0402 [+0.0386, +0.0419] | +0.0296 [+0.0284, +0.0308] | +0.0106 [+0.0092, +0.0121] |\n"}
+,{"stream_name":"stdout","time":403.601781695,"data":"| mlp | +0.0093 [+0.0088, +0.0099] | +0.0081 [+0.0076, +0.0086] | +0.0012 [+0.0005, +0.0019] | +0.0385 [+0.0371, +0.0399] | +0.0457 [+0.0442, +0.0472] | -0.0072 [-0.0087, -0.0057] |\n"}
+,{"stream_name":"stdout","time":403.601785334,"data":"| head | +0.0493 [+0.0458, +0.0526] | +0.0352 [+0.0320, +0.0385] | +0.0140 [+0.0097, +0.0186] | +0.1663 [+0.1583, +0.1749] | +0.2071 [+0.1969, +0.2168] | -0.0408 [-0.0501, -0.0308] |\n"}
+,{"stream_name":"stdout","time":403.601788991,"data":"\n"}
+,{"stream_name":"stdout","time":403.601792034,"data":"Per (layer, component): dPPL and the paired difference (95 % CI):\n"}
+,{"stream_name":"stdout","time":403.601795952,"data":"\n"}
+,{"stream_name":"stdout","time":403.601799609,"data":"| unit | k16 | w4 | k16 - w4 [CI] | k8 | w3 | k8 - w3 [CI] |\n"}
+,{"stream_name":"stdout","time":403.601803381,"data":"|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":403.601807797,"data":"| L0 attn | +0.0028 | +0.0020 | +0.0008 [-0.0004, +0.0019] | +0.0137 | +0.0095 | +0.0042 [+0.0018, +0.0067] |\n"}
+,{"stream_name":"stdout","time":403.601811937,"data":"| L0 mlp | +0.0092 | +0.0058 | +0.0034 [+0.0014, +0.0053] | +0.0730 | +0.0268 | +0.0462 [+0.0408, +0.0514] |\n"}
+,{"stream_name":"stdout","time":403.60181548,"data":"| L1 attn | +0.0111 | +0.0032 | +0.0079 [+0.0059, +0.0098] | +0.0536 | +0.0169 | +0.0367 [+0.0322, +0.0414] |\n"}
+,{"stream_name":"stdout","time":403.601818925,"data":"| L1 mlp | +0.0067 | +0.0040 | +0.0027 [+0.0010, +0.0044] | +0.0244 | +0.0217 | +0.0028 [-0.0005, +0.0062] |\n"}
+,{"stream_name":"stdout","time":403.601822441,"data":"| L2 attn | +0.0091 | +0.0053 | +0.0037 [+0.0018, +0.0057] | +0.0452 | +0.0317 | +0.0135 [+0.0090, +0.0182] |\n"}
+,{"stream_name":"stdout","time":403.601825822,"data":"| L2 mlp | +0.0079 | +0.0060 | +0.0020 [-0.0000, +0.0038] | +0.0311 | +0.0314 | -0.0003 [-0.0048, +0.0038] |\n"}
+,{"stream_name":"stdout","time":403.601829316,"data":"| L3 attn | +0.0124 | +0.0074 | +0.0050 [+0.0027, +0.0075] | +0.0744 | +0.0468 | +0.0276 [+0.0226, +0.0330] |\n"}
+,{"stream_name":"stdout","time":403.601832705,"data":"| L3 mlp | +0.0087 | +0.0093 | -0.0006 [-0.0028, +0.0013] | +0.0336 | +0.0489 | -0.0152 [-0.0193, -0.0111] |\n"}
+,{"stream_name":"stdout","time":403.601836145,"data":"| L4 attn | +0.0137 | +0.0076 | +0.0061 [+0.0038, +0.0083] | +0.0695 | +0.0515 | +0.0180 [+0.0126, +0.0229] |\n"}
+,{"stream_name":"stdout","time":403.601839564,"data":"| L4 mlp | +0.0081 | +0.0092 | -0.0011 [-0.0031, +0.0010] | +0.0347 | +0.0520 | -0.0173 [-0.0217, -0.0131] |\n"}
+,{"stream_name":"stdout","time":403.601843035,"data":"| L5 attn | +0.0073 | +0.0061 | +0.0012 [-0.0005, +0.0030] | +0.0334 | +0.0309 | +0.0025 [-0.0013, +0.0066] |\n"}
+,{"stream_name":"stdout","time":403.601846471,"data":"| L5 mlp | +0.0085 | +0.0077 | +0.0008 [-0.0015, +0.0030] | +0.0341 | +0.0567 | -0.0226 [-0.0270, -0.0184] |\n"}
+,{"stream_name":"stdout","time":403.601849919,"data":"| L6 attn | +0.0065 | +0.0054 | +0.0011 [-0.0005, +0.0028] | +0.0268 | +0.0335 | -0.0067 [-0.0106, -0.0030] |\n"}
+,{"stream_name":"stdout","time":403.601853365,"data":"| L6 mlp | +0.0108 | +0.0097 | +0.0011 [-0.0010, +0.0031] | +0.0353 | +0.0543 | -0.0190 [-0.0235, -0.0148] |\n"}
+,{"stream_name":"stdout","time":403.601856791,"data":"| L7 attn | +0.0055 | +0.0038 | +0.0017 [+0.0003, +0.0031] | +0.0209 | +0.0218 | -0.0009 [-0.0038, +0.0025] |\n"}
+,{"stream_name":"stdout","time":403.601860225,"data":"| L7 mlp | +0.0116 | +0.0086 | +0.0030 [+0.0010, +0.0050] | +0.0345 | +0.0559 | -0.0214 [-0.0259, -0.0171] |\n"}
+,{"stream_name":"stdout","time":403.601868619,"data":"| L8 attn | +0.0063 | +0.0038 | +0.0025 [+0.0010, +0.0040] | +0.0243 | +0.0236 | +0.0006 [-0.0022, +0.0035] |\n"}
+,{"stream_name":"stdout","time":403.601875698,"data":"| L8 mlp | +0.0123 | +0.0126 | -0.0003 [-0.0027, +0.0020] | +0.0462 | +0.0639 | -0.0177 [-0.0227, -0.0130] |\n"}
+,{"stream_name":"stdout","time":403.601891977,"data":"| L-1 head | +0.0493 | +0.0352 | +0.0140 [+0.0097, +0.0186] | +0.1663 | +0.2071 | -0.0408 [-0.0501, -0.0308] |\n"}
+,{"stream_name":"stdout","time":403.601896225,"data":"\n"}
+,{"stream_name":"stdout","time":403.601899983,"data":"Layer-rank agreement (Spearman rho of dPPL):\n"}
+,{"stream_name":"stdout","time":403.601903778,"data":"\n"}
+,{"stream_name":"stdout","time":403.601906919,"data":"| scope | pair | n | rho | most sensitive (a / b) |\n"}
+,{"stream_name":"stdout","time":403.601910324,"data":"|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":403.60191347,"data":"| all units | k16 vs w4 | 19 | 0.639 | L-1 head / L-1 head |\n"}
+,{"stream_name":"stdout","time":403.601916799,"data":"| attn | k16 vs w4 | 9 | 0.683 | L4 / L4 |\n"}
+,{"stream_name":"stdout","time":403.601920572,"data":"| mlp | k16 vs w4 | 9 | 0.667 | L8 / L8 |\n"}
+,{"stream_name":"stdout","time":403.601962911,"data":"| all units | k8 vs w3 | 19 | 0.516 | L-1 head / L-1 head |\n"}
+,{"stream_name":"stdout","time":403.601971205,"data":"| attn | k8 vs w3 | 9 | 0.683 | L3 / L4 |\n"}
+,{"stream_name":"stdout","time":403.601974593,"data":"| mlp | k8 vs w3 | 9 | 0.383 | L0 / L8 |\n"}
+,{"stream_name":"stdout","time":403.601977818,"data":"\n"}
+,{"stream_name":"stdout","time":403.601980877,"data":"Spearman rho vs dPPL (new rows / all rows):\n"}
+,{"stream_name":"stdout","time":403.601984061,"data":"\n"}
+,{"stream_name":"stdout","time":403.601987054,"data":"| metric | new rows | all rows |\n"}
+,{"stream_name":"stdout","time":403.60199026,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":403.60199339,"data":"| out_err | 0.965 | 0.976 |\n"}
+,{"stream_name":"stdout","time":403.601996579,"data":"| out_err_local | 0.892 | 0.954 |\n"}
+,{"stream_name":"stdout","time":403.602000005,"data":"| saliency | 0.634 | 0.811 |\n"}
+,{"stream_name":"stdout","time":403.60200337,"data":"| block_influence | 0.935 | 0.958 |\n"}
+,{"stream_name":"stdout","time":403.602006566,"data":"| kl | 0.980 | 0.996 |\n"}
+,{"stream_name":"stdout","time":403.602009738,"data":"| hessian_score | 0.886 | 0.933 |\n"}
+,{"stream_name":"stdout","time":403.602012955,"data":"\n"}
+,{"stream_name":"stdout","time":403.602016061,"data":"S vs Hessian score, new rows: 0.923. rho(KL) - rho(S) on new rows: +0.015 [-0.005, +0.052].\n"}
+,{"stream_name":"stdout","time":403.602019424,"data":"\n"}
+,{"stream_name":"stdout","time":403.60202273,"data":"## Rule-based verdicts\n"}
+,{"stream_name":"stdout","time":403.602027502,"data":"\n"}
+,{"stream_name":"stdout","time":403.602033364,"data":"| claim | verdict | detail |\n"}
+,{"stream_name":"stdout","time":403.602036436,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":403.602051635,"data":"| C1 | corrected | {'attn': 'supported', 'mlp': 'corrected', 'head': 'supported'} |\n"}
+,{"stream_name":"stdout","time":403.602055595,"data":"| C2 | corrected | {'attn': 'corrected', 'mlp': 'corrected', 'head': 'corrected'} |\n"}
+,{"stream_name":"stdout","time":403.602059551,"data":"| C3 | corrected | 0.5157894736842105 |\n"}
+,{"stream_name":"stdout","time":403.60206332,"data":"| C4 | supported | (0.965422912791334, 0.9756300813171237) |\n"}
+,{"stream_name":"stdout","time":403.602067211,"data":"| C5 | corrected | [0.0021, 0.0191, 0.0149] |\n"}
+,{"stream_name":"stdout","time":403.602074436,"data":"| C6 | supported | 0.9234051865630812 |\n"}
+,{"stream_name":"stdout","time":404.411846342,"data":"download /kaggle/working/step1cluster_results.zip\n"}
+,{"stream_name":"stderr","time":410.150837723,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":410.150882656,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":410.312370568,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":410.31239572,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":411.095191617,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":411.195203063,"data":"[NbConvertApp] Writing 30763 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":413.733109013,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":414.250360357,"data":"[NbConvertApp] Writing 317945 bytes to __results__.html\n"}
+]
