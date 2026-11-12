@@ -14,6 +14,11 @@
  *     swiglu    32   H 0 0        silu(a) * b over H values
  *     attention kvb  NH HD CTX    NH heads, head dim HD, CTX cached positions, KV in kvb bits (32 8 4)
  *     embed     bits V D 0        dequantize one row of a V x D table
+ *   k-means weight clustering (bits = index bits: 4 -> 16 centroids, 3 -> 8; one codebook per matrix):
+ *     cmatvec   bits K N 0        unpack index, look up centroid, multiply-add in float
+ *     lmatvec   bits K N 0        build T[i][c] = x_i * C[c] once, then rows only look up and add
+ *     lmatvec2  4    K N 0        byte table T2[p][byte] = x_2p*C[lo] + x_2p+1*C[hi]: K/2 lookups per row
+ *     cembed    bits V D 0        one embedding row from indices + codebook
  * stdout: CSV  op,bits,a,b,c,median_us,min_us,calls_per_repeat
  *
  * Build:  gcc -O3 -march=native -o lut_bench lut_bench.c -lm      (Linux / Raspberry Pi / Kaggle)
@@ -96,9 +101,10 @@ typedef struct {
     float *x, *y, *wf, *ws, *xs, *k32, *v32, *att, *ks, *vs;
     int8_t *xq;
     uint8_t *wq, *kq, *vq;
+    float *cb, *tbl;  /* codebook, lookup table */
 } Kernel;
 
-enum { MATVEC, RMSNORM, ROPE, SWIGLU, ATTENTION, EMBED };
+enum { MATVEC, RMSNORM, ROPE, SWIGLU, ATTENTION, EMBED, CMATVEC, LMATVEC, LMATVEC2, CEMBED };
 
 static void k_matvec(Kernel *k) {
     int K = k->a, N = k->b, G = K / GS;
@@ -202,6 +208,77 @@ static void k_embed(Kernel *k) {  /* dequantize row `tok` of a V x D table */
     }
 }
 
+/* ------------------------------------------------------------------ k-means clustered weights */
+/* indices are packed like the uniform codes: 4-bit = 2 per byte (low nibble first), 3-bit = 8 per 3 bytes */
+static inline void unpack_idx(const uint8_t *p, uint8_t *o, int bits) {
+    if (bits == 4) { for (int i = 0; i < GS / 2; i++) { o[2 * i] = p[i] & 15; o[2 * i + 1] = p[i] >> 4; } return; }
+    for (int i = 0; i < GS / 8; i++) {
+        uint32_t v = p[3 * i] | (p[3 * i + 1] << 8) | ((uint32_t)p[3 * i + 2] << 16);
+        for (int j = 0; j < 8; j++) o[8 * i + j] = (uint8_t)((v >> (3 * j)) & 7);
+    }
+}
+
+static void k_cmatvec(Kernel *k) {  /* y = W x with W[n][i] = C[idx[n][i]] */
+    int K = k->a, N = k->b;
+    size_t row_bytes = packed_bytes(K, k->bits), grp_bytes = packed_bytes(GS, k->bits);
+    uint8_t id[GS];
+    for (int n = 0; n < N; n++) {
+        const uint8_t *row = k->wq + (size_t)n * row_bytes;
+        float acc = 0.f;
+        for (int g = 0; g < K / GS; g++) {
+            unpack_idx(row + g * grp_bytes, id, k->bits);
+            const float *xg = k->x + g * GS;
+            for (int i = 0; i < GS; i++) acc += k->cb[id[i]] * xg[i];
+        }
+        k->y[n] = acc;
+    }
+}
+
+static void k_lmatvec(Kernel *k) {  /* table of input x centroid products, rows are lookups + adds only */
+    int K = k->a, N = k->b, nc = 1 << k->bits;
+    for (int i = 0; i < K; i++)
+        for (int c = 0; c < nc; c++) k->tbl[i * nc + c] = k->x[i] * k->cb[c];
+    size_t row_bytes = packed_bytes(K, k->bits), grp_bytes = packed_bytes(GS, k->bits);
+    uint8_t id[GS];
+    for (int n = 0; n < N; n++) {
+        const uint8_t *row = k->wq + (size_t)n * row_bytes;
+        float acc = 0.f;
+        for (int g = 0; g < K / GS; g++) {
+            unpack_idx(row + g * grp_bytes, id, k->bits);
+            const float *t = k->tbl + (size_t)g * GS * nc;
+            for (int i = 0; i < GS; i++) acc += t[i * nc + id[i]];
+        }
+        k->y[n] = acc;
+    }
+}
+
+static void k_lmatvec2(Kernel *k) {  /* 4-bit only: one lookup per byte = two weights */
+    int K = k->a, N = k->b, P = K / 2;
+    for (int p = 0; p < P; p++) {
+        float a[16], b[16], *t = k->tbl + (size_t)p * 256;
+        for (int c = 0; c < 16; c++) { a[c] = k->x[2 * p] * k->cb[c]; b[c] = k->x[2 * p + 1] * k->cb[c]; }
+        for (int hi = 0; hi < 16; hi++)
+            for (int lo = 0; lo < 16; lo++) t[hi * 16 + lo] = a[lo] + b[hi];
+    }
+    for (int n = 0; n < N; n++) {
+        const uint8_t *row = k->wq + (size_t)n * P;
+        float acc = 0.f;
+        for (int p = 0; p < P; p++) acc += k->tbl[(size_t)p * 256 + row[p]];
+        k->y[n] = acc;
+    }
+}
+
+static void k_cembed(Kernel *k) {
+    int V = k->a, D = k->b, tok = (V * 7) / 11;
+    size_t row_bytes = packed_bytes(D, k->bits), grp_bytes = packed_bytes(GS, k->bits);
+    const uint8_t *row = k->wq + (size_t)tok * row_bytes;
+    uint8_t id[GS];
+    for (int g = 0; g < D / GS; g++) {
+        unpack_idx(row + g * grp_bytes, id, k->bits);
+        for (int i = 0; i < GS; i++) k->y[g * GS + i] = k->cb[id[i]];
+    }
+}
+
 static void run(Kernel *k) {
     switch (k->op) {
         case MATVEC: k_matvec(k); break;
@@ -210,6 +287,10 @@ static void run(Kernel *k) {
         case SWIGLU: k_swiglu(k); break;
         case ATTENTION: k_attention(k); break;
         case EMBED: k_embed(k); break;
+        case CMATVEC: k_cmatvec(k); break;
+        case LMATVEC: k_lmatvec(k); break;
+        case LMATVEC2: k_lmatvec2(k); break;
+        case CEMBED: k_cembed(k); break;
     }
     g_sink += k->y[0];
 }
@@ -229,6 +310,16 @@ static int setup(Kernel *k) {
             else { k->wq = rand_bytes(packed_bytes((size_t)rows * K, bits)); k->ws = frand_buf((size_t)rows * K / GS);
                    k->xq = xmalloc(K); k->xs = xmalloc(sizeof(float) * (K / GS)); }
             return 1; }
+        case CMATVEC: case LMATVEC: case LMATVEC2: case CEMBED: {
+            int emb = k->op == CEMBED, K = emb ? b : a, rows = emb ? a : b;
+            if ((bits != 4 && bits != 3) || (k->op == LMATVEC2 && bits != 4) || K % GS) {
+                fprintf(stderr, "clustered kernel needs bits 4/3 (lmatvec2: 4) and K %% %d == 0\n", GS); return 0; }
+            k->x = frand_buf(K); k->y = xmalloc(sizeof(float) * (emb ? K : rows));
+            k->wq = rand_bytes(packed_bytes((size_t)rows * K, bits));  /* any bit pattern is a valid index */
+            k->cb = frand_buf(16);
+            if (k->op == LMATVEC) k->tbl = xmalloc(sizeof(float) * (size_t)K * (1 << bits));
+            if (k->op == LMATVEC2) k->tbl = xmalloc(sizeof(float) * (size_t)(K / 2) * 256);
+            return 1; }
         case RMSNORM: case SWIGLU: k->x = frand_buf(a); k->y = xmalloc(sizeof(float) * a); k->wf = frand_buf(a); return 1;
         case ROPE: k->x = frand_buf(a); k->y = frand_buf(a); return 1;
         case ATTENTION: {
@@ -243,21 +334,57 @@ static int setup(Kernel *k) {
 }
 
 static void teardown(Kernel *k) {
-    void *ps[] = {k->x, k->y, k->wf, k->ws, k->xs, k->k32, k->v32, k->att, k->ks, k->vs, k->xq, k->wq, k->kq, k->vq};
+    void *ps[] = {k->x, k->y, k->wf, k->ws, k->xs, k->k32, k->v32, k->att, k->ks, k->vs, k->xq, k->wq, k->kq, k->vq, k->cb, k->tbl};
     for (size_t i = 0; i < sizeof(ps) / sizeof(ps[0]); i++) free(ps[i]);
 }
 
 static int cmp_d(const void *p, const void *q) { double a = *(const double *)p, b = *(const double *)q; return (a > b) - (a < b); }
 
-int main(void) {
-    static const char *names[] = {"matvec", "rmsnorm", "rope", "swiglu", "attention", "embed"};
+/* --selftest: the three clustered matvec kernels must equal W x with W = C[idx], computed the plain way */
+static int selftest(void) {
+    int K = 256, N = 64, worst = 0;
+    for (int bits = 3; bits <= 4; bits++) {
+        int ops[] = {CMATVEC, LMATVEC, LMATVEC2};
+        for (int o = 0; o < 3; o++) {
+            if (ops[o] == LMATVEC2 && bits != 4) continue;
+            Kernel k; memset(&k, 0, sizeof k);
+            k.op = ops[o]; k.bits = bits; k.a = K; k.b = N;
+            rng_state = 777u;
+            setup(&k);
+            run(&k);
+            size_t row_bytes = packed_bytes(K, bits), grp_bytes = packed_bytes(GS, bits);
+            uint8_t id[GS];
+            double maxd = 0;
+            for (int n = 0; n < N; n++) {
+                double ref = 0;
+                for (int g = 0; g < K / GS; g++) {
+                    unpack_idx(k.wq + n * row_bytes + g * grp_bytes, id, bits);
+                    for (int i = 0; i < GS; i++) ref += (double)k.cb[id[i]] * k.x[g * GS + i];
+                }
+                double d = fabs(ref - k.y[n]);
+                if (d > maxd) maxd = d;
+            }
+            static const char *nm[] = {"cmatvec", "lmatvec", "lmatvec2"};
+            int ok = maxd < 1e-3;
+            printf("selftest %-8s bits=%d  max|diff| = %.2e  %s\n", nm[o], bits, maxd, ok ? "ok" : "FAIL");
+            worst |= !ok;
+            teardown(&k);
+        }
+    }
+    return worst;
+}
+
+int main(int argc, char **argv) {
+    if (argc > 1 && !strcmp(argv[1], "--selftest")) return selftest();
+    static const char *names[] = {"matvec", "rmsnorm", "rope", "swiglu", "attention", "embed",
+                                  "cmatvec", "lmatvec", "lmatvec2", "cembed"};
     char line[256], opname[32];
     printf("op,bits,a,b,c,median_us,min_us,calls_per_repeat\n");
     while (fgets(line, sizeof line, stdin)) {
         Kernel k; memset(&k, 0, sizeof k);
         if (sscanf(line, "%31s %d %d %d %d", opname, &k.bits, &k.a, &k.b, &k.c) != 5) continue;
         k.op = -1;
-        for (int i = 0; i < 6; i++) if (!strcmp(opname, names[i])) k.op = i;
+        for (int i = 0; i < 10; i++) if (!strcmp(opname, names[i])) k.op = i;
         if (k.op < 0 || !setup(&k)) { fprintf(stderr, "skipped: %s", line); teardown(&k); continue; }
         run(&k);  /* warm-up, also sizes the batch of calls per repeat */
         double t0 = now_us(); run(&k); double one = now_us() - t0;

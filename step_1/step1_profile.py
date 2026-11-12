@@ -19,10 +19,16 @@ Every (layer l, option o) pair gets sensitivity scores from forward passes alone
        true dPPL  perplexity on held-out TinyStories-valid windows with the option applied
        Spearman rho of every forward metric vs both, target rho > 0.8, plus the wall-clock cost of each.
 
+Clustering options (STEP1_CLUSTER_PLAN.md): k16 / k8 = one k-means codebook per weight matrix (Step 0
+step0_cluster.kmeans_1d, converged). `--only cluster` measures just these rows (+ paired w4 / w3 references with
+per-window NLL, + the Step 6 KL(logits) proxy) and writes results/clustering/; the published results stay untouched.
+
 Usage:
     python step1_profile.py --prepare                 # held-out windows for dPPL (once)
     python step1_profile.py --models tinystories-1m   # profile + validate one or more models
     python step1_profile.py --report                  # Spearman table and STEP1_REPORT.md
+    python step1_profile.py --only cluster --models tinystories-1m   # clustering rows only
+    python step1_profile.py --cluster-report          # bootstrap CIs, rho, checks -> STEP1_CLUSTER_REPORT.md
 """
 from __future__ import annotations
 
@@ -51,6 +57,15 @@ X_OF = {"wq": 0, "wk": 0, "wv": 0, "wo": 1, "w1": 2, "w3": 2, "w2": 3}  # which 
 METRICS = ("out_err", "out_err_local", "saliency", "block_influence")
 FIELDS = ("model", "layer", "component", "option", "family", "detail", *METRICS, "hessian_score", "ppl", "dppl")
 EVAL_FILE = C.OUT / "data" / "eval_windows.npz"
+# --only cluster: published Step 1 results (tables, traces, eval windows) and extra columns of the new rows
+PUBLISHED = Path(os.environ.get("STEP1_PUBLISHED", C.OUT))
+CLUSTER_FIELDS = (*FIELDS, "kl", "hessian_score_recomputed")
+BASE_PPL_TOL = 1e-4
+
+
+def _wkey(layer, component, option):
+    """Key of a per-window NLL array in window_nll.npz."""
+    return f"{layer}__{component}__{option}"
 
 
 # ------------------------------------------------------------------------------ data
@@ -105,6 +120,18 @@ def low_rank(w, r):
     return ((u[:, :r] * s[:r]) @ vt[:r]).astype(np.float32)
 
 
+def cluster(w, k):
+    """k-means weight clustering (Step 0 kmeans_1d, converged): returns (dequantized cb[idx], codebook, info)."""
+    from step0_cluster import kmeans_1d  # Step 0 code (STEP0_CODE on sys.path)
+
+    cb, idx, it, shift = kmeans_1d(w, k, C.CLUSTER_ITERS)
+    q = cb[idx]
+    w64 = w.astype(np.float64)
+    rel = float(np.sqrt(np.sum((q - w64) ** 2) / np.sum(w64 ** 2)))
+    return q.astype(np.float32), cb, {"iters": int(it), "last_shift": float(shift),
+                                      "converged": bool(shift < 1e-7), "rel_weight_error": rel}
+
+
 def remove_heads(lw, heads, hd):
     out = {k: lw[k].copy() for k in ATTN}
     for h in heads:
@@ -124,9 +151,20 @@ def _stats(y, yh, m):
     return tf.stack([num, den, tf.reduce_sum((1.0 - cos) * m)])
 
 
+@tf.function(reduce_retracing=True)
+def _kl(l0, l1, m):
+    """KL(p_FP32 || p_option) summed over the masked tokens, and the token count (as step_6/step6_tier1.py)."""
+    lp0, lp1 = tf.nn.log_softmax(l0, -1), tf.nn.log_softmax(l1, -1)
+    kl = tf.reduce_sum(tf.exp(lp0) * (lp0 - lp1), -1)
+    return tf.stack([tf.reduce_sum(kl * m), tf.reduce_sum(m)])
+
+
 class Profiler:
-    def __init__(self, name: str, n_profile: int = C.N_PROFILE, scores_only: bool = False, out_dir=None):
-        self.name, self.n_profile, self.scores_only = name, n_profile, scores_only
+    def __init__(self, name: str, n_profile: int = C.N_PROFILE, scores_only: bool = False, out_dir=None,
+                 only: str | None = None):
+        self.name, self.n_profile, self.scores_only, self.only = name, n_profile, scores_only, only
+        self.with_kl = only == "cluster"           # Step 6 KL proxy for the new rows
+        self._cl, self.codebooks, self.kmeans_log = {}, {}, []
         self.dir = (out_dir or C.OUT) / name
         self.dir.mkdir(parents=True, exist_ok=True)
         self.cfg, self.w = read_model_bin(C.STEP0_RESULTS / "models" / f"{name}.bin", name)
@@ -200,23 +238,44 @@ class Profiler:
         self.check_maxdiff = diff
 
     def forward_metrics(self, layer):
-        acc = np.zeros(7)
+        acc = np.zeros(9)
         for (t, msk), (hs0, lg0) in zip(self.batches, self.base):
             hs, lg = self._fwd(t)
             g = _stats(lg0, lg, msk).numpy()
             loc = g if layer < 0 else _stats(hs0[layer], hs[layer], msk).numpy()
-            acc += [*g, *loc, float(tf.reduce_sum(msk))]
+            kl = _kl(lg0, lg, msk).numpy() if self.with_kl else (0.0, 1.0)
+            acc += [*g, *loc, float(tf.reduce_sum(msk)), *kl]
             self.passes["profile_forward_batches"] += 1
-        return {"out_err": acc[0] / acc[1], "out_err_local": acc[3] / acc[4], "block_influence": acc[5] / acc[6]}
+        out = {"out_err": acc[0] / acc[1], "out_err_local": acc[3] / acc[4], "block_influence": acc[5] / acc[6]}
+        if self.with_kl:
+            out["kl"] = acc[7] / acc[8]
+        return out
 
     def eval_ppl(self):
-        tot, cnt = 0.0, 0
+        """Held-out PPL (formula unchanged); also keeps the per-window mean NLL in self.last_win."""
+        tot, cnt, win = 0.0, 0, []
         for x, y in self.eval:
             ce = tf.nn.sparse_softmax_cross_entropy_with_logits(y, self._logits(x))
             tot += float(tf.reduce_sum(ce))
             cnt += int(np.prod(ce.shape))
+            win.append(tf.reduce_mean(ce, axis=1).numpy().astype(np.float64))
             self.passes["dppl_forward_batches"] += 1
+        self.last_win = np.concatenate(win)
         return float(np.exp(tot / cnt))
+
+    def clustered(self, layer, mat, k):
+        """k-means version of one matrix (cached: k16 / k8 are computed once per matrix)."""
+        key = (layer, mat, k)
+        if key not in self._cl:
+            w = self.w["tok_embeddings"] if layer < 0 else self.orig[layer][mat]
+            t0 = time.time()
+            q, cb, info = cluster(w, k)
+            self.timing["kmeans_s"] = self.timing.get("kmeans_s", 0.0) + time.time() - t0
+            self._cl[key] = q
+            self.codebooks[f"k{k}/{mat}" + ("" if layer < 0 else f".{layer}")] = cb
+            self.kmeans_log.append({"layer": layer, "matrix": mat, "k": k, "n_weights": int(w.size), **info,
+                                    "seconds": round(time.time() - t0, 3)})
+        return self._cl[key]
 
     # ---- one option -----------------------------------------------------------------
     def _assign(self, layer, mats):
@@ -226,8 +285,10 @@ class Profiler:
             for k, v in mats.items():
                 getattr(self.model.blocks[layer], k).assign(v)
 
-    def measure(self, layer, component, option, family, new, detail=""):
-        """Apply `new` (modified matrices of one layer), score it, restore the weights."""
+    def measure(self, layer, component, option, family, new, detail="", is_ref=False):
+        """Apply `new` (modified matrices of one layer), score it, restore the weights.
+
+        is_ref=True marks a paired reference row of --only cluster (re-measured w4 / w3, not a new option)."""
         ref = {"tok_embeddings": self.w["tok_embeddings"]} if layer < 0 else self.orig[layer]
         t0 = time.time()
         self._assign(layer, new)
@@ -243,8 +304,10 @@ class Profiler:
             row["ppl"] = self.eval_ppl()
             self.timing["dppl_s"] += time.time() - t0
             row["dppl"] = row["ppl"] - self.base_ppl
+            row["_win"] = self.last_win
         self._assign(layer, {k: ref[k] for k in new})  # restore
-        row.update(model=self.name, layer=layer, component=component, option=option, family=family, detail=detail)
+        row.update(model=self.name, layer=layer, component=component, option=option, family=family, detail=detail,
+                   _ref=is_ref)
         self.rows.append(row)
         self.dw2.append({(layer, k): float(np.sum((ref[k] - v).astype(np.float64) ** 2)) for k, v in new.items()})
         if not self.scores_only:
@@ -253,7 +316,7 @@ class Profiler:
         return row
 
     # ---- Hessian reference (validation only) ------------------------------------------
-    def hessian_traces(self):
+    def hessian_traces(self, fname="hessian_traces.csv"):
         """Hutchinson tr(H_W) = E[v^T H v], v Rademacher, one HVP (double backprop) per probe."""
         m = self.model
         keys = [(-1, "tok_embeddings")] + [(l, k) for l in range(self.cfg.n_layers) for k in MATS]
@@ -285,7 +348,9 @@ class Profiler:
         S = np.asarray(samples, np.float64)
         n = {key: int(np.prod(v.shape)) for key, v in zip(keys, tvars)}
         self.htrace = {key: S[:, i].mean() for i, key in enumerate(keys)}
-        with open(self.dir / "hessian_traces.csv", "w", newline="") as f:
+        self.htrace_sem = {key: S[:, i].std(ddof=1) / np.sqrt(len(S)) for i, key in enumerate(keys)}
+        self.hn = n
+        with open(self.dir / fname, "w", newline="") as f:
             wr = csv.writer(f)
             wr.writerow(["layer", "matrix", "n_params", "trace", "trace_sem", "trace_per_param"])
             for i, key in enumerate(keys):
@@ -302,7 +367,9 @@ class Profiler:
         tok, msk = self.calib
         P = C.PROFILE_BATCH
         self.batches = [(tf.constant(tok[i:i + P]), tf.constant(msk[i:i + P])) for i in range(0, len(tok), P)]
-        ev = {"x": np.zeros((0, 1), np.int32)} if self.scores_only else np.load(EVAL_FILE)
+        # --only cluster evaluates on the exact published windows
+        eval_file = PUBLISHED / "data" / "eval_windows.npz" if self.only else EVAL_FILE
+        ev = {"x": np.zeros((0, 1), np.int32)} if self.scores_only else np.load(eval_file)
         E = C.EVAL_BATCH
         self.eval = [(tf.constant(ev["x"][i:i + E]), tf.constant(ev["y"][i:i + E])) for i in range(0, len(ev["x"]), E)]
 
@@ -315,9 +382,19 @@ class Profiler:
         else:
             t0 = time.time()
             self.base_ppl = self.eval_ppl()
+            self.base_win = self.last_win
             self.timing["dppl_s"] += time.time() - t0
         print(f"base PPL {self.base_ppl:.4f} on {len(ev['x'])} held-out windows; {int(msk.sum())} calibration tokens; "
               f"instrumented forward max |dlogit| {self.check_maxdiff:.2e}", flush=True)
+        if self.only:  # K1: the base model and windows must reproduce the published Step 1 baseline
+            pub = json.loads((PUBLISHED / self.name / "summary.json").read_text())["base_ppl"]
+            self.base_check = {"published": pub, "measured": self.base_ppl, "abs_diff": abs(self.base_ppl - pub),
+                               "tol": BASE_PPL_TOL}
+            if abs(self.base_ppl - pub) > BASE_PPL_TOL:
+                raise SystemExit(f"STOP {self.name}: base PPL {self.base_ppl:.6f} != published {pub:.6f}")
+            print(f"K1 base PPL matches the published value ({pub:.6f}, |diff| {abs(self.base_ppl - pub):.2e})",
+                  flush=True)
+            return self._run_cluster(t_start)
 
         hd, H, head_order = c.head_dim, c.n_heads, {}
         for l in range(c.n_layers):
@@ -325,6 +402,11 @@ class Profiler:
             for bits in C.QUANT_BITS:
                 self.measure(l, "attn", f"w{bits}", "quant", {k: quantize(lw[k], bits) for k in ATTN}, f"g{C.GROUP_SIZE}")
                 self.measure(l, "mlp", f"w{bits}", "quant", {k: quantize(lw[k], bits) for k in MLP}, f"g{C.GROUP_SIZE}")
+            for k in C.CLUSTER_KS:
+                self.measure(l, "attn", f"k{k}", C.CLUSTER_FAMILY, {m: self.clustered(l, m, k) for m in ATTN},
+                             "per-matrix codebook")
+                self.measure(l, "mlp", f"k{k}", C.CLUSTER_FAMILY, {m: self.clustered(l, m, k) for m in MLP},
+                             "per-matrix codebook")
             for r in svd_ranks(c):
                 self.measure(l, "mlp", f"svd{r}", "svd", {k: low_rank(lw[k], r) for k in MLP}, f"rank {r}")
             single = [self.measure(l, "attn", f"prune_head{j}", "heads", remove_heads(lw, [j], hd), f"remove [{j}]")
@@ -338,6 +420,9 @@ class Profiler:
         for bits in C.QUANT_BITS:
             self.measure(-1, "head", f"w{bits}", "quant",
                          {"tok_embeddings": quantize(self.w["tok_embeddings"], bits)}, f"g{C.GROUP_SIZE} tied")
+        for k in C.CLUSTER_KS:
+            self.measure(-1, "head", f"k{k}", C.CLUSTER_FAMILY,
+                         {"tok_embeddings": self.clustered(-1, "tok_embeddings", k)}, "one codebook, tied")
 
         if self.scores_only:
             for row in self.rows:
@@ -362,6 +447,101 @@ class Profiler:
         }
         (self.dir / "summary.json").write_text(json.dumps(summary, indent=2))
         print(f"=== {self.name} done: {len(self.rows)} options, timing {summary['timing_s']}", flush=True)
+
+    # ---- --only cluster ---------------------------------------------------------------
+    def _run_cluster(self, t_start):
+        """k16 / k8 rows (+ paired w4 / w3 references), Hessian score from the published traces, checks K2-K6."""
+        c, G = self.cfg, f"g{C.GROUP_SIZE}"
+        for l in range(c.n_layers):
+            lw = self.orig[l]
+            for comp, mats in (("attn", ATTN), ("mlp", MLP)):
+                for bits in C.CLUSTER_REF_BITS:
+                    self.measure(l, comp, f"w{bits}", "quant", {k: quantize(lw[k], bits) for k in mats}, G, is_ref=True)
+                for k in C.CLUSTER_KS:
+                    self.measure(l, comp, f"k{k}", C.CLUSTER_FAMILY, {m: self.clustered(l, m, k) for m in mats},
+                                 "per-matrix codebook")
+        emb = self.w["tok_embeddings"]
+        for bits in C.CLUSTER_REF_BITS:
+            self.measure(-1, "head", f"w{bits}", "quant", {"tok_embeddings": quantize(emb, bits)}, f"{G} tied", is_ref=True)
+        for k in C.CLUSTER_KS:
+            self.measure(-1, "head", f"k{k}", C.CLUSTER_FAMILY, {"tok_embeddings": self.clustered(-1, "tok_embeddings", k)},
+                         "one codebook, tied")
+
+        # Hessian score: published traces (same scale as the published rows); re-run Hutchinson as check K3
+        print("Hessian traces (re-run as a check) ...", flush=True)
+        self.hessian_traces("hessian_traces_recomputed.csv")
+        pub_tr = {(int(r["layer"]), r["matrix"]): r for r in csv.DictReader(open(PUBLISHED / self.name / "hessian_traces.csv"))}
+        for row, d in zip(self.rows, self.dw2):
+            row["hessian_score_recomputed"] = row["hessian_score"]
+            row["hessian_score"] = float(sum(float(pub_tr[k]["trace"]) / int(pub_tr[k]["n_params"]) * v for k, v in d.items()))
+        rel = {k: abs(self.htrace[k] - float(r["trace"])) / abs(float(r["trace"])) for k, r in pub_tr.items()}
+        in_sem = {k: abs(self.htrace[k] - float(r["trace"])) / max(float(r["trace_sem"]), 1e-30) for k, r in pub_tr.items()}
+        trace_check = {"n_matrices": len(rel), "max_rel_diff": max(rel.values()),
+                       "median_rel_diff": float(np.median(list(rel.values()))),
+                       "median_diff_in_published_sem": float(np.median(list(in_sem.values()))),
+                       "max_diff_in_published_sem": max(in_sem.values())}
+
+        # K2: re-measured w4 / w3 against the published rows
+        pub = {(int(r["layer"]), r["component"], r["option"]): r
+               for r in csv.DictReader(open(PUBLISHED / self.name / "sensitivity_table.csv"))}
+        new = [r for r in self.rows if not r["_ref"]]
+        refs = [r for r in self.rows if r["_ref"]]
+        for r in refs:
+            p = pub[(r["layer"], r["component"], r["option"])]
+            r["published_dppl"], r["published_out_err"] = float(p["dppl"]), float(p["out_err"])
+            r["published_hessian_score"] = float(p["hessian_score"])
+        ref_check = {
+            "n_rows": len(refs),
+            "max_abs_dppl_diff": max(abs(r["dppl"] - r["published_dppl"]) for r in refs),
+            "max_rel_out_err_diff": max(abs(r["out_err"] - r["published_out_err"]) / r["published_out_err"] for r in refs),
+            "max_rel_hessian_score_diff": max(abs(r["hessian_score"] - r["published_hessian_score"])
+                                              / abs(r["published_hessian_score"]) for r in refs)}
+
+        # K5: codebooks vs Step 0's converged codebooks (k16x / k8x) of the same matrices
+        cb_check = {"compared": 0, "max_abs_diff": None, "source": None}
+        cdir = Path(os.environ.get("STEP0_CLUSTER_DIR", C.STEP0_RESULTS / "clustering"))
+        if (cdir / f"codebooks_{self.name}.npz").exists():
+            z = np.load(cdir / f"codebooks_{self.name}.npz")  # keys "k16x/wq.0", "k8x/tok_embeddings", ...
+            s0 = {key: key.replace("/", "x/", 1) for key in self.codebooks}
+            diffs = [float(np.max(np.abs(cb - z[s0[key]]))) for key, cb in self.codebooks.items() if s0[key] in z.files]
+            cb_check = {"compared": len(diffs), "of": len(self.codebooks),
+                        "max_abs_diff": max(diffs) if diffs else None, "source": str(cdir)}
+
+        # outputs (only under results/clustering/<model>/)
+        with open(self.dir / "sensitivity_table_cluster.csv", "w", newline="") as f:
+            wr = csv.DictWriter(f, fieldnames=CLUSTER_FIELDS)
+            wr.writeheader()
+            wr.writerows({k: r[k] for k in CLUSTER_FIELDS} for r in new)
+        rf = (*CLUSTER_FIELDS, "published_dppl", "published_out_err", "published_hessian_score")
+        with open(self.dir / "quant_ref_table.csv", "w", newline="") as f:
+            wr = csv.DictWriter(f, fieldnames=rf)
+            wr.writeheader()
+            wr.writerows({k: r[k] for k in rf} for r in refs)
+        np.savez_compressed(self.dir / "window_nll.npz", base=self.base_win,
+                            **{_wkey(r["layer"], r["component"], r["option"]): r["_win"] for r in self.rows})
+        np.savez(self.dir / "codebooks.npz", **self.codebooks)
+        with open(self.dir / "kmeans.csv", "w", newline="") as f:
+            wr = csv.DictWriter(f, fieldnames=list(self.kmeans_log[0]))
+            wr.writeheader()
+            wr.writerows(self.kmeans_log)
+        finite = all(np.isfinite([r[k] for k in (*METRICS, "kl", "hessian_score", "dppl")]).all() for r in new)
+        summary = {
+            "model": self.name, "config": c.to_dict(), "base_ppl": self.base_ppl,
+            "eval_windows": len(self.base_win), "calibration_stories": int(len(self.calib[0])),
+            "calibration_tokens": int(self.calib[1].sum()), "n_new_rows": len(new), "n_ref_rows": len(refs),
+            "checks": {"K1_base_ppl": self.base_check, "K2_ref_rows": ref_check, "K3_hessian_traces": trace_check,
+                       "K4_kmeans": {"matrices": len(self.kmeans_log),
+                                     "not_converged": [d for d in self.kmeans_log if not d["converged"]],
+                                     "max_iters": max(d["iters"] for d in self.kmeans_log)},
+                       "K5_codebooks_vs_step0": cb_check, "K6_all_finite": bool(finite)},
+            "instrumented_forward_max_abs_diff": self.check_maxdiff, "hutchinson_samples": C.HUTCH_SAMPLES,
+            "kmeans": {"iters_cap": C.CLUSTER_ITERS, "tolerance": 1e-7, "seeding": "quantiles"},
+            "timing_s": {k: round(v, 2) for k, v in self.timing.items()}, "passes": self.passes,
+            "total_s": round(time.time() - t_start, 1), "gpu": [d.name for d in tf.config.list_physical_devices("GPU")],
+        }
+        (self.dir / "summary.json").write_text(json.dumps(summary, indent=2))
+        print(f"=== {self.name} cluster done: {len(new)} new rows, {len(refs)} reference rows; checks "
+              f"{json.dumps(summary['checks'], default=str)[:600]}", flush=True)
 
 
 # ------------------------------------------------------------------------------ report
@@ -482,6 +662,211 @@ def compare_cheap(ns):
     print("\n".join(md))
 
 
+# ------------------------------------------------------------------------------ clustering report
+PAIRS = (("k16", "w4"), ("k8", "w3"))
+C2_EXPECT = {"tinystories-1m": "below", "tinystories-3m": "below", "tinystories-8m": "above"}  # Step 0 whole-model
+
+
+def _proxies_file(name):
+    """Step 6 part A proxies (KL of every published row): dataset copy or the local step_6 results."""
+    flat = Path(os.environ.get("STEP1_REF", C.OUT)) / f"ref_{name}_proxies.csv"
+    return flat if flat.exists() else C.HERE.parent / "step_6" / "results" / "proxies" / name / "proxies.csv"
+
+
+def _ci(a):
+    return float(np.percentile(a, 2.5)), float(np.percentile(a, 97.5))
+
+
+def _f(x, d=3):
+    return "n/a" if x is None or (isinstance(x, float) and np.isnan(x)) else f"{x:.{d}f}"
+
+
+def cluster_report(models=None):
+    """Paired bootstrap CIs, layer-rank agreement, rho and checks for the --only cluster rows (claims C1-C6)."""
+    from scipy.stats import spearmanr
+
+    out, B = C.CLUSTER_OUT, C.BOOT_RESAMPLES
+    pairs_rows, comp_rows, rank_rows, rho_rows, all_new, res = [], [], [], [], [], {}
+    md = ["# Step 1 - clustering options: report (generated by `step1_profile.py --cluster-report`)", "",
+          f"Paired bootstrap: {B} resamples of the held-out windows, percentile 95 % CI; one index set per model, "
+          "shared by every option. dPPL = PPL(option) - PPL(base). Claims and pass rules: `STEP1_CLUSTER_PLAN.md`.", ""]
+    for name in models or C.MODELS:
+        d = out / name
+        if not (d / "sensitivity_table_cluster.csv").exists():
+            continue
+        s = json.loads((d / "summary.json").read_text())
+        num = lambda r: {**r, **{k: float(r[k]) for k in r if k not in  # noqa: E731
+                                 ("model", "component", "option", "family", "detail")}, "layer": int(r["layer"])}
+        new = [num(r) for r in csv.DictReader(open(d / "sensitivity_table_cluster.csv"))]
+        refs = [num(r) for r in csv.DictReader(open(d / "quant_ref_table.csv"))]
+        all_new += [{k: r[k] for k in CLUSTER_FIELDS} for r in new]
+        z = np.load(d / "window_nll.npz")
+        W = len(z["base"])
+        idx = np.random.default_rng(C.SEED).integers(0, W, size=(B, W))
+        bp = {k: np.exp(z[k][idx].mean(axis=1)) for k in z.files}
+        pt = {k: float(np.exp(z[k].mean())) for k in z.files}
+        dp = lambda l, c, o: pt[_wkey(l, c, o)] - pt["base"]  # noqa: E731
+        units = sorted({(r["layer"], r["component"]) for r in new}, key=lambda u: (u[1] == "head", u[0], u[1]))
+        R = {"checks": s["checks"], "base_ppl": s["base_ppl"]}
+
+        # C1 / C2 per unit and per component (mean over layers)
+        for l, comp in units:
+            for a, b in PAIRS:
+                dd = bp[_wkey(l, comp, a)] - bp[_wkey(l, comp, b)]
+                lo, hi = _ci(dd)
+                pairs_rows.append({"model": name, "layer": l, "component": comp, "pair": f"{a} - {b}",
+                                   "dppl_a": dp(l, comp, a), "dppl_b": dp(l, comp, b),
+                                   "diff": pt[_wkey(l, comp, a)] - pt[_wkey(l, comp, b)], "ci_lo": lo, "ci_hi": hi,
+                                   "share_above_0": float((dd > 0).mean())})
+        for comp in ("attn", "mlp", "head"):
+            ls = [l for l, c in units if c == comp]
+            for o in ("k16", "w4", "k8", "w3"):
+                b_ = np.mean([bp[_wkey(l, comp, o)] - bp["base"] for l in ls], axis=0)
+                comp_rows.append({"model": name, "component": comp, "what": o, "n_layers": len(ls),
+                                  "mean_dppl": float(np.mean([dp(l, comp, o) for l in ls])), "ci_lo": _ci(b_)[0],
+                                  "ci_hi": _ci(b_)[1], "share_above_0": float((b_ > 0).mean())})
+            for a, b in PAIRS:
+                b_ = np.mean([bp[_wkey(l, comp, a)] - bp[_wkey(l, comp, b)] for l in ls], axis=0)
+                r_ = {"model": name, "component": comp, "what": f"{a} - {b}", "n_layers": len(ls),
+                      "mean_dppl": float(np.mean([dp(l, comp, a) - dp(l, comp, b) for l in ls])),
+                      "ci_lo": _ci(b_)[0], "ci_hi": _ci(b_)[1], "share_above_0": float((b_ > 0).mean())}
+                comp_rows.append(r_)
+                R[f"{comp}:{a}-{b}"] = r_
+
+        # C3: same sensitive units? rho over all (layer, component) units, and per component over layers
+        for a, b in PAIRS:
+            xa, xb = [dp(l, c, a) for l, c in units], [dp(l, c, b) for l, c in units]
+            top_a, top_b = units[int(np.argmax(xa))], units[int(np.argmax(xb))]
+            rho = spearman(xa, xb)
+            rank_rows.append({"model": name, "scope": "all units", "pair": f"{a} vs {b}", "n": len(units), "rho": rho,
+                              "top_a": f"L{top_a[0]} {top_a[1]}", "top_b": f"L{top_b[0]} {top_b[1]}",
+                              "same_top": top_a == top_b})
+            R[f"rank:{a}-{b}"] = rho
+            for comp in ("attn", "mlp"):
+                ls = [l for l, c in units if c == comp]
+                ya, yb = [dp(l, comp, a) for l in ls], [dp(l, comp, b) for l in ls]
+                rank_rows.append({"model": name, "scope": comp, "pair": f"{a} vs {b}", "n": len(ls),
+                                  "rho": spearman(ya, yb), "top_a": f"L{ls[int(np.argmax(ya))]}",
+                                  "top_b": f"L{ls[int(np.argmax(yb))]}",
+                                  "same_top": int(np.argmax(ya)) == int(np.argmax(yb))})
+
+        # C4-C6: rho of the scores vs dPPL (new rows; all rows = published + new)
+        pub = [num(r) for r in csv.DictReader(open(PUBLISHED / name / "sensitivity_table.csv"))]
+        pf = _proxies_file(name)
+        kl_pub = ({(int(r["layer"]), r["component"], r["option"]): float(r["kl"]) for r in csv.DictReader(open(pf))}
+                  if pf.exists() else {})
+        for r in pub:
+            r["kl"] = kl_pub.get((r["layer"], r["component"], r["option"]), float("nan"))
+        both = pub + new
+        for metric in (*METRICS, "kl", "hessian_score"):
+            for vs in ("dppl", "hessian_score"):
+                if metric == vs:
+                    continue
+                for scope, rows in (("new rows", new), ("all rows", both)):
+                    rows = [r for r in rows if np.isfinite(r[metric])]
+                    rho = spearman([r[metric] for r in rows], [r[vs] for r in rows])
+                    rho_rows.append({"model": name, "metric": metric, "vs": vs, "scope": scope, "n": len(rows),
+                                     "rho": rho, "pass": bool(rho > C.RHO_TARGET)})
+                    R[f"rho:{metric}:{vs}:{scope}"] = rho
+        rng = np.random.default_rng(C.SEED)
+        S_, K_, D_ = (np.array([r[k] for r in new]) for k in ("out_err", "kl", "dppl"))
+        diffs = []
+        for _ in range(B):
+            i = rng.integers(0, len(new), len(new))
+            if np.ptp(D_[i]) > 0:
+                diffs.append(spearmanr(K_[i], D_[i])[0] - spearmanr(S_[i], D_[i])[0])
+        R["C5"] = {"diff": R["rho:kl:dppl:new rows"] - R["rho:out_err:dppl:new rows"], "ci": _ci(np.array(diffs))}
+        R["most_least"] = {}
+        for comp in ("attn", "mlp"):
+            ls = [l for l, c in units if c == comp]
+            for o in ("k16", "k8"):
+                v = [dp(l, comp, o) for l in ls]
+                R["most_least"][f"{comp} {o}"] = (ls[int(np.argmax(v))], max(v), ls[int(np.argmin(v))], min(v))
+        res[name] = R
+
+        # ---- markdown per model
+        ck = s["checks"]
+        md += [f"## {name}", "",
+               f"- K1 base PPL {s['base_ppl']:.6f} (published {ck['K1_base_ppl']['published']:.6f}, |diff| "
+               f"{ck['K1_base_ppl']['abs_diff']:.1e})",
+               f"- K2 re-measured w4 / w3 ({ck['K2_ref_rows']['n_rows']} rows) vs published: max |dPPL diff| "
+               f"{ck['K2_ref_rows']['max_abs_dppl_diff']:.1e}, max rel. S diff {ck['K2_ref_rows']['max_rel_out_err_diff']:.1e}, "
+               f"max rel. Hessian-score diff {ck['K2_ref_rows']['max_rel_hessian_score_diff']:.1e}",
+               f"- K3 re-run Hutchinson traces vs published: median rel. diff "
+               f"{ck['K3_hessian_traces']['median_rel_diff']:.1e} (median {ck['K3_hessian_traces']['median_diff_in_published_sem']:.2f} SEM)",
+               f"- K4 k-means: {ck['K4_kmeans']['matrices']} codebooks, max {ck['K4_kmeans']['max_iters']} iterations, "
+               f"{len(ck['K4_kmeans']['not_converged'])} not converged",
+               f"- K5 codebooks vs Step 0 k16x / k8x: {ck['K5_codebooks_vs_step0'].get('compared')} compared, max |diff| "
+               f"{ck['K5_codebooks_vs_step0'].get('max_abs_diff')}",
+               f"- K6 all new rows finite: {ck['K6_all_finite']}", "",
+               "Mean dPPL over layers per component (95 % CI):", "",
+               "| component | k16 | w4 | k16 - w4 | k8 | w3 | k8 - w3 |", "|---|---|---|---|---|---|---|"]
+        cr = {(r["component"], r["what"]): r for r in comp_rows if r["model"] == name}
+        for comp in ("attn", "mlp", "head"):
+            md.append(f"| {comp} | " + " | ".join(
+                f"{cr[comp, w]['mean_dppl']:+.4f} [{cr[comp, w]['ci_lo']:+.4f}, {cr[comp, w]['ci_hi']:+.4f}]"
+                for w in ("k16", "w4", "k16 - w4", "k8", "w3", "k8 - w3")) + " |")
+        md += ["", "Per (layer, component): dPPL and the paired difference (95 % CI):", "",
+               "| unit | k16 | w4 | k16 - w4 [CI] | k8 | w3 | k8 - w3 [CI] |", "|---|---|---|---|---|---|---|"]
+        pr = {(r["layer"], r["component"], r["pair"]): r for r in pairs_rows if r["model"] == name}
+        for l, comp in units:
+            p1, p2 = pr[l, comp, "k16 - w4"], pr[l, comp, "k8 - w3"]
+            md.append(f"| L{l} {comp} | {p1['dppl_a']:+.4f} | {p1['dppl_b']:+.4f} | {p1['diff']:+.4f} "
+                      f"[{p1['ci_lo']:+.4f}, {p1['ci_hi']:+.4f}] | {p2['dppl_a']:+.4f} | {p2['dppl_b']:+.4f} | "
+                      f"{p2['diff']:+.4f} [{p2['ci_lo']:+.4f}, {p2['ci_hi']:+.4f}] |")
+        md += ["", "Layer-rank agreement (Spearman rho of dPPL):", "", "| scope | pair | n | rho | most sensitive (a / b) |",
+               "|---|---|---|---|---|"]
+        md += [f"| {r['scope']} | {r['pair']} | {r['n']} | {_f(r['rho'])} | {r['top_a']} / {r['top_b']} |"
+               for r in rank_rows if r["model"] == name]
+        md += ["", "Spearman rho vs dPPL (new rows / all rows):", "", "| metric | new rows | all rows |", "|---|---|---|"]
+        md += [f"| {m} | {_f(R[f'rho:{m}:dppl:new rows'])} | {_f(R[f'rho:{m}:dppl:all rows'])} |"
+               for m in (*METRICS, "kl", "hessian_score")]
+        md += [f"", f"S vs Hessian score, new rows: {_f(R['rho:out_err:hessian_score:new rows'])}. "
+               f"rho(KL) - rho(S) on new rows: {R['C5']['diff']:+.3f} [{R['C5']['ci'][0]:+.3f}, {R['C5']['ci'][1]:+.3f}].", ""]
+
+    # ---- rule-based verdicts (pass rules of STEP1_CLUSTER_PLAN.md)
+    ms = list(res)
+    V = {}
+    c1 = {}
+    for comp in ("attn", "mlp", "head"):
+        r_ = [res[m][f"{comp}:k16-w4"] for m in ms]
+        c1[comp] = ("supported" if all(x["ci_lo"] > 0 for x in r_) else
+                    "rejected" if all(x["ci_hi"] < 0 for x in r_) else "corrected")
+    V["C1"] = ("supported" if all(v == "supported" for v in c1.values()) else
+               "rejected" if all(v == "rejected" for v in c1.values()) else "corrected", c1)
+    c2 = {}
+    for comp in ("attn", "mlp", "head"):
+        ok = [(res[m][f"{comp}:k8-w3"]["ci_hi"] < 0) if C2_EXPECT[m] == "below" else (res[m][f"{comp}:k8-w3"]["ci_lo"] > 0)
+              for m in ms]
+        c2[comp] = "supported" if all(ok) else "corrected"
+    V["C2"] = ("supported" if all(v == "supported" for v in c2.values()) else "corrected", c2)
+    r3 = [res[m][f"rank:{p}"] for m in ms for p in ("k16-w4", "k8-w3")]
+    V["C3"] = ("supported" if min(r3) > 0.8 else "rejected" if max(r3) < 0.5 else "corrected", min(r3))
+    rn = [res[m]["rho:out_err:dppl:new rows"] for m in ms]
+    ra = [res[m]["rho:out_err:dppl:all rows"] for m in ms]
+    V["C4"] = ("supported" if min(rn) > 0.8 and min(ra) > 0.8 else
+               "rejected" if max(rn) <= 0.8 and max(ra) <= 0.8 else "corrected", (min(rn), min(ra)))
+    c5 = [res[m]["C5"] for m in ms]
+    V["C5"] = ("rejected" if any(x["ci"][1] < 0 for x in c5) else
+               "supported" if all(x["diff"] >= 0 for x in c5) and any(x["ci"][0] > 0 for x in c5) else "corrected",
+               [round(x["diff"], 4) for x in c5])
+    r6 = [res[m]["rho:out_err:hessian_score:new rows"] for m in ms]
+    V["C6"] = ("supported" if min(r6) > 0.8 else "rejected" if max(r6) < 0.5 else "corrected", min(r6))
+    md += ["## Rule-based verdicts", "", "| claim | verdict | detail |", "|---|---|---|"]
+    md += [f"| {k} | {v[0]} | {v[1]} |" for k, v in V.items()]
+
+    for fn, rows in (("bootstrap_pairs.csv", pairs_rows), ("component_means.csv", comp_rows),
+                     ("layer_rank.csv", rank_rows), ("spearman_cluster.csv", rho_rows),
+                     ("sensitivity_table_cluster.csv", all_new)):
+        with open(out / fn, "w", newline="") as f:
+            wr = csv.DictWriter(f, fieldnames=list(rows[0]))
+            wr.writeheader()
+            wr.writerows(rows)
+    (out / "verdicts.json").write_text(json.dumps({"verdicts": V, "per_model": res}, indent=2, default=str))
+    (out / "STEP1_CLUSTER_REPORT.md").write_text("\n".join(md))
+    print("\n".join(md))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="+", default=C.MODELS)
@@ -490,6 +875,8 @@ def main():
     ap.add_argument("--scores-only", type=int, nargs="+", metavar="N",
                     help="forward scores only, from the first N calibration stories (one run per N)")
     ap.add_argument("--compare", type=int, nargs="+", metavar="N", help="compare --scores-only runs to the full run")
+    ap.add_argument("--only", choices=["cluster"], help="measure only these options -> results/clustering/")
+    ap.add_argument("--cluster-report", action="store_true", help="bootstrap CIs, rho, checks for --only cluster")
     a = ap.parse_args()
     C.OUT.mkdir(parents=True, exist_ok=True)
     if a.prepare:
@@ -498,8 +885,14 @@ def main():
         return report()
     if a.compare:
         return compare_cheap(a.compare)
+    if a.cluster_report:
+        return cluster_report()
     for g in tf.config.list_physical_devices("GPU"):
         tf.config.experimental.set_memory_growth(g, True)
+    if a.only:
+        for name in a.models:
+            Profiler(name, out_dir=C.CLUSTER_OUT, only=a.only).run()
+        return
     if a.scores_only:
         for n in a.scores_only:
             for name in a.models:

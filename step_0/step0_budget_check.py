@@ -29,6 +29,19 @@ def storage_bytes(cfg, bits):
     return 28 + mats * bits // 8 + scales + norms * 4
 
 
+def clustered_bytes(cfg, k):
+    """k-means clustering: log2(k)-bit index per weight + one float32 codebook of k values per matrix."""
+    mats = cfg.vocab_size * cfg.dim + cfg.n_layers * (2 * cfg.dim * cfg.dim + 2 * cfg.dim * cfg.kv_dim
+                                                      + 3 * cfg.dim * cfg.hidden_dim)
+    n_mat = 1 + 7 * cfg.n_layers
+    norms = (2 * cfg.n_layers + 1) * cfg.dim
+    return 28 + mats * K_BITS[k] // 8 + n_mat * k * 4 + norms * 4
+
+
+K_BITS = {16: 4, 8: 3}
+FORMATS = [(b, f"w{b}", b) for b in C.LUT_BITS] + [(f"k{k}", f"wk{k}", None) for k in C.CLUSTER_KS]
+
+
 def kv_bytes(cfg, kv_bits, ctx):
     data = 2 * cfg.n_layers * ctx * cfg.kv_dim * kv_bits // 8
     scales = 0 if kv_bits == 32 else cfg.n_layers * (cfg.kv_dim + ctx) * 4  # key per-channel, value per-token
@@ -60,16 +73,16 @@ def main():
         lut_dev = b["lut_device"] if b["lut_device"] in available else (available[0] if available else None)
         lut = load_lut(lut_dev) if lut_dev else None
         for name, cfg in C.MODELS.items():
-            for bits in C.LUT_BITS:
+            for bits, key, ubits in FORMATS:
                 for kvb in (32, 8, 4):
                     for ctx in (cfg.max_seq_len, 64):
-                        st = storage_bytes(cfg, bits)
+                        st = storage_bytes(cfg, ubits) if ubits else clustered_bytes(cfg, int(bits[1:]))
                         ram = kv_bytes(cfg, kvb, ctx) + act_bytes(cfg, ctx) + (st if b["weights_in_ram"] else 0)
                         lat = None
                         if lut:
-                            a = lut.get((name, "attn", f"w{bits}_kv{kvb}_heads{cfg.n_heads}"))
-                            m = lut.get((name, "mlp", f"w{bits}_full"))
-                            h = lut.get((name, "head", f"w{bits}"))
+                            a = lut.get((name, "attn", f"{key}_kv{kvb}_heads{cfg.n_heads}"))
+                            m = lut.get((name, "mlp", f"{key}_full"))
+                            h = lut.get((name, "head", key))
                             if None not in (a, m, h):
                                 lat = (cfg.n_layers * (a + m) + h) / 1000
                         rows.append({
@@ -98,7 +111,7 @@ def main():
         for r in rows:
             if r["device"] == dev and r["context"] == C.SEQ_LEN and r["kv_bits"] in (32, 8):
                 ok = lambda v: "-" if v == "" else ("yes" if v else "no")  # noqa: E731
-                md.append(f"| {r['model']} | {r['weight_bits']}b | {r['kv_bits']}b | {r['storage_MB']} | {r['ram_KB']} | "
+                md.append(f"| {r['model']} | {r['weight_bits']}{'b' if isinstance(r['weight_bits'], int) else ''} | {r['kv_bits']}b | {r['storage_MB']} | {r['ram_KB']} | "
                           f"{r['latency_ms_per_token'] or '-'}{' (' + r['latency_source'] + ')' if r['latency_source'].startswith('proxy') else ''} | "
                           f"{ok(r['fits_F'])} | {ok(r['fits_S'])} | {ok(r['fits_T'])} |")
         md.append("")

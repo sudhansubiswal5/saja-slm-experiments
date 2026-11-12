@@ -61,6 +61,11 @@ LUT_GROUP_SIZE = 32
 SVD_RANK_FRACTIONS = (0.125, 0.25, 0.5)   # rank r = fraction x dim, for the MLP weights
 ATTN_CONTEXTS = (32, 64, 128, 256)
 
+# k-means weight clustering (CLUSTERING_PLAN.md): one codebook of k float32 values per weight matrix
+CLUSTER_KS = (16, 8)                      # 4-bit and 3-bit indices
+CLUSTER_ITERS = 100
+CLUSTER_DIR = OUT / "clustering"
+
 
 def ensure_dirs():
     for d in (DATA_DIR, MODEL_DIR, LUT_DIR, REPORT_DIR):

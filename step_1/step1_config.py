@@ -32,8 +32,17 @@ SEED = 0
 #   attn        heads{h}         keep h heads: remove the H-h heads with the lowest S(l, prune_head)
 #   block       drop             skip the whole transformer block
 #   head (l=-1) w{8,4,3}         tied embedding / classifier quantized
+#   attn / mlp  k{16,8}          k-means weight clustering, one float32 codebook per matrix (Step 0
+#                                step0_cluster.kmeans_1d, converged); family "cluster"
+#   head (l=-1) k{16,8}          the same for the tied embedding / classifier
 QUANT_BITS = (8, 4, 3)
 GROUP_SIZE = C0.LUT_GROUP_SIZE    # 32
+CLUSTER_KS = (16, 8)              # 4-bit / 3-bit indices
+CLUSTER_ITERS = 1000              # cap; stops earlier at centroid shift < 1e-7 (Step 0 "k16x" / "k8x")
+CLUSTER_FAMILY = "cluster"
+CLUSTER_REF_BITS = (4, 3)         # w4 / w3 re-measured as paired references for k16 / k8
+CLUSTER_OUT = OUT / "clustering"  # --only cluster writes here; the published results stay untouched
+BOOT_RESAMPLES = 1000             # paired bootstrap over the held-out windows (as step0_cluster.py)
 
 # ---------------------------------------------------------------- 6. forward-pass metrics
 N_PROFILE = 256                   # calibration stories used for every forward-only score (all of them)

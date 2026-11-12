@@ -1,0 +1,79 @@
+{
+  "model": "tinystories-1m",
+  "config": {
+    "name": "tinystories-1m",
+    "dim": 128,
+    "n_layers": 4,
+    "n_heads": 4,
+    "vocab_size": 2048,
+    "max_seq_len": 256,
+    "n_kv_heads": 4,
+    "multiple_of": 32,
+    "hidden_dim": 352,
+    "norm_eps": 1e-05,
+    "rope_theta": 10000.0,
+    "head_dim": 32,
+    "n_params": 1066112
+  },
+  "base_ppl": 5.575331521779769,
+  "eval_windows": 512,
+  "calibration_stories": 256,
+  "calibration_tokens": 54795,
+  "n_new_rows": 18,
+  "n_ref_rows": 18,
+  "checks": {
+    "K1_base_ppl": {
+      "published": 5.575331438700856,
+      "measured": 5.575331521779769,
+      "abs_diff": 8.307891263825695e-08,
+      "tol": 0.0001
+    },
+    "K2_ref_rows": {
+      "n_rows": 18,
+      "max_abs_dppl_diff": 2.628479611743728e-07,
+      "max_rel_out_err_diff": 0.0,
+      "max_rel_hessian_score_diff": 2.0919121873065487e-16
+    },
+    "K3_hessian_traces": {
+      "n_matrices": 29,
+      "max_rel_diff": 5.5484190499820785e-08,
+      "median_rel_diff": 8.128520576800056e-09,
+      "median_diff_in_published_sem": 4.642174461038145e-07,
+      "max_diff_in_published_sem": 1.248297940493623e-06
+    },
+    "K4_kmeans": {
+      "matrices": 58,
+      "not_converged": [],
+      "max_iters": 292
+    },
+    "K5_codebooks_vs_step0": {
+      "compared": 58,
+      "of": 58,
+      "max_abs_diff": 0.0,
+      "source": "/kaggle/input/notebooks/sudhansubiswal5/step0cluster/step_0_results/clustering"
+    },
+    "K6_all_finite": true
+  },
+  "instrumented_forward_max_abs_diff": 0.0,
+  "hutchinson_samples": 64,
+  "kmeans": {
+    "iters_cap": 1000,
+    "tolerance": 1e-07,
+    "seeding": "quantiles"
+  },
+  "timing_s": {
+    "profile_s": 10.79,
+    "hessian_s": 20.31,
+    "dppl_s": 12.98,
+    "kmeans_s": 8.0
+  },
+  "passes": {
+    "profile_forward_batches": 144,
+    "dppl_forward_batches": 296,
+    "hvp_batches": 64
+  },
+  "total_s": 52.6,
+  "gpu": [
+    "/physical_device:GPU:0"
+  ]
+}
