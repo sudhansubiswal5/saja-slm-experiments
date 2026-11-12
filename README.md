@@ -78,7 +78,19 @@ In Step 2 (joint allocation with clustered options, `step_2/results/clustering/S
 - **With float16 INT scales:** the gain is 5–22× smaller at F15 (lost for 8M) and survives at F12.
 - **With a zig cc LUT:** clustering gives no latency-scenario gain. The gcc gains come from gcc's slow INT4 kernel.
 
-Clustering is not yet part of Steps 3–6.
+Validation (`step_2/results/clustering_validation/STEP2_CLUSTER_VALIDATION.md`, Kaggle `step2clusterval`):
+- **Refinement fix:** refining from both the clustering-on and the clustering-off ILP solutions (`--refine-both`)
+  removes the one loss (8M ESP32-S3 kv4, +0.47 → 0). Clustering is then never worse.
+- **Replicates on unseen data:** the gains hold on Step 0 validation windows 512–6,399, which were never used for
+  selection. With float16 scales, F12 changes by −3.27 / −1.00 / −0.36 PPL, all with CIs below 0, and there are no
+  sign flips.
+- **Fair baseline:** with float16 scales, 31 / 27 / 25 % of the float32-scale gain remains at F12.
+- **Step 3 with clustering** (`step_3/results/clustering/STEP3_CLUSTER_RESULTS.md`):
+  - unchanged for 1M and 3M;
+  - for 8M, −0.016 PPL with 5 k16 units, leaving 2,020 B under the 6 MiB budget.
+
+Clustering is not part of Steps 4–6: the Step 4 files are unchanged, by decision. It remains a simulated Step 2 / 3
+result, and no clustered model has run on a device.
 
 ### Step 2: joint ILP vs uniform quantization (held-out PPL)
 
@@ -189,7 +201,7 @@ Timing protocol: core 3 pinned, 0.5 s warm-up, median of 5 runs of 256 greedy to
 | Trained models (llama2.c `.bin`) + tokenizer | `step_0/results/models/`, `step_0/results/data/` |
 | Latency LUTs | `step_0/results/latency_lut/` |
 | Sensitivity tables | `step_1/results/<model>/sensitivity_table.csv` |
-| Weight clustering (Step 0 whole-model, Step 1 single options, Step 2 allocation runs R0–R4; codebooks, per-window NLL) | `step_0/results/clustering/`, `step_1/results/clustering/`, `step_2/results/clustering/` |
+| Weight clustering (Step 0 whole-model, Step 1 single options, Step 2 allocation runs R0–R4 and their validation, Step 3 re-solve; codebooks, per-window NLL) | `step_0/results/clustering/`, `step_1/results/clustering/`, `step_2/results/clustering/`, `step_2/results/clustering_validation/`, `step_3/results/clustering/` |
 | Allocations per scenario | `step_2/results/<model>/<scenario>.json` |
 | KV schemes for assembly | `step_3/results/<model>/kv_for_step4_esp32s3.json` |
 | Packed compressed models | `step_4/results/<model>/artifacts/*.saja`, `step_6/results/<model>/artifacts/*_v6.saja` |

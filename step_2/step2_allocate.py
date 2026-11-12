@@ -312,6 +312,38 @@ def assign_nearest(w, cb):
     return np.searchsorted((c[:-1] + c[1:]) / 2, w.astype(np.float64).ravel()).reshape(w.shape), c.astype(np.float32)
 
 
+def load_eval_set(which="step1_512"):
+    """Held-out windows ({"x", "y"}, info). "step1_512" = Step 1's eval_windows.npz (published, default).
+    "step0_rest" = Step 0 validation windows STEP0_REST[0] .. STEP0_REST[1] - 1 of val.bin (window i = tokens
+    256 i .. 256 i + 256, Step 0's rule), asserted disjoint from the 512 windows first (check V-K2)."""
+    ev = np.load(C.STEP1_RESULTS / "data" / "eval_windows.npz")
+    if which == "step1_512":
+        return {"x": ev["x"], "y": ev["y"]}, {"set": which, "windows": int(len(ev["x"])), "tokens": int(ev["y"].size)}
+    assert which == "step0_rest", which
+    T, (a, b) = C0.SEQ_LEN, C.STEP0_REST
+    val = np.fromfile(C.STEP0_RESULTS / "data" / "val.bin", dtype=np.uint16)
+    assert (val.size - 1) // T >= b, f"val.bin has {(val.size - 1) // T} windows < {b}"
+    w = val[(np.arange(b) * T)[:, None] + np.arange(T + 1)].astype(np.int32)
+    n1 = len(ev["x"])
+    # 1. the 512 windows are exactly Step 0 windows 0 .. n1-1, so window indices map to token positions
+    assert n1 == a and np.array_equal(w[:n1, :-1], ev["x"]) and np.array_equal(w[:n1, 1:], ev["y"]), \
+        "eval_windows.npz is not Step 0 windows 0..511"
+    # 2. predicted-token positions do not overlap: set 1 predicts tokens 1 .. a*T, set 2 tokens a*T+1 .. b*T
+    t1, t2 = (1, a * T), (a * T + 1, b * T)
+    assert t1[1] < t2[0]
+    # 3. no window of the new set has the same T+1 tokens as one of the 512 windows
+    seen = {r.tobytes() for r in w[:n1]}
+    dup = sum(r.tobytes() in seen for r in w[a:b])
+    assert dup == 0, f"{dup} windows of step0_rest repeat a window of the 512"
+    rest = w[a:b]
+    info = {"set": which, "windows": int(len(rest)), "tokens": int(rest[:, 1:].size), "step0_windows": [a, b - 1],
+            "target_tokens_set1": list(t1), "target_tokens_set2": list(t2), "identical_windows": int(dup),
+            "first512_equal_step0_windows": True,
+            "shared_boundary_token": f"token {a * T} = last target of window {a - 1} and first input of window {a}"}
+    print(f"    eval set {which}: {info}", flush=True)
+    return {"x": rest[:, :-1], "y": rest[:, 1:]}, info
+
+
 class Evaluator:
     def __init__(self, name, head_order):
         import tensorflow as tf
@@ -332,7 +364,7 @@ class Evaluator:
         m = (np.arange(tok.shape[1])[None, :] < z["lengths"][:, None]).astype(np.float32)
         self.data = {"calib": [(tf.constant(tok[i:i + B, :-1]), tf.constant(tok[i:i + B, 1:]), tf.constant(m[i:i + B, 1:]))
                                for i in range(0, len(tok), B)]}
-        ev = np.load(C.STEP1_RESULTS / "data" / "eval_windows.npz")
+        ev, self.eval_info = load_eval_set(C.EVAL_SET)
         self.data["eval"] = [(tf.constant(ev["x"][i:i + B]), tf.constant(ev["y"][i:i + B]),
                               tf.ones(ev["y"][i:i + B].shape, tf.float32)) for i in range(0, len(ev["x"]), B)]
         self.tokens = {k: int(sum(float(tf.reduce_sum(b[2])) for b in v)) for k, v in self.data.items()}
@@ -475,6 +507,57 @@ def refine(P, E, a0):
             log.append(entry)
             break
     return cur, p_cur, log, seen
+
+
+def refine_both(P, E, S, cfg, sc, rec, record):
+    """--refine-both (STEP2_CLUSTER_VALIDATION_PLAN.md, change 2). P is the clustering-on problem, whose published
+    refinement (path A) is already recorded as `ilp_refined`.
+    Path B starts from the clustering-off ILP solution: refined in the clustering-off space exactly as the
+    clustering-off run does (`refine_off_space`), then refined further in the clustering-on space (`refine_off_start`).
+    `ilp_refined_both` = the path with the lower calibration PPL (tie -> path A)."""
+    t0, n0 = time.time(), E.n_evals["calib"]
+    lut = load_lut(sc["lut_device"], E.name)
+    args = (cfg, S, lut, sc["kv"], sc["F"], sc["ram"], sc["T"], sc["weights_in_ram"])
+    P0 = Problem(*args, cluster=False)
+    sol0 = solve_ilp(P0, [[o["S"] for o in g] for g in P0.groups])[0]
+    info = dict(off_ilp_status=sol0["status"])
+    pA = rec["methods"]["ilp_refined"]["calib_ppl"]
+    if sol0["alloc"] is None:
+        info.update(winner="A", reason="clustering-off ILP has no solution")
+        record("ilp_refined_both", [o for o in P.opts(rec_alloc(P, rec, "ilp_refined"))], {"winner": "A"})
+        rec["refine_both"] = info
+        return
+    a0, p0, log0, _ = refine(P0, E, sol0["alloc"])
+    names0 = [o["name"] for o in P0.opts(a0)]
+    record("refine_off_space", P0.opts(a0), {"calib_ppl_refine": p0})
+    # path B continues in the clustering-on space; re-insert start options removed as dominated there
+    PB = Problem(*args, cluster=True)
+    inserted = []
+    for g, nm in enumerate(names0):
+        if not any(o["name"] == nm for o in PB.groups[g]):
+            PB.groups[g].append(next(o for o in PB.full[g] if o["name"] == nm))
+            inserted.append(nm)
+    start = tuple(next(i for i, o in enumerate(PB.groups[g]) if o["name"] == nm) for g, nm in enumerate(names0))
+    aB, pB, logB, _ = refine(PB, E, start)
+    record("refine_off_start", PB.opts(aB), {"calib_ppl_refine": pB})
+    winner = "B" if pB < pA else "A"
+    best = PB.opts(aB) if winner == "B" else P.opts(rec_alloc(P, rec, "ilp_refined"))
+    record("ilp_refined_both", best, {"winner": winner})
+    info.update(winner=winner, calib_ppl_A=pA, calib_ppl_off_space=p0, calib_ppl_B=pB,
+                val_ppl_A=rec["methods"]["ilp_refined"]["val_ppl"],
+                val_ppl_off_space=rec["methods"]["refine_off_space"]["val_ppl"],
+                val_ppl_B=rec["methods"]["refine_off_start"]["val_ppl"],
+                off_ilp_alloc=[o["name"] for o in P0.opts(sol0["alloc"])], reinserted_options=inserted,
+                log_off_space=log0, log_B=logB, seconds=time.time() - t0, calib_evals=E.n_evals["calib"] - n0)
+    rec["refine_both"] = info
+    print(f"    refine-both: A calib {pA:.4f} | off-space {p0:.4f} -> B {pB:.4f}; winner {winner}"
+          f"{f'; re-inserted {inserted}' if inserted else ''}", flush=True)
+
+
+def rec_alloc(P, rec, method):
+    """Index tuple in P of a recorded method's allocation."""
+    return tuple(next(i for i, o in enumerate(P.groups[g]) if o["name"] == x["name"])
+                 for g, x in enumerate(rec["methods"][method]["layers"]))
 
 
 # ------------------------------------------------------------------------------ one model
@@ -639,6 +722,8 @@ def run_model(name, run=None, uniform_all=False):
             record("ilp_refined", a, {"refine_s": refine_s, "refine_calib_evals": evals,
                                       "spearman_Spred_vs_calib_ppl": rho, "n_allocations_evaluated": len(seen)})
             rec["refine_log"] = log
+            if C.REFINE_BOTH and C.USE_CLUSTER:
+                refine_both(P, E, S, cfg, sc, rec, record)
         rec["scenario_s"] = time.time() - t0
         (out_dir / f"{sc['scenario']}.json").write_text(json.dumps(rec, indent=2, default=float))
         records.append(rec)
@@ -648,6 +733,56 @@ def run_model(name, run=None, uniform_all=False):
         np.savez_compressed(out_dir / "window_nll.npz", **{k: v for k, v in wins.items() if v is not None})
     (out_dir / "summary.json").write_text(json.dumps(summ, indent=2))
     print(f"=== {name} done", flush=True)
+
+
+# ------------------------------------------------------------------------------ re-evaluation of stored allocations
+def reeval(run_dirs, name):
+    """--reeval: held-out PPL on C.EVAL_SET of every stored allocation (methods C.REEVAL_METHODS, all scenarios) of
+    the given run folders, looked up by option name, without re-solving. Identical allocations are evaluated once.
+    Writes CLUSTER_OUT/reeval_<set>/<run>/<model>/{reeval.json, window_nll.npz}."""
+    cfg = C0.MODELS[name]
+    S, order = load_scores(name, cluster=True)
+    E = Evaluator(name, order)
+    lut = load_lut(C.FALLBACK_LUT_DEVICE, name)
+    space = build_groups(cfg, S, lut, "kv8", cluster=True)  # superset: every published and clustered option name
+    by = [{o["name"]: o for o in g} for g in space]
+    ident = [g[0] for g in space]
+    base = E.ppl(ident, "eval")
+    base_win = E.last_win
+    cache, t0 = {}, time.time()
+    print(f"=== reeval {name} on {C.EVAL_SET}: base PPL {base:.4f} ({E.tokens['eval']:,} tokens)", flush=True)
+    for d in map(Path, run_dirs):
+        src = d / name
+        if not src.exists():
+            print(f"    (no {src})", flush=True)
+            continue
+        out, wins = {}, {"base": base_win}
+        for p in sorted(src.glob("*.json")):
+            if p.stem in ("summary", "uniform_formats"):
+                continue
+            rec = json.loads(p.read_text())
+            for m in C.REEVAL_METHODS:
+                v = rec["methods"].get(m)
+                if not v:
+                    continue
+                names = tuple(x["name"] for x in v["layers"])
+                hit = names in cache
+                if not hit:
+                    pv = E.ppl([by[g][n] for g, n in enumerate(names)], "eval")
+                    cache[names] = (pv, E.last_win)
+                pv, w = cache[names]
+                wins[f"{p.stem}/{m}"] = w
+                out[f"{p.stem}/{m}"] = dict(val_ppl=pv, val_ppl_step1_512=v["val_ppl"], calib_ppl=v["calib_ppl"],
+                                            storage_bytes=v["storage_bytes"], feasible=v["feasible"],
+                                            allocation=list(names), cached=hit)
+                print(f"    {d.name:10s} {p.stem:14s} {m:16s} val PPL {C.EVAL_SET} {pv:.4f} (512 windows "
+                      f"{v['val_ppl']:.4f}){' [cached]' if hit else ''}", flush=True)
+        od = C.CLUSTER_OUT / f"reeval_{C.EVAL_SET}" / d.name / name
+        od.mkdir(parents=True, exist_ok=True)
+        (od / "reeval.json").write_text(json.dumps(dict(model=name, run=d.name, source=str(d), eval_set=E.eval_info,
+                                                        base_val_ppl=base, records=out), indent=1, default=float))
+        np.savez_compressed(od / "window_nll.npz", **wins)
+    print(f"=== reeval {name} done: {len(cache)} distinct allocations, {time.time() - t0:.0f} s", flush=True)
 
 
 # ------------------------------------------------------------------------------ C3: additivity with clustering
@@ -1145,8 +1280,16 @@ def main():
     ap.add_argument("--uniform-all", action="store_true", help="K4: evaluate every uniform format (with the first run)")
     ap.add_argument("--additivity", action="store_true", help="C3: summed S vs calibration PPL, with / without clustering")
     ap.add_argument("--cluster-report", action="store_true", help="checks, paired CIs and verdicts of the runs")
+    ap.add_argument("--refine-both", action="store_true",
+                    help="clustering on: also refine from the clustering-off ILP solution (STEP2_CLUSTER_VALIDATION_PLAN.md)")
+    ap.add_argument("--eval-set", choices=("step1_512", "step0_rest"), help="held-out set (default: Step 1's 512 windows)")
+    ap.add_argument("--reeval", nargs="+", metavar="RUN_DIR", help="evaluate stored allocations on --eval-set, no re-solve")
     a = ap.parse_args()
     C.OUT.mkdir(parents=True, exist_ok=True)
+    if a.refine_both:
+        C.REFINE_BOTH = True
+    if a.eval_set:
+        C.EVAL_SET = a.eval_set
     if a.report:
         return report()
     if a.cluster_report:
@@ -1158,10 +1301,17 @@ def main():
         for name in a.models:
             additivity(name)
         return
+    if a.reeval:
+        for name in a.models:
+            reeval(a.reeval, name)
+        return
     if a.runs:
         for name in a.models:
             for i, rn in enumerate(a.runs):
                 run = dict(name=rn, **RUNS[rn])
+                if C.REFINE_BOTH:
+                    assert run["cluster"], f"--refine-both needs a clustering-on run, not {rn}"
+                    run.update(name=f"{rn}_both", refine_both=True)
                 for k, v in (("scale_bytes", a.scale_bytes), ("lut_device", a.lut_device), ("score", a.score)):
                     if v is not None:
                         run[k] = v

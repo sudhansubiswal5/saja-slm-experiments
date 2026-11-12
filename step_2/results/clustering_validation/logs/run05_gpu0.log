@@ -1,0 +1,35 @@
+### step2_allocate.py --models tinystories-8m --runs R0
+=== tinystories-8m R0: base PPL calib 3.6405, held-out 3.5639 (131,072 tokens); {"name": "R0", "cluster": false, "scale_bytes": 4, "lut_device": "kaggle_cpu", "score": "out_err"}
+--- tinystories-8m rpi3bplus_kv8: F 32.000 MB, RAM 65536 KB, T 25.000 ms (kaggle_cpu LUT), kv8; options 4621 -> 2300 after removing dominated ones
+    uniform      S=0.0000e+00  storage 29.581 MB  RAM 31486.5 KB  lat 9.639 ms  calib PPL 3.6405  val PPL 3.5639 (dPPL -0.0000)  [w32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32]
+    ilp          S=0.0000e+00  storage 29.581 MB  RAM 31486.5 KB  lat 9.639 ms  calib PPL 3.6405  val PPL 3.5639 (dPPL -0.0000)  [w32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32]
+    ilp_refined  S=0.0000e+00  storage 29.581 MB  RAM 31486.5 KB  lat 9.639 ms  calib PPL 3.6405  val PPL 3.5639 (dPPL +0.0000)  [w32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32 a32h8_m32]
+--- tinystories-8m esp32s3_kv8: F 6.000 MB, RAM 320 KB, T 200.000 ms (kaggle_cpu LUT), kv8; options 4621 -> 2300 after removing dominated ones
+    uniform      no uniform setting meets the budget
+    ilp          S=1.1639e-01  storage 5.974 MB  RAM 308.6 KB  lat 2.656 ms  calib PPL 13.7842  val PPL 14.3383 (dPPL +10.7744)  [w8 a8h1_m4 a8h1_m4 a8h1_m8 a8h4_m8 a8h4_m8 a32h1_m8 a8h2_m8 a8h1_m8 a8h2_m8]
+    ilp_refined  S=1.1828e-01  storage 5.974 MB  RAM 308.6 KB  lat 2.656 ms  calib PPL 13.0317  val PPL 13.7743 (dPPL +10.2104)  [w8 a8h1_m4 a8h1_m4 a32h1_m8 a8h4_m8 a8h4_m8 a8h2_m8 a8h2_m8 a8h1_m8 a8h1_m8]
+--- tinystories-8m esp32s3_kv4: F 6.000 MB, RAM 320 KB, T 200.000 ms (kaggle_cpu LUT), kv4; options 4621 -> 2316 after removing dominated ones
+    uniform      no uniform setting meets the budget
+    ilp          S=4.9853e-02  storage 5.954 MB  RAM 318.9 KB  lat 3.982 ms  calib PPL 6.4791  val PPL 6.6794 (dPPL +3.1155)  [w8 a4h3_m4 a8h2_m4 a8h2_m4 a8h8_m4 a8h6_m8 a8h4_m8 a8h4_m8 a8h1_m8 a8h5_m8]
+    ilp_refined  S=5.4099e-02  storage 5.985 MB  RAM 318.9 KB  lat 3.918 ms  calib PPL 6.0035  val PPL 6.2068 (dPPL +2.6429)  [w8 a4h1_m4 a8h3_m4 a8h6_m4 a8h5_m4 a8h6_m8 a8h4_m8 a8h4_m8 a8h1_m8 a8h5_m8]
+--- tinystories-8m F30: F 8.874 MB, RAM inf, T inf ms (kaggle_cpu LUT), kv8; options 4621 -> 2300 after removing dominated ones
+    uniform      S=3.3057e-05  storage 8.333 MB  RAM 1195.5 KB  lat 2.424 ms  calib PPL 3.6413  val PPL 3.5644 (dPPL +0.0005)  [w8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8]
+    ilp          S=3.3057e-05  storage 8.333 MB  RAM 1195.5 KB  lat 2.424 ms  calib PPL 3.6413  val PPL 3.5644 (dPPL +0.0005)  [w8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8]
+    ilp_refined  S=3.3057e-05  storage 8.333 MB  RAM 1195.5 KB  lat 2.424 ms  calib PPL 3.6413  val PPL 3.5644 (dPPL +0.0005)  [w8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8 a8h8_m8]
+--- tinystories-8m F20: F 5.916 MB, RAM inf, T inf ms (kaggle_cpu LUT), kv8; options 4621 -> 2300 after removing dominated ones
+    uniform      S=1.0873e-02  storage 4.638 MB  RAM 1195.5 KB  lat 9.909 ms  calib PPL 3.8003  val PPL 3.7239 (dPPL +0.1600)  [w4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4]
+    ilp          S=4.8552e-03  storage 5.903 MB  RAM 1195.5 KB  lat 7.316 ms  calib PPL 3.7108  val PPL 3.6387 (dPPL +0.0748)  [w8 a4h8_m4 a4h8_m4 a4h8_m4 a8h8_m4 a8h8_m4 a8h8_m4 a4h8_m4 a4h8_m8 a8h8_m8]
+    ilp_refined  S=4.8552e-03  storage 5.903 MB  RAM 1195.5 KB  lat 7.316 ms  calib PPL 3.7108  val PPL 3.6387 (dPPL +0.0748)  [w8 a4h8_m4 a4h8_m4 a4h8_m4 a8h8_m4 a8h8_m4 a8h8_m4 a4h8_m4 a4h8_m8 a8h8_m8]
+--- tinystories-8m F15: F 4.437 MB, RAM inf, T inf ms (kaggle_cpu LUT), kv8; options 4621 -> 2300 after removing dominated ones
+    uniform      S=6.1352e-02  storage 3.714 MB  RAM 1195.5 KB  lat 9.398 ms  calib PPL 4.9093  val PPL 4.8365 (dPPL +1.2726)  [w3 a3h8_m3 a3h8_m3 a3h8_m3 a3h8_m3 a3h8_m3 a3h8_m3 a3h8_m3 a3h8_m3 a3h8_m3]
+    ilp          S=1.5207e-02  storage 4.431 MB  RAM 1179.4 KB  lat 9.793 ms  calib PPL 3.8771  val PPL 3.8005 (dPPL +0.2366)  [w4 a3h7_m3 a3h8_m3 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4]
+    ilp_refined  S=1.5207e-02  storage 4.431 MB  RAM 1179.4 KB  lat 9.793 ms  calib PPL 3.8771  val PPL 3.8005 (dPPL +0.2366)  [w4 a3h7_m3 a3h8_m3 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4 a4h8_m4]
+--- tinystories-8m F12: F 3.550 MB, RAM inf, T inf ms (kaggle_cpu LUT), kv8; options 4621 -> 2300 after removing dominated ones
+    uniform      no uniform setting meets the budget
+    ilp          S=6.0287e-02  storage 3.546 MB  RAM 840.8 KB  lat 8.646 ms  calib PPL 5.5527  val PPL 5.5065 (dPPL +1.9426)  [w4 a3h4_m3 a3h4_m3 a3h6_m3 a4h8_m3 a4h7_m3 a4h6_m3 a4h5_m3 a4h3_m3 a3h7_m3]
+    ilp_refined  S=6.1283e-02  storage 3.546 MB  RAM 889.1 KB  lat 8.774 ms  calib PPL 5.1923  val PPL 5.1848 (dPPL +1.6209)  [w4 a3h4_m3 a3h4_m3 a3h7_m3 a3h8_m3 a4h7_m3 a4h5_m3 a4h5_m3 a3h7_m3 a3h6_m3]
+--- tinystories-8m F20_T25: F 5.916 MB, RAM inf, T 2.410 ms (kaggle_cpu LUT), kv8; options 4621 -> 2300 after removing dominated ones
+    uniform      no uniform setting meets the budget
+    ilp          S=9.2891e-02  storage 5.916 MB  RAM 630.1 KB  lat 2.407 ms  calib PPL 8.4111  val PPL 8.5948 (dPPL +5.0309)  [w8 a8h3_m3 drop a3h5_m8r128 a8h8_m8 a8h6_m8 a8h5_m8 a8h4_m8 a8h1_m8 a8h5_m8]
+    ilp_refined  S=9.8541e-02  storage 5.913 MB  RAM 549.5 KB  lat 2.403 ms  calib PPL 7.8321  val PPL 8.2393 (dPPL +4.6754)  [w8 a8h1_m3 drop a8h5_m8 a8h8_m8 a8h6_m8 a4h4_m8 a8h4_m8 a8h1_m8 a4h3_m8]
+=== tinystories-8m done

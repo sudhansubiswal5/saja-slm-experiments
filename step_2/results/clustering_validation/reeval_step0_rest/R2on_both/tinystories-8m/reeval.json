@@ -1,0 +1,348 @@
+{
+ "model": "tinystories-8m",
+ "run": "R2on_both",
+ "source": "/kaggle/working/step_2_results/clustering_validation/R2on_both",
+ "eval_set": {
+  "set": "step0_rest",
+  "windows": 5888,
+  "tokens": 1507328,
+  "step0_windows": [
+   512,
+   6399
+  ],
+  "target_tokens_set1": [
+   1,
+   131072
+  ],
+  "target_tokens_set2": [
+   131073,
+   1638400
+  ],
+  "identical_windows": 0,
+  "first512_equal_step0_windows": true,
+  "shared_boundary_token": "token 131072 = last target of window 511 and first input of window 512"
+ },
+ "base_val_ppl": 4.16088646324712,
+ "records": {
+  "F12/ilp_refined": {
+   "val_ppl": 4.531475575078288,
+   "val_ppl_step1_512": 3.8830194039318786,
+   "calib_ppl": 3.9444335884942787,
+   "storage_bytes": 3715004,
+   "feasible": true,
+   "allocation": [
+    "w4",
+    "a3h6_mk16",
+    "a4h8_mk16",
+    "ak16h8_mk16",
+    "ak16h8_mk8",
+    "a4h8_mk8",
+    "ak16h8_mk16",
+    "ak16h8_mk8",
+    "ak16h8_mk16",
+    "ak16h8_mk16"
+   ],
+   "cached": true
+  },
+  "F12/ilp_refined_both": {
+   "val_ppl": 4.528710034414343,
+   "val_ppl_step1_512": 3.8720008141610194,
+   "calib_ppl": 3.940205034875004,
+   "storage_bytes": 3717020,
+   "feasible": true,
+   "allocation": [
+    "w4",
+    "a3h6_mk16",
+    "a3h8_mk8",
+    "ak16h8_mk16",
+    "ak16h8_mk16",
+    "a4h8_mk16",
+    "ak16h8_mk16",
+    "ak16h8_mk16",
+    "ak8h8_mk8",
+    "ak16h8_mk16"
+   ],
+   "cached": false
+  },
+  "F15/ilp_refined": {
+   "val_ppl": 4.29211067739187,
+   "val_ppl_step1_512": 3.6844599862550336,
+   "calib_ppl": 3.753214142138643,
+   "storage_bytes": 4637468,
+   "feasible": true,
+   "allocation": [
+    "w8",
+    "a4h8_m4",
+    "a4h8_m4",
+    "a4h8_m4",
+    "a8h8_mk16",
+    "a4h8_m4",
+    "a4h8_mk16",
+    "a4h8_mk16",
+    "a4h8_mk16",
+    "a4h8_m4"
+   ],
+   "cached": true
+  },
+  "F15/ilp_refined_both": {
+   "val_ppl": 4.292243619754737,
+   "val_ppl_step1_512": 3.6828359933153667,
+   "calib_ppl": 3.752836236419511,
+   "storage_bytes": 4651612,
+   "feasible": true,
+   "allocation": [
+    "w8",
+    "a4h8_mk16",
+    "a4h8_m4",
+    "a4h8_m4",
+    "a8h8_mk16",
+    "a8h8_mk16",
+    "a4h8_mk16",
+    "a4h8_mk16",
+    "ak16h8_mk16",
+    "a4h8_mk16"
+   ],
+   "cached": false
+  },
+  "F20/ilp_refined": {
+   "val_ppl": 4.2201038302264235,
+   "val_ppl_step1_512": 3.618187901157813,
+   "calib_ppl": 3.6928338184131615,
+   "storage_bytes": 6171036,
+   "feasible": true,
+   "allocation": [
+    "w8",
+    "a4h8_m4",
+    "a4h8_m4",
+    "a8h8_m4",
+    "a8h8_mk16",
+    "a8h8_m4",
+    "a8h8_mk16",
+    "a8h8_m8",
+    "a4h8_m8",
+    "a8h8_m8"
+   ],
+   "cached": true
+  },
+  "F20/ilp_refined_both": {
+   "val_ppl": 4.2201038302264235,
+   "val_ppl_step1_512": 3.6181879066335756,
+   "calib_ppl": 3.692833821512678,
+   "storage_bytes": 6171036,
+   "feasible": true,
+   "allocation": [
+    "w8",
+    "a4h8_m4",
+    "a4h8_m4",
+    "a8h8_m4",
+    "a8h8_mk16",
+    "a8h8_m4",
+    "a8h8_mk16",
+    "a8h8_m8",
+    "a4h8_m8",
+    "a8h8_m8"
+   ],
+   "cached": true
+  },
+  "F20_T25/ilp_refined": {
+   "val_ppl": 7.2757230430533,
+   "val_ppl_step1_512": 6.529762632201341,
+   "calib_ppl": 6.367906146781112,
+   "storage_bytes": 6174620,
+   "feasible": true,
+   "allocation": [
+    "w8",
+    "a8h3_mk16",
+    "a8h2_mk16",
+    "a8h2_m8r128",
+    "a8h8_m8",
+    "a8h7_m8",
+    "a8h4_m8",
+    "a8h3_m8",
+    "a8h1_m8",
+    "a8h5_m8"
+   ],
+   "cached": true
+  },
+  "F20_T25/ilp_refined_both": {
+   "val_ppl": 7.2757230430533,
+   "val_ppl_step1_512": 6.529762636762327,
+   "calib_ppl": 6.3679061574706965,
+   "storage_bytes": 6174620,
+   "feasible": true,
+   "allocation": [
+    "w8",
+    "a8h3_mk16",
+    "a8h2_mk16",
+    "a8h2_m8r128",
+    "a8h8_m8",
+    "a8h7_m8",
+    "a8h4_m8",
+    "a8h3_m8",
+    "a8h1_m8",
+    "a8h5_m8"
+   ],
+   "cached": true
+  },
+  "F30/ilp_refined": {
+   "val_ppl": 4.161410713324809,
+   "val_ppl_step1_512": 3.5643850288363654,
+   "calib_ppl": 3.6411434084739294,
+   "storage_bytes": 9023516,
+   "feasible": true,
+   "allocation": [
+    "w8",
+    "a8h8_m8",
+    "a8h8_m8",
+    "a8h8_m8",
+    "a32h8_m8",
+    "a8h8_m8",
+    "a8h8_m8",
+    "a8h8_m8",
+    "a8h8_m8",
+    "a8h8_m8"
+   ],
+   "cached": true
+  },
+  "F30/ilp_refined_both": {
+   "val_ppl": 4.161410713324809,
+   "val_ppl_step1_512": 3.5643850251018243,
+   "calib_ppl": 3.6411434237545834,
+   "storage_bytes": 9023516,
+   "feasible": true,
+   "allocation": [
+    "w8",
+    "a8h8_m8",
+    "a8h8_m8",
+    "a8h8_m8",
+    "a32h8_m8",
+    "a8h8_m8",
+    "a8h8_m8",
+    "a8h8_m8",
+    "a8h8_m8",
+    "a8h8_m8"
+   ],
+   "cached": true
+  },
+  "esp32s3_kv4/ilp_refined": {
+   "val_ppl": 7.382277419214137,
+   "val_ppl_step1_512": 6.656712854598381,
+   "calib_ppl": 6.458744201068998,
+   "storage_bytes": 6250524,
+   "feasible": true,
+   "allocation": [
+    "w8",
+    "a8h3_m4",
+    "a8h2_m4",
+    "a8h2_m4",
+    "a8h8_m8",
+    "a8h6_m8",
+    "a8h4_m8",
+    "a8h4_m8",
+    "a32h1_m8",
+    "a8h5_m8"
+   ],
+   "cached": true
+  },
+  "esp32s3_kv4/ilp_refined_both": {
+   "val_ppl": 7.382277419214137,
+   "val_ppl_step1_512": 6.656712854598381,
+   "calib_ppl": 6.458744226367164,
+   "storage_bytes": 6250524,
+   "feasible": true,
+   "allocation": [
+    "w8",
+    "a8h3_m4",
+    "a8h2_m4",
+    "a8h2_m4",
+    "a8h8_m8",
+    "a8h6_m8",
+    "a8h4_m8",
+    "a8h4_m8",
+    "a32h1_m8",
+    "a8h5_m8"
+   ],
+   "cached": true
+  },
+  "esp32s3_kv8/ilp_refined": {
+   "val_ppl": 14.909570887983365,
+   "val_ppl_step1_512": 13.793713955863392,
+   "calib_ppl": 13.035316723096894,
+   "storage_bytes": 6260764,
+   "feasible": true,
+   "allocation": [
+    "w8",
+    "a8h1_m4",
+    "a8h1_m8",
+    "a32h1_m8",
+    "a8h4_m8",
+    "a8h4_m8",
+    "a8h2_m8",
+    "a8h2_m8",
+    "a8h1_m8",
+    "a32h1_m8"
+   ],
+   "cached": true
+  },
+  "esp32s3_kv8/ilp_refined_both": {
+   "val_ppl": 14.909570887983365,
+   "val_ppl_step1_512": 13.793713968709788,
+   "calib_ppl": 13.03531673768485,
+   "storage_bytes": 6260764,
+   "feasible": true,
+   "allocation": [
+    "w8",
+    "a8h1_m4",
+    "a8h1_m8",
+    "a32h1_m8",
+    "a8h4_m8",
+    "a8h4_m8",
+    "a8h2_m8",
+    "a8h2_m8",
+    "a8h1_m8",
+    "a32h1_m8"
+   ],
+   "cached": true
+  },
+  "rpi3bplus_kv8/ilp_refined": {
+   "val_ppl": 4.160886467459216,
+   "val_ppl_step1_512": 3.5638904837387333,
+   "calib_ppl": 3.6405129618828815,
+   "storage_bytes": 31018012,
+   "feasible": true,
+   "allocation": [
+    "w32",
+    "a32h8_m32",
+    "a32h8_m32",
+    "a32h8_m32",
+    "a32h8_m32",
+    "a32h8_m32",
+    "a32h8_m32",
+    "a32h8_m32",
+    "a32h8_m32",
+    "a32h8_m32"
+   ],
+   "cached": true
+  },
+  "rpi3bplus_kv8/ilp_refined_both": {
+   "val_ppl": 4.160886467459216,
+   "val_ppl_step1_512": 3.5638904907918882,
+   "calib_ppl": 3.6405129511882763,
+   "storage_bytes": 31018012,
+   "feasible": true,
+   "allocation": [
+    "w32",
+    "a32h8_m32",
+    "a32h8_m32",
+    "a32h8_m32",
+    "a32h8_m32",
+    "a32h8_m32",
+    "a32h8_m32",
+    "a32h8_m32",
+    "a32h8_m32",
+    "a32h8_m32"
+   ],
+   "cached": true
+  }
+ }
+}

@@ -91,3 +91,94 @@
     before (no per-window record for them). `Problem`, `load_scores` and `quantize` keep their signatures and
     defaults (Steps 3, 4, 6).
   - **Result:** no problems found.
+
+## 2026-11-12: clustering validation, prompt 3 (`../clusturing_changes_prompt_3.md`)
+
+- **Request (user):** validate the step2cluster result before Step 4.
+  - Make the refinement unable to lose to the smaller space.
+  - Use a second held-out set, and compare against the fair fp16-scale baseline.
+  - Re-run Step 3 with clustering.
+  - Give claims V1–V5 and checks V-K1–V-K5, then a Step 4 go / no-go.
+  - Kaggle notebook `step2clusterval`; new outputs only in `results/clustering_validation/` and
+    `step_3/results/clustering/`.
+- **Read first:**
+  - `step2_allocate.py` / `step2_config.py` (`refine`, `Evaluator`, `run_model`, `cluster_report`), the step2cluster
+    notebook and Kaggle staging, and the audit scripts;
+  - `step3_kv.py::step2_rerun`;
+  - how the held-out windows were built (`step0_train.py` / `step0_cluster.py::eval_windows`,
+    `step1_profile.py::prepare_eval`).
+- **Found:**
+  1. **Step 1's 512 windows** are Step 0 windows 0–511 of `val.bin` (same rule). So windows 512–6,399 are a clean
+     second set: target positions are disjoint, and one boundary token is shared as context.
+  2. **Step 0 used all 6,400 windows** only to report validation loss before and after training. There was no
+     checkpoint selection.
+  3. **LUT:** the published Step 3 used the Kaggle "step 0" LUT, which has no `wk16` / `wk8` rows (0 vs 79 in
+     `77acebc`). So the Step 3 clustering run needs the re-timed LUT, and a clustering-off control on the same LUT.
+  4. **Step 3's `KVEvaluator._nll` is a scalar,** so there is no per-window NLL for CIs. An opt-in per-window
+     function is needed.
+  5. **The Evaluator never rounds scales to fp16.** R2 changes only the storage model. This is noted in the plan as
+     untested.
+- **Wrote `STEP2_CLUSTER_VALIDATION_PLAN.md`** before any code change.
+- **Design decision, refine-both path B:** start from the clustering-off ILP solution, first refined in the off space
+  (the R0 path), then continued in the on space. This way the calibration PPL can never be above the off run's. The
+  held-out PPL is tested by V1.
+- **Code changes** (all opt-in; the defaults are unchanged):
+  - `step2_config.py`: `REFINE_BOTH`, `EVAL_SET`, `STEP0_REST`, `REEVAL_METHODS`; `CLUSTER_OUT` can be overridden
+    with `STEP2_CLUSTER_OUT`.
+  - `step2_allocate.py`:
+    - `load_eval_set` with the V-K2 asserts;
+    - `refine_both` (path A as published; path B = off-space refinement from the off ILP, then continued in the on
+      space, with pruned start options re-inserted; winner by calibration PPL);
+    - `reeval`;
+    - the flags `--refine-both`, `--eval-set` and `--reeval`. With `--refine-both` the output folder is `<run>_both`.
+  - New `step2_cluster_validation.py`: report, V-K1 / V-K2 / V-K4 / V1–V3 / V5.
+  - `step_3/step3_kv.py`: `KVSim.nll_win_fn`; `step2_rerun(cluster, per_window)`; `step2_only`; the flags
+    `--step2-only`, `--step2-cluster` and `--per-window`.
+  - New `step_3/step3_cluster_report.py`: V-K3, V4.
+  - New notebook `step2clusterval.ipynb`.
+- **Local checks** (NumPy stubbed; `scratchpad/val/local_check_val.py`):
+  - The defaults are unchanged (`REFINE_BOTH` False, `EVAL_SET` step1_512, `CLUSTER_OUT` = results/clustering).
+  - All 2,126 stored option names of step2cluster R0 / R1 / R2off / R2on resolve in the reeval space.
+  - The off space is a subset of the on space for kv8 and kv4.
+  - The Step 3 KV schemes build with clustered options on the re-timed LUT.
+  - The published Step 3 hand-off allocation is in the on space.
+  - **`step3_cluster_report.py` dry run** on the published Step 3 records: V-K3 passes (logic check only).
+  - **The earlier `audit/local_check_step2.py`:** ALL OK.
+  - All changed files and notebook cells parse.
+- **Kaggle:**
+  - New versions of `step-2-code` and `step-3-code` (`step-0-code` is unchanged). The LUT files are byte-identical to
+    `results/clustering/lut/`, and `device_budgets.json` is identical to `step_0/`.
+  - Kernel `step2clusterval` v1 was pushed via CLI and went straight to RUNNING.
+  - **Tasks:**
+    - Step 2 runs: 8M R1_both / R2on_both / R0; 3M and 1M R1_both + R2on_both + R0.
+    - Step 3: pub / off / on per model.
+    - Then reeval per model on step0_rest (step2cluster R0, R1, R2off, R2on + R1_both, R2on_both), then both
+      reports.
+- **User decision (while `step2clusterval` was running):** "no modification in step4". Step 4 stays as published,
+  whatever the go / no-go. The validation report gives the decision rule's outcome as a finding only.
+- **Kaggle `step2clusterval` v1 finished** (20:46–21:47 IST, about 60 min). All 13 tasks exited 0 and both reports
+  were generated.
+  - Downloaded with `kaggle kernels output`.
+  - Copied to `results/clustering_validation/` and `../step_3/results/clustering/`.
+  - `git status`: no tracked result file changed.
+- **Checks:**
+  - V-K1 pass (max |ΔPPL| 1.1e-6; path B's off-space stage = the step2cluster off run in 48 / 48).
+  - V-K2 pass (5,888 windows, 1,507,328 tokens, 0 repeats).
+  - V-K3 pass.
+  - V-K4 pass (372 records).
+  - **V-K5:** `audit/audit_validation.py` found no problems (708 PPLs, 127 CIs re-bootstrapped, 462 allocations
+    re-added, 446 clustered options). `audit/audit_quotes_validation.py` found all 55 quoted values verbatim.
+- **Verdicts** (`results/clustering_validation/STEP2_CLUSTER_VALIDATION.md`):
+  - **V1 supported.** The automatic "corrected" came from 1M F30 fp16, identical allocations at +3e-8, which is 0
+    under the plan's noise rule. The 8M kv4 +0.472 loss becomes 0.
+  - **V2 supported.** F12 fp16 on step0_rest is -3.274 / -1.002 / -0.361. No sign flips. 3M F20 and 8M F15 fp16
+    become significant.
+  - **V3 supported** on 2 / 3 models (30.8 / 26.6 / 24.8 %).
+  - **V4 corrected for 8M:** -0.016 [-0.022, -0.010], 5 k16 units, storage 6,289,436 B (2,020 B under 6 MiB).
+  - **V5 corrected:** 1M F20 and 8M F12 change, both improvements of ≤ 0.013.
+- **Step 4 rule outcome:** "go" (and adopt clustering for the 8M MCU artifact). Per the user ("no modification in
+  step4") it is reported as a finding only; Step 4 is not changed.
+- **Corrections while writing:**
+  - The 8M Step 3 change was first described as "k16 replacing INT4 / INT8". The layer diff shows MLP INT4 → k16
+    (L1, L3–L5), L6 INT4 → INT8 and L7 attention INT4 → k16. Fixed.
+  - Dropped an unverified "3M is RAM-bound" reason.

@@ -1,0 +1,311 @@
+[{"stream_name":"stderr","time":8.025686711,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.025723163,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.025729034,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.025732476,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.62926072,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.629293028,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.629297008,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.629299888,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":42.987084246,"data":"published Step 3 LUT has clustered rows: False | re-timed LUT: True\n"}
+,{"stream_name":"stdout","time":42.987125426,"data":"STEP0_CODE       /kaggle/working/step_0_code\n"}
+,{"stream_name":"stdout","time":42.987133159,"data":"STEP0_RESULTS    /kaggle/input/notebooks/sudhansubiswal5/step-0/step_0_results\n"}
+,{"stream_name":"stdout","time":42.987138103,"data":"STEP1_RESULTS    /kaggle/input/notebooks/sudhansubiswal5/step1/step_1_results\n"}
+,{"stream_name":"stdout","time":42.987142851,"data":"STEP1_CLUSTER    /kaggle/input/notebooks/sudhansubiswal5/step1cluster/step_1_results/clustering\n"}
+,{"stream_name":"stdout","time":42.987147513,"data":"STEP2_PUBLISHED  /kaggle/input/notebooks/sudhansubiswal5/step2/step_2_results\n"}
+,{"stream_name":"stdout","time":42.987151833,"data":"STEP2_CLUSTER_V1 /kaggle/input/notebooks/sudhansubiswal5/step2cluster/step_2_results/clustering\n"}
+,{"stream_name":"stdout","time":42.987156331,"data":"STEP3_PUBLISHED  /kaggle/input/notebooks/sudhansubiswal5/step3/step_3_results\n"}
+,{"stream_name":"stdout","time":47.98118663,"data":"ortools install: ok\n"}
+,{"stream_name":"stdout","time":47.981223301,"data":"name, memory.total [MiB]\r\n"}
+,{"stream_name":"stdout","time":47.98122827,"data":"Tesla T4, 15360 MiB\r\n"}
+,{"stream_name":"stdout","time":47.981231274,"data":"Tesla T4, 15360 MiB\r\n"}
+,{"stream_name":"stdout","time":47.981234134,"data":"Model name:                              Intel(R) Xeon(R) CPU @ 2.00GHz\r\n"}
+,{"stream_name":"stdout","time":168.160226922,"data":"15:19 run00_gpu0.log     ilp_refined  S=1.1828e-01  storage 5.974 MB  RAM 308.6 KB  lat 2.656 ms  calib PPL 13.0317  val PPL 13.7743 (dPPL +10.2104)  [w8 a8h1_m4 a8h1_m4 a\n"}
+,{"stream_name":"stdout","time":168.160904295,"data":"15:19 run01_gpu1.log     ilp_refined  S=1.1801e-01  storage 5.971 MB  RAM 308.6 KB  lat 2.148 ms  calib PPL 13.0353  val PPL 13.7937 (dPPL +10.2298)  [w8 a8h1_m4 a8h1_m8 a\n"}
+,{"stream_name":"stdout","time":288.161886084,"data":"15:21 run00_gpu0.log     refine_off_space S=5.4099e-02  storage 5.985 MB  RAM 318.9 KB  lat 3.918 ms  calib PPL 6.0035  val PPL 6.2068 (dPPL +2.6429)  [w8 a4h1_m4 a8h3_m4 \n"}
+,{"stream_name":"stdout","time":288.162800503,"data":"15:21 run01_gpu1.log     ilp          S=3.1150e-05  storage 8.605 MB  RAM 1195.5 KB  lat 2.657 ms  calib PPL 3.6411  val PPL 3.5644 (dPPL +0.0005)  [w8 a8h8_m8 a8h8_m8 a8h\n"}
+,{"stream_name":"stdout","time":408.163541921,"data":"15:23 run00_gpu0.log     refine_off_space S=4.8552e-03  storage 5.903 MB  RAM 1195.5 KB  lat 7.316 ms  calib PPL 3.7108  val PPL 3.6387 (dPPL +0.0748)  [w8 a4h8_m4 a4h8_m4\n"}
+,{"stream_name":"stdout","time":408.164685079,"data":"15:23 run01_gpu1.log     uniform      S=1.0873e-02  storage 4.176 MB  RAM 1195.5 KB  lat 9.909 ms  calib PPL 3.8003  val PPL 3.7239 (dPPL +0.1600)  [w4 a4h8_m4 a4h8_m4 a4h\n"}
+,{"stream_name":"stdout","time":528.167221271,"data":"15:25 run00_gpu0.log     ilp          S=1.9492e-02  storage 3.547 MB  RAM 1163.2 KB  lat 8.118 ms  calib PPL 3.9908  val PPL 3.9258 (dPPL +0.3619)  [w4 a4h6_mk16 ak16h8_mk\n"}
+,{"stream_name":"stdout","time":528.167815075,"data":"15:25 run01_gpu1.log     ilp_refined  S=1.9270e-02  storage 3.543 MB  RAM 1163.2 KB  lat 8.118 ms  calib PPL 3.9444  val PPL 3.8830 (dPPL +0.3191)  [w4 a3h6_mk16 a4h8_mk16\n"}
+,{"stream_name":"stdout","time":648.171035674,"data":"15:27 run00_gpu0.log     ilp_refined  S=7.3641e-02  storage 5.910 MB  RAM 566.6 KB  lat 2.408 ms  calib PPL 7.4041  val PPL 7.6604 (dPPL +4.0965)  [w8 a3h2_mk16 a8h2_m8r12\n"}
+,{"stream_name":"stdout","time":648.171069085,"data":"15:27 run01_gpu1.log     ilp_refined  S=5.9038e-02  storage 5.889 MB  RAM 598.9 KB  lat 2.403 ms  calib PPL 6.3679  val PPL 6.5298 (dPPL +2.9659)  [w8 a8h3_mk16 a8h2_mk16 \n"}
+,{"stream_name":"stdout","time":696.437322159,"data":"15:28 GPU1 run01 -\u003e exit 0 in 648 s: step2_allocate.py --models tinystories-8m --runs R2on --refine-both\n"}
+,{"stream_name":"stdout","time":768.171778302,"data":"15:29 run00_gpu0.log     refine_off_space S=9.8541e-02  storage 5.913 MB  RAM 549.5 KB  lat 2.403 ms  calib PPL 7.8321  val PPL 8.2393 (dPPL +4.6754)  [w8 a8h1_m3 drop a8h\n"}
+,{"stream_name":"stdout","time":768.172778548,"data":"15:29 run01_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":768.173554353,"data":"15:29 run02_gpu1.log     step2 esp32s3_kv4: weights-only val PPL 6.2068 -\u003e with k4t_v4 simulated 6.3842\n"}
+,{"stream_name":"stdout","time":804.122423186,"data":"15:30 GPU0 run00 -\u003e exit 0 in 756 s: step2_allocate.py --models tinystories-8m --runs R1 --refine-both\n"}
+,{"stream_name":"stdout","time":888.177195056,"data":"15:31 run00_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":888.177260014,"data":"15:31 run01_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":888.177989576,"data":"15:31 run02_gpu1.log     esp32s3 n3_k4v4_s4w60: KV 201.4 KB, RAM 220.9 KB, storage 5.998 MB; val PPL weights-only 3.6264, with KV 3.8460  [w8 a4h8_m4 a4h8_mk16 a4h8_m4 a8h\n"}
+,{"stream_name":"stdout","time":888.179046199,"data":"15:31 run03_gpu0.log     step2 esp32s3_kv4: weights-only val PPL 6.2068 -\u003e with k4t_v4 simulated 6.3842\n"}
+,{"stream_name":"stdout","time":1008.181276517,"data":"15:33 run00_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1008.181647059,"data":"15:33 run01_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1008.182835496,"data":"15:33 run02_gpu1.log     esp32s3 n3_k4v8_s4w60: KV 268.9 KB, RAM 288.4 KB, storage 5.998 MB; val PPL weights-only 3.6264, with KV 3.8316  [w8 a4h8_m4 a4h8_mk16 a4h8_m4 a8h\n"}
+,{"stream_name":"stdout","time":1008.184141473,"data":"15:33 run03_gpu0.log     esp32s3 n3_k4v4_s4w60: KV 201.4 KB, RAM 220.9 KB, storage 5.903 MB; val PPL weights-only 3.6378, with KV 3.8606  [w8 a4h8_m4 a4h8_m4 a4h8_m4 a8h8_\n"}
+,{"stream_name":"stdout","time":1128.185968469,"data":"15:35 run00_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1128.186010164,"data":"15:35 run01_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1128.186015552,"data":"15:35 run02_gpu1.log     esp32s3 n3_k4v8_s4w124: KV 296.0 KB, RAM 317.5 KB, storage 5.994 MB; val PPL weights-only 5.1757, with KV 5.2808  [w8 a4h3_m4 a8h3_mk16 a4h5_m4 a8\n"}
+,{"stream_name":"stdout","time":1128.186874919,"data":"15:35 run03_gpu0.log     esp32s3 n3_k4v8_s4w60: KV 268.9 KB, RAM 288.4 KB, storage 5.903 MB; val PPL weights-only 3.6387, with KV 3.8476  [w8 a4h8_m4 a4h8_m4 a4h8_m4 a8h8_\n"}
+,{"stream_name":"stdout","time":1248.191251905,"data":"15:37 run00_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1248.192201463,"data":"15:37 run01_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1248.193282842,"data":"15:37 run02_gpu1.log     esp32s3 n3_k4v8_s4w124: KV 296.0 KB, RAM 317.5 KB, storage 5.994 MB; val PPL weights-only 5.1757, with KV 5.2808  [w8 a4h3_m4 a8h3_mk16 a4h5_m4 a8\n"}
+,{"stream_name":"stdout","time":1248.19414339,"data":"15:37 run03_gpu0.log     esp32s3 n3_k4v4_s4w124: KV 296.3 KB, RAM 317.8 KB, storage 5.997 MB; val PPL weights-only 4.0401, with KV 4.1287  [w8 a4h4_m4 a8h4_m4 a4h7_m4 a4h8\n"}
+,{"stream_name":"stdout","time":1368.195566979,"data":"15:39 run00_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1368.196716678,"data":"15:39 run01_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1368.197574468,"data":"15:39 run02_gpu1.log     esp32s3 n3_k4v8_s4w124: KV 296.0 KB, RAM 317.5 KB, storage 5.994 MB; val PPL weights-only 5.1757, with KV 5.2808  [w8 a4h3_m4 a8h3_mk16 a4h5_m4 a8\n"}
+,{"stream_name":"stdout","time":1368.198478099,"data":"15:39 run03_gpu0.log     esp32s3 n3_k4v8_s4w124: KV 296.0 KB, RAM 317.5 KB, storage 5.989 MB; val PPL weights-only 5.1022, with KV 5.2190  [w8 a8h1_m4 a8h3_m4 a8h6_m4 a8h6\n"}
+,{"stream_name":"stdout","time":1374.797747342,"data":"15:39 GPU1 run02 -\u003e exit 0 in 678 s: step3_kv.py --models tinystories-8m --step2-only --step2-cluster on --per-window\n"}
+,{"stream_name":"stdout","time":1488.199156784,"data":"15:41 run00_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1488.199201574,"data":"15:41 run01_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1488.199968741,"data":"15:41 run02_gpu1.log === tinystories-8m step2-only (cluster=True, per_window=True) done in 11.2 min\n"}
+,{"stream_name":"stdout","time":1488.200747695,"data":"15:41 run03_gpu0.log     esp32s3 n3_k4v8_s4w124: KV 296.0 KB, RAM 317.5 KB, storage 5.989 MB; val PPL weights-only 5.1022, with KV 5.2190  [w8 a8h1_m4 a8h3_m4 a8h6_m4 a8h6\n"}
+,{"stream_name":"stdout","time":1488.201552971,"data":"15:41 run04_gpu1.log     step2 esp32s3_kv4: weights-only val PPL 6.2068 -\u003e with k4t_v4 simulated 6.3842\n"}
+,{"stream_name":"stdout","time":1560.443038224,"data":"15:42 GPU0 run03 -\u003e exit 0 in 756 s: step3_kv.py --models tinystories-8m --step2-only --step2-cluster off --per-window\n"}
+,{"stream_name":"stdout","time":1608.205236056,"data":"15:43 run00_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1608.206205243,"data":"15:43 run01_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1608.206938205,"data":"15:43 run02_gpu1.log === tinystories-8m step2-only (cluster=True, per_window=True) done in 11.2 min\n"}
+,{"stream_name":"stdout","time":1608.207670992,"data":"15:43 run03_gpu0.log === tinystories-8m step2-only (cluster=False, per_window=True) done in 12.5 min\n"}
+,{"stream_name":"stdout","time":1608.208565632,"data":"15:43 run04_gpu1.log     esp32s3 n3_k4v4_s4w60: KV 201.4 KB, RAM 220.9 KB, storage 5.903 MB; val PPL weights-only 3.6378, with KV 3.8606  [w8 a4h8_m4 a4h8_m4 a4h8_m4 a8h8_\n"}
+,{"stream_name":"stdout","time":1608.209470294,"data":"15:43 run05_gpu0.log     ilp          S=1.1639e-01  storage 5.974 MB  RAM 308.6 KB  lat 2.656 ms  calib PPL 13.7842  val PPL 14.3383 (dPPL +10.7744)  [w8 a8h1_m4 a8h1_m4 a\n"}
+,{"stream_name":"stdout","time":1728.212537249,"data":"15:45 run00_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1728.213622274,"data":"15:45 run01_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1728.214543972,"data":"15:45 run02_gpu1.log === tinystories-8m step2-only (cluster=True, per_window=True) done in 11.2 min\n"}
+,{"stream_name":"stdout","time":1728.215452435,"data":"15:45 run03_gpu0.log === tinystories-8m step2-only (cluster=False, per_window=True) done in 12.5 min\n"}
+,{"stream_name":"stdout","time":1728.216356431,"data":"15:45 run04_gpu1.log     esp32s3 n3_k4v8_s4w60: KV 268.9 KB, RAM 288.4 KB, storage 5.903 MB; val PPL weights-only 3.6387, with KV 3.8476  [w8 a4h8_m4 a4h8_m4 a4h8_m4 a8h8_\n"}
+,{"stream_name":"stdout","time":1728.217310151,"data":"15:45 run05_gpu0.log     ilp          S=1.5207e-02  storage 4.431 MB  RAM 1179.4 KB  lat 9.793 ms  calib PPL 3.8771  val PPL 3.8005 (dPPL +0.2366)  [w4 a3h7_m3 a3h8_m3 a4h\n"}
+,{"stream_name":"stdout","time":1828.58752405,"data":"15:47 GPU0 run05 -\u003e exit 0 in 268 s: step2_allocate.py --models tinystories-8m --runs R0\n"}
+,{"stream_name":"stdout","time":1848.211699525,"data":"15:47 run00_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1848.212923393,"data":"15:47 run01_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1848.21471962,"data":"15:47 run02_gpu1.log === tinystories-8m step2-only (cluster=True, per_window=True) done in 11.2 min\n"}
+,{"stream_name":"stdout","time":1848.215870877,"data":"15:47 run03_gpu0.log === tinystories-8m step2-only (cluster=False, per_window=True) done in 12.5 min\n"}
+,{"stream_name":"stdout","time":1848.216966728,"data":"15:47 run04_gpu1.log     esp32s3 n3_k4v4_s4w124: KV 296.3 KB, RAM 317.8 KB, storage 5.997 MB; val PPL weights-only 4.0401, with KV 4.1287  [w8 a4h4_m4 a8h4_m4 a4h7_m4 a4h8\n"}
+,{"stream_name":"stdout","time":1848.217972105,"data":"15:47 run05_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1848.218937012,"data":"15:47 run06_gpu0.log     ilp          S=0.0000e+00  storage 11.635 MB  RAM 12521.3 KB  lat 3.829 ms  calib PPL 4.2843  val PPL 4.1973 (dPPL +0.0000)  [w32 a32h6_m32 a32h6_\n"}
+,{"stream_name":"stdout","time":1968.223243509,"data":"15:49 run00_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1968.224075607,"data":"15:49 run01_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1968.224934167,"data":"15:49 run02_gpu1.log === tinystories-8m step2-only (cluster=True, per_window=True) done in 11.2 min\n"}
+,{"stream_name":"stdout","time":1968.225831186,"data":"15:49 run03_gpu0.log === tinystories-8m step2-only (cluster=False, per_window=True) done in 12.5 min\n"}
+,{"stream_name":"stdout","time":1968.226699845,"data":"15:49 run04_gpu1.log     esp32s3 n3_k4v8_s4w124: KV 296.0 KB, RAM 317.5 KB, storage 5.989 MB; val PPL weights-only 5.1022, with KV 5.2190  [w8 a8h1_m4 a8h3_m4 a8h6_m4 a8h6\n"}
+,{"stream_name":"stdout","time":1968.227684812,"data":"15:49 run05_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":1968.228523784,"data":"15:49 run06_gpu0.log     ilp_refined  S=1.1930e-02  storage 1.734 MB  RAM 607.5 KB  lat 2.610 ms  calib PPL 4.5355  val PPL 4.4620 (dPPL +0.2647)  [w8 a4h6_mk16 a4h6_mk16 \n"}
+,{"stream_name":"stdout","time":2088.229212325,"data":"15:51 run00_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":2088.230077329,"data":"15:51 run01_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":2088.230864438,"data":"15:51 run02_gpu1.log === tinystories-8m step2-only (cluster=True, per_window=True) done in 11.2 min\n"}
+,{"stream_name":"stdout","time":2088.231684246,"data":"15:51 run03_gpu0.log === tinystories-8m step2-only (cluster=False, per_window=True) done in 12.5 min\n"}
+,{"stream_name":"stdout","time":2088.232465628,"data":"15:51 run04_gpu1.log     esp32s3 n3_k4v8_s4w124: KV 296.0 KB, RAM 317.5 KB, storage 5.989 MB; val PPL weights-only 5.1022, with KV 5.2190  [w8 a8h1_m4 a8h3_m4 a8h6_m4 a8h6\n"}
+,{"stream_name":"stdout","time":2088.233302428,"data":"15:51 run05_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":2088.234063149,"data":"15:51 run06_gpu0.log     ilp_refined  S=1.4270e-01  storage 2.314 MB  RAM 332.4 KB  lat 0.951 ms  calib PPL 15.3713  val PPL 15.6987 (dPPL +11.5014)  [w8 a4h2_m8 a8h4_m8 d\n"}
+,{"stream_name":"stdout","time":2121.060805746,"data":"15:52 GPU1 run04 -\u003e exit 0 in 746 s: step3_kv.py --models tinystories-8m --step2-only\n"}
+,{"stream_name":"stdout","time":2208.235200909,"data":"15:53 run00_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":2208.236275117,"data":"15:53 run01_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":2208.237189671,"data":"15:53 run02_gpu1.log === tinystories-8m step2-only (cluster=True, per_window=True) done in 11.2 min\n"}
+,{"stream_name":"stdout","time":2208.237879006,"data":"15:53 run03_gpu0.log === tinystories-8m step2-only (cluster=False, per_window=True) done in 12.5 min\n"}
+,{"stream_name":"stdout","time":2208.238671681,"data":"15:53 run04_gpu1.log === tinystories-8m step2-only (cluster=None, per_window=False) done in 12.3 min\n"}
+,{"stream_name":"stdout","time":2208.239432924,"data":"15:53 run05_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":2208.240345741,"data":"15:53 run06_gpu0.log     refine_off_space S=4.4137e-05  storage 3.097 MB  RAM 607.5 KB  lat 1.162 ms  calib PPL 4.2853  val PPL 4.1982 (dPPL +0.0008)  [w8 a8h6_m8 a8h6_m8 \n"}
+,{"stream_name":"stdout","time":2208.241075743,"data":"15:53 run07_gpu1.log     esp32s3 n3_k4v8_s4w60: KV 134.4 KB, RAM 150.9 KB, storage 5.974 MB; val PPL weights-only 4.1980, with KV 4.4183  [w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h\n"}
+,{"stream_name":"stdout","time":2328.24524031,"data":"15:55 run00_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":2328.245571451,"data":"15:55 run01_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":2328.246473569,"data":"15:55 run02_gpu1.log === tinystories-8m step2-only (cluster=True, per_window=True) done in 11.2 min\n"}
+,{"stream_name":"stdout","time":2328.247370707,"data":"15:55 run03_gpu0.log === tinystories-8m step2-only (cluster=False, per_window=True) done in 12.5 min\n"}
+,{"stream_name":"stdout","time":2328.248232323,"data":"15:55 run04_gpu1.log === tinystories-8m step2-only (cluster=None, per_window=False) done in 12.3 min\n"}
+,{"stream_name":"stdout","time":2328.249135456,"data":"15:55 run05_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":2328.249961241,"data":"15:55 run06_gpu0.log     ilp_refined  S=1.1590e-01  storage 2.325 MB  RAM 285.0 KB  lat 0.953 ms  calib PPL 12.6191  val PPL 13.4280 (dPPL +9.2307)  [w8 a4h2_m8 a8h3_mk16 \n"}
+,{"stream_name":"stdout","time":2328.250999087,"data":"15:55 run07_gpu1.log     step2 esp32s3_kv4: weights-only val PPL 4.1980 -\u003e with k4t_v4 simulated 4.3175\n"}
+,{"stream_name":"stdout","time":2448.254189943,"data":"15:57 run00_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":2448.254918416,"data":"15:57 run01_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":2448.25586396,"data":"15:57 run02_gpu1.log === tinystories-8m step2-only (cluster=True, per_window=True) done in 11.2 min\n"}
+,{"stream_name":"stdout","time":2448.256973347,"data":"15:57 run03_gpu0.log === tinystories-8m step2-only (cluster=False, per_window=True) done in 12.5 min\n"}
+,{"stream_name":"stdout","time":2448.257921953,"data":"15:57 run04_gpu1.log === tinystories-8m step2-only (cluster=None, per_window=False) done in 12.3 min\n"}
+,{"stream_name":"stdout","time":2448.25893125,"data":"15:57 run05_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":2448.259958076,"data":"15:57 run06_gpu0.log     ilp          S=9.6712e-02  storage 1.392 MB  RAM 510.8 KB  lat 3.689 ms  calib PPL 8.1899  val PPL 8.0481 (dPPL +3.8508)  [w3 a3h5_m3 a3h4_m3 a3h5\n"}
+,{"stream_name":"stdout","time":2448.261013855,"data":"15:57 run07_gpu1.log     esp32s3 n3_k4v8_s4w124: KV 253.7 KB, RAM 271.7 KB, storage 5.974 MB; val PPL weights-only 4.1980, with KV 4.2709  [w32 a8h6_m8 a8h6_m8 a32h6_m8 a8\n"}
+,{"stream_name":"stdout","time":2499.853412404,"data":"15:58 GPU0 run06 -\u003e exit 0 in 671 s: step2_allocate.py --models tinystories-3m --runs R1 R2on --refine-both ; step2_allocate.py --models tinystories-3m --runs R0\n"}
+,{"stream_name":"stdout","time":2568.264215543,"data":"15:59 run00_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":2568.264251465,"data":"15:59 run01_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":2568.264257701,"data":"15:59 run02_gpu1.log === tinystories-8m step2-only (cluster=True, per_window=True) done in 11.2 min\n"}
+,{"stream_name":"stdout","time":2568.264263116,"data":"15:59 run03_gpu0.log === tinystories-8m step2-only (cluster=False, per_window=True) done in 12.5 min\n"}
+,{"stream_name":"stdout","time":2568.2649506,"data":"15:59 run04_gpu1.log === tinystories-8m step2-only (cluster=None, per_window=False) done in 12.3 min\n"}
+,{"stream_name":"stdout","time":2568.265776429,"data":"15:59 run05_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":2568.266592475,"data":"15:59 run06_gpu0.log === tinystories-3m done\n"}
+,{"stream_name":"stdout","time":2568.267363328,"data":"15:59 run07_gpu1.log     esp32s3 n3_k4v8_s4w60: KV 134.4 KB, RAM 150.9 KB, storage 5.974 MB; val PPL weights-only 4.1980, with KV 4.4183  [w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h\n"}
+,{"stream_name":"stdout","time":2568.268443666,"data":"15:59 run08_gpu0.log     refine_off_space S=3.9234e-02  storage 0.605 MB  RAM 262.6 KB  lat 1.389 ms  calib PPL 7.4742  val PPL 7.3324 (dPPL +1.7571)  [w4 a4h3_m4 a4h4_m4 \n"}
+,{"stream_name":"stdout","time":2646.924980693,"data":"16:00 GPU1 run07 -\u003e exit 0 in 526 s: step3_kv.py --models tinystories-3m --step2-only --step2-cluster on --per-window ; step3_kv.py --models tinystories-3m --step2-only --step2-cluster off --per-window ; step3_kv.py --models tinystories-\n"}
+,{"stream_name":"stdout","time":2688.269245931,"data":"16:01 run00_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":2688.269716108,"data":"16:01 run01_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":2688.270532903,"data":"16:01 run02_gpu1.log === tinystories-8m step2-only (cluster=True, per_window=True) done in 11.2 min\n"}
+,{"stream_name":"stdout","time":2688.271402001,"data":"16:01 run03_gpu0.log === tinystories-8m step2-only (cluster=False, per_window=True) done in 12.5 min\n"}
+,{"stream_name":"stdout","time":2688.272222707,"data":"16:01 run04_gpu1.log === tinystories-8m step2-only (cluster=None, per_window=False) done in 12.3 min\n"}
+,{"stream_name":"stdout","time":2688.273164972,"data":"16:01 run05_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":2688.274234033,"data":"16:01 run06_gpu0.log === tinystories-3m done\n"}
+,{"stream_name":"stdout","time":2688.275170397,"data":"16:01 run07_gpu1.log === tinystories-3m step2-only (cluster=None, per_window=False) done in 2.8 min\n"}
+,{"stream_name":"stdout","time":2688.276319671,"data":"16:01 run08_gpu0.log     ilp_refined  S=1.7781e-01  storage 0.813 MB  RAM 148.8 KB  lat 0.277 ms  calib PPL 39.4115  val PPL 40.2744 (dPPL +34.6991)  [w8 a8h3_m8 a8h2_m8 d\n"}
+,{"stream_name":"stdout","time":2688.277261692,"data":"16:01 run09_gpu1.log     esp32s3 n3_k4v8_s4w60: KV 59.8 KB, RAM 73.5 KB, storage 4.067 MB; val PPL weights-only 5.5753, with KV 5.8286  [w32 a32h4_m32 a32h4_m32 a32h4_m32 \n"}
+,{"stream_name":"stdout","time":2742.27686624,"data":"16:02 GPU0 run08 -\u003e exit 0 in 242 s: step2_allocate.py --models tinystories-1m --runs R1 R2on --refine-both ; step2_allocate.py --models tinystories-1m --runs R0\n"}
+,{"stream_name":"stdout","time":2808.27999779,"data":"16:03 run00_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":2808.280824388,"data":"16:03 run01_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":2808.281578671,"data":"16:03 run02_gpu1.log === tinystories-8m step2-only (cluster=True, per_window=True) done in 11.2 min\n"}
+,{"stream_name":"stdout","time":2808.282330581,"data":"16:03 run03_gpu0.log === tinystories-8m step2-only (cluster=False, per_window=True) done in 12.5 min\n"}
+,{"stream_name":"stdout","time":2808.283017254,"data":"16:03 run04_gpu1.log === tinystories-8m step2-only (cluster=None, per_window=False) done in 12.3 min\n"}
+,{"stream_name":"stdout","time":2808.28373216,"data":"16:03 run05_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":2808.284469243,"data":"16:03 run06_gpu0.log === tinystories-3m done\n"}
+,{"stream_name":"stdout","time":2808.285204581,"data":"16:03 run07_gpu1.log === tinystories-3m step2-only (cluster=None, per_window=False) done in 2.8 min\n"}
+,{"stream_name":"stdout","time":2808.285860976,"data":"16:03 run08_gpu0.log === tinystories-1m done\n"}
+,{"stream_name":"stdout","time":2808.286615354,"data":"16:03 run09_gpu1.log     esp32s3 n3_k4v4_s4w60: KV 44.8 KB, RAM 58.5 KB, storage 4.067 MB; val PPL weights-only 5.5753, with KV 5.8660  [w32 a32h4_m32 a32h4_m32 a32h4_m32 \n"}
+,{"stream_name":"stdout","time":2843.379417874,"data":"16:04 GPU1 run09 -\u003e exit 0 in 196 s: step3_kv.py --models tinystories-1m --step2-only --step2-cluster on --per-window ; step3_kv.py --models tinystories-1m --step2-only --step2-cluster off --per-window ; step3_kv.py --models tinystories-\n"}
+,{"stream_name":"stdout","time":2928.290168984,"data":"16:05 run00_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":2928.290708317,"data":"16:05 run01_gpu1.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":2928.29151866,"data":"16:05 run02_gpu1.log === tinystories-8m step2-only (cluster=True, per_window=True) done in 11.2 min\n"}
+,{"stream_name":"stdout","time":2928.292621094,"data":"16:05 run03_gpu0.log === tinystories-8m step2-only (cluster=False, per_window=True) done in 12.5 min\n"}
+,{"stream_name":"stdout","time":2928.293389746,"data":"16:05 run04_gpu1.log === tinystories-8m step2-only (cluster=None, per_window=False) done in 12.3 min\n"}
+,{"stream_name":"stdout","time":2928.294363666,"data":"16:05 run05_gpu0.log === tinystories-8m done\n"}
+,{"stream_name":"stdout","time":2928.295015814,"data":"16:05 run06_gpu0.log === tinystories-3m done\n"}
+,{"stream_name":"stdout","time":2928.295728467,"data":"16:05 run07_gpu1.log === tinystories-3m step2-only (cluster=None, per_window=False) done in 2.8 min\n"}
+,{"stream_name":"stdout","time":2928.296430267,"data":"16:05 run08_gpu0.log === tinystories-1m done\n"}
+,{"stream_name":"stdout","time":2928.297123549,"data":"16:05 run09_gpu1.log === tinystories-1m step2-only (cluster=None, per_window=False) done in 1.0 min\n"}
+,{"stream_name":"stdout","time":2928.297792626,"data":"failed: []\n"}
+,{"stream_name":"stdout","time":3048.376235462,"data":"16:07 reeval00_gpu0.log     R0         F30            ilp_refined      val PPL step0_rest 4.1615 (512 windows 3.5644)\n"}
+,{"stream_name":"stdout","time":3048.376966706,"data":"16:07 reeval01_gpu1.log     R1         F20            ilp_refined      val PPL step0_rest 5.0151 (512 windows 4.3283)\n"}
+,{"stream_name":"stdout","time":3127.15743284,"data":"16:08 GPU1 reeval01 -\u003e exit 0 in 199 s: step2_allocate.py --models tinystories-3m --reeval /kaggle/input/notebooks/sudhansubiswal5/step2cluster/step_2_results/clustering/R0 /kaggle/input/notebooks/sudhansubiswal5/step2cluster/step_2_results\n"}
+,{"stream_name":"stdout","time":3168.381456719,"data":"16:09 reeval00_gpu0.log     R1         F20            ilp_refined      val PPL step0_rest 4.2328 (512 windows 3.6283)\n"}
+,{"stream_name":"stdout","time":3168.381502933,"data":"16:09 reeval01_gpu1.log === reeval tinystories-3m done: 20 distinct allocations, 179 s\n"}
+,{"stream_name":"stdout","time":3168.382447707,"data":"16:09 reeval02_gpu1.log     R0         rpi3bplus_kv8  ilp_refined      val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]\n"}
+,{"stream_name":"stdout","time":3229.175406767,"data":"16:10 GPU1 reeval02 -\u003e exit 0 in 102 s: step2_allocate.py --models tinystories-1m --reeval /kaggle/input/notebooks/sudhansubiswal5/step2cluster/step_2_results/clustering/R0 /kaggle/input/notebooks/sudhansubiswal5/step2cluster/step_2_results\n"}
+,{"stream_name":"stdout","time":3288.382316963,"data":"16:11 reeval00_gpu0.log     R2off      F20_T25        ilp_refined      val PPL step0_rest 8.0806 (512 windows 7.2436)\n"}
+,{"stream_name":"stdout","time":3288.383124832,"data":"16:11 reeval01_gpu1.log === reeval tinystories-3m done: 20 distinct allocations, 179 s\n"}
+,{"stream_name":"stdout","time":3288.3838278,"data":"16:11 reeval02_gpu1.log === reeval tinystories-1m done: 21 distinct allocations, 88 s\n"}
+,{"stream_name":"stdout","time":3408.386296126,"data":"16:13 reeval00_gpu0.log     R2on       F20            ilp_refined      val PPL step0_rest 4.2201 (512 windows 3.6182)\n"}
+,{"stream_name":"stdout","time":3408.387325226,"data":"16:13 reeval01_gpu1.log === reeval tinystories-3m done: 20 distinct allocations, 179 s\n"}
+,{"stream_name":"stdout","time":3408.388135773,"data":"16:13 reeval02_gpu1.log === reeval tinystories-1m done: 21 distinct allocations, 88 s\n"}
+,{"stream_name":"stdout","time":3471.062832779,"data":"16:14 GPU0 reeval00 -\u003e exit 0 in 543 s: step2_allocate.py --models tinystories-8m --reeval /kaggle/input/notebooks/sudhansubiswal5/step2cluster/step_2_results/clustering/R0 /kaggle/input/notebooks/sudhansubiswal5/step2cluster/step_2_results\n"}
+,{"stream_name":"stdout","time":3528.387225803,"data":"16:15 reeval00_gpu0.log === reeval tinystories-8m done: 27 distinct allocations, 514 s\n"}
+,{"stream_name":"stdout","time":3528.388111531,"data":"16:15 reeval01_gpu1.log === reeval tinystories-3m done: 20 distinct allocations, 179 s\n"}
+,{"stream_name":"stdout","time":3528.389176827,"data":"16:15 reeval02_gpu1.log === reeval tinystories-1m done: 21 distinct allocations, 88 s\n"}
+,{"stream_name":"stdout","time":3528.389845656,"data":"failed: []\n"}
+,{"stream_name":"stdout","time":3537.912497424,"data":"step2_cluster_validation.py exit 0\n"}
+,{"stream_name":"stdout","time":3537.912526971,"data":"| 1M | F15 | B | 6.3533 / 6.4197 / 6.3499 | 6.1840 / 6.1887 / 6.1887 | 7.1172 / 7.1236 | 3 | 2 / 2 |\n"}
+,{"stream_name":"stdout","time":3537.912532044,"data":"| R2on_both | 1M | F12 | A | 7.0778 / 10.0261 / 7.0892 | 6.9136 / 6.9197 / 6.9136 | 7.9482 / 7.9482 | 2 | 3 / 2 |\n"}
+,{"stream_name":"stdout","time":3537.91253659,"data":"| R2on_both | 1M | F20_T25 | B | 39.4115 / 39.4115 / 39.4115 | 40.2744 / 40.2744 / 40.2744 | 44.2660 / 44.2660 | 0 | 1 / 1 |\n"}
+,{"stream_name":"stdout","time":3537.91254108,"data":"| R1_both | 3M | rpi3bplus_kv8 | A | 4.2843 / 4.2843 / 4.2843 | 4.1973 / 4.1973 / 4.1973 | 4.8676 / 4.8676 | 0 | 1 / 1 |\n"}
+,{"stream_name":"stdout","time":3537.912545558,"data":"| R1_both | 3M | esp32s3_kv8 | B | 8.8534 / 8.8534 / 8.8534 | 9.3523 / 9.3523 / 9.3523 | 10.2584 / 10.2584 | 0 | 2 / 1 |\n"}
+,{"stream_name":"stdout","time":3537.912549864,"data":"| R1_both | 3M | esp32s3_kv4 | A | 4.2848 / 4.2848 / 4.2848 | 4.1980 / 4.1980 / 4.1980 | 4.8682 / 4.8682 | 0 | 1 / 1 |\n"}
+,{"stream_name":"stdout","time":3537.912554163,"data":"| R1_both | 3M | F30 | B | 4.2853 / 4.2853 / 4.2853 | 4.1982 / 4.1982 / 4.1982 | 4.8687 / 4.8687 | 0 | 1 / 1 |\n"}
+,{"stream_name":"stdout","time":3537.912569003,"data":"| R1_both | 3M | F20 | A | 4.4134 / 4.4425 / 4.4425 | 4.3283 / 4.3591 / 4.3283 | 5.0151 / 5.0151 | 1 | 1 / 1 |\n"}
+,{"stream_name":"stdout","time":3537.912572668,"data":"| R1_both | 3M | F15 | B | 4.5355 / 4.8545 / 4.5355 | 4.4620 / 4.4620 / 4.4620 | 5.1643 / 5.1643 | 1 | 1 / 2 |\n"}
+,{"stream_name":"stdout","time":3537.912576146,"data":"| R1_both | 3M | F12 | B | 4.8329 / 8.1490 / 4.8329 | 4.7525 / 4.7525 / 4.7525 | 5.5045 / 5.5045 | 5 | 2 / 2 |\n"}
+,{"stream_name":"stdout","time":3537.912579651,"data":"| R1_both | 3M | F20_T25 | B | 15.3713 / 18.3759 / 15.3713 | 15.6987 / 15.6987 / 15.6987 | 17.1502 / 17.1502 | 0 | 4 / 2 |\n"}
+,{"stream_name":"stdout","time":3537.912583166,"data":"| R2on_both | 3M | rpi3bplus_kv8 | B | 4.2843 / 4.2843 / 4.2843 | 4.1973 / 4.1973 / 4.1973 | 4.8676 / 4.8676 | 0 | 1 / 1 |\n"}
+,{"stream_name":"stdout","time":3537.91258676,"data":"| R2on_both | 3M | esp32s3_kv8 | B | 8.8534 / 8.8534 / 8.8534 | 9.3523 / 9.3523 / 9.3523 | 10.2584 / 10.2584 | 0 | 2 / 1 |\n"}
+,{"stream_name":"stdout","time":3537.912590276,"data":"| R2on_both | 3M | esp32s3_kv4 | A | 4.2848 / 4.2848 / 4.2848 | 4.1980 / 4.1980 / 4.1980 | 4.8682 / 4.8682 | 0 | 1 / 1 |\n"}
+,{"stream_name":"stdout","time":3537.912593813,"data":"| R2on_both | 3M | F30 | B | 4.2853 / 4.2853 / 4.2853 | 4.1982 / 4.1982 / 4.1982 | 4.8687 / 4.8687 | 0 | 1 / 1 |\n"}
+,{"stream_name":"stdout","time":3537.912597273,"data":"| R2on_both | 3M | F20 | A | 4.3929 / 4.3999 / 4.3946 | 4.3128 / 4.3101 / 4.3128 | 4.9964 / 4.9964 | 1 | 1 / 2 |\n"}
+,{"stream_name":"stdout","time":3537.91260941,"data":"| R2on_both | 3M | F15 | B | 4.5131 / 4.5837 / 4.5103 | 4.4310 / 4.4374 / 4.4374 | 5.1306 / 5.1325 | 1 | 1 / 2 |\n"}
+,{"stream_name":"stdout","time":3537.912613982,"data":"| R2on_both | 3M | F12 | B | 4.8329 / 5.7441 / 4.8329 | 4.7525 / 4.7525 / 4.7525 | 5.5045 / 5.5045 | 1 | 1 / 2 |\n"}
+,{"stream_name":"stdout","time":3537.912617568,"data":"| R2on_both | 3M | F20_T25 | A | 12.6191 / 16.1775 / 14.9046 | 13.4280 / 14.5955 / 13.4280 | 14.6119 / 14.6119 | 0 | 1 / 3 |\n"}
+,{"stream_name":"stdout","time":3537.91262108,"data":"| R1_both | 8M | rpi3bplus_kv8 | B | 3.6405 / 3.6405 / 3.6405 | 3.5639 / 3.5639 / 3.5639 | 4.1609 / 4.1609 | 0 | 1 / 1 |\n"}
+,{"stream_name":"stdout","time":3537.912624572,"data":"| R1_both | 8M | esp32s3_kv8 | A | 13.0317 / 13.0317 / 13.0317 | 13.7743 / 13.7743 / 13.7743 | 14.9009 / 14.9009 | 0 | 2 / 1 |\n"}
+,{"stream_name":"stdout","time":3537.912628456,"data":"| R1_both | 8M | esp32s3_kv4 | B | 6.4732 / 6.0035 / 6.0035 | 6.6785 / 6.2068 / 6.2068 | 7.4042 / 6.9561 | 0 | 3 / 1 |\n"}
+,{"stream_name":"stdout","time":3537.912632032,"data":"| R1_both | 8M | F30 | B | 3.6413 / 3.6413 / 3.6413 | 3.5644 / 3.5644 / 3.5644 | 4.1615 / 4.1615 | 0 | 1 / 1 |\n"}
+,{"stream_name":"stdout","time":3537.912635789,"data":"| R1_both | 8M | F20 | A | 3.6995 / 3.7108 / 3.7013 | 3.6283 / 3.6312 / 3.6283 | 4.2328 / 4.2328 | 1 | 1 / 2 |\n"}
+,{"stream_name":"stdout","time":3537.912639275,"data":"| R1_both | 8M | F15 | A | 3.7637 / 3.8771 / 3.7637 | 3.6942 / 3.6942 / 3.6942 | 4.3073 / 4.3073 | 4 | 1 / 2 |\n"}
+,{"stream_name":"stdout","time":3537.912642706,"data":"| R1_both | 8M | F12 | B | 3.9645 / 5.1923 / 3.9611 | 3.9040 / 3.8934 / 3.8934 | 4.5528 / 4.5439 | 9 | 2 / 2 |\n"}
+,{"stream_name":"stdout","time":3537.912646183,"data":"| R1_both | 8M | F20_T25 | A | 7.4041 / 7.8321 / 7.4305 | 7.6604 / 7.7670 / 7.6604 | 8.4792 / 8.4792 | 1 | 3 / 4 |\n"}
+,{"stream_name":"stdout","time":3537.912649692,"data":"| R2on_both | 8M | rpi3bplus_kv8 | B | 3.6405 / 3.6405 / 3.6405 | 3.5639 / 3.5639 / 3.5639 | 4.1609 / 4.1609 | 0 | 1 / 1 |\n"}
+,{"stream_name":"stdout","time":3537.912653206,"data":"| R2on_both | 8M | esp32s3_kv8 | A | 13.0353 / 13.0353 / 13.0353 | 13.7937 / 13.7937 / 13.7937 | 14.9096 / 14.9096 | 0 | 2 / 1 |\n"}
+,{"stream_name":"stdout","time":3537.912660111,"data":"| R2on_both | 8M | esp32s3_kv4 | A | 6.4587 / 6.4587 / 6.4587 | 6.6567 / 6.6567 / 6.6567 | 7.3823 / 7.3823 | 0 | 1 / 1 |\n"}
+,{"stream_name":"stdout","time":3537.912663668,"data":"| R2on_both | 8M | F30 | A | 3.6411 / 3.6411 / 3.6411 | 3.5644 / 3.5644 / 3.5644 | 4.1614 / 4.1614 | 0 | 1 / 1 |\n"}
+,{"stream_name":"stdout","time":3537.912667416,"data":"| R2on_both | 8M | F20 | A | 3.6928 / 3.6983 / 3.6928 | 3.6182 / 3.6182 / 3.6182 | 4.2201 / 4.2201 | 0 | 1 / 2 |\n"}
+,{"stream_name":"stdout","time":3537.912670886,"data":"| R2on_both | 8M | F15 | B | 3.7532 / 3.7609 / 3.7528 | 3.6845 / 3.6828 / 3.6828 | 4.2921 / 4.2922 | 2 | 1 / 2 |\n"}
+,{"stream_name":"stdout","time":3537.912674418,"data":"| R2on_both | 8M | F12 | B | 3.9444 / 4.2323 / 3.9402 | 3.8830 / 3.8720 / 3.8720 | 4.5315 / 4.5287 | 3 | 2 / 2 |\n"}
+,{"stream_name":"stdout","time":3537.912678301,"data":"| R2on_both | 8M | F20_T25 | A | 6.3679 / 7.0676 / 7.0676 | 6.5298 / 7.2436 / 6.5298 | 7.2757 / 7.2757 | 0 | 1 / 1 |\n"}
+,{"stream_name":"stdout","time":3537.912681848,"data":"\n"}
+,{"stream_name":"stdout","time":3537.91268504,"data":"## Verdicts\n"}
+,{"stream_name":"stdout","time":3537.912688175,"data":"\n"}
+,{"stream_name":"stdout","time":3537.912691271,"data":"- **V1: corrected** - {\"n\": 48, \"ci_above_0_512\": [\"1M F30 +0.0000 [+0.0000, +0.0000]\"], \"ci_above_0_step0_rest\": []}\n"}
+,{"stream_name":"stdout","time":3537.912695284,"data":"- **V2: supported** - {\"fp16_F12_step0_rest\": [\"1M F12 -3.2743 [-3.3078, -3.2376]\", \"3M F12 -1.0018 [-1.0153, -0.9888]\", \"8M F12 -0.3613 [-0.3671, -0.3552]\"], \"sign_flips\": [], \"lost_significance\": []}\n"}
+,{"stream_name":"stdout","time":3537.912702655,"data":"- **V3: supported** - {\"models_with_share_ge_25pct\": 2, \"shares\": {\"step0_rest\": {\"tinystories-1m\": {\"share\": 0.30820715428466455, \"ci_lo\": 0.30588739913011476, \"ci_hi\": 0.31050615144317834, \"fp16_diff\": -3.274328886308613, \"fp32_diff\": -10.623792604387098}, \"tinystories-3m\": {\"share\": 0.26580099280382485, \"ci_lo\": 0.2635783975570972, \"ci_hi\": 0.2679531453482337, \"fp16_diff\": -1.0017593373023255, \"fp32_diff\": -3.768832188078683}, \"tinystories-8m\": {\"share\": 0.24808417427526536, \"ci_lo\": 0.24479087294468072, \"ci_hi\": 0.25102415240481446, \"fp16_diff\": -0.36133589613441686, \"fp32_diff\": -1.4565052252526653}}, \"step1_512\": {\"tinystories-1m\": {\"share\": 0.305655518337151, \"ci_lo\": 0.29809148191474377, \"ci_hi\": 0.3130580365051936, \"fp16_diff\": -2.8405983887658772, \"fp32_diff\": -9.293463452645984}, \"tinystories-3m\": {\"share\": 0.2625547761219861, \"ci_lo\": 0.2558124223864183, \"ci_hi\": 0.26960811846374516, \"fp16_diff\": -0.8576380657481781, \"fp32_diff\": -3.266511005496656}, \"tinystories-8m\": {\"share\": 0.24959966478484566, \"ci_lo\": 0.23990378676989127, \"ci_hi\": 0.25888662717351696, \"fp16_diff\": -0.3223298982958047, \"fp32_diff\": -1.2913875448256404}}}}\n"}
+,{"stream_name":"stdout","time":3537.912713591,"data":"- **V5: corrected** - {\"n\": 23, \"changed_allocations\": [\"1M F20\", \"1M F15\", \"1M F12\", \"8M F12\"], \"changed_with_ci_excluding_0\": [\"1M F20 -0.0133 [-0.0248, -0.0011]\", \"8M F12 -0.0106 [-0.0171, -0.0037]\"]}\n"}
+,{"stream_name":"stdout","time":3537.912718161,"data":"- **8M_esp32s3_kv4: ** - {\"both_minus_A\": [\"8M esp32s3_kv4 -0.4718 [-0.5467, -0.4060]\"], \"both_minus_R0\": [\"8M esp32s3_kv4 -0.0000 [-0.0000, +0.0000]\"], \"published_R1_minus_R0\": [\"8M esp32s3_kv4 +0.4718 [+0.4060, +0.5467]\"]}\n"}
+,{"stream_name":"stdout","time":3537.91272247,"data":"\n"}
+,{"stream_name":"stdout","time":3537.912725533,"data":"\n"}
+,{"stream_name":"stdout","time":3538.86538711,"data":"step3_cluster_report.py exit 0\n"}
+,{"stream_name":"stdout","time":3538.865409599,"data":"4v4_s4w124 |  | 183.9 | 201.9 | 5.974 | 4.4084 | 4.2916 | - |\n"}
+,{"stream_name":"stdout","time":3538.865423821,"data":"| 3M | pub | step3 | n3_k4v8_s4w124 | **yes** | 253.7 | 271.7 | 5.974 | 4.3838 | 4.2709 | - |\n"}
+,{"stream_name":"stdout","time":3538.865427966,"data":"| 3M | pub | step3 | n3_k4v4_s4w252 |  | 292.0 | 313.0 | 5.951 | 4.8178 | 4.7911 | - |\n"}
+,{"stream_name":"stdout","time":3538.865431449,"data":"| 3M | off | step2 | kv8 |  | 296.2 | 317.2 | 5.904 | 8.8555 | 9.3530 | - |\n"}
+,{"stream_name":"stdout","time":3538.865434925,"data":"| 3M | off | step2 | kv4 |  | 298.5 | 319.5 | 5.974 | 4.4050 | 4.3175 | - |\n"}
+,{"stream_name":"stdout","time":3538.865438342,"data":"| 3M | off | step3 | n3_k4v4_s4w60 |  | 100.7 | 117.2 | 5.974 | 4.6954 | 4.4408 | - |\n"}
+,{"stream_name":"stdout","time":3538.86544165,"data":"| 3M | off | step3 | n3_k4v8_s4w60 |  | 134.4 | 150.9 | 5.974 | 4.6706 | 4.4183 | - |\n"}
+,{"stream_name":"stdout","time":3538.865444914,"data":"| 3M | off | step3 | n3_k4v4_s4w124 |  | 183.9 | 201.9 | 5.974 | 4.4084 | 4.2916 | - |\n"}
+,{"stream_name":"stdout","time":3538.865448135,"data":"| 3M | off | step3 | n3_k4v8_s4w124 | **yes** | 253.7 | 271.7 | 5.974 | 4.3838 | 4.2709 | - |\n"}
+,{"stream_name":"stdout","time":3538.865451482,"data":"| 3M | off | step3 | n3_k4v4_s4w252 |  | 292.0 | 313.0 | 5.951 | 4.8178 | 4.7911 | - |\n"}
+,{"stream_name":"stdout","time":3538.865454814,"data":"| 3M | on | step2 | kv8 |  | 296.2 | 317.2 | 5.904 | 8.8555 | 9.3530 | - |\n"}
+,{"stream_name":"stdout","time":3538.865458203,"data":"| 3M | on | step2 | kv4 |  | 298.5 | 319.5 | 5.974 | 4.4050 | 4.3175 | - |\n"}
+,{"stream_name":"stdout","time":3538.865461555,"data":"| 3M | on | step3 | n3_k4v4_s4w60 |  | 100.7 | 117.2 | 5.974 | 4.6954 | 4.4408 | - |\n"}
+,{"stream_name":"stdout","time":3538.865464997,"data":"| 3M | on | step3 | n3_k4v8_s4w60 |  | 134.4 | 150.9 | 5.974 | 4.6706 | 4.4183 | - |\n"}
+,{"stream_name":"stdout","time":3538.865468299,"data":"| 3M | on | step3 | n3_k4v4_s4w124 |  | 183.9 | 201.9 | 5.974 | 4.4084 | 4.2916 | - |\n"}
+,{"stream_name":"stdout","time":3538.865471757,"data":"| 3M | on | step3 | n3_k4v8_s4w124 | **yes** | 253.7 | 271.7 | 5.974 | 4.3838 | 4.2709 | - |\n"}
+,{"stream_name":"stdout","time":3538.865475245,"data":"| 3M | on | step3 | n3_k4v4_s4w252 |  | 292.0 | 313.0 | 5.951 | 4.8178 | 4.7911 | - |\n"}
+,{"stream_name":"stdout","time":3538.865478714,"data":"| 8M | pub | step2 | kv8 |  | 283.1 | 308.6 | 5.974 | 13.0344 | 13.7755 | - |\n"}
+,{"stream_name":"stdout","time":3538.865482605,"data":"| 8M | pub | step2 | kv4 |  | 293.4 | 318.9 | 5.985 | 6.1492 | 6.3842 | - |\n"}
+,{"stream_name":"stdout","time":3538.86548607,"data":"| 8M | pub | step3 | n3_k4v4_s4w60 |  | 201.4 | 220.9 | 5.903 | 4.0994 | 3.8606 | - |\n"}
+,{"stream_name":"stdout","time":3538.865489527,"data":"| 8M | pub | step3 | n3_k4v8_s4w60 | **yes** | 268.9 | 288.4 | 5.903 | 4.0896 | 3.8476 | - |\n"}
+,{"stream_name":"stdout","time":3538.86549296,"data":"| 8M | pub | step3 | n3_k4v4_s4w124 |  | 296.3 | 317.8 | 5.997 | 4.1545 | 4.1287 | - |\n"}
+,{"stream_name":"stdout","time":3538.865496422,"data":"| 8M | pub | step3 | n3_k4v8_s4w124 |  | 296.0 | 317.5 | 5.989 | 5.1413 | 5.2190 | - |\n"}
+,{"stream_name":"stdout","time":3538.865499893,"data":"| 8M | pub | step3 | n3_k4v4_s4w252 |  | 292.0 | 317.5 | 5.989 | 7.0222 | 7.3293 | - |\n"}
+,{"stream_name":"stdout","time":3538.86550489,"data":"| 8M | off | step2 | kv8 |  | 283.1 | 308.6 | 5.974 | 13.0344 | 13.7755 | - |\n"}
+,{"stream_name":"stdout","time":3538.865508471,"data":"| 8M | off | step2 | kv4 |  | 293.4 | 318.9 | 5.985 | 6.1492 | 6.3842 | - |\n"}
+,{"stream_name":"stdout","time":3538.865511907,"data":"| 8M | off | step3 | n3_k4v4_s4w60 |  | 201.4 | 220.9 | 5.903 | 4.0994 | 3.8606 | - |\n"}
+,{"stream_name":"stdout","time":3538.865515382,"data":"| 8M | off | step3 | n3_k4v8_s4w60 | **yes** | 268.9 | 288.4 | 5.903 | 4.0896 | 3.8476 | - |\n"}
+,{"stream_name":"stdout","time":3538.865522337,"data":"| 8M | off | step3 | n3_k4v4_s4w124 |  | 296.3 | 317.8 | 5.997 | 4.1545 | 4.1287 | - |\n"}
+,{"stream_name":"stdout","time":3538.865525845,"data":"| 8M | off | step3 | n3_k4v8_s4w124 |  | 296.0 | 317.5 | 5.989 | 5.1413 | 5.2190 | - |\n"}
+,{"stream_name":"stdout","time":3538.86552929,"data":"| 8M | off | step3 | n3_k4v4_s4w252 |  | 292.0 | 317.5 | 5.989 | 7.0222 | 7.3293 | - |\n"}
+,{"stream_name":"stdout","time":3538.865532743,"data":"| 8M | on | step2 | kv8 |  | 283.1 | 308.6 | 5.974 | 13.0344 | 13.7755 | - |\n"}
+,{"stream_name":"stdout","time":3538.865536178,"data":"| 8M | on | step2 | kv4 |  | 293.4 | 318.9 | 5.985 | 6.1492 | 6.3842 | - |\n"}
+,{"stream_name":"stdout","time":3538.865539669,"data":"| 8M | on | step3 | n3_k4v4_s4w60 |  | 201.4 | 220.9 | 5.998 | 4.0879 | 3.8460 | L1 mlp k16 L3 mlp k16 L4 mlp k16 L5 mlp k16 L7 attn k16 |\n"}
+,{"stream_name":"stdout","time":3538.865543385,"data":"| 8M | on | step3 | n3_k4v8_s4w60 | **yes** | 268.9 | 288.4 | 5.998 | 4.0752 | 3.8316 | L1 mlp k16 L3 mlp k16 L4 mlp k16 L5 mlp k16 L7 attn k16 |\n"}
+,{"stream_name":"stdout","time":3538.865547047,"data":"| 8M | on | step3 | n3_k4v4_s4w124 |  | 296.3 | 317.8 | 5.974 | 4.1504 | 4.1519 | L1 mlp k16 L3 mlp k16 L4 mlp k16 L5 mlp k16 |\n"}
+,{"stream_name":"stdout","time":3538.865550725,"data":"| 8M | on | step3 | n3_k4v8_s4w124 |  | 296.0 | 317.5 | 5.994 | 5.2736 | 5.2808 | L1 mlp k16 L3 mlp k16 |\n"}
+,{"stream_name":"stdout","time":3538.865554221,"data":"| 8M | on | step3 | n3_k4v4_s4w252 |  | 292.0 | 317.5 | 5.988 | 6.9688 | 7.2884 | L3 mlp k16 |\n"}
+,{"stream_name":"stdout","time":3538.865557731,"data":"\n"}
+,{"stream_name":"stdout","time":3538.865560912,"data":"## V4: clustering on - off (selected scheme)\n"}
+,{"stream_name":"stdout","time":3538.865564327,"data":"\n"}
+,{"stream_name":"stdout","time":3538.865567511,"data":"| model | scheme off / on | PPL off | PPL on | diff [95 % CI] | same alloc | clustered (on) | storage off / on | RAM off / on | ok |\n"}
+,{"stream_name":"stdout","time":3538.865571169,"data":"|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":3538.865574509,"data":"| 1M | n3_k4v4_s4w252 / n3_k4v4_s4w252 | 5.6892 | 5.6892 | +0.0000 [-0.0000, +0.0000] | True | - | 4,264,476 / 4,264,476 | 176,640 / 176,640 | True |\n"}
+,{"stream_name":"stdout","time":3538.865578213,"data":"| 3M | n3_k4v8_s4w124 / n3_k4v8_s4w124 | 4.2709 | 4.2709 | +0.0000 [-0.0000, +0.0000] | True | - | 6,264,604 / 6,264,604 | 278,208 / 278,208 | True |\n"}
+,{"stream_name":"stdout","time":3538.865583107,"data":"| 8M | n3_k4v8_s4w60 / n3_k4v8_s4w60 | 3.8476 | 3.8316 | -0.0160 [-0.0216, -0.0101] | False | L1 mlp k16 L3 mlp k16 L4 mlp k16 L5 mlp k16 L7 attn k16 | 6,190,108 / 6,289,436 | 295,296 / 295,296 | False |\n"}
+,{"stream_name":"stdout","time":3538.865590615,"data":"\n"}
+,{"stream_name":"stdout","time":3538.865594024,"data":"Per scheme (on - off):\n"}
+,{"stream_name":"stdout","time":3538.865597388,"data":"\n"}
+,{"stream_name":"stdout","time":3538.865600536,"data":"| model | scheme | PPL off | PPL on | diff [95 % CI] | calib off / on | same alloc | clustered (on) |\n"}
+,{"stream_name":"stdout","time":3538.865604185,"data":"|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":3538.865607515,"data":"| 1M | n3_k4v4_s4w60 | 5.8660 | 5.8660 | -0.0000 [-0.0000, +0.0000] | 6.2749 / 6.2749 | True | - |\n"}
+,{"stream_name":"stdout","time":3538.865611142,"data":"| 1M | n3_k4v8_s4w60 | 5.8286 | 5.8286 | -0.0000 [-0.0000, +0.0000] | 6.2274 / 6.2274 | True | - |\n"}
+,{"stream_name":"stdout","time":3538.865614659,"data":"| 1M | n3_k4v4_s4w124 | 5.7018 | 5.7018 | -0.0000 [-0.0000, +0.0000] | 5.8787 / 5.8787 | True | - |\n"}
+,{"stream_name":"stdout","time":3538.865621322,"data":"| 1M | n3_k4v8_s4w124 | 5.6671 | 5.6671 | +0.0000 [-0.0000, +0.0000] | 5.8353 / 5.8353 | True | - |\n"}
+,{"stream_name":"stdout","time":3538.865624939,"data":"| 1M | n3_k4v4_s4w252 | 5.6892 | 5.6892 | +0.0000 [-0.0000, +0.0000] | 5.8117 / 5.8117 | True | - |\n"}
+,{"stream_name":"stdout","time":3538.865628524,"data":"| 3M | n3_k4v4_s4w60 | 4.4408 | 4.4408 | -0.0000 [-0.0000, +0.0000] | 4.6954 / 4.6954 | True | - |\n"}
+,{"stream_name":"stdout","time":3538.865632,"data":"| 3M | n3_k4v8_s4w60 | 4.4183 | 4.4183 | +0.0000 [-0.0000, +0.0000] | 4.6706 / 4.6706 | True | - |\n"}
+,{"stream_name":"stdout","time":3538.865635504,"data":"| 3M | n3_k4v4_s4w124 | 4.2916 | 4.2916 | +0.0000 [-0.0000, +0.0000] | 4.4084 / 4.4084 | True | - |\n"}
+,{"stream_name":"stdout","time":3538.865638979,"data":"| 3M | n3_k4v8_s4w124 | 4.2709 | 4.2709 | +0.0000 [-0.0000, +0.0000] | 4.3838 / 4.3838 | True | - |\n"}
+,{"stream_name":"stdout","time":3538.865642481,"data":"| 3M | n3_k4v4_s4w252 | 4.7911 | 4.7911 | +0.0000 [-0.0000, +0.0000] | 4.8178 / 4.8178 | True | - |\n"}
+,{"stream_name":"stdout","time":3538.865646056,"data":"| 8M | n3_k4v4_s4w60 | 3.8606 | 3.8460 | -0.0146 [-0.0201, -0.0079] | 4.0994 / 4.0879 | False | L1 mlp k16 L3 mlp k16 L4 mlp k16 L5 mlp k16 L7 attn k16 |\n"}
+,{"stream_name":"stdout","time":3538.865649803,"data":"| 8M | n3_k4v8_s4w60 | 3.8476 | 3.8316 | -0.0160 [-0.0216, -0.0101] | 4.0896 / 4.0752 | False | L1 mlp k16 L3 mlp k16 L4 mlp k16 L5 mlp k16 L7 attn k16 |\n"}
+,{"stream_name":"stdout","time":3538.865653745,"data":"| 8M | n3_k4v4_s4w124 | 4.1287 | 4.1519 | +0.0232 [+0.0143, +0.0312] | 4.1545 / 4.1504 | False | L1 mlp k16 L3 mlp k16 L4 mlp k16 L5 mlp k16 |\n"}
+,{"stream_name":"stdout","time":3538.865657419,"data":"| 8M | n3_k4v8_s4w124 | 5.2190 | 5.2808 | +0.0618 [+0.0402, +0.0847] | 5.1413 / 5.2736 | False | L1 mlp k16 L3 mlp k16 |\n"}
+,{"stream_name":"stdout","time":3538.865661027,"data":"| 8M | n3_k4v4_s4w252 | 7.3293 | 7.2884 | -0.0409 [-0.0510, -0.0313] | 7.0222 / 6.9688 | False | L3 mlp k16 |\n"}
+,{"stream_name":"stdout","time":3538.865664644,"data":"\n"}
+,{"stream_name":"stdout","time":3538.865667822,"data":"**V4: corrected**; adopt clustering for: ['tinystories-8m']\n"}
+,{"stream_name":"stdout","time":3538.865671204,"data":"\n"}
+,{"stream_name":"stdout","time":3538.865674111,"data":"\n"}
+,{"stream_name":"stdout","time":3538.957734148,"data":"[('reeval00', ('step2_allocate.py --models tinystories-8m --reeval /kaggle/input/notebooks/sudhansubiswal5/step2cluster/step_2_results/clustering/R0 /kaggle/input/notebooks/sudhansubiswal5/step2cluster/step_2_results/clustering/R1 /kaggle/input/notebooks/sudhansubiswal5/step2cluster/step_2_results/clustering/R2off /kaggle/input/notebooks/sudhansubiswal5/step2cluster/step_2_results/clustering/R2on /kaggle/working/step_2_results/clustering_validation/R1_both /kaggle/working/step_2_results/clustering_validation/R2on_both --eval-set step0_rest', 0, 543)), ('reeval01', ('step2_allocate.py --models tinystories-3m --reeval /kaggle/input/notebooks/sudhansubiswal5/step2cluster/step_2_results/clustering/R0 /kaggle/input/notebooks/sudhansubiswal5/step2cluster/step_2_results/clustering/R1 /kaggle/input/notebooks/sudhansubiswal5/step2cluster/step_2_results/clustering/R2off /kaggle/input/notebooks/sudhansubiswal5/step2cluster/step_2_results/clustering/R2on /kaggle/working/step_2_results/clustering_validation/R1_both /kaggle/working/step_2_results/clustering_validation/R2on_both --eval-set step0_rest', 0, 199)), ('reeval02', ('step2_allocate.py --models tinystories-1m --reeval /kaggle/input/notebooks/sudhansubiswal5/step2cluster/step_2_results/clustering/R0 /kaggle/input/notebooks/sudhansubiswal5/step2cluster/step_2_results/clustering/R1 /kaggle/input/notebooks/sudhansubiswal5/step2cluster/step_2_results/clustering/R2off /kaggle/input/notebooks/sudhansubiswal5/step2cluster/step_2_results/clustering/R2on /kaggle/working/step_2_results/clustering_validation/R1_both /kaggle/working/step_2_results/clustering_validation/R2on_both --eval-set step0_rest', 0, 102)), ('run00', ('step2_allocate.py --models tinystories-8m --runs R1 --refine-both', 0, 756)), ('run01', ('step2_allocate.py --models tinystories-8m --runs R2on --refine-both', 0, 648)), ('run02', ('step3_kv.py --models tinystories-8m --step2-only --step2-cluster on --per-window', 0, 678)), ('run03', ('step3_kv.py --models tinystories-8m --step2-only --step2-cluster off --per-window', 0, 756)), ('run04', ('step3_kv.py --models tinystories-8m --step2-only', 0, 746)), ('run05', ('step2_allocate.py --models tinystories-8m --runs R0', 0, 268)), ('run06', ('step2_allocate.py --models tinystories-3m --runs R1 R2on --refine-both ; step2_allocate.py --models tinystories-3m --runs R0', 0, 671)), ('run07', ('step3_kv.py --models tinystories-3m --step2-only --step2-cluster on --per-window ; step3_kv.py --models tinystories-3m --step2-only --step2-cluster off --per-window ; step3_kv.py --models tinystories-3m --step2-only', 0, 526)), ('run08', ('step2_allocate.py --models tinystories-1m --runs R1 R2on --refine-both ; step2_allocate.py --models tinystories-1m --runs R0', 0, 242)), ('run09', ('step3_kv.py --models tinystories-1m --step2-only --step2-cluster on --per-window ; step3_kv.py --models tinystories-1m --step2-only --step2-cluster off --per-window ; step3_kv.py --models tinystories-1m --step2-only', 0, 196))]\n"}
+,{"stream_name":"stderr","time":3541.50903112,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3541.509070325,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3541.680593212,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3541.680631247,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3542.464163295,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":3542.559060085,"data":"[NbConvertApp] Writing 52008 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":3545.028634611,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3545.583809608,"data":"[NbConvertApp] Writing 359300 bytes to __results__.html\n"}
+]

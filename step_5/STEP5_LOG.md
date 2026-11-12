@@ -208,3 +208,20 @@ Results so far copied to `step_5/results/pi/`. Nothing on the Pi is lost (all un
 
 ## Next
 Step 6 (evaluation) — waiting for the user's definition.
+
+## Clustering hardware validation (2026-11-12, spec only so far)
+
+- **Request (user):** "we have clustered in step 1, so we need hardware validation", then "prepare for complete
+  hardware validation", then "write a prompt on what to do in step5 and store the results".
+- **Already settled:** Step 4 is **not** modified (user: "no modification in step4"). The published Step 5 Pi
+  results still hold for the unchanged Step 4 files.
+- **Wrote `../clusturing_changes_prompt_4.md`** (the spec for this work):
+  - clustered kernels (k16 / k8: scalar, NEON, centroid-bucket) and a Step 5-only clustered `.sajb` tensor kind;
+  - a new exporter from Step 2 allocations;
+  - Kaggle `step5cluster` for the reference PPL;
+  - Pi kbench, a portable LUT on the Pi, the device PPL and ms/token of the clustered vs unclustered F15 / F12
+    allocations;
+  - checks HK1–HK6 and claims H1–H5;
+  - results only in `results/{kaggle,pi,}/clustering/`.
+- **Not started:** no code changes and no Pi runs yet. It waits for the prompt-3 verdicts (Kaggle `step2clusterval`)
+  and for the user's go-ahead.
