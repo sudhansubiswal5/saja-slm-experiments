@@ -1,0 +1,7 @@
+[1] 708 held-out PPLs recomputed from per-window NLL
+[2] independent bootstrap on 127 comparisons (B=1000 on 512 windows, 200 on step0_rest); borderline (bound within 10 % of CI width of 0): 0
+[3] totals and budgets re-added for 462 allocations (Step 2 runs + Step 3 pub / off / on)
+[4] clustered storage recomputed from first principles for 446 options
+
+no problems found
+55 quoted values checked, 0 not found verbatim:

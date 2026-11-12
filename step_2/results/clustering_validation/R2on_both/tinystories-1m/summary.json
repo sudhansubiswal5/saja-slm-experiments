@@ -1,0 +1,65 @@
+{
+  "model": "tinystories-1m",
+  "config": {
+    "name": "tinystories-1m",
+    "dim": 128,
+    "n_layers": 4,
+    "n_heads": 4,
+    "vocab_size": 2048,
+    "max_seq_len": 256,
+    "n_kv_heads": 4,
+    "multiple_of": 32,
+    "hidden_dim": 352,
+    "norm_eps": 1e-05,
+    "rope_theta": 10000.0,
+    "head_dim": 32,
+    "n_params": 1066112
+  },
+  "base_ppl": {
+    "calib": 5.701911393642823,
+    "eval": 5.575331424421668
+  },
+  "evals": {
+    "calib": 322,
+    "eval": 55
+  },
+  "tokens": {
+    "calib": 54539,
+    "eval": 131072
+  },
+  "run": {
+    "name": "R2on_both",
+    "cluster": true,
+    "scale_bytes": 2,
+    "lut_device": "kaggle_cpu",
+    "score": "out_err",
+    "refine_both": true
+  },
+  "checks": {
+    "K2_storage": {
+      "scale_bytes": 2,
+      "all_k16": 538972,
+      "all_k8": 404924,
+      "uniform_w32": 4264476,
+      "uniform_w8": 1136156,
+      "uniform_w4": 603676,
+      "uniform_w3": 470556
+    },
+    "K3_codebooks": {
+      "k16/w1.0": {
+        "weights": 45056,
+        "index_mismatches": 0,
+        "max_abs_codebook_diff": 0.0,
+        "kmeans_iters": 167,
+        "dequantized_max_abs_diff": 0.0
+      },
+      "k8/w1.0": {
+        "weights": 45056,
+        "index_mismatches": 0,
+        "max_abs_codebook_diff": 0.0,
+        "kmeans_iters": 88,
+        "dequantized_max_abs_diff": 0.0
+      }
+    }
+  }
+}

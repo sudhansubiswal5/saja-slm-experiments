@@ -1,0 +1,2595 @@
+{
+ "V-K1": {
+  "passed": true,
+  "rows": [
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "uniform",
+    "ok": true,
+    "dppl": -1.298108287528521e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-1m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "uniform",
+    "ok": true,
+    "dppl": -9.216566887459976e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 1.6875404185157095e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-1m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -8.178080435072843e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 5.1924322619356644e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-1m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -1.168297192322143e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "esp32s3_kv8",
+    "method": "uniform",
+    "ok": true,
+    "dppl": 1.298108287528521e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-1m",
+    "scenario": "esp32s3_kv8",
+    "method": "uniform",
+    "ok": true,
+    "dppl": -8.956945229954272e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "esp32s3_kv8",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -1.168297192322143e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-1m",
+    "scenario": "esp32s3_kv8",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -8.437702092578547e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "esp32s3_kv8",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -1.5577295897628574e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-1m",
+    "scenario": "esp32s3_kv8",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -1.2981080210749951e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "esp32s3_kv4",
+    "method": "uniform",
+    "ok": true,
+    "dppl": 0.0
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-1m",
+    "scenario": "esp32s3_kv4",
+    "method": "uniform",
+    "ok": true,
+    "dppl": 3.894323974407143e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "esp32s3_kv4",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 6.490539661285766e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-1m",
+    "scenario": "esp32s3_kv4",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -1.0384864523871329e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "esp32s3_kv4",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 2.5962156868786224e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-1m",
+    "scenario": "esp32s3_kv4",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -8.827134490019262e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "F30",
+    "method": "uniform",
+    "ok": true,
+    "dppl": -2.2078220140997473e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-1m",
+    "scenario": "F30",
+    "method": "uniform",
+    "ok": true,
+    "dppl": 1.2987188391377913e-07
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "F30",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 7.79231257297397e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-1m",
+    "scenario": "F30",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 4.9351315922763206e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "F30",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 1.298718466102855e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-1m",
+    "scenario": "F30",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 6.623466131117084e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "F20",
+    "method": "uniform",
+    "ok": true,
+    "dppl": -1.4667156378322943e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-1m",
+    "scenario": "F20",
+    "method": "uniform",
+    "ok": true,
+    "dppl": 6.306875466322026e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "F20",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 2.792929443273806e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-1m",
+    "scenario": "F20",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -1.3406060528353692e-07
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "F20",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 1.3945600230158561e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-1m",
+    "scenario": "F20",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 1.1574848635120816e-07
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "F15",
+    "method": "uniform",
+    "ok": true,
+    "dppl": -6.000071550715802e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-1m",
+    "scenario": "F15",
+    "method": "uniform",
+    "ok": true,
+    "dppl": -8.700102682723809e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "F15",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 1.2537348936803028e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-1m",
+    "scenario": "F15",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 1.2179139297074926e-07
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "F15",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -2.0486438323530365e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-1m",
+    "scenario": "F15",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 1.3657625608232138e-07
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "F12",
+    "method": "uniform",
+    "ok": true,
+    "note": "both none"
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-1m",
+    "scenario": "F12",
+    "method": "uniform",
+    "ok": true,
+    "note": "both none"
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "F12",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 1.547800110301978e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-1m",
+    "scenario": "F12",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 2.8634299198415647e-07
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "F12",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -6.806928709579552e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-1m",
+    "scenario": "F12",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 6.277500759210852e-07
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "F20_T25",
+    "method": "uniform",
+    "ok": true,
+    "note": "both none"
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "F20_T25",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 7.926013978476476e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "F20_T25",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 3.3850825076342517e-07
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-1m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 2.466405213397138e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-1m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -1.5577295897628574e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-1m",
+    "scenario": "esp32s3_kv8",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 1.298108287528521e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-1m",
+    "scenario": "esp32s3_kv8",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 7.788647948814287e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-1m",
+    "scenario": "esp32s3_kv4",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -5.192431373757245e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-1m",
+    "scenario": "esp32s3_kv4",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -3.894323974407143e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-1m",
+    "scenario": "F30",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -3.896156286486985e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-1m",
+    "scenario": "F30",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -1.4285907568023504e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-1m",
+    "scenario": "F20",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -1.10444915435437e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-1m",
+    "scenario": "F20",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -5.52224577177185e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-1m",
+    "scenario": "F15",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -1.598713517125816e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-1m",
+    "scenario": "F15",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 1.7440512145583398e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-1m",
+    "scenario": "F12",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 3.2322864385037064e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-1m",
+    "scenario": "F12",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -3.2322855503252867e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-1m",
+    "scenario": "F20_T25",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 1.8061305695482588e-07
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-1m",
+    "scenario": "F20_T25",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 0.0
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": 2.0769728159564238e-08
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "esp32s3_kv8",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": 9.086756236342808e-09
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "esp32s3_kv4",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": -1.6875404185157095e-08
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "F30",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": -3.8961571746654045e-09
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "F20",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": 1.5340161141352837e-08
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "F15",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": -1.365762525296077e-08
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "F12",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": -3.0253016092274265e-08
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R0",
+    "model": "tinystories-1m",
+    "scenario": "F20_T25",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": 1.3019548106285583e-07
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-1m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 2.7260267820850004e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-1m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 1.168297192322143e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-1m",
+    "scenario": "esp32s3_kv8",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -9.086756236342808e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-1m",
+    "scenario": "esp32s3_kv8",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 6.4905405494641855e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-1m",
+    "scenario": "esp32s3_kv4",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 1.6875404185157095e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-1m",
+    "scenario": "esp32s3_kv4",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 0.0
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-1m",
+    "scenario": "F30",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 3.896156286486985e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-1m",
+    "scenario": "F30",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 6.493594995049534e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-1m",
+    "scenario": "F20",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 4.100336070678168e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-1m",
+    "scenario": "F20",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 8.212371227500626e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-1m",
+    "scenario": "F15",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -1.4398296777073938e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-1m",
+    "scenario": "F15",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 1.8717786431921013e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-1m",
+    "scenario": "F12",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -3.058433239999658e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-1m",
+    "scenario": "F12",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 9.658210231577868e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-1m",
+    "scenario": "F20_T25",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 1.1252548404172558e-07
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-1m",
+    "scenario": "F20_T25",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -3.7508492312099406e-08
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R2off",
+    "model": "tinystories-1m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": -3.894323974407143e-09
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R2off",
+    "model": "tinystories-1m",
+    "scenario": "esp32s3_kv8",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": 1.0384864523871329e-08
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R2off",
+    "model": "tinystories-1m",
+    "scenario": "esp32s3_kv4",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": 6.490539661285766e-09
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R2off",
+    "model": "tinystories-1m",
+    "scenario": "F30",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": 2.5974377315662878e-08
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R2off",
+    "model": "tinystories-1m",
+    "scenario": "F20",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": -5.516840317909555e-09
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R2off",
+    "model": "tinystories-1m",
+    "scenario": "F15",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": -2.1767438518338622e-08
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R2off",
+    "model": "tinystories-1m",
+    "scenario": "F12",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": -4.542158649201156e-09
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R2off",
+    "model": "tinystories-1m",
+    "scenario": "F20_T25",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": 7.501699172962617e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "uniform",
+    "ok": true,
+    "dppl": -1.2215848776975236e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-3m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "uniform",
+    "ok": true,
+    "dppl": 4.251115548470352e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -2.3943065308174027e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-3m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 3.6647547219104126e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -2.4431692224879953e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-3m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -2.736350257492859e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "esp32s3_kv8",
+    "method": "uniform",
+    "ok": true,
+    "note": "both none"
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-3m",
+    "scenario": "esp32s3_kv8",
+    "method": "uniform",
+    "ok": true,
+    "note": "both none"
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "esp32s3_kv8",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -5.8218237342089196e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-3m",
+    "scenario": "esp32s3_kv8",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -1.2091480172671254e-07
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "esp32s3_kv8",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 1.9597418798866784e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-3m",
+    "scenario": "esp32s3_kv8",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 5.61792651510018e-07
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "esp32s3_kv4",
+    "method": "uniform",
+    "ok": true,
+    "dppl": -3.4211273813866683e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-3m",
+    "scenario": "esp32s3_kv4",
+    "method": "uniform",
+    "ok": true,
+    "dppl": 3.616620869451026e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "esp32s3_kv4",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 9.774145937058165e-10
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-3m",
+    "scenario": "esp32s3_kv4",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 9.236568310200255e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "esp32s3_kv4",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 2.443536928353751e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-3m",
+    "scenario": "esp32s3_kv4",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 1.0165112218629702e-07
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "F30",
+    "method": "uniform",
+    "ok": true,
+    "dppl": 1.759437218140647e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-3m",
+    "scenario": "F30",
+    "method": "uniform",
+    "ok": true,
+    "dppl": 5.033945260635164e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "F30",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -1.954929551573059e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-3m",
+    "scenario": "F30",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -8.748312740891606e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "F30",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -1.0752116530454714e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-3m",
+    "scenario": "F30",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -9.188172089835689e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "F20",
+    "method": "uniform",
+    "ok": true,
+    "dppl": -1.89097528746629e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-3m",
+    "scenario": "F20",
+    "method": "uniform",
+    "ok": true,
+    "dppl": -3.0990983113099446e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "F20",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -1.8776302290746116e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-3m",
+    "scenario": "F20",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -1.0758313884196014e-07
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "F20",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 8.626949821177732e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-3m",
+    "scenario": "F20",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -3.095552525422818e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "F15",
+    "method": "uniform",
+    "ok": true,
+    "dppl": -8.239377180530028e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-3m",
+    "scenario": "F15",
+    "method": "uniform",
+    "ok": true,
+    "dppl": 6.097139149119357e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "F15",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -1.2225178203095766e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-3m",
+    "scenario": "F15",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -1.3669972354080073e-07
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "F15",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 2.222759754033632e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-3m",
+    "scenario": "F15",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -1.3003144427869984e-07
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "F12",
+    "method": "uniform",
+    "ok": true,
+    "note": "both none"
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-3m",
+    "scenario": "F12",
+    "method": "uniform",
+    "ok": true,
+    "note": "both none"
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "F12",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 9.36924848815579e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-3m",
+    "scenario": "F12",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -3.9350846137153894e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "F12",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -5.601222596851585e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-3m",
+    "scenario": "F12",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 1.0642322223475276e-07
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "F20_T25",
+    "method": "uniform",
+    "ok": true,
+    "note": "both none"
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "F20_T25",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -8.370432169613196e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "F20_T25",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 7.023670534067605e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-3m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 2.0033993131107763e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-3m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -3.909071288887844e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-3m",
+    "scenario": "esp32s3_kv8",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -6.717488787444381e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-3m",
+    "scenario": "esp32s3_kv8",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 8.709962528996584e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-3m",
+    "scenario": "esp32s3_kv4",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -2.9322437811174495e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-3m",
+    "scenario": "esp32s3_kv4",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -1.6127341240235182e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-3m",
+    "scenario": "F30",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -1.2707046082027773e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-3m",
+    "scenario": "F30",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 1.2218313472089903e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-3m",
+    "scenario": "F20",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -3.0232589764978e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-3m",
+    "scenario": "F20",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 1.1589158077640604e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-3m",
+    "scenario": "F15",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 3.116681135395538e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-3m",
+    "scenario": "F15",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 1.0388943039174592e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-3m",
+    "scenario": "F12",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 5.532650781958637e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-3m",
+    "scenario": "F12",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -1.4384893276542243e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-3m",
+    "scenario": "F20_T25",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -1.1735566829429445e-07
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-3m",
+    "scenario": "F20_T25",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 6.579250566574046e-08
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": 5.374974243466113e-09
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "esp32s3_kv8",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": 0.0
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "esp32s3_kv4",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": -6.3531944149985975e-09
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "F30",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": -9.774651310578975e-09
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "F20",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": 7.104547172787079e-09
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "F15",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": 6.668279262100896e-09
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "F12",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": 5.601222596851585e-09
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R0",
+    "model": "tinystories-3m",
+    "scenario": "F20_T25",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": 1.7559177223347433e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-3m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -5.863607377420976e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-3m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 8.795411510220674e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-3m",
+    "scenario": "esp32s3_kv8",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 2.6869956926134364e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-3m",
+    "scenario": "esp32s3_kv8",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -8.709962528996584e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-3m",
+    "scenario": "esp32s3_kv4",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 1.0262853678000283e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-3m",
+    "scenario": "esp32s3_kv4",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 1.6127341240235182e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-3m",
+    "scenario": "F30",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 3.909860879502958e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-3m",
+    "scenario": "F30",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -2.443662161510929e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-3m",
+    "scenario": "F20",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 1.1033310265418095e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-3m",
+    "scenario": "F20",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 1.255185644311041e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-3m",
+    "scenario": "F15",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -6.705855426503149e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-3m",
+    "scenario": "F15",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 4.6425148170214925e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-3m",
+    "scenario": "F12",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -7.745711627649143e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-3m",
+    "scenario": "F12",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -1.4384893276542243e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-3m",
+    "scenario": "F20_T25",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -6.252916406879194e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-3m",
+    "scenario": "F20_T25",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -6.252918183236034e-09
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R2off",
+    "model": "tinystories-3m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": 4.88634022133283e-09
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R2off",
+    "model": "tinystories-3m",
+    "scenario": "esp32s3_kv8",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": 4.1372327785893503e-08
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R2off",
+    "model": "tinystories-3m",
+    "scenario": "esp32s3_kv4",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": -1.0262853678000283e-08
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R2off",
+    "model": "tinystories-3m",
+    "scenario": "F30",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": 1.0263383920516844e-08
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R2off",
+    "model": "tinystories-3m",
+    "scenario": "F20",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": -2.0109274245783126e-09
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R2off",
+    "model": "tinystories-3m",
+    "scenario": "F15",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": -1.4647450363725056e-08
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R2off",
+    "model": "tinystories-3m",
+    "scenario": "F12",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": -1.306214691965124e-09
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R2off",
+    "model": "tinystories-3m",
+    "scenario": "F20_T25",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": 5.131650482326222e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "uniform",
+    "ok": true,
+    "dppl": -1.244674141531732e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-8m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "uniform",
+    "ok": true,
+    "dppl": -1.9624366442982932e-07
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -8.297829090508912e-10
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-8m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -1.3898864059669336e-07
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 1.0787177817661586e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-8m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -2.3607324761698578e-07
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "esp32s3_kv8",
+    "method": "uniform",
+    "ok": true,
+    "note": "both none"
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-8m",
+    "scenario": "esp32s3_kv8",
+    "method": "uniform",
+    "ok": true,
+    "note": "both none"
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "esp32s3_kv8",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 2.0030324066055982e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-8m",
+    "scenario": "esp32s3_kv8",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -1.121698170791774e-06
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "esp32s3_kv8",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 1.9242419213583162e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-8m",
+    "scenario": "esp32s3_kv8",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -3.142928672872358e-07
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "esp32s3_kv4",
+    "method": "uniform",
+    "ok": true,
+    "note": "both none"
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-8m",
+    "scenario": "esp32s3_kv4",
+    "method": "uniform",
+    "ok": true,
+    "note": "both none"
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "esp32s3_kv4",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 4.665507979950689e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-8m",
+    "scenario": "esp32s3_kv4",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -1.0575150888314511e-07
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "esp32s3_kv4",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -2.6012231479910497e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-8m",
+    "scenario": "esp32s3_kv4",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 8.959768571514815e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "F30",
+    "method": "uniform",
+    "ok": true,
+    "dppl": 9.543955847846064e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-8m",
+    "scenario": "F30",
+    "method": "uniform",
+    "ok": true,
+    "dppl": -3.734591302873014e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "F30",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 8.299090303864887e-10
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-8m",
+    "scenario": "F30",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -1.4108456625194776e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "F30",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -6.22431883812169e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-8m",
+    "scenario": "F30",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -1.742809319082994e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "F20",
+    "method": "uniform",
+    "ok": true,
+    "dppl": -2.1676123118652413e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-8m",
+    "scenario": "F20",
+    "method": "uniform",
+    "ok": true,
+    "dppl": -7.369881149799085e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "F20",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 3.3888332140463717e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-8m",
+    "scenario": "F20",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 8.175560584078312e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "F20",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -1.228452140011882e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-8m",
+    "scenario": "F20",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 7.582514749415736e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "F15",
+    "method": "uniform",
+    "ok": true,
+    "dppl": 6.756567749732767e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-8m",
+    "scenario": "F15",
+    "method": "uniform",
+    "ok": true,
+    "dppl": 7.882661634539545e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "F15",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -1.7697479037792618e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-8m",
+    "scenario": "F15",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 4.424371979894204e-10
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "F15",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 4.866807401526785e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-8m",
+    "scenario": "F15",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 5.353488141679463e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "F12",
+    "method": "uniform",
+    "ok": true,
+    "note": "both none"
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-8m",
+    "scenario": "F12",
+    "method": "uniform",
+    "ok": true,
+    "note": "both none"
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "F12",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 1.1538746846895265e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-8m",
+    "scenario": "F12",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -2.1795409921310238e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "F12",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -2.4143673726939596e-09
+   },
+   {
+    "check": "R0 default",
+    "ref": "published Step 2",
+    "model": "tinystories-8m",
+    "scenario": "F12",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 2.0401402611724961e-07
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "F20_T25",
+    "method": "uniform",
+    "ok": true,
+    "note": "both none"
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "F20_T25",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 1.2006765359728888e-08
+   },
+   {
+    "check": "R0 default",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "F20_T25",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -1.1510131514569366e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-8m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 9.957394908610695e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-8m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -3.734022868684406e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-8m",
+    "scenario": "esp32s3_kv8",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 2.0030324066055982e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-8m",
+    "scenario": "esp32s3_kv8",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 0.0
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-8m",
+    "scenario": "esp32s3_kv4",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 1.2439695495913838e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-8m",
+    "scenario": "esp32s3_kv4",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 7.774809240856939e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-8m",
+    "scenario": "F30",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 1.244863767624338e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-8m",
+    "scenario": "F30",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -5.80936454497305e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-8m",
+    "scenario": "F20",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 7.180676053764046e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-8m",
+    "scenario": "F20",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 4.2239278741362796e-10
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-8m",
+    "scenario": "F15",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -6.880973568712534e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-8m",
+    "scenario": "F15",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -2.150303934911335e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-8m",
+    "scenario": "F12",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -1.3710721447068863e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-8m",
+    "scenario": "F12",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -2.18151914310738e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-8m",
+    "scenario": "F20_T25",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 2.318642877696675e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R1",
+    "model": "tinystories-8m",
+    "scenario": "F20_T25",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -8.917857563517373e-09
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": 4.148912324808407e-10
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "esp32s3_kv8",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": -5.7727261193463164e-08
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "esp32s3_kv4",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": 8.670744122696306e-09
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "F30",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": -4.1495473723784926e-10
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "F20",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": -1.1437312874562622e-08
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "F15",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": 8.406304097263728e-09
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "F12",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": 9.657468602597419e-09
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R0",
+    "model": "tinystories-8m",
+    "scenario": "F20_T25",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": -9.591776262141138e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-8m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 2.4893487271526737e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-8m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -2.074457494671833e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-8m",
+    "scenario": "esp32s3_kv8",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -5.316838525004641e-08
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-8m",
+    "scenario": "esp32s3_kv8",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 6.423199749860942e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-8m",
+    "scenario": "esp32s3_kv4",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 4.64966021240798e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-8m",
+    "scenario": "esp32s3_kv4",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 4.64966021240798e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-8m",
+    "scenario": "F30",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -1.2448473363235735e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-8m",
+    "scenario": "F30",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": 8.298979281562424e-10
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-8m",
+    "scenario": "F20",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -4.212124871116885e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-8m",
+    "scenario": "F20",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -4.212123982938465e-10
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-8m",
+    "scenario": "F15",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -2.5735653608194298e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-8m",
+    "scenario": "F15",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -1.7157102405462865e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-8m",
+    "scenario": "F12",
+    "method": "ilp",
+    "ok": true,
+    "dppl": 4.5358206079981755e-10
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-8m",
+    "scenario": "F12",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -1.8081718344831188e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-8m",
+    "scenario": "F20_T25",
+    "method": "ilp",
+    "ok": true,
+    "dppl": -7.601644647081685e-09
+   },
+   {
+    "check": "path A",
+    "ref": "step2cluster R2on",
+    "model": "tinystories-8m",
+    "scenario": "F20_T25",
+    "method": "ilp_refined",
+    "ok": true,
+    "dppl": -1.6723617157765602e-08
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R2off",
+    "model": "tinystories-8m",
+    "scenario": "rpi3bplus_kv8",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": 4.148912324808407e-10
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R2off",
+    "model": "tinystories-8m",
+    "scenario": "esp32s3_kv8",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": 6.423197973504102e-09
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R2off",
+    "model": "tinystories-8m",
+    "scenario": "esp32s3_kv4",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": -2.4798187503449753e-08
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R2off",
+    "model": "tinystories-8m",
+    "scenario": "F30",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": -2.9046431926360583e-09
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R2off",
+    "model": "tinystories-8m",
+    "scenario": "F20",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": -3.3743972061017757e-09
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R2off",
+    "model": "tinystories-8m",
+    "scenario": "F15",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": 5.580410800121172e-09
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R2off",
+    "model": "tinystories-8m",
+    "scenario": "F12",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": 1.2207109101325386e-08
+   },
+   {
+    "check": "path B off-space stage (info)",
+    "ref": "step2cluster R2off",
+    "model": "tinystories-8m",
+    "scenario": "F20_T25",
+    "method": "refine_off_space",
+    "info_only": true,
+    "ok": true,
+    "dppl": 3.373072487988793e-08
+   }
+  ],
+  "failing": []
+ },
+ "V-K2": {
+  "passed": true,
+  "info": {
+   "set": "step0_rest",
+   "windows": 5888,
+   "tokens": 1507328,
+   "step0_windows": [
+    512,
+    6399
+   ],
+   "target_tokens_set1": [
+    1,
+    131072
+   ],
+   "target_tokens_set2": [
+    131073,
+    1638400
+   ],
+   "identical_windows": 0,
+   "first512_equal_step0_windows": true,
+   "shared_boundary_token": "token 131072 = last target of window 511 and first input of window 512"
+  }
+ },
+ "V-K4": {
+  "passed": true,
+  "records": 372,
+  "infeasible": []
+ }
+}

@@ -227,6 +227,15 @@ class KVSim:
                 tf.nn.sparse_softmax_cross_entropy_with_logits(y, self.forward(x, kv)) * m)
         return self._fn(("nll", kv), make)
 
+    def nll_win_fn(self, kv):
+        """Per-sequence NLL sums (opt-in, for per-window paired bootstrap; nll_fn is the published scalar)."""
+        tf = self.tf
+
+        def make():
+            return lambda x, y, m: tf.reduce_sum(
+                tf.nn.sparse_softmax_cross_entropy_with_logits(y, self.forward(x, kv)) * m, axis=1)
+        return self._fn(("nllwin", kv), make)
+
     def nll_pos_fn(self, kv):
         tf = self.tf
 
@@ -479,13 +488,18 @@ def reference_check(name, cfg, w, sim, data, long_ids):
 
 
 # ============================================================================== Step 2 re-allocation with the Step 3 KV term
-def step2_rerun(name, data):
+def step2_rerun(name, data, cluster=None, per_window=False):
+    """Step 2 ILP + refinement at the device budget with the Step 3 KV term (published: default arguments).
+    cluster=True / False: k-means clustering options on / off in the Step 2 option space (clustering validation,
+    claim V4); per_window=True keeps the per-window held-out NLL of every KV-simulated evaluation (paired CIs)."""
     sys.path.insert(0, str(C.STEP2_CODE))
     import step2_allocate as S2
 
     C2 = S2.C
     cfg = C0.MODELS[name]
-    S, order = S2.load_scores(name)
+    S, order = S2.load_scores(name) if cluster is None else S2.load_scores(name, cluster=cluster)
+    wins = {}
+    problem = (lambda *a: S2.Problem(*a)) if cluster is None else (lambda *a: S2.Problem(*a, cluster=cluster))  # noqa: E731
 
     class KVEvaluator(S2.Evaluator):
         """Step 2's evaluator with the model replaced by the KV simulation: every PPL in the ILP refinement
@@ -495,7 +509,10 @@ def step2_rerun(name, data):
             super().__init__(name, order)
             self.sim = KVSim(self.cfg, self.w, C.SEQ_LEN)
             self.model, self.kv = self.sim, KV("fp32")
-            self._nll = lambda x, y, m: self.sim.nll_fn(self.kv)(x, y, m)
+            if per_window:
+                self._nll = lambda x, y, m: self.sim.nll_win_fn(self.kv)(x, y, m)
+            else:
+                self._nll = lambda x, y, m: self.sim.nll_fn(self.kv)(x, y, m)
 
         def apply(self, opts):
             before = dict(self.current)
@@ -508,16 +525,20 @@ def step2_rerun(name, data):
             self.sim.calibrate(self.kv, self.data["calib"])
             return super().ppl(opts, which)
 
-        def measure(self, opts, kv):
+        def measure(self, opts, kv, key=None):
             old, self.kv = self.kv, kv
             r = {w: self.ppl(opts, w) for w in ("calib", "eval")}
             self.kv = old
+            if key and per_window:
+                wins[key] = self.last_win
             return r
 
     E = KVEvaluator()
     budgets = json.loads(C2.BUDGETS_FILE.read_text())["devices"]
     orig_kv_bytes, out = S2.kv_bytes, []
     base = {w: E.ppl([], w) for w in ("calib", "eval")}  # nothing applied yet = FP32 model
+    if per_window:
+        wins["base"] = E.last_win
     for dev in C.STEP2_DEVICES:
         b = budgets[dev]
         lut_dev = S2.lut_device_for(b["lut_device"])
@@ -534,9 +555,10 @@ def step2_rerun(name, data):
             if not m:
                 continue
             S2.kv_bytes = orig_kv_bytes
-            P = S2.Problem(cfg, S, lut, kvname, budget["F"], budget["ram"], budget["T"], budget["wram"])
+            P = problem(cfg, S, lut, kvname, budget["F"], budget["ram"], budget["T"], budget["wram"])
             opts = [next(o for o in P.full[g] if o["name"] == x["name"]) for g, x in enumerate(m["layers"])]
-            wo, kvp = E.measure(opts, KV("fp32")), E.measure(opts, kvs)
+            wo = E.measure(opts, KV("fp32"), f"step2_{kvname}/weights_only")
+            kvp = E.measure(opts, kvs, f"step2_{kvname}/with_kv")
             out.append(dict(model=name, device=dev, source="step2", scheme=kvname, kv_sim=kvs.name,
                             storage_bytes=m["storage_bytes"], ram_bytes=m["ram_bytes"], latency_ms=m["latency_ms"],
                             kv_bytes=sum(o["kv"] for o in opts), weights_only=wo, with_kv=kvp,
@@ -549,7 +571,7 @@ def step2_rerun(name, data):
             t0 = time.time()
             C2.KV_SCHEMES[kv.name] = (kv.lut_kv_bits(), kv.capacity())
             S2.kv_bytes = lambda h, hd, bits, ctx, kv=kv: kv_layer_bytes(kv, h, hd)  # noqa: E731
-            P = S2.Problem(cfg, S, lut, kv.name, budget["F"], budget["ram"], budget["T"], budget["wram"])
+            P = problem(cfg, S, lut, kv.name, budget["F"], budget["ram"], budget["T"], budget["wram"])
             E.kv = kv
             sol = S2.solve_ilp(P, [[o["S"] for o in g] for g in P.groups])[0]
             rec = dict(model=name, device=dev, source="step3", scheme=kv.name, kv_sim=kv.name, act_bytes=P.act,
@@ -565,7 +587,8 @@ def step2_rerun(name, data):
                 t = P.totals(opts)
                 rec[tag] = dict(storage_bytes=t["storage"], ram_bytes=t["ram"], latency_ms=t["lat"], S_pred=t["S"],
                                 kv_bytes=sum(o["kv"] for o in opts), feasible=P.feasible(t),
-                                weights_only=E.measure(opts, KV("fp32")), with_kv=E.measure(opts, kv),
+                                weights_only=E.measure(opts, KV("fp32"), f"{kv.name}/{tag}/weights_only"),
+                                with_kv=E.measure(opts, kv, f"{kv.name}/{tag}/with_kv"),
                                 allocation=[o["name"] for o in opts],
                                 layers=S2.describe(P, opts, order, cfg))
             # the last measure() calibrated the key scales of the refined allocation
@@ -577,7 +600,30 @@ def step2_rerun(name, data):
                   f"{r['with_kv']['eval']:.4f}  [{' '.join(r['allocation'])}]", flush=True)
             out.append(rec)
     S2.kv_bytes = orig_kv_bytes
-    return dict(base=base, records=out)
+    res = dict(base=base, records=out)
+    if cluster is not None or per_window:
+        res.update(cluster=cluster, per_window=per_window, lut_device=lut_dev, lut_file=str(S2._lut_path(lut_dev)),
+                   windows=wins)
+    return res
+
+
+def step2_only(name, cluster=None, per_window=False):
+    """--step2-only: just the Step 2 re-solve at the device budget (no 3a-3c / reference decoder).
+    Writes OUT/<model>/step2_rerun.json (+ window_nll.npz with per_window)."""
+    import tensorflow as tf
+
+    out_dir = C.OUT / name
+    out_dir.mkdir(parents=True, exist_ok=True)
+    t0 = time.time()
+    data = load_data(tf)[0]
+    R = step2_rerun(name, data, cluster=cluster, per_window=per_window)
+    wins = R.pop("windows", {})
+    R.update(model=name, seconds=time.time() - t0)
+    (out_dir / "step2_rerun.json").write_text(json.dumps(R, indent=1, default=float))
+    if wins:
+        np.savez_compressed(out_dir / "window_nll.npz", **{k: v for k, v in wins.items() if v is not None})
+    print(f"=== {name} step2-only (cluster={cluster}, per_window={per_window}) done in {R['seconds'] / 60:.1f} min",
+          flush=True)
 
 
 # ============================================================================== one model
@@ -775,6 +821,9 @@ def main():
     ap.add_argument("--models", nargs="+", default=C.MODELS)
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--skip-step2", action="store_true")
+    ap.add_argument("--step2-only", action="store_true", help="only the Step 2 re-solve -> OUT/<model>/step2_rerun.json")
+    ap.add_argument("--step2-cluster", choices=("off", "on"), help="clustering options in the Step 2 re-solve")
+    ap.add_argument("--per-window", action="store_true", help="keep the per-window held-out NLL (paired CIs)")
     a = ap.parse_args()
     C.OUT.mkdir(parents=True, exist_ok=True)
     if a.report:
@@ -782,6 +831,11 @@ def main():
     import tensorflow as tf
     for g in tf.config.list_physical_devices("GPU"):
         tf.config.experimental.set_memory_growth(g, True)
+    if a.step2_only:
+        cl = None if a.step2_cluster is None else a.step2_cluster == "on"
+        for name in a.models:
+            step2_only(name, cl, a.per_window)
+        return
     for name in a.models:
         run_model(name, a.skip_step2)
 

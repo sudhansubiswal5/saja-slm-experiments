@@ -36,7 +36,7 @@ SCALE_BYTES = 4                   # one FP32 scale per group of GS weights (same
 USE_CLUSTER = False
 CLUSTER_KS = (16, 8)
 CLUSTER_INDEX_BITS = {16: 4, 8: 3}
-CLUSTER_OUT = OUT / "clustering"
+CLUSTER_OUT = Path(os.environ.get("STEP2_CLUSTER_OUT", OUT / "clustering"))   # validation: .../clustering_validation
 STEP1_CLUSTER = Path(os.environ.get("STEP1_CLUSTER", STEP1_RESULTS / "clustering"))   # <model>/codebooks.npz + table
 STEP6_PROXIES = Path(os.environ.get("STEP6_PROXIES", HERE.parent / "step_6" / "results" / "proxies"))
 EXTRA_LUT_DIR = Path(os.environ["STEP2_LUT_DIR"]) if os.environ.get("STEP2_LUT_DIR") else None  # searched first
@@ -47,6 +47,13 @@ ADD_ILP_K = 10
 ADD_RANDOM = 30                   # C3: random allocations that meet ADD_RANDOM_F
 ADD_RANDOM_F = 0.30
 LATENCY_SCENARIOS = ("rpi3bplus_kv8", "esp32s3_kv8", "esp32s3_kv4", "F20_T25")   # run R3
+
+# ---------------------------------------------------------------- clustering validation (STEP2_CLUSTER_VALIDATION_PLAN.md)
+# Off by default: the published runs are unchanged.
+REFINE_BOTH = False               # --refine-both: also refine from the clustering-off ILP solution, keep the lower calib PPL
+EVAL_SET = "step1_512"            # held-out set of Evaluator: Step 1's 512 windows (published) or "step0_rest"
+STEP0_REST = (512, 6400)          # "step0_rest" = Step 0 validation windows 512 .. 6399 of val.bin (256 tokens each)
+REEVAL_METHODS = ("ilp_refined", "ilp_refined_both")
 
 # ---------------------------------------------------------------- option space of one layer l
 # One option per layer = (attention bits, heads kept) x (MLP bits, full or SVD rank r), or "drop".
