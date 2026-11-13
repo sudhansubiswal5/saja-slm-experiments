@@ -225,3 +225,193 @@ Step 6 (evaluation) — waiting for the user's definition.
   - results only in `results/{kaggle,pi,}/clustering/`.
 - **Not started:** no code changes and no Pi runs yet. It waits for the prompt-3 verdicts (Kaggle `step2clusterval`)
   and for the user's go-ahead.
+
+### C1. Started (2026-11-12): prerequisites and plan
+- **Go-ahead:** the user sent `clusturing_changes_prompt_4.md` as the task.
+- **Prerequisite met:** the prompt-3 run (`step2clusterval` v1) is downloaded and audited. V1 supported, V2 supported,
+  V3 supported on 2 / 3, V4 corrected for 8M (−0.016 PPL, 5 k16 units), V5 corrected; V-K1–V-K5 pass.
+- **Read before planning:**
+  - `step2_allocate.py`: `quantize`, `assign_nearest`, `Evaluator.layer_mats`, `build_groups` storage model, HEADER_BYTES = 28;
+  - the allocation JSON format (`methods.<m>.layers[]` with `heads_removed`, `attn_k`, `mlp_k`, `head_k`, `svd`);
+  - `step5_export.py`, `saja.c`, `kernels_*.c`, `main.c`; the `step2clusterval` notebook pattern; Step 3's off / on ESP32 selections.
+- **Finding that shapes the design:** Step 2's `Evaluator` simulates weights only, attending over the full FP32
+  context. Device PPL artifacts therefore get a new FP32 full-cache KV mode, so KV rounding does not mix into HK4 / H3.
+  Deployment memory is shown separately by the P3 files with the real Step 3 schemes.
+- **Wrote `STEP5_CLUSTER_PLAN.md`** before any code change:
+  - `.sajb` v2: kinds `c` / `qh` and KV bits 32; v1 files and paths unchanged;
+  - kernels (a) gather, (b) NEON tbl, (c) bucket. No NEON bucket and no A8 clustered kernel (reasons recorded);
+  - Kaggle `step5cluster` (exports, HK3 asserts, sim-fp32 / sim-fp16 references);
+  - Pi order: timed work right after a fresh boot (sticky throttle bits), then PPL;
+  - checks HK1–HK6 and claims H1–H5 with exact computations.
+- **State:** the Pi is not reachable (powered off since yesterday; this PC is on Ethernet only). It is not needed until
+  the Kaggle export is done. Kaggle CLI: `C:\Users\sudha\AppData\Roaming\Python\Python310\Scripts\kaggle.exe`.
+
+### C2. Code written; Kaggle `step5cluster` v1 (HK3 passes for P1 / P2), v2 pushed
+- **Runtime additions** (`runtime/`, version-1 paths untouched; the new branches are reached only by v2 kinds or KV bits 32):
+  - `kernels.h`: `CKern`, kind docs.
+  - `kernels_scalar.c`: `unpack_idx_scalar`, (a) `mv_c_gather`, (c) `mv_c_bucket`, `mv_qh_scalar`.
+  - `kernels_neon.c`: (b) `mv_c_tbl` (4 byte-plane `vqtbl1q_u8` lookups + 2 zip levels → float lanes, 4 rows per
+    pass), `mv_qh_neon` (a copy of `mv_qf_impl` reading fp16 scales; the published kernel is not edited).
+  - `saja.h`: kinds `TK_C` / `TK_QH`; fields appended to `Mat`, `Layer`, `Model`.
+  - `saja.c`: loader accepts v1 | v2; `mv_v2` dispatch; clustered / fp16-scale embedding row; FP32 full-cache KV
+    (`kv_store` branch, new `attention_f32`); A8 refused for v2 kinds.
+  - `main.c`: `--ckern`, `--kind`, `--spread`, `--nll-out`, `--argmax-out`, and `ktest` (HK2).
+  - No C compiler on this PC (no gcc / clang / zig): the first compile happens on the Pi.
+- **New Python** (all parse):
+  - `step5_cluster_export.py`: exporter with the HK3 asserts;
+  - `step5_cluster_kaggle.py`: Kaggle driver (exports, sim-fp32 / sim-fp16 references, K0);
+  - `step5_cluster_pi.py`: Pi driver;
+  - `step5_cluster_report.py`: checks, claims, report, `--audit`;
+  - `step5cluster.ipynb`.
+- **Kaggle inputs:**
+  - `step-2-code` is used unchanged (its `step2_allocate.py` / `step2_config.py` have the same SHA-1 as the local
+    committed files).
+  - New `step-5-code` versions: code + 24 flat allocation JSONs `ci__<run>__<model>__<budget>.json` (R0, R1_both,
+    R2off, R2on_both × F15 / F12 × 3 models) + the 2 P3 JSONs.
+  - Kaggle CLI: the Python 3.15 one (`Python315\Scripts\kaggle.exe`, v2.2.5, access-token auth). The Python 3.10 one
+    fails (wants kaggle.json).
+- **`step5cluster` v1** (T4, went straight to RUNNING, about 3 min):
+  - **P1 / P2:** all 24 exports passed HK3 (max |Δw| = 0, every matrix's bytes = Step 2 model, payload + 28 = run
+    JSON storage). K0: sim-fp32 PPL = the run JSON val_ppl within 2.4e-8.
+  - **P3:** failed with `KeyError 'head_k'`. The published Step 3 JSON predates clustering and has no `*_k` keys.
+    Fixed with defaults of 0 (`heads_removed` is optional too), re-uploaded, and pushed v2.
+- **First fp16 numbers (sim-fp16 vs the fp32-arithmetic JSON):** 3M P2 F12 off 5.61107 vs 5.61015, 8M P2 F12 off
+  4.19469 vs 4.19433, 8M P2 F12 on 3.87191 vs 3.87200. Final numbers come from the report.
+
+### C3. Kaggle `step5cluster` v2 complete (17:23–17:29 Kaggle time); outputs in `results/kaggle/clustering/`
+- **Exports:** all 26 exported. HK3 passes on every file (max |Δw| = 0, per-matrix bytes = Step 2 model, payload + 28
+  = storage). K0 within 3e-8.
+- **Output:** 70 MB: per artifact `.sajb`, `.plan.json`, `.ref.json`, `.argmax.u16`, plus `eval_x.i32` /
+  `eval_y.i32` and `summary.json`.
+- **P3 cross-check of the exporter:** the new exporter's 8M ESP32 "off" file (published Step 3 allocation + key
+  scales) has **exactly** the published `esp32s3.sajb` bytes: file 6,221,120 and arena 276,864.
+- **P3 "on" (H5, as predicted in the plan):**
+  - The Step 2 model is 6,289,436 B (2,020 B under 6 MiB), but the file is 6,320,448 B, **28,992 B over 6 MiB**.
+  - The 31,040 B of runtime metadata (RoPE tables, key scales / index tables, descriptors, alignment) is not in Step
+    2's storage model.
+  - The arena is 276,864 B (fits 320 KB).
+- **Network:** the user switched the Pi on, but this PC was on Ethernet only and its Wi-Fi saw no networks (`netsh
+  wlan connect NITD` failed with 0x80342002). Waiting for the user to join NITD; nothing changed in system settings.
+
+### C4. Pi found, build, HK2, smoke test (2026-11-13 ~00:50 Pi time)
+- **Network:**
+  - Over Ethernet the Pi was not reachable at 10.10.60.132, and DNS / mDNS had no entry for it.
+  - With the user's OK I scanned 10.10.60.1–254 for SSH: 6 hosts, none with the Pi's host key. SSH stopped at the
+    host-key check before any login.
+  - The PC's Wi-Fi was switched off in Windows (software radio off). The user turned it on and joined NITD.
+  - The Pi is at **10.10.63.202** (MAC dc-a6-32-f2-1d-b6, host key verified). NITD is a /22, so the 10.10.60.x scan
+    could not find it. `rpi_access.md` updated.
+- **Pi state:** up 40 min (fresh boot), 50.6 °C idle, `throttled = 0x0`, nothing running, gcc 14.2.0, NumPy 2.2.4.
+- **Copied to the Pi:**
+  - runtime sources → `~/saja/step_5/runtime_c/` (the published `runtime/` and its `saja` binary untouched);
+  - `step5_cluster_pi.py`, `heat_guard_cluster.sh` (the published guard with the `saja2` patterns), `cluster_run.sh`;
+  - the current Step 0 LUT code → `~/saja/code_c/step_0/`;
+  - the 26 Kaggle `.sajb` → `~/saja/sajb_cluster/<model>/`.
+- **Eval windows:** Kaggle's `eval_x.i32` / `eval_y.i32` have the same SHA-1 as the Pi's `~/saja/data` copies, so
+  device and simulation score the same 512 windows.
+- **Build:** `make` → `saja2` compiled first time (`-O3 -mcpu=cortex-a72 -std=gnu11 -fno-fast-math`; scalar file
+  without vectorization). One `-Wmissing-field-initializers` warning on the unchanged `Mat w = {...}` line: the new
+  fields are zero-initialized by C, and `kind` is set on the next line.
+- **HK2 PASS:** `saja2 ktest 20 0` ran 240 kernel × shape tests; worst relative error 1.43e-6 (limit 1e-5). Worst per
+  kernel: k16 gather 1.4e-6, tbl 6.5e-7, bucket 3.6e-7; k8 gather 1.4e-6, tbl 6.6e-7, bucket 4.5e-7; qh ≤ 3.8e-7.
+- **Smoke test** (8 windows, not a claim): 8M `P1_F12_on` and `P2_F12_on` on the device vs the Kaggle per-window NLL:
+  max |ΔNLL| 1.4e-7 / 3.0e-7, PPL 3.52764 = 3.52764 and 3.54058 = 3.54058; greedy tokens 100 % equal.
+- **Timing hint:** 8 windows took 14.5 s for an 8M file (FP32 cache), so a 512-window run is about 15 min per 8M file.
+
+### C5. Full Pi run started (Pi 00:54, user: "Start the run")
+- **Started detached on the Pi:**
+  - `taskset -c 0 python3 step5_cluster_pi.py thermal` (1 Hz `results/clustering/thermal.csv`);
+  - `cluster_run.sh` = `step5_cluster_pi.py all` (hk2, hk1, kbench, lut, bench, ppl, mem);
+  - `heat_guard_cluster.sh` (pauses only `saja2 ppl` at ≥ 82 °C, continues at ≤ 72 °C, stops the run at ≥ 85 °C).
+- **At start:** 59.9 °C, `0x0`, fresh boot.
+- **First HK1 lines:** published 1M files, old vs new binary, f32 and a8 logits are identical.
+- **PC watcher:** network-proof; at `CLUSTER_RUN_END` or `CLUSTER_STOPPED_HEAT` it copies `~/saja/results/clustering`
+  (without `hk1/tmp`) to `results/pi/clustering/`.
+
+### C6. Paused by the user (Pi 02:46, 2026-11-13): "lets wrap it up we can resume later"
+- **Done** (all saved on the Pi and copied to `results/pi/clustering/`; no `hk1/tmp`):
+  - HK2 (240 tests pass);
+  - HK1: 70 / 70 logits identical (35 published files × f32 / a8), 18 control benches;
+  - kbench: 168 rows (12 shapes × 14 kernels);
+  - Pi LUT (`lut_rpi4_gcc_*`; zig not on the Pi);
+  - bench: 48 rows (24 files × timed + profile).
+- **PPL:** 9 / 26 saved (`ppl/ppl.json` + `.nll.f64` / `.argmax.u16`). The run was stopped cleanly (SIGCONT, then kill
+  of the driver, `saja2`, the guard and the thermal logger); the in-flight PPL runs are lost and will be redone.
+- **Thermal:** the PPL phase (3 workers) held the board at 82–83 °C with the guard pausing and continuing every
+  ~10–20 s. `get_throttled` = 0x80000 (sticky soft-limit bit, set during the untimed PPL phase). HK5 on the
+  preliminary report: every timed number is unthrottled.
+- **Preliminary report** (`python step5_cluster_report.py`; final once all PPL is in):
+  - **Checks:** HK1, HK2, HK3, HK5 pass. HK4 incomplete.
+  - **H1 supported:** the NEON `tbl` k16 kernel ÷ INT4 NEON W-only = 0.95–1.00 cycles/MAC (≤ 1 on 11 / 12 shapes);
+    k8 `tbl` ÷ INT3 = 0.89–0.91 on 12 / 12. So clustered ≈ INT4 speed, not faster.
+  - **H2 corrected:** the portable LUT whole-model k16 / INT4 is 0.99 (1M), 1.09 (3M), 1.16 (8M) on the Pi 4, vs
+    Kaggle gcc 0.63–0.68 and zig cc 2.38–2.68. The Pi sits near parity, on neither x86 compiler's side for all
+    models.
+  - **H4 supported:** on − off ms/token from −13.1 % to +1.4 % (largest cost +1.4 %, 3M P1 F15). At F12 the
+    clustered allocations are 8–13 % faster.
+  - **H5 corrected:** P3 on is 28,992 B over 6 MiB.
+  - **H3 / H3b:** not run yet.
+
+## Resume checklist (clustering hardware validation)
+1. **Boot and connect:** boot the Pi cold, put this PC on NITD Wi-Fi, and find the Pi
+   (`arp -a | grep dc-a6-32-f2-1d-b6`; last IP 10.10.63.202).
+2. **Start detached** (the remaining stages are resumable; hk2 / hk1 / kbench / lut / bench skip their saved rows,
+   and `ppl` does the missing 17):
+
+   ```sh
+   cd ~/saja/step_5
+   (setsid nohup taskset -c 0 python3 step5_cluster_pi.py thermal > ~/saja/results/clustering/thermal.out 2>&1 < /dev/null &)
+   (setsid nohup ./cluster_run.sh >> ~/saja/results/clustering/run.log 2>&1 < /dev/null &)
+   (setsid nohup ./heat_guard_cluster.sh > ~/saja/results/clustering/heat_guard.out 2>&1 < /dev/null &)
+   ```
+
+   - **HK1 bench rerun?** `all` re-runs HK2 (fast) and HK1's checks; the HK1 bench rows are kept. Re-running HK1
+     bench after a fresh boot is not needed.
+   - **Heat:** at 3 workers the board sits at the 82 °C guard. 2 workers (`SAJA_PPL_WORKERS=2` in `cluster_run.sh`'s
+     environment) would pause less.
+3. **Collect and report:**
+   - copy `~/saja/results/clustering` (without `hk1/tmp`) to `results/pi/clustering/`;
+   - run `python step5_cluster_report.py --audit`;
+   - write `results/clustering/STEP5_CLUSTER_RESULTS.md`, then run the audit again (HK6);
+   - commit / push only on the user's approval.
+
+### C7. Resumed (Pi 02:53, 2026-11-13, user: "continue")
+- **Pi state:** freshly booted (up 4 min), 46.2 °C, `0x0`; this PC on NITD Wi-Fi (10.10.63.215); the Pi still at
+  10.10.63.202.
+- **Run:** started `cluster_run.sh` with `SAJA_PPL_WORKERS=2`. Saved stages were skipped as designed (hk2 rerun,
+  HK1 / kbench / LUT / bench rows kept); PPL had 17 left.
+- **User: "go with 3 workers":** stopped the driver about 40 s in (2 in-flight PPL runs lost, nothing saved lost) and
+  restarted it with `SAJA_PPL_WORKERS=3` plus the heat guard. The thermal logger kept running.
+- **PC watcher** restarted (copies `~/saja/results/clustering` at `CLUSTER_RUN_END` / `CLUSTER_STOPPED_HEAT`).
+
+### C8. Heat backstop fired with 3 workers (Pi 03:28)
+- With 3 workers the guard paused / continued at 82 / 72 °C, but the SoC overshot to **85.7 °C** between 10 s checks
+  (`0xe0008`: soft limit + throttling active). The backstop stopped the run (`CLUSTER_STOPPED_HEAT`) as designed.
+  Only untimed PPL was running, so no timed number is affected (the timed stages finished in the earlier session
+  with flags 0).
+- **Saved:** 14 / 26 PPL (all 8M incl. P3, and the 3M F15 pairs). The 5 runs finished in this session:
+  8M P2_F12_off 4.19469, 3M P2_F15_on 4.43707, P1_F15_off 4.77334, P1_F15_on 4.46202, P2_F15_off 4.49277.
+- **Left:** 12 (3M F12 × 4, 1M × 8). Copied to `results/pi/clustering/`. The Pi cooled to 60.3 °C a few minutes
+  later.
+
+- **User: "Resume with 3".** Restarted at Pi 03:32 with `SAJA_PPL_WORKERS=3` plus the heat guard (12 runs left); the PC watcher was restarted.
+- **User: "continue with 2"** (Pi 03:45): stopped the 3-worker run (3 in-flight 3M F12 runs, about 13 min in, lost; 14 saved kept) and restarted with `SAJA_PPL_WORKERS=2` plus the heat guard; the PC watcher was restarted.
+
+### C9. Run complete, report, audit (Pi 04:18–04:20, 2026-11-13)
+- **2-worker run:** finished all 12 remaining PPL runs (26 / 26) with no heat stop.
+- **`mem` stage:** crashed on a key clash (`saja2 info` returns a `model` object, which collided with my `model=`
+  field). Fixed in `step5_cluster_pi.py` (info stored under `info`) and in the report, and re-ran `mem` alone:
+  26 rows. The thermal logger was stopped; the Pi is idle.
+- **Build environment** recorded in `results/pi/clustering/build.json` (gcc 14.2.0-19, Debian 13 trixie, kernel
+  6.18.60, CFLAGS, binary SHA-1s) and shown in the generated report's Setup section.
+- **`step5_cluster_report.py --audit`:** HK1–HK5 pass and **HK6 ALL OK**.
+  - **Verdicts:** H1 supported, H2 corrected, H3 supported, H3b supported, H4 supported, H5 corrected.
+  - **Added:** a P3 device-PPL section to the generated report: device on − off −0.0161 [−0.0218, −0.0099] vs the
+    Step 3 simulation −0.0160.
+- **Wrote `results/clustering/STEP5_CLUSTER_RESULTS.md`** (hand-written).
+  - The first audit flagged 2 quoted numbers not in the generated outputs: "0.00001" (my wording) and "14.2" (the gcc
+    version, then unrecorded).
+  - Fixed by rewording and by recording `build.json`; the audit is then clean.
+- **Published results untouched:** `git diff --stat` on the published `step_5/results` (outside `clustering/`),
+  `step_2`, `step_3` and `step_4` is empty.
+- **Not committed:** waiting for the user's approval (branch `experiments` → remote `saja`).

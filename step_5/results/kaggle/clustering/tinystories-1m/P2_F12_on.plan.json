@@ -1,0 +1,648 @@
+{
+ "file": "/kaggle/working/step5cluster/tinystories-1m/P2_F12_on.sajb",
+ "model": "tinystories-1m",
+ "method": "ilp_refined_both",
+ "version": 2,
+ "scale_bytes": 2,
+ "kv": "fp32_full",
+ "sinks": 0,
+ "window": 256,
+ "cap": 256,
+ "full_cache": true,
+ "head_bits": 4,
+ "file_bytes": 545280,
+ "weight_region_bytes": 541760,
+ "payload_bytes": 508800,
+ "step2_storage_bytes": 508828,
+ "metadata_bytes": 36480,
+ "arena_bytes": 1058192,
+ "persist_bytes": 1049088,
+ "kv_bytes": 1048576,
+ "transient_bytes": 9104,
+ "transient_naive_bytes": 18096,
+ "clustered_units": [
+  "head k16",
+  "L0 attn k16",
+  "L0 mlp k16",
+  "L1 mlp k8",
+  "L2 attn k16",
+  "L2 mlp k8",
+  "L3 attn k16",
+  "L3 mlp k16"
+ ],
+ "n_live": 4,
+ "max_n": 128,
+ "max_h": 4,
+ "max_r": 0,
+ "layers": [
+  {
+   "live": 1,
+   "heads": 4,
+   "attn_bits": 4,
+   "mlp_bits": 4,
+   "svd": 0,
+   "n": 128,
+   "n_out": 0,
+   "n_i4": 0,
+   "k4_row": 512,
+   "v_row": 512,
+   "kv_k4": 512,
+   "kv_v": 131584
+  },
+  {
+   "live": 1,
+   "heads": 4,
+   "attn_bits": 4,
+   "mlp_bits": 3,
+   "svd": 0,
+   "n": 128,
+   "n_out": 0,
+   "n_i4": 0,
+   "k4_row": 512,
+   "v_row": 512,
+   "kv_k4": 262656,
+   "kv_v": 393728
+  },
+  {
+   "live": 1,
+   "heads": 4,
+   "attn_bits": 4,
+   "mlp_bits": 3,
+   "svd": 0,
+   "n": 128,
+   "n_out": 0,
+   "n_i4": 0,
+   "k4_row": 512,
+   "v_row": 512,
+   "kv_k4": 524800,
+   "kv_v": 655872
+  },
+  {
+   "live": 1,
+   "heads": 4,
+   "attn_bits": 4,
+   "mlp_bits": 4,
+   "svd": 0,
+   "n": 128,
+   "n_out": 0,
+   "n_i4": 0,
+   "k4_row": 512,
+   "v_row": 512,
+   "kv_k4": 786944,
+   "kv_v": 918016
+  }
+ ],
+ "hk3": {
+  "max_abs_diff": 0.0,
+  "matrices": 29,
+  "bytes_ok": true,
+  "payload_bytes": 508800,
+  "step2_storage_bytes": 508828,
+  "payload_plus_header_equals_step2": true
+ },
+ "matrices": [
+  {
+   "name": "tok_embeddings",
+   "fmt": "c/16",
+   "rows": 2048,
+   "cols": 128,
+   "bytes": 131136,
+   "step2_model_bytes": 131136,
+   "ok": true
+  },
+  {
+   "name": "l0.wq",
+   "fmt": "c/16",
+   "rows": 128,
+   "cols": 128,
+   "bytes": 8256,
+   "step2_model_bytes": 8256,
+   "ok": true
+  },
+  {
+   "name": "l0.wk",
+   "fmt": "c/16",
+   "rows": 128,
+   "cols": 128,
+   "bytes": 8256,
+   "step2_model_bytes": 8256,
+   "ok": true
+  },
+  {
+   "name": "l0.wv",
+   "fmt": "c/16",
+   "rows": 128,
+   "cols": 128,
+   "bytes": 8256,
+   "step2_model_bytes": 8256,
+   "ok": true
+  },
+  {
+   "name": "l0.wo",
+   "fmt": "c/16",
+   "rows": 128,
+   "cols": 128,
+   "bytes": 8256,
+   "step2_model_bytes": 8256,
+   "ok": true
+  },
+  {
+   "name": "l0.w1",
+   "fmt": "c/16",
+   "rows": 352,
+   "cols": 128,
+   "bytes": 22592,
+   "step2_model_bytes": 22592,
+   "ok": true
+  },
+  {
+   "name": "l0.w2",
+   "fmt": "c/16",
+   "rows": 128,
+   "cols": 352,
+   "bytes": 22592,
+   "step2_model_bytes": 22592,
+   "ok": true
+  },
+  {
+   "name": "l0.w3",
+   "fmt": "c/16",
+   "rows": 352,
+   "cols": 128,
+   "bytes": 22592,
+   "step2_model_bytes": 22592,
+   "ok": true
+  },
+  {
+   "name": "l1.wq",
+   "fmt": "q/4",
+   "rows": 128,
+   "cols": 128,
+   "bytes": 9216,
+   "step2_model_bytes": 9216,
+   "ok": true
+  },
+  {
+   "name": "l1.wk",
+   "fmt": "q/4",
+   "rows": 128,
+   "cols": 128,
+   "bytes": 9216,
+   "step2_model_bytes": 9216,
+   "ok": true
+  },
+  {
+   "name": "l1.wv",
+   "fmt": "q/4",
+   "rows": 128,
+   "cols": 128,
+   "bytes": 9216,
+   "step2_model_bytes": 9216,
+   "ok": true
+  },
+  {
+   "name": "l1.wo",
+   "fmt": "q/4",
+   "rows": 128,
+   "cols": 128,
+   "bytes": 9216,
+   "step2_model_bytes": 9216,
+   "ok": true
+  },
+  {
+   "name": "l1.w1",
+   "fmt": "c/8",
+   "rows": 352,
+   "cols": 128,
+   "bytes": 16928,
+   "step2_model_bytes": 16928,
+   "ok": true
+  },
+  {
+   "name": "l1.w2",
+   "fmt": "c/8",
+   "rows": 128,
+   "cols": 352,
+   "bytes": 16928,
+   "step2_model_bytes": 16928,
+   "ok": true
+  },
+  {
+   "name": "l1.w3",
+   "fmt": "c/8",
+   "rows": 352,
+   "cols": 128,
+   "bytes": 16928,
+   "step2_model_bytes": 16928,
+   "ok": true
+  },
+  {
+   "name": "l2.wq",
+   "fmt": "c/16",
+   "rows": 128,
+   "cols": 128,
+   "bytes": 8256,
+   "step2_model_bytes": 8256,
+   "ok": true
+  },
+  {
+   "name": "l2.wk",
+   "fmt": "c/16",
+   "rows": 128,
+   "cols": 128,
+   "bytes": 8256,
+   "step2_model_bytes": 8256,
+   "ok": true
+  },
+  {
+   "name": "l2.wv",
+   "fmt": "c/16",
+   "rows": 128,
+   "cols": 128,
+   "bytes": 8256,
+   "step2_model_bytes": 8256,
+   "ok": true
+  },
+  {
+   "name": "l2.wo",
+   "fmt": "c/16",
+   "rows": 128,
+   "cols": 128,
+   "bytes": 8256,
+   "step2_model_bytes": 8256,
+   "ok": true
+  },
+  {
+   "name": "l2.w1",
+   "fmt": "c/8",
+   "rows": 352,
+   "cols": 128,
+   "bytes": 16928,
+   "step2_model_bytes": 16928,
+   "ok": true
+  },
+  {
+   "name": "l2.w2",
+   "fmt": "c/8",
+   "rows": 128,
+   "cols": 352,
+   "bytes": 16928,
+   "step2_model_bytes": 16928,
+   "ok": true
+  },
+  {
+   "name": "l2.w3",
+   "fmt": "c/8",
+   "rows": 352,
+   "cols": 128,
+   "bytes": 16928,
+   "step2_model_bytes": 16928,
+   "ok": true
+  },
+  {
+   "name": "l3.wq",
+   "fmt": "c/16",
+   "rows": 128,
+   "cols": 128,
+   "bytes": 8256,
+   "step2_model_bytes": 8256,
+   "ok": true
+  },
+  {
+   "name": "l3.wk",
+   "fmt": "c/16",
+   "rows": 128,
+   "cols": 128,
+   "bytes": 8256,
+   "step2_model_bytes": 8256,
+   "ok": true
+  },
+  {
+   "name": "l3.wv",
+   "fmt": "c/16",
+   "rows": 128,
+   "cols": 128,
+   "bytes": 8256,
+   "step2_model_bytes": 8256,
+   "ok": true
+  },
+  {
+   "name": "l3.wo",
+   "fmt": "c/16",
+   "rows": 128,
+   "cols": 128,
+   "bytes": 8256,
+   "step2_model_bytes": 8256,
+   "ok": true
+  },
+  {
+   "name": "l3.w1",
+   "fmt": "c/16",
+   "rows": 352,
+   "cols": 128,
+   "bytes": 22592,
+   "step2_model_bytes": 22592,
+   "ok": true
+  },
+  {
+   "name": "l3.w2",
+   "fmt": "c/16",
+   "rows": 128,
+   "cols": 352,
+   "bytes": 22592,
+   "step2_model_bytes": 22592,
+   "ok": true
+  },
+  {
+   "name": "l3.w3",
+   "fmt": "c/16",
+   "rows": 352,
+   "cols": 128,
+   "bytes": 22592,
+   "step2_model_bytes": 22592,
+   "ok": true
+  }
+ ],
+ "tensors": [
+  {
+   "name": "tok_embeddings",
+   "kind": "c",
+   "bits": 4,
+   "rows": 2048,
+   "cols": 128
+  },
+  {
+   "name": "norm",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 128,
+   "cols": 1
+  },
+  {
+   "name": "rope_cos",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 256,
+   "cols": 16
+  },
+  {
+   "name": "rope_sin",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 256,
+   "cols": 16
+  },
+  {
+   "name": "l0.attention_norm",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 128,
+   "cols": 1
+  },
+  {
+   "name": "l0.ffn_norm",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 128,
+   "cols": 1
+  },
+  {
+   "name": "l0.wq",
+   "kind": "c",
+   "bits": 4,
+   "rows": 128,
+   "cols": 128
+  },
+  {
+   "name": "l0.wk",
+   "kind": "c",
+   "bits": 4,
+   "rows": 128,
+   "cols": 128
+  },
+  {
+   "name": "l0.wv",
+   "kind": "c",
+   "bits": 4,
+   "rows": 128,
+   "cols": 128
+  },
+  {
+   "name": "l0.wo",
+   "kind": "c",
+   "bits": 4,
+   "rows": 128,
+   "cols": 128
+  },
+  {
+   "name": "l0.w1",
+   "kind": "c",
+   "bits": 4,
+   "rows": 352,
+   "cols": 128
+  },
+  {
+   "name": "l0.w2",
+   "kind": "c",
+   "bits": 4,
+   "rows": 128,
+   "cols": 352
+  },
+  {
+   "name": "l0.w3",
+   "kind": "c",
+   "bits": 4,
+   "rows": 352,
+   "cols": 128
+  },
+  {
+   "name": "l1.attention_norm",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 128,
+   "cols": 1
+  },
+  {
+   "name": "l1.ffn_norm",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 128,
+   "cols": 1
+  },
+  {
+   "name": "l1.wq",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 128,
+   "cols": 128
+  },
+  {
+   "name": "l1.wk",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 128,
+   "cols": 128
+  },
+  {
+   "name": "l1.wv",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 128,
+   "cols": 128
+  },
+  {
+   "name": "l1.wo",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 128,
+   "cols": 128
+  },
+  {
+   "name": "l1.w1",
+   "kind": "c",
+   "bits": 3,
+   "rows": 352,
+   "cols": 128
+  },
+  {
+   "name": "l1.w2",
+   "kind": "c",
+   "bits": 3,
+   "rows": 128,
+   "cols": 352
+  },
+  {
+   "name": "l1.w3",
+   "kind": "c",
+   "bits": 3,
+   "rows": 352,
+   "cols": 128
+  },
+  {
+   "name": "l2.attention_norm",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 128,
+   "cols": 1
+  },
+  {
+   "name": "l2.ffn_norm",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 128,
+   "cols": 1
+  },
+  {
+   "name": "l2.wq",
+   "kind": "c",
+   "bits": 4,
+   "rows": 128,
+   "cols": 128
+  },
+  {
+   "name": "l2.wk",
+   "kind": "c",
+   "bits": 4,
+   "rows": 128,
+   "cols": 128
+  },
+  {
+   "name": "l2.wv",
+   "kind": "c",
+   "bits": 4,
+   "rows": 128,
+   "cols": 128
+  },
+  {
+   "name": "l2.wo",
+   "kind": "c",
+   "bits": 4,
+   "rows": 128,
+   "cols": 128
+  },
+  {
+   "name": "l2.w1",
+   "kind": "c",
+   "bits": 3,
+   "rows": 352,
+   "cols": 128
+  },
+  {
+   "name": "l2.w2",
+   "kind": "c",
+   "bits": 3,
+   "rows": 128,
+   "cols": 352
+  },
+  {
+   "name": "l2.w3",
+   "kind": "c",
+   "bits": 3,
+   "rows": 352,
+   "cols": 128
+  },
+  {
+   "name": "l3.attention_norm",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 128,
+   "cols": 1
+  },
+  {
+   "name": "l3.ffn_norm",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 128,
+   "cols": 1
+  },
+  {
+   "name": "l3.wq",
+   "kind": "c",
+   "bits": 4,
+   "rows": 128,
+   "cols": 128
+  },
+  {
+   "name": "l3.wk",
+   "kind": "c",
+   "bits": 4,
+   "rows": 128,
+   "cols": 128
+  },
+  {
+   "name": "l3.wv",
+   "kind": "c",
+   "bits": 4,
+   "rows": 128,
+   "cols": 128
+  },
+  {
+   "name": "l3.wo",
+   "kind": "c",
+   "bits": 4,
+   "rows": 128,
+   "cols": 128
+  },
+  {
+   "name": "l3.w1",
+   "kind": "c",
+   "bits": 4,
+   "rows": 352,
+   "cols": 128
+  },
+  {
+   "name": "l3.w2",
+   "kind": "c",
+   "bits": 4,
+   "rows": 128,
+   "cols": 352
+  },
+  {
+   "name": "l3.w3",
+   "kind": "c",
+   "bits": 4,
+   "rows": 352,
+   "cols": 128
+  }
+ ]
+}

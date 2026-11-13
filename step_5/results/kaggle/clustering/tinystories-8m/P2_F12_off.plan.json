@@ -1,0 +1,1339 @@
+{
+ "file": "/kaggle/working/step5cluster/tinystories-8m/P2_F12_off.sajb",
+ "model": "tinystories-8m",
+ "method": "ilp_refined",
+ "version": 2,
+ "scale_bytes": 2,
+ "kv": "fp32_full",
+ "sinks": 0,
+ "window": 256,
+ "cap": 256,
+ "full_cache": true,
+ "head_bits": 4,
+ "file_bytes": 3756608,
+ "weight_region_bytes": 3749888,
+ "payload_bytes": 3717120,
+ "step2_storage_bytes": 3717148,
+ "metadata_bytes": 39488,
+ "arena_bytes": 4469536,
+ "persist_bytes": 4457472,
+ "kv_bytes": 4456448,
+ "transient_bytes": 12064,
+ "transient_naive_bytes": 27968,
+ "clustered_units": [],
+ "n_live": 9,
+ "max_n": 256,
+ "max_h": 8,
+ "max_r": 0,
+ "layers": [
+  {
+   "live": 1,
+   "heads": 5,
+   "attn_bits": 3,
+   "mlp_bits": 3,
+   "svd": 0,
+   "n": 160,
+   "n_out": 0,
+   "n_i4": 0,
+   "k4_row": 640,
+   "v_row": 640,
+   "kv_k4": 1024,
+   "kv_v": 164864
+  },
+  {
+   "live": 1,
+   "heads": 7,
+   "attn_bits": 3,
+   "mlp_bits": 3,
+   "svd": 0,
+   "n": 224,
+   "n_out": 0,
+   "n_i4": 0,
+   "k4_row": 896,
+   "v_row": 896,
+   "kv_k4": 328704,
+   "kv_v": 558080
+  },
+  {
+   "live": 1,
+   "heads": 8,
+   "attn_bits": 4,
+   "mlp_bits": 3,
+   "svd": 0,
+   "n": 256,
+   "n_out": 0,
+   "n_i4": 0,
+   "k4_row": 1024,
+   "v_row": 1024,
+   "kv_k4": 787456,
+   "kv_v": 1049600
+  },
+  {
+   "live": 1,
+   "heads": 8,
+   "attn_bits": 4,
+   "mlp_bits": 3,
+   "svd": 0,
+   "n": 256,
+   "n_out": 0,
+   "n_i4": 0,
+   "k4_row": 1024,
+   "v_row": 1024,
+   "kv_k4": 1311744,
+   "kv_v": 1573888
+  },
+  {
+   "live": 1,
+   "heads": 8,
+   "attn_bits": 4,
+   "mlp_bits": 3,
+   "svd": 0,
+   "n": 256,
+   "n_out": 0,
+   "n_i4": 0,
+   "k4_row": 1024,
+   "v_row": 1024,
+   "kv_k4": 1836032,
+   "kv_v": 2098176
+  },
+  {
+   "live": 1,
+   "heads": 8,
+   "attn_bits": 4,
+   "mlp_bits": 3,
+   "svd": 0,
+   "n": 256,
+   "n_out": 0,
+   "n_i4": 0,
+   "k4_row": 1024,
+   "v_row": 1024,
+   "kv_k4": 2360320,
+   "kv_v": 2622464
+  },
+  {
+   "live": 1,
+   "heads": 8,
+   "attn_bits": 3,
+   "mlp_bits": 3,
+   "svd": 0,
+   "n": 256,
+   "n_out": 0,
+   "n_i4": 0,
+   "k4_row": 1024,
+   "v_row": 1024,
+   "kv_k4": 2884608,
+   "kv_v": 3146752
+  },
+  {
+   "live": 1,
+   "heads": 8,
+   "attn_bits": 3,
+   "mlp_bits": 4,
+   "svd": 0,
+   "n": 256,
+   "n_out": 0,
+   "n_i4": 0,
+   "k4_row": 1024,
+   "v_row": 1024,
+   "kv_k4": 3408896,
+   "kv_v": 3671040
+  },
+  {
+   "live": 1,
+   "heads": 8,
+   "attn_bits": 4,
+   "mlp_bits": 4,
+   "svd": 0,
+   "n": 256,
+   "n_out": 0,
+   "n_i4": 0,
+   "k4_row": 1024,
+   "v_row": 1024,
+   "kv_k4": 3933184,
+   "kv_v": 4195328
+  }
+ ],
+ "hk3": {
+  "max_abs_diff": 0.0,
+  "matrices": 64,
+  "bytes_ok": true,
+  "payload_bytes": 3717120,
+  "step2_storage_bytes": 3717148,
+  "payload_plus_header_equals_step2": true
+ },
+ "matrices": [
+  {
+   "name": "tok_embeddings",
+   "fmt": "q/4",
+   "rows": 2048,
+   "cols": 256,
+   "bytes": 294912,
+   "step2_model_bytes": 294912,
+   "ok": true
+  },
+  {
+   "name": "l0.wq",
+   "fmt": "q/3",
+   "rows": 160,
+   "cols": 256,
+   "bytes": 17920,
+   "step2_model_bytes": 17920,
+   "ok": true
+  },
+  {
+   "name": "l0.wk",
+   "fmt": "q/3",
+   "rows": 160,
+   "cols": 256,
+   "bytes": 17920,
+   "step2_model_bytes": 17920,
+   "ok": true
+  },
+  {
+   "name": "l0.wv",
+   "fmt": "q/3",
+   "rows": 160,
+   "cols": 256,
+   "bytes": 17920,
+   "step2_model_bytes": 17920,
+   "ok": true
+  },
+  {
+   "name": "l0.wo",
+   "fmt": "q/3",
+   "rows": 256,
+   "cols": 160,
+   "bytes": 17920,
+   "step2_model_bytes": 17920,
+   "ok": true
+  },
+  {
+   "name": "l0.w1",
+   "fmt": "q/3",
+   "rows": 704,
+   "cols": 256,
+   "bytes": 78848,
+   "step2_model_bytes": 78848,
+   "ok": true
+  },
+  {
+   "name": "l0.w2",
+   "fmt": "q/3",
+   "rows": 256,
+   "cols": 704,
+   "bytes": 78848,
+   "step2_model_bytes": 78848,
+   "ok": true
+  },
+  {
+   "name": "l0.w3",
+   "fmt": "q/3",
+   "rows": 704,
+   "cols": 256,
+   "bytes": 78848,
+   "step2_model_bytes": 78848,
+   "ok": true
+  },
+  {
+   "name": "l1.wq",
+   "fmt": "q/3",
+   "rows": 224,
+   "cols": 256,
+   "bytes": 25088,
+   "step2_model_bytes": 25088,
+   "ok": true
+  },
+  {
+   "name": "l1.wk",
+   "fmt": "q/3",
+   "rows": 224,
+   "cols": 256,
+   "bytes": 25088,
+   "step2_model_bytes": 25088,
+   "ok": true
+  },
+  {
+   "name": "l1.wv",
+   "fmt": "q/3",
+   "rows": 224,
+   "cols": 256,
+   "bytes": 25088,
+   "step2_model_bytes": 25088,
+   "ok": true
+  },
+  {
+   "name": "l1.wo",
+   "fmt": "q/3",
+   "rows": 256,
+   "cols": 224,
+   "bytes": 25088,
+   "step2_model_bytes": 25088,
+   "ok": true
+  },
+  {
+   "name": "l1.w1",
+   "fmt": "q/3",
+   "rows": 704,
+   "cols": 256,
+   "bytes": 78848,
+   "step2_model_bytes": 78848,
+   "ok": true
+  },
+  {
+   "name": "l1.w2",
+   "fmt": "q/3",
+   "rows": 256,
+   "cols": 704,
+   "bytes": 78848,
+   "step2_model_bytes": 78848,
+   "ok": true
+  },
+  {
+   "name": "l1.w3",
+   "fmt": "q/3",
+   "rows": 704,
+   "cols": 256,
+   "bytes": 78848,
+   "step2_model_bytes": 78848,
+   "ok": true
+  },
+  {
+   "name": "l2.wq",
+   "fmt": "q/4",
+   "rows": 256,
+   "cols": 256,
+   "bytes": 36864,
+   "step2_model_bytes": 36864,
+   "ok": true
+  },
+  {
+   "name": "l2.wk",
+   "fmt": "q/4",
+   "rows": 256,
+   "cols": 256,
+   "bytes": 36864,
+   "step2_model_bytes": 36864,
+   "ok": true
+  },
+  {
+   "name": "l2.wv",
+   "fmt": "q/4",
+   "rows": 256,
+   "cols": 256,
+   "bytes": 36864,
+   "step2_model_bytes": 36864,
+   "ok": true
+  },
+  {
+   "name": "l2.wo",
+   "fmt": "q/4",
+   "rows": 256,
+   "cols": 256,
+   "bytes": 36864,
+   "step2_model_bytes": 36864,
+   "ok": true
+  },
+  {
+   "name": "l2.w1",
+   "fmt": "q/3",
+   "rows": 704,
+   "cols": 256,
+   "bytes": 78848,
+   "step2_model_bytes": 78848,
+   "ok": true
+  },
+  {
+   "name": "l2.w2",
+   "fmt": "q/3",
+   "rows": 256,
+   "cols": 704,
+   "bytes": 78848,
+   "step2_model_bytes": 78848,
+   "ok": true
+  },
+  {
+   "name": "l2.w3",
+   "fmt": "q/3",
+   "rows": 704,
+   "cols": 256,
+   "bytes": 78848,
+   "step2_model_bytes": 78848,
+   "ok": true
+  },
+  {
+   "name": "l3.wq",
+   "fmt": "q/4",
+   "rows": 256,
+   "cols": 256,
+   "bytes": 36864,
+   "step2_model_bytes": 36864,
+   "ok": true
+  },
+  {
+   "name": "l3.wk",
+   "fmt": "q/4",
+   "rows": 256,
+   "cols": 256,
+   "bytes": 36864,
+   "step2_model_bytes": 36864,
+   "ok": true
+  },
+  {
+   "name": "l3.wv",
+   "fmt": "q/4",
+   "rows": 256,
+   "cols": 256,
+   "bytes": 36864,
+   "step2_model_bytes": 36864,
+   "ok": true
+  },
+  {
+   "name": "l3.wo",
+   "fmt": "q/4",
+   "rows": 256,
+   "cols": 256,
+   "bytes": 36864,
+   "step2_model_bytes": 36864,
+   "ok": true
+  },
+  {
+   "name": "l3.w1",
+   "fmt": "q/3",
+   "rows": 704,
+   "cols": 256,
+   "bytes": 78848,
+   "step2_model_bytes": 78848,
+   "ok": true
+  },
+  {
+   "name": "l3.w2",
+   "fmt": "q/3",
+   "rows": 256,
+   "cols": 704,
+   "bytes": 78848,
+   "step2_model_bytes": 78848,
+   "ok": true
+  },
+  {
+   "name": "l3.w3",
+   "fmt": "q/3",
+   "rows": 704,
+   "cols": 256,
+   "bytes": 78848,
+   "step2_model_bytes": 78848,
+   "ok": true
+  },
+  {
+   "name": "l4.wq",
+   "fmt": "q/4",
+   "rows": 256,
+   "cols": 256,
+   "bytes": 36864,
+   "step2_model_bytes": 36864,
+   "ok": true
+  },
+  {
+   "name": "l4.wk",
+   "fmt": "q/4",
+   "rows": 256,
+   "cols": 256,
+   "bytes": 36864,
+   "step2_model_bytes": 36864,
+   "ok": true
+  },
+  {
+   "name": "l4.wv",
+   "fmt": "q/4",
+   "rows": 256,
+   "cols": 256,
+   "bytes": 36864,
+   "step2_model_bytes": 36864,
+   "ok": true
+  },
+  {
+   "name": "l4.wo",
+   "fmt": "q/4",
+   "rows": 256,
+   "cols": 256,
+   "bytes": 36864,
+   "step2_model_bytes": 36864,
+   "ok": true
+  },
+  {
+   "name": "l4.w1",
+   "fmt": "q/3",
+   "rows": 704,
+   "cols": 256,
+   "bytes": 78848,
+   "step2_model_bytes": 78848,
+   "ok": true
+  },
+  {
+   "name": "l4.w2",
+   "fmt": "q/3",
+   "rows": 256,
+   "cols": 704,
+   "bytes": 78848,
+   "step2_model_bytes": 78848,
+   "ok": true
+  },
+  {
+   "name": "l4.w3",
+   "fmt": "q/3",
+   "rows": 704,
+   "cols": 256,
+   "bytes": 78848,
+   "step2_model_bytes": 78848,
+   "ok": true
+  },
+  {
+   "name": "l5.wq",
+   "fmt": "q/4",
+   "rows": 256,
+   "cols": 256,
+   "bytes": 36864,
+   "step2_model_bytes": 36864,
+   "ok": true
+  },
+  {
+   "name": "l5.wk",
+   "fmt": "q/4",
+   "rows": 256,
+   "cols": 256,
+   "bytes": 36864,
+   "step2_model_bytes": 36864,
+   "ok": true
+  },
+  {
+   "name": "l5.wv",
+   "fmt": "q/4",
+   "rows": 256,
+   "cols": 256,
+   "bytes": 36864,
+   "step2_model_bytes": 36864,
+   "ok": true
+  },
+  {
+   "name": "l5.wo",
+   "fmt": "q/4",
+   "rows": 256,
+   "cols": 256,
+   "bytes": 36864,
+   "step2_model_bytes": 36864,
+   "ok": true
+  },
+  {
+   "name": "l5.w1",
+   "fmt": "q/3",
+   "rows": 704,
+   "cols": 256,
+   "bytes": 78848,
+   "step2_model_bytes": 78848,
+   "ok": true
+  },
+  {
+   "name": "l5.w2",
+   "fmt": "q/3",
+   "rows": 256,
+   "cols": 704,
+   "bytes": 78848,
+   "step2_model_bytes": 78848,
+   "ok": true
+  },
+  {
+   "name": "l5.w3",
+   "fmt": "q/3",
+   "rows": 704,
+   "cols": 256,
+   "bytes": 78848,
+   "step2_model_bytes": 78848,
+   "ok": true
+  },
+  {
+   "name": "l6.wq",
+   "fmt": "q/3",
+   "rows": 256,
+   "cols": 256,
+   "bytes": 28672,
+   "step2_model_bytes": 28672,
+   "ok": true
+  },
+  {
+   "name": "l6.wk",
+   "fmt": "q/3",
+   "rows": 256,
+   "cols": 256,
+   "bytes": 28672,
+   "step2_model_bytes": 28672,
+   "ok": true
+  },
+  {
+   "name": "l6.wv",
+   "fmt": "q/3",
+   "rows": 256,
+   "cols": 256,
+   "bytes": 28672,
+   "step2_model_bytes": 28672,
+   "ok": true
+  },
+  {
+   "name": "l6.wo",
+   "fmt": "q/3",
+   "rows": 256,
+   "cols": 256,
+   "bytes": 28672,
+   "step2_model_bytes": 28672,
+   "ok": true
+  },
+  {
+   "name": "l6.w1",
+   "fmt": "q/3",
+   "rows": 704,
+   "cols": 256,
+   "bytes": 78848,
+   "step2_model_bytes": 78848,
+   "ok": true
+  },
+  {
+   "name": "l6.w2",
+   "fmt": "q/3",
+   "rows": 256,
+   "cols": 704,
+   "bytes": 78848,
+   "step2_model_bytes": 78848,
+   "ok": true
+  },
+  {
+   "name": "l6.w3",
+   "fmt": "q/3",
+   "rows": 704,
+   "cols": 256,
+   "bytes": 78848,
+   "step2_model_bytes": 78848,
+   "ok": true
+  },
+  {
+   "name": "l7.wq",
+   "fmt": "q/3",
+   "rows": 256,
+   "cols": 256,
+   "bytes": 28672,
+   "step2_model_bytes": 28672,
+   "ok": true
+  },
+  {
+   "name": "l7.wk",
+   "fmt": "q/3",
+   "rows": 256,
+   "cols": 256,
+   "bytes": 28672,
+   "step2_model_bytes": 28672,
+   "ok": true
+  },
+  {
+   "name": "l7.wv",
+   "fmt": "q/3",
+   "rows": 256,
+   "cols": 256,
+   "bytes": 28672,
+   "step2_model_bytes": 28672,
+   "ok": true
+  },
+  {
+   "name": "l7.wo",
+   "fmt": "q/3",
+   "rows": 256,
+   "cols": 256,
+   "bytes": 28672,
+   "step2_model_bytes": 28672,
+   "ok": true
+  },
+  {
+   "name": "l7.w1",
+   "fmt": "q/4",
+   "rows": 704,
+   "cols": 256,
+   "bytes": 101376,
+   "step2_model_bytes": 101376,
+   "ok": true
+  },
+  {
+   "name": "l7.w2",
+   "fmt": "q/4",
+   "rows": 256,
+   "cols": 704,
+   "bytes": 101376,
+   "step2_model_bytes": 101376,
+   "ok": true
+  },
+  {
+   "name": "l7.w3",
+   "fmt": "q/4",
+   "rows": 704,
+   "cols": 256,
+   "bytes": 101376,
+   "step2_model_bytes": 101376,
+   "ok": true
+  },
+  {
+   "name": "l8.wq",
+   "fmt": "q/4",
+   "rows": 256,
+   "cols": 256,
+   "bytes": 36864,
+   "step2_model_bytes": 36864,
+   "ok": true
+  },
+  {
+   "name": "l8.wk",
+   "fmt": "q/4",
+   "rows": 256,
+   "cols": 256,
+   "bytes": 36864,
+   "step2_model_bytes": 36864,
+   "ok": true
+  },
+  {
+   "name": "l8.wv",
+   "fmt": "q/4",
+   "rows": 256,
+   "cols": 256,
+   "bytes": 36864,
+   "step2_model_bytes": 36864,
+   "ok": true
+  },
+  {
+   "name": "l8.wo",
+   "fmt": "q/4",
+   "rows": 256,
+   "cols": 256,
+   "bytes": 36864,
+   "step2_model_bytes": 36864,
+   "ok": true
+  },
+  {
+   "name": "l8.w1",
+   "fmt": "q/4",
+   "rows": 704,
+   "cols": 256,
+   "bytes": 101376,
+   "step2_model_bytes": 101376,
+   "ok": true
+  },
+  {
+   "name": "l8.w2",
+   "fmt": "q/4",
+   "rows": 256,
+   "cols": 704,
+   "bytes": 101376,
+   "step2_model_bytes": 101376,
+   "ok": true
+  },
+  {
+   "name": "l8.w3",
+   "fmt": "q/4",
+   "rows": 704,
+   "cols": 256,
+   "bytes": 101376,
+   "step2_model_bytes": 101376,
+   "ok": true
+  }
+ ],
+ "tensors": [
+  {
+   "name": "tok_embeddings",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 2048,
+   "cols": 256
+  },
+  {
+   "name": "norm",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 256,
+   "cols": 1
+  },
+  {
+   "name": "rope_cos",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 256,
+   "cols": 16
+  },
+  {
+   "name": "rope_sin",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 256,
+   "cols": 16
+  },
+  {
+   "name": "l0.attention_norm",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 256,
+   "cols": 1
+  },
+  {
+   "name": "l0.ffn_norm",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 256,
+   "cols": 1
+  },
+  {
+   "name": "l0.wq",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 160,
+   "cols": 256
+  },
+  {
+   "name": "l0.wk",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 160,
+   "cols": 256
+  },
+  {
+   "name": "l0.wv",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 160,
+   "cols": 256
+  },
+  {
+   "name": "l0.wo",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 256,
+   "cols": 160
+  },
+  {
+   "name": "l0.w1",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 704,
+   "cols": 256
+  },
+  {
+   "name": "l0.w2",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 256,
+   "cols": 704
+  },
+  {
+   "name": "l0.w3",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 704,
+   "cols": 256
+  },
+  {
+   "name": "l1.attention_norm",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 256,
+   "cols": 1
+  },
+  {
+   "name": "l1.ffn_norm",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 256,
+   "cols": 1
+  },
+  {
+   "name": "l1.wq",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 224,
+   "cols": 256
+  },
+  {
+   "name": "l1.wk",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 224,
+   "cols": 256
+  },
+  {
+   "name": "l1.wv",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 224,
+   "cols": 256
+  },
+  {
+   "name": "l1.wo",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 256,
+   "cols": 224
+  },
+  {
+   "name": "l1.w1",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 704,
+   "cols": 256
+  },
+  {
+   "name": "l1.w2",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 256,
+   "cols": 704
+  },
+  {
+   "name": "l1.w3",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 704,
+   "cols": 256
+  },
+  {
+   "name": "l2.attention_norm",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 256,
+   "cols": 1
+  },
+  {
+   "name": "l2.ffn_norm",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 256,
+   "cols": 1
+  },
+  {
+   "name": "l2.wq",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 256,
+   "cols": 256
+  },
+  {
+   "name": "l2.wk",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 256,
+   "cols": 256
+  },
+  {
+   "name": "l2.wv",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 256,
+   "cols": 256
+  },
+  {
+   "name": "l2.wo",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 256,
+   "cols": 256
+  },
+  {
+   "name": "l2.w1",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 704,
+   "cols": 256
+  },
+  {
+   "name": "l2.w2",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 256,
+   "cols": 704
+  },
+  {
+   "name": "l2.w3",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 704,
+   "cols": 256
+  },
+  {
+   "name": "l3.attention_norm",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 256,
+   "cols": 1
+  },
+  {
+   "name": "l3.ffn_norm",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 256,
+   "cols": 1
+  },
+  {
+   "name": "l3.wq",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 256,
+   "cols": 256
+  },
+  {
+   "name": "l3.wk",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 256,
+   "cols": 256
+  },
+  {
+   "name": "l3.wv",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 256,
+   "cols": 256
+  },
+  {
+   "name": "l3.wo",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 256,
+   "cols": 256
+  },
+  {
+   "name": "l3.w1",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 704,
+   "cols": 256
+  },
+  {
+   "name": "l3.w2",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 256,
+   "cols": 704
+  },
+  {
+   "name": "l3.w3",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 704,
+   "cols": 256
+  },
+  {
+   "name": "l4.attention_norm",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 256,
+   "cols": 1
+  },
+  {
+   "name": "l4.ffn_norm",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 256,
+   "cols": 1
+  },
+  {
+   "name": "l4.wq",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 256,
+   "cols": 256
+  },
+  {
+   "name": "l4.wk",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 256,
+   "cols": 256
+  },
+  {
+   "name": "l4.wv",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 256,
+   "cols": 256
+  },
+  {
+   "name": "l4.wo",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 256,
+   "cols": 256
+  },
+  {
+   "name": "l4.w1",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 704,
+   "cols": 256
+  },
+  {
+   "name": "l4.w2",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 256,
+   "cols": 704
+  },
+  {
+   "name": "l4.w3",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 704,
+   "cols": 256
+  },
+  {
+   "name": "l5.attention_norm",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 256,
+   "cols": 1
+  },
+  {
+   "name": "l5.ffn_norm",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 256,
+   "cols": 1
+  },
+  {
+   "name": "l5.wq",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 256,
+   "cols": 256
+  },
+  {
+   "name": "l5.wk",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 256,
+   "cols": 256
+  },
+  {
+   "name": "l5.wv",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 256,
+   "cols": 256
+  },
+  {
+   "name": "l5.wo",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 256,
+   "cols": 256
+  },
+  {
+   "name": "l5.w1",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 704,
+   "cols": 256
+  },
+  {
+   "name": "l5.w2",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 256,
+   "cols": 704
+  },
+  {
+   "name": "l5.w3",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 704,
+   "cols": 256
+  },
+  {
+   "name": "l6.attention_norm",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 256,
+   "cols": 1
+  },
+  {
+   "name": "l6.ffn_norm",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 256,
+   "cols": 1
+  },
+  {
+   "name": "l6.wq",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 256,
+   "cols": 256
+  },
+  {
+   "name": "l6.wk",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 256,
+   "cols": 256
+  },
+  {
+   "name": "l6.wv",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 256,
+   "cols": 256
+  },
+  {
+   "name": "l6.wo",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 256,
+   "cols": 256
+  },
+  {
+   "name": "l6.w1",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 704,
+   "cols": 256
+  },
+  {
+   "name": "l6.w2",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 256,
+   "cols": 704
+  },
+  {
+   "name": "l6.w3",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 704,
+   "cols": 256
+  },
+  {
+   "name": "l7.attention_norm",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 256,
+   "cols": 1
+  },
+  {
+   "name": "l7.ffn_norm",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 256,
+   "cols": 1
+  },
+  {
+   "name": "l7.wq",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 256,
+   "cols": 256
+  },
+  {
+   "name": "l7.wk",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 256,
+   "cols": 256
+  },
+  {
+   "name": "l7.wv",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 256,
+   "cols": 256
+  },
+  {
+   "name": "l7.wo",
+   "kind": "qh",
+   "bits": 3,
+   "rows": 256,
+   "cols": 256
+  },
+  {
+   "name": "l7.w1",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 704,
+   "cols": 256
+  },
+  {
+   "name": "l7.w2",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 256,
+   "cols": 704
+  },
+  {
+   "name": "l7.w3",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 704,
+   "cols": 256
+  },
+  {
+   "name": "l8.attention_norm",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 256,
+   "cols": 1
+  },
+  {
+   "name": "l8.ffn_norm",
+   "kind": "f32",
+   "bits": 32,
+   "rows": 256,
+   "cols": 1
+  },
+  {
+   "name": "l8.wq",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 256,
+   "cols": 256
+  },
+  {
+   "name": "l8.wk",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 256,
+   "cols": 256
+  },
+  {
+   "name": "l8.wv",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 256,
+   "cols": 256
+  },
+  {
+   "name": "l8.wo",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 256,
+   "cols": 256
+  },
+  {
+   "name": "l8.w1",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 704,
+   "cols": 256
+  },
+  {
+   "name": "l8.w2",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 256,
+   "cols": 704
+  },
+  {
+   "name": "l8.w3",
+   "kind": "qh",
+   "bits": 4,
+   "rows": 704,
+   "cols": 256
+  }
+ ]
+}

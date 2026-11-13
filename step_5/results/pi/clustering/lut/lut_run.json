@@ -1,0 +1,12 @@
+{
+ "exit": 0,
+ "t0": 1794425446.6094058,
+ "t1": 1794425478.6997921,
+ "temp_before": 68.1,
+ "temp_after": 68.6,
+ "throttled_before": "0x0",
+ "throttled_after": "0x0",
+ "compiler": "gcc",
+ "device": "rpi4_gcc",
+ "cpu": "3"
+}

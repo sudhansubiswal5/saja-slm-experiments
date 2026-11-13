@@ -89,8 +89,21 @@ Validation (`step_2/results/clustering_validation/STEP2_CLUSTER_VALIDATION.md`, 
   - unchanged for 1M and 3M;
   - for 8M, −0.016 PPL with 5 k16 units, leaving 2,020 B under the 6 MiB budget.
 
-Clustering is not part of Steps 4–6: the Step 4 files are unchanged, by decision. It remains a simulated Step 2 / 3
-result, and no clustered model has run on a device.
+Clustering is not part of Steps 4–6: the Step 4 files are unchanged, by decision.
+
+**Hardware validation on the Raspberry Pi 4** (`step_5/results/clustering/STEP5_CLUSTER_RESULTS.md`, plan
+`step_5/STEP5_CLUSTER_PLAN.md`):
+- **Setup:** clustered kernels and a Step 5-only `.sajb` v2 format; the published runtime is unchanged, and the
+  published files give bit-identical logits. Checks HK1–HK6 pass.
+- **Correctness:** the device PPL of all 24 Step 2 allocations equals the simulation, with identical greedy tokens.
+- **Kernel speed:** the NEON table-lookup k16 kernel runs at INT4 speed (0.95–1.00 cycles/MAC ratio), and k8 at
+  ~0.9× INT3. The centroid-bucket "lookup" kernel is ~4× slower. So clustering is a storage / quality result, not a
+  kernel speed-up.
+- **Quality gain:** the F15 / F12 PPL gain holds on the device against fp32 scales (6 / 6), and against fp16 scales
+  at F12 (3 / 3). There is no clear gain at 8M F15 with fp16 scales.
+- **Cost:** ≤ +1.4 % ms/token. At F12 the clustered allocations are 8–13 % faster, because k16 replaces INT3.
+- **ESP32-S3 (computed):** the clustered 8M file is 28,992 B over 6 MiB, because of ~31 KB of runtime metadata
+  that Step 2's storage model leaves out.
 
 ### Step 2: joint ILP vs uniform quantization (held-out PPL)
 
@@ -207,6 +220,7 @@ Timing protocol: core 3 pinned, 0.5 s warm-up, median of 5 runs of 256 greedy to
 | Packed compressed models | `step_4/results/<model>/artifacts/*.saja`, `step_6/results/<model>/artifacts/*_v6.saja` |
 | TFLite baseline models | `step_5/results/kaggle/step_5_results/tflite/` |
 | Pi measurements (JSON + logs) | `step_5/results/pi/`, `step_6/results/pi/results6/` (complete Step 6 run; `_snapshot_2329/` is a partial copy made mid-run) |
+| Clustering hardware validation (exported `.sajb` + simulation references; Pi kbench, LUT, bench, PPL; report, verdicts, audit) | `step_5/results/kaggle/clustering/`, `step_5/results/pi/clustering/`, `step_5/results/clustering/` |
 | Per-window NLL for bootstrap CIs | `step_6/results/<model>/perwin.npz` |
 | Kaggle / GPU logs | `step_*/results/*.log` |
 

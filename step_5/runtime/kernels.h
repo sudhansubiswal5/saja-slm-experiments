@@ -49,3 +49,24 @@ extern const Ops OPS_SCALAR;
 extern const Ops OPS_NEON;
 
 void unpack_group_scalar(int8_t *o, const uint8_t *p, int bits);
+
+/* ------------------------------------------------------------------ clustering validation (STEP5_CLUSTER_PLAN.md)
+ * Additions only: used by .sajb version-2 tensor kinds, never by version-1 files.
+ *   kind c   k-means clustered matrix: one log2(k)-bit centroid index per weight + one float32 codebook (k values,
+ *            sorted) per matrix. k16 indices use the INT4 nibble layout unsigned (byte i = idx i | idx i+16 << 4),
+ *            k8 indices the INT3 two-plane layout with u = idx in [0, 7]. W-only (FP32 activations).
+ *   kind qh  INT8 / INT4 / INT3 codes as kind q, scales stored as IEEE fp16 (the fair fp16-scale baseline).
+ * Clustered matvec variants:  (a) gather  y += cb[idx] * x, scalar
+ *                             (b) tbl     NEON: indices -> 4 byte-plane table lookups -> float lanes -> FMA
+ *                             (c) bucket  per row s[c] += x[i] (c = idx[i]), then y = sum_c cb[c] * s[c], scalar */
+typedef enum { CK_AUTO = 0, CK_GATHER = 1, CK_TBL = 2, CK_BUCKET = 3 } CKern;
+
+typedef void (*MvC)(float *y, const float *x, const uint8_t *idx, const float *cb, int N, int K, int bits);
+typedef void (*MvQh)(float *y, const float *x, const uint8_t *codes, const __fp16 *sc, int N, int K, int bits);
+
+void unpack_idx_scalar(uint8_t *o, const uint8_t *p, int bits);                       /* kernels_scalar.c */
+void mv_c_gather(float *y, const float *x, const uint8_t *idx, const float *cb, int N, int K, int bits);
+void mv_c_bucket(float *y, const float *x, const uint8_t *idx, const float *cb, int N, int K, int bits);
+void mv_qh_scalar(float *y, const float *x, const uint8_t *codes, const __fp16 *sc, int N, int K, int bits);
+void mv_c_tbl(float *y, const float *x, const uint8_t *idx, const float *cb, int N, int K, int bits); /* kernels_neon.c */
+void mv_qh_neon(float *y, const float *x, const uint8_t *codes, const __fp16 *sc, int N, int K, int bits);

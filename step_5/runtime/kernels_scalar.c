@@ -122,3 +122,70 @@ static void softmax(float *x, int n) {
 }
 
 const Ops OPS_SCALAR = {"scalar", mv_f32, mv_qf, mv_qa8, quant_act, dot, axpy, rope, rmsnorm, silu_mul, add, softmax};
+
+/* ------------------------------------------------------------------ clustering validation (additions) */
+void unpack_idx_scalar(uint8_t *o, const uint8_t *p, int bits) {
+    if (bits == 4) {
+        for (int i = 0; i < 16; i++) { o[i] = p[i] & 15; o[i + 16] = p[i] >> 4; }
+    } else { /* 3: same planes as INT3, u = idx in [0, 7] */
+        for (int j = 0; j < GS; j++) {
+            int lo = (p[j & 7] >> (2 * (j >> 3))) & 3;
+            int hi = (p[8 + (j & 3)] >> (j >> 2)) & 1;
+            o[j] = (uint8_t)(lo | (hi << 2));
+        }
+    }
+}
+
+/* (a) gather: one codebook load per weight */
+void mv_c_gather(float *y, const float *x, const uint8_t *idx, const float *cb, int N, int K, int bits) {
+    int G = K / GS, gb = group_bytes(bits);
+    uint8_t u[GS];
+    for (int n = 0; n < N; n++) {
+        const uint8_t *row = idx + (size_t)n * G * gb;
+        float acc = 0.f;
+        for (int g = 0; g < G; g++) {
+            unpack_idx_scalar(u, row + g * gb, bits);
+            const float *xg = x + g * GS;
+            for (int i = 0; i < GS; i++) acc += cb[u[i]] * xg[i];
+        }
+        y[n] = acc;
+    }
+}
+
+/* (c) centroid buckets: K additions into k bins, then k multiplies per row */
+void mv_c_bucket(float *y, const float *x, const uint8_t *idx, const float *cb, int N, int K, int bits) {
+    int G = K / GS, gb = group_bytes(bits), k = 1 << bits;
+    uint8_t u[GS];
+    float s[16];
+    for (int n = 0; n < N; n++) {
+        const uint8_t *row = idx + (size_t)n * G * gb;
+        for (int c = 0; c < k; c++) s[c] = 0.f;
+        for (int g = 0; g < G; g++) {
+            unpack_idx_scalar(u, row + g * gb, bits);
+            const float *xg = x + g * GS;
+            for (int i = 0; i < GS; i++) s[u[i]] += xg[i];
+        }
+        float acc = 0.f;
+        for (int c = 0; c < k; c++) acc += cb[c] * s[c];
+        y[n] = acc;
+    }
+}
+
+/* INT codes with fp16 scales: mv_qf with the scale read as fp16 (same arithmetic on the rounded scale) */
+void mv_qh_scalar(float *y, const float *x, const uint8_t *codes, const __fp16 *sc, int N, int K, int bits) {
+    int G = K / GS, gb = group_bytes(bits);
+    int8_t q[GS];
+    for (int n = 0; n < N; n++) {
+        const uint8_t *row = codes + (size_t)n * G * gb;
+        const __fp16 *s = sc + (size_t)n * G;
+        float acc = 0.f;
+        for (int g = 0; g < G; g++) {
+            unpack_group_scalar(q, row + g * gb, bits);
+            const float *xg = x + g * GS;
+            float d = 0.f;
+            for (int i = 0; i < GS; i++) d += (float)q[i] * xg[i];
+            acc += d * (float)s[g];
+        }
+        y[n] = acc;
+    }
+}
