@@ -25,7 +25,13 @@ typedef struct {                       /* 64 bytes */
 typedef struct { char name[24]; uint32_t off, bytes; } SajbBuf;                              /* 32 bytes */
 typedef struct { char name[40]; uint32_t kind, bits, rows, cols, off, scale_off; } SajbTensor; /* 64 bytes */
 
-typedef struct { int bits, rows, cols; const float *f; const uint8_t *codes; const float *sc; } Mat;
+/* .sajb tensor kinds: 0 f32, 1 q (INT, fp32 scales), 2 u16 (index tables); version 2 adds 3 c and 4 qh */
+enum { TK_F32 = 0, TK_Q = 1, TK_U16 = 2, TK_C = 3, TK_QH = 4 };
+
+typedef struct {
+    int bits, rows, cols; const float *f; const uint8_t *codes; const float *sc;
+    int kind; const __fp16 *sch; const float *cb;     /* version 2: kind, fp16 scales (qh), codebook (c) */
+} Mat;
 
 typedef struct {
     int live, h, n, attn_bits, mlp_bits, svd, n_out, n_i4, k4_row, v_row;
@@ -37,6 +43,7 @@ typedef struct {
     int8_t *k8;                                       /* ring: INT8 outlier key channels, W x n_out */
     uint8_t *v;                                       /* ring: INT4 / INT8 values, W x v_row        */
     float *vs;                                        /* ring: value scale per (slot, head)         */
+    float *kf, *vf;                                   /* version 2, k_bits = 32: FP32 full cache    */
 } Layer;
 
 enum { P_ATTN_MV, P_ATTN, P_MLP_MV, P_HEAD, P_OTHER, P_N };
@@ -54,6 +61,8 @@ typedef struct {
     ActMode act;
     int profile;
     double prof_ns[P_N];
+    CKern ckern;                       /* clustered matvec variant (CK_AUTO: tbl with NEON ops, gather with scalar) */
+    int n_v2;                          /* tensors of the version-2 kinds (c, qh) in the file */
 } Model;
 
 int saja_load(Model *m, const char *path, const Ops *ops, ActMode act);

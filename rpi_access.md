@@ -4,13 +4,13 @@
 |---|---|
 | Username | `sudhansu_biswal` |
 | Hostname | `rpi` → `rpi.local` |
-| Last seen IP | 10.10.60.132 on NITD Wi-Fi (DHCP, may change) |
+| Last seen IP | 10.10.63.202 on NITD Wi-Fi (2026-11-12; DHCP, changes; NITD is a /22: 10.10.60.0-10.10.63.255) |
 | SSH key on this PC | `~/.ssh/id_ed25519_rpi` (comment `llm-eval-laptop-to-rpi`) |
 | Board | **Raspberry Pi 4 Model B Rev 1.4**: 4x Cortex-A72 @ 1.8 GHz, 2 GB RAM (1843 MB usable), NEON (asimd) |
 | OS | Raspberry Pi OS 2026-10-06 (64-bit, pi-gen stage4), kernel 6.18.60 aarch64, gcc 14.2.0; set up with Raspberry Pi Imager / cloud-init |
 | Storage | boots from USB SSD "CONSISTENT SSD S6 128GB" |
 
-The PC must be on the same network as the Pi (connect its Wi-Fi to `NITD`; wired Ethernet 10.10.39.x cannot see it).
+The PC must be on the same network as the Pi (connect its Wi-Fi to `NITD`; wired Ethernet 10.10.39.x cannot see it). If `rpi.local` fails, `arp -a | grep dc-a6-32-f2-1d-b6` on the NITD Wi-Fi gives the IP; scanning only 10.10.60.x is not enough (/22).
 
 One-time key install (asks for the Pi password):
 

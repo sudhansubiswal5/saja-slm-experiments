@@ -280,3 +280,140 @@ static void softmax(float *x, int n) {
 }
 
 const Ops OPS_NEON = {"neon", mv_f32, mv_qf, mv_qa8, quant_act, dot, axpy, rope, rmsnorm, silu_mul, add, softmax};
+
+/* ================================================================== clustering validation (additions)
+ * Nothing above this line is changed; version-1 files never reach the code below. */
+
+/* indices of one 32-weight group: a = idx 0..15, b = idx 16..31 (same lane order as unpack()) */
+AI void unpack_idx(const uint8_t *p, const int bits, uint8x16_t *a, uint8x16_t *b) {
+    if (bits == 4) {
+        uint8x16_t v = vld1q_u8(p);
+        *a = vandq_u8(v, vdupq_n_u8(15));
+        *b = vshrq_n_u8(v, 4);
+    } else {                                    /* 3 bits: the INT3 planes without the -3 offset */
+        static const int8_t SA[16] = {0, 0, 0, 0, 0, 0, 0, 0, -2, -2, -2, -2, -2, -2, -2, -2};
+        static const int8_t SB[16] = {-4, -4, -4, -4, -4, -4, -4, -4, -6, -6, -6, -6, -6, -6, -6, -6};
+        static const int8_t SC[16] = {0, 0, 0, 0, -1, -1, -1, -1, -2, -2, -2, -2, -3, -3, -3, -3};
+        static const int8_t SD[16] = {-4, -4, -4, -4, -5, -5, -5, -5, -6, -6, -6, -6, -7, -7, -7, -7};
+        uint8x8_t l = vld1_u8(p);
+        uint8x16_t L = vcombine_u8(l, l);
+        uint32_t hw;
+        memcpy(&hw, p + 8, 4);
+        uint8x16_t H = vreinterpretq_u8_u32(vdupq_n_u32(hw));
+        uint8x16_t three = vdupq_n_u8(3), one = vdupq_n_u8(1);
+        uint8x16_t la = vandq_u8(vshlq_u8(L, vld1q_s8(SA)), three);
+        uint8x16_t lb = vandq_u8(vshlq_u8(L, vld1q_s8(SB)), three);
+        uint8x16_t ha = vandq_u8(vshlq_u8(H, vld1q_s8(SC)), one);
+        uint8x16_t hb = vandq_u8(vshlq_u8(H, vld1q_s8(SD)), one);
+        *a = vorrq_u8(la, vshlq_n_u8(ha, 2));
+        *b = vorrq_u8(lb, vshlq_n_u8(hb, 2));
+    }
+}
+
+/* 16 centroid values for 16 indices: byte j of every float comes from one 16-entry table lookup in plane j,
+ * then two zip levels put the 4 bytes of each float back together (little-endian) -> 4 x float32x4 */
+AI void gather16(uint8x16_t idx, const uint8x16_t *P, float32x4_t *w) {
+    uint8x16x2_t z01 = vzipq_u8(vqtbl1q_u8(P[0], idx), vqtbl1q_u8(P[1], idx));
+    uint8x16x2_t z23 = vzipq_u8(vqtbl1q_u8(P[2], idx), vqtbl1q_u8(P[3], idx));
+    uint16x8x2_t lo = vzipq_u16(vreinterpretq_u16_u8(z01.val[0]), vreinterpretq_u16_u8(z23.val[0]));
+    uint16x8x2_t hi = vzipq_u16(vreinterpretq_u16_u8(z01.val[1]), vreinterpretq_u16_u8(z23.val[1]));
+    w[0] = vreinterpretq_f32_u16(lo.val[0]); w[1] = vreinterpretq_f32_u16(lo.val[1]);
+    w[2] = vreinterpretq_f32_u16(hi.val[0]); w[3] = vreinterpretq_f32_u16(hi.val[1]);
+}
+
+AI float32x4_t cdot(const uint8_t *p, const int bits, const uint8x16_t *P, const float32x4_t *xv, float32x4_t c) {
+    uint8x16_t ia, ib;
+    float32x4_t w[4];
+    unpack_idx(p, bits, &ia, &ib);
+    gather16(ia, P, w);
+    c = vfmaq_f32(c, w[0], xv[0]); c = vfmaq_f32(c, w[1], xv[1]); c = vfmaq_f32(c, w[2], xv[2]); c = vfmaq_f32(c, w[3], xv[3]);
+    gather16(ib, P, w);
+    c = vfmaq_f32(c, w[0], xv[4]); c = vfmaq_f32(c, w[1], xv[5]); c = vfmaq_f32(c, w[2], xv[6]); c = vfmaq_f32(c, w[3], xv[7]);
+    return c;
+}
+
+/* (b) tbl: 4 rows per pass, each activation group loaded once (as mv_qf) */
+AI void mv_c_tbl_impl(float *y, const float *x, const uint8_t *idx, const float *cb, int N, int K, const int bits) {
+    const int G = K / GS, gb = group_bytes(bits), k = 1 << bits;
+    const size_t rb = (size_t)G * gb;
+    uint8_t pl[4][16];
+    memset(pl, 0, sizeof pl);
+    for (int c = 0; c < k; c++) {
+        uint8_t b[4];
+        memcpy(b, cb + c, 4);
+        for (int j = 0; j < 4; j++) pl[j][c] = b[j];
+    }
+    uint8x16_t P[4] = {vld1q_u8(pl[0]), vld1q_u8(pl[1]), vld1q_u8(pl[2]), vld1q_u8(pl[3])};
+    int n = 0;
+    for (; n + 4 <= N; n += 4) {
+        const uint8_t *r0 = idx + (size_t)n * rb, *r1 = r0 + rb, *r2 = r1 + rb, *r3 = r2 + rb;
+        float32x4_t c0 = vdupq_n_f32(0), c1 = c0, c2 = c0, c3 = c0;
+        for (int g = 0; g < G; g++) {
+            float32x4_t xv[8];
+            for (int q = 0; q < 8; q++) xv[q] = vld1q_f32(x + g * GS + 4 * q);
+            c0 = cdot(r0 + g * gb, bits, P, xv, c0);
+            c1 = cdot(r1 + g * gb, bits, P, xv, c1);
+            c2 = cdot(r2 + g * gb, bits, P, xv, c2);
+            c3 = cdot(r3 + g * gb, bits, P, xv, c3);
+        }
+        y[n] = vaddvq_f32(c0); y[n + 1] = vaddvq_f32(c1); y[n + 2] = vaddvq_f32(c2); y[n + 3] = vaddvq_f32(c3);
+    }
+    for (; n < N; n++) {
+        const uint8_t *r = idx + (size_t)n * rb;
+        float32x4_t c = vdupq_n_f32(0);
+        for (int g = 0; g < G; g++) {
+            float32x4_t xv[8];
+            for (int q = 0; q < 8; q++) xv[q] = vld1q_f32(x + g * GS + 4 * q);
+            c = cdot(r + g * gb, bits, P, xv, c);
+        }
+        y[n] = vaddvq_f32(c);
+    }
+}
+
+void mv_c_tbl(float *y, const float *x, const uint8_t *idx, const float *cb, int N, int K, int bits) {
+    if (bits == 4) mv_c_tbl_impl(y, x, idx, cb, N, K, 4);
+    else mv_c_tbl_impl(y, x, idx, cb, N, K, 3);
+}
+
+/* INT codes with fp16 scales: a copy of mv_qf_impl whose scale is read as fp16 (published kernel left as it is) */
+AI void mv_qh_impl(float *y, const float *x, const uint8_t *codes, const __fp16 *sc, int N, int K, const int bits) {
+    const int G = K / GS, gb = group_bytes(bits);
+    const size_t rb = (size_t)G * gb;
+    int n = 0;
+    for (; n + 4 <= N; n += 4) {
+        const uint8_t *r0 = codes + (size_t)n * rb, *r1 = r0 + rb, *r2 = r1 + rb, *r3 = r2 + rb;
+        const __fp16 *s0 = sc + (size_t)n * G, *s1 = s0 + G, *s2 = s1 + G, *s3 = s2 + G;
+        float32x4_t c0 = vdupq_n_f32(0), c1 = c0, c2 = c0, c3 = c0;
+        for (int g = 0; g < G; g++) {
+            float32x4_t xv[8];
+            for (int q = 0; q < 8; q++) xv[q] = vld1q_f32(x + g * GS + 4 * q);
+            int8x16_t a, b;
+            unpack(r0 + g * gb, bits, &a, &b); c0 = vfmaq_n_f32(c0, gdot_f32(a, b, xv), (float)s0[g]);
+            unpack(r1 + g * gb, bits, &a, &b); c1 = vfmaq_n_f32(c1, gdot_f32(a, b, xv), (float)s1[g]);
+            unpack(r2 + g * gb, bits, &a, &b); c2 = vfmaq_n_f32(c2, gdot_f32(a, b, xv), (float)s2[g]);
+            unpack(r3 + g * gb, bits, &a, &b); c3 = vfmaq_n_f32(c3, gdot_f32(a, b, xv), (float)s3[g]);
+        }
+        y[n] = vaddvq_f32(c0); y[n + 1] = vaddvq_f32(c1); y[n + 2] = vaddvq_f32(c2); y[n + 3] = vaddvq_f32(c3);
+    }
+    for (; n < N; n++) {
+        const uint8_t *r = codes + (size_t)n * rb;
+        const __fp16 *s = sc + (size_t)n * G;
+        float32x4_t c = vdupq_n_f32(0);
+        for (int g = 0; g < G; g++) {
+            float32x4_t xv[8];
+            for (int q = 0; q < 8; q++) xv[q] = vld1q_f32(x + g * GS + 4 * q);
+            int8x16_t a, b;
+            unpack(r + g * gb, bits, &a, &b);
+            c = vfmaq_n_f32(c, gdot_f32(a, b, xv), (float)s[g]);
+        }
+        y[n] = vaddvq_f32(c);
+    }
+}
+
+void mv_qh_neon(float *y, const float *x, const uint8_t *codes, const __fp16 *sc, int N, int K, int bits) {
+    switch (bits) {
+        case 8: mv_qh_impl(y, x, codes, sc, N, K, 8); break;
+        case 4: mv_qh_impl(y, x, codes, sc, N, K, 4); break;
+        default: mv_qh_impl(y, x, codes, sc, N, K, 3); break;
+    }
+}

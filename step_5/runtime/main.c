@@ -7,7 +7,13 @@
  *   saja bench  <m.sajb> <ntok> <reps>                          [opts]   greedy generation from BOS, timed
  *   saja gen    <m.sajb> <ntok> <seed> <temp>                   [opts]   sampled token ids (for a text sample)
  *   saja kbench <K> <N> <bits> <reps>                           [opts]   one matvec kernel
+ *   saja ktest  <nshapes> <seed>                                         clustered / fp16-scale kernels vs a double reference
  * opts: --impl scalar|neon  --act f32|a8  --cpu <id>  --profile
+ * clustering validation (STEP5_CLUSTER_PLAN.md; additions, defaults unchanged):
+ *   --ckern gather|tbl|bucket   clustered matvec variant (default: tbl with --impl neon, gather with --impl scalar)
+ *   --kind q|c|qh               kbench: INT (published), clustered (bits 4 = k16, 3 = k8) or INT with fp16 scales
+ *   --spread                    bench / kbench: also print the min and max of the repeats
+ *   --nll-out <f> --argmax-out <f>   ppl: per-window mean NLL (float64) and the greedy token of every position (uint16)
  *
  * Timing: CLOCK_MONOTONIC; PMU: perf_event_open (user-space cycles, instructions, cache misses; the Cortex-A72
  * PMU is exposed with perf_event_paranoid = 2, no root needed). Output: one JSON object on stdout.
@@ -71,12 +77,25 @@ static PmuRead pmu_stop(Pmu *p) {
 }
 
 /* ------------------------------------------------------------------ options */
-typedef struct { const Ops *ops; ActMode act; int cpu, profile; } Opts;
+typedef struct {
+    const Ops *ops; ActMode act; int cpu, profile;
+    CKern ckern; int kind, spread; const char *nll_out, *argmax_out;     /* clustering validation */
+} Opts;
 
 static void parse_opts(int argc, char **argv, Opts *o) {
     o->ops = &OPS_NEON; o->act = ACT_F32; o->cpu = -1; o->profile = 0;
+    o->ckern = CK_AUTO; o->kind = TK_Q; o->spread = 0; o->nll_out = o->argmax_out = NULL;
     for (int i = 0; i < argc; i++) {
-        if (!strcmp(argv[i], "--impl") && i + 1 < argc) o->ops = !strcmp(argv[++i], "scalar") ? &OPS_SCALAR : &OPS_NEON;
+        if (!strcmp(argv[i], "--ckern") && i + 1 < argc) {
+            const char *v = argv[++i];
+            o->ckern = !strcmp(v, "gather") ? CK_GATHER : !strcmp(v, "bucket") ? CK_BUCKET : CK_TBL;
+        } else if (!strcmp(argv[i], "--kind") && i + 1 < argc) {
+            const char *v = argv[++i];
+            o->kind = !strcmp(v, "c") ? TK_C : !strcmp(v, "qh") ? TK_QH : TK_Q;
+        } else if (!strcmp(argv[i], "--spread")) o->spread = 1;
+        else if (!strcmp(argv[i], "--nll-out") && i + 1 < argc) o->nll_out = argv[++i];
+        else if (!strcmp(argv[i], "--argmax-out") && i + 1 < argc) o->argmax_out = argv[++i];
+        else if (!strcmp(argv[i], "--impl") && i + 1 < argc) o->ops = !strcmp(argv[++i], "scalar") ? &OPS_SCALAR : &OPS_NEON;
         else if (!strcmp(argv[i], "--act") && i + 1 < argc) o->act = !strcmp(argv[++i], "a8") ? ACT_A8 : ACT_F32;
         else if (!strcmp(argv[i], "--cpu") && i + 1 < argc) o->cpu = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--profile")) o->profile = 1;
@@ -144,6 +163,7 @@ static int cmd_logits(int argc, char **argv) {
     parse_opts(argc, argv, &o);
     Model m;
     if (!saja_load(&m, argv[2], o.ops, o.act)) return 1;
+    m.ckern = o.ckern;
     size_t nb;
     int32_t *tok = read_file(argv[3], &nb);
     int n = atoi(argv[4]);
@@ -167,6 +187,29 @@ static int cmd_ppl(int argc, char **argv) {
     int nwin = atoi(argv[5]), len = atoi(argv[6]);
     double s = 0, t0 = now_ns();
     long ntok = 0;
+    m.ckern = o.ckern;
+    if (o.nll_out || o.argmax_out) {               /* clustering validation: per-window NLL + greedy tokens */
+        FILE *fn = o.nll_out ? fopen(o.nll_out, "wb") : NULL, *fa = o.argmax_out ? fopen(o.argmax_out, "wb") : NULL;
+        if ((o.nll_out && !fn) || (o.argmax_out && !fa)) { perror("ppl output"); return 1; }
+        uint16_t *am = malloc(sizeof(uint16_t) * len);
+        for (int w = 0; w < nwin; w++) {
+            saja_reset(&m);
+            double sw = 0;
+            for (int t = 0; t < len; t++) {
+                const float *lg = saja_forward(&m, X[(size_t)w * len + t], t);
+                sw += nll(lg, m.hd.vocab, Y[(size_t)w * len + t]);
+                am[t] = (uint16_t)argmax(lg, m.hd.vocab);
+                ntok++;
+            }
+            s += sw;
+            double mw = sw / len;
+            if (fn) fwrite(&mw, sizeof mw, 1, fn);
+            if (fa) fwrite(am, sizeof(uint16_t), len, fa);
+        }
+        if (fn) fclose(fn);
+        if (fa) fclose(fa);
+        free(am);
+    } else
     for (int w = 0; w < nwin; w++) {
         saja_reset(&m);
         for (int t = 0; t < len; t++) { s += nll(saja_forward(&m, X[(size_t)w * len + t], t), m.hd.vocab, Y[(size_t)w * len + t]); ntok++; }
@@ -185,6 +228,7 @@ static int cmd_bench(int argc, char **argv) {
     int ntok = atoi(argv[3]), reps = atoi(argv[4]);
     if (m.hd.full_cache && ntok > (int)m.hd.window) ntok = m.hd.window;
     m.profile = o.profile;
+    m.ckern = o.ckern;
     Pmu p;
     pmu_open(&p);
     double *per = malloc(sizeof(double) * ntok * reps), *runs = malloc(sizeof(double) * reps);
@@ -221,6 +265,12 @@ static int cmd_bench(int argc, char **argv) {
     double total = (double)ntok * reps;
     printf("{\"impl\":\"%s\",\"act\":\"%s\",\"tokens\":%d,\"reps\":%d,\"ms_per_token_median_run\":%.5f,",
            o.ops->name, o.act == ACT_A8 ? "a8" : "f32", ntok, reps, runs[reps / 2] / 1e6 / ntok);
+    if (o.spread) {                                /* clustering validation: spread of the runs + kernel choice */
+        printf("\"ms_per_token_min_run\":%.5f,\"ms_per_token_max_run\":%.5f,\"ms_per_token_runs\":[",
+               runs[0] / 1e6 / ntok, runs[reps - 1] / 1e6 / ntok);
+        for (int r = 0; r < reps; r++) printf("%s%.5f", r ? "," : "", runs[r] / 1e6 / ntok);
+        printf("],\"ckern\":%d,\"n_v2_tensors\":%d,", (int)o.ckern, m.n_v2);
+    }
     printf("\"per_position_ms\":[");
     for (int t = 0; t < ntok; t++) printf("%s%.4f", t ? "," : "", med[t] / 1e6);
     printf("],\"pmu\":{\"ok\":%d,\"cycles_per_token\":%.0f,\"instructions_per_token\":%.0f,\"cache_misses_per_token\":%.1f,\"ipc\":%.3f,"
@@ -244,6 +294,7 @@ static int cmd_gen(int argc, char **argv) {
     int ntok = atoi(argv[3]);
     unsigned seed = (unsigned)atoi(argv[4]);
     float temp = (float)atof(argv[5]);
+    m.ckern = o.ckern;
     if (m.hd.full_cache && ntok > (int)m.hd.window) ntok = m.hd.window;
     srand(seed);
     int tok = 1;
@@ -279,14 +330,29 @@ static int cmd_kbench(int argc, char **argv) {
     if (bits == 32) for (size_t i = 0; i < wb / 4; i++) ((float *)w)[i] = ((int)(w[i] & 127) - 64) / 64.f;
     for (int i = 0; i < N * (K / GS); i++) sc[i] = 0.01f;
     const Ops *op = o.ops;
-#define RUN() do { if (bits == 32) op->mv_f32(y, x, (float *)w, N, K); \
+    /* clustering validation: clustered (kind c, any byte is a valid index code) or fp16-scale (kind qh) kernels */
+    if (o.kind != TK_Q && (o.act == ACT_A8 || (o.kind == TK_C ? (bits != 4 && bits != 3) : (bits != 8 && bits != 4 && bits != 3)))) {
+        printf("{\"error\":\"kind c: bits 4|3, kind qh: bits 8|4|3, W-only\"}\n");
+        return 1;
+    }
+    float cb[16];
+    for (int c = 0; c < 16; c++) cb[c] = ((float)c - 7.5f) / 64.f;      /* sorted, like assign_nearest's codebook */
+    __fp16 *sch = malloc(sizeof(__fp16) * N * (K / GS + 1));
+    for (int i = 0; i < N * (K / GS); i++) sch[i] = (__fp16)0.01f;
+    CKern ck = o.ckern == CK_AUTO ? (op == &OPS_SCALAR ? CK_GATHER : CK_TBL) : o.ckern;
+    MvC cf = ck == CK_TBL ? mv_c_tbl : ck == CK_BUCKET ? mv_c_bucket : mv_c_gather;
+    MvQh qf = op == &OPS_SCALAR ? mv_qh_scalar : mv_qh_neon;
+    const char *kname = o.kind == TK_C ? (ck == CK_TBL ? "tbl" : ck == CK_BUCKET ? "bucket" : "gather") : op->name;
+#define RUN() do { if (o.kind == TK_C) cf(y, x, w, cb, N, K, bits); \
+                   else if (o.kind == TK_QH) qf(y, x, w, sch, N, K, bits); \
+                   else if (bits == 32) op->mv_f32(y, x, (float *)w, N, K); \
                    else if (o.act == ACT_A8) { op->quant_act(xq, xs, x, K); op->mv_qa8(y, xq, xs, w, sc, N, K, bits); } \
                    else op->mv_qf(y, x, w, sc, N, K, bits); } while (0)
     double tw = now_ns();
     while (now_ns() - tw < 2e8) RUN();                  /* warm-up (clock ramp, caches) */
     Pmu p;
     pmu_open(&p);
-    double best = 1e30, *t = malloc(sizeof(double) * reps);
+    double best = 1e30, *t = malloc(sizeof(double) * reps), *cpcs = malloc(sizeof(double) * reps);
     int calls = 1;
     { double a = now_ns(); RUN(); double one = now_ns() - a; calls = one > 0 ? (int)(2e6 / one) + 1 : 1000; }
     uint64_t cyc = 0, ins = 0;
@@ -297,15 +363,118 @@ static int cmd_kbench(int argc, char **argv) {
         t[k] = (now_ns() - a) / calls;
         PmuRead pr = pmu_stop(&p);
         cyc += pr.v[0]; ins += pr.v[1];
+        cpcs[k] = (double)pr.v[0] / calls;
         if (t[k] < best) best = t[k];
     }
     qsort(t, reps, sizeof(double), cmp_d);
+    qsort(cpcs, reps, sizeof(double), cmp_d);
     double macs = (double)N * K, cpc = p.ok ? (double)cyc / ((double)reps * calls) : 0;
+    if (o.spread || o.kind != TK_Q) {              /* clustering validation: per-repeat cycles/MAC, spread, kind */
+        printf("{\"K\":%d,\"N\":%d,\"bits\":%d,\"kind\":\"%s\",\"impl\":\"%s\",\"act\":\"f32\",\"median_us\":%.4f,\"min_us\":%.4f,"
+               "\"max_us\":%.4f,\"cycles_per_call\":%.0f,\"cycles_per_mac\":%.4f,\"cycles_per_mac_median\":%.4f,"
+               "\"cycles_per_mac_min\":%.4f,\"cycles_per_mac_max\":%.4f,\"ipc\":%.3f,\"reps\":%d,\"calls\":%d,\"weight_bytes\":%zu,\"sink\":%g}\n",
+               K, N, bits, o.kind == TK_C ? "c" : o.kind == TK_QH ? "qh" : "q", kname,
+               t[reps / 2] / 1e3, best / 1e3, t[reps - 1] / 1e3, cpc, cpc / macs,
+               cpcs[reps / 2] / macs, cpcs[0] / macs, cpcs[reps - 1] / macs, cyc ? (double)ins / cyc : 0, reps, calls, wb,
+               (double)y[0]);
+        return 0;
+    }
     printf("{\"K\":%d,\"N\":%d,\"bits\":%d,\"impl\":\"%s\",\"act\":\"%s\",\"median_us\":%.4f,\"min_us\":%.4f,"
            "\"cycles_per_call\":%.0f,\"cycles_per_mac\":%.4f,\"ipc\":%.3f,\"gmac_s\":%.3f,\"weight_bytes\":%zu,\"gb_s\":%.3f,\"sink\":%g}\n",
            K, N, bits, op->name, bits == 32 ? "f32" : (o.act == ACT_A8 ? "a8" : "f32"), t[reps / 2] / 1e3, best / 1e3,
            cpc, cpc / macs, cyc ? (double)ins / cyc : 0, macs / t[reps / 2], wb, wb / t[reps / 2], (double)y[0]);
     return 0;
+}
+
+/* HK2 (clustering validation): clustered (gather / tbl / bucket, k16 / k8) and fp16-scale INT kernels (scalar / NEON,
+ * 8 / 4 / 3 bits) against a double-precision reference on random shapes, codes, codebooks and activations.
+ * Pass: max |y - y_ref| <= 1e-5 * max |y_ref| for every kernel and shape. */
+static uint32_t lcg(uint32_t *r) { *r = *r * 1664525u + 1013904223u; return *r >> 8; }
+
+static int cmd_ktest(int argc, char **argv) {
+    if (argc < 4) return 2;
+    int nshapes = atoi(argv[2]);
+    uint32_t r = (uint32_t)atoi(argv[3]) * 2654435761u + 1u;
+    const char *cname[3] = {"gather", "tbl", "bucket"};
+    MvC cfun[3] = {mv_c_gather, mv_c_tbl, mv_c_bucket};
+    const char *qname[2] = {"qh_scalar", "qh_neon"};
+    MvQh qfun[2] = {mv_qh_scalar, mv_qh_neon};
+    double worst = 0;
+    int fails = 0;
+    printf("{\"tests\":[");
+    for (int s = 0; s < nshapes; s++) {
+        int K = GS * (1 + (int)(lcg(&r) % 64)), N = 1 + (int)(lcg(&r) % 300);   /* N not always a multiple of 4 */
+        float *x = malloc(sizeof(float) * K), *y = malloc(sizeof(float) * N), cb[16];
+        double *yr = malloc(sizeof(double) * N);
+        for (int i = 0; i < K; i++) x[i] = (float)lcg(&r) / 8388608.f - 1.f;
+        for (int bits = 3; bits <= 8; bits++) {
+            if (bits != 3 && bits != 4 && bits != 8) continue;
+            size_t wb = (size_t)N * (K / GS) * group_bytes(bits);
+            uint8_t *w = malloc(wb);
+            for (size_t i = 0; i < wb; i++) w[i] = (uint8_t)lcg(&r);
+            int G = K / GS, gb = group_bytes(bits);
+            if (bits != 8) {                         /* clustered, k = 2^bits */
+                int k = 1 << bits;
+                for (int c = 0; c < k; c++) cb[c] = (float)lcg(&r) / 8388608.f - 1.f;
+                for (int a = 1; a < k; a++) for (int b = a; b > 0 && cb[b] < cb[b - 1]; b--) { float t = cb[b]; cb[b] = cb[b - 1]; cb[b - 1] = t; }
+                double ymax = 0;
+                for (int n = 0; n < N; n++) {
+                    double acc = 0;
+                    uint8_t u[GS];
+                    for (int g = 0; g < G; g++) {
+                        unpack_idx_scalar(u, w + ((size_t)n * G + g) * gb, bits);
+                        for (int i = 0; i < GS; i++) acc += (double)cb[u[i]] * x[g * GS + i];
+                    }
+                    yr[n] = acc;
+                    if (fabs(acc) > ymax) ymax = fabs(acc);
+                }
+                for (int v = 0; v < 3; v++) {
+                    cfun[v](y, x, w, cb, N, K, bits);
+                    double e = 0;
+                    for (int n = 0; n < N; n++) if (fabs(y[n] - yr[n]) > e) e = fabs(y[n] - yr[n]);
+                    double rel = ymax > 0 ? e / ymax : e;
+                    int ok = rel <= 1e-5;
+                    fails += !ok;
+                    if (rel > worst) worst = rel;
+                    printf("%s{\"K\":%d,\"N\":%d,\"kind\":\"c\",\"k\":%d,\"kernel\":\"%s\",\"rel_err\":%.3e,\"pass\":%d}",
+                           s || bits != 3 || v ? "," : "", K, N, k, cname[v], rel, ok);
+                }
+            }
+            {                                        /* INT codes with fp16 scales */
+                __fp16 *sh = malloc(sizeof(__fp16) * N * G);
+                for (int i = 0; i < N * G; i++) sh[i] = (__fp16)(0.001f + (float)lcg(&r) / 16777216.f * 0.05f);
+                double ymax = 0;
+                for (int n = 0; n < N; n++) {
+                    double acc = 0;
+                    int8_t q[GS];
+                    for (int g = 0; g < G; g++) {
+                        unpack_group_scalar(q, w + ((size_t)n * G + g) * gb, bits);
+                        double d = 0;
+                        for (int i = 0; i < GS; i++) d += (double)q[i] * x[g * GS + i];
+                        acc += d * (double)(float)sh[(size_t)n * G + g];
+                    }
+                    yr[n] = acc;
+                    if (fabs(acc) > ymax) ymax = fabs(acc);
+                }
+                for (int v = 0; v < 2; v++) {
+                    qfun[v](y, x, w, sh, N, K, bits);
+                    double e = 0;
+                    for (int n = 0; n < N; n++) if (fabs(y[n] - yr[n]) > e) e = fabs(y[n] - yr[n]);
+                    double rel = ymax > 0 ? e / ymax : e;
+                    int ok = rel <= 1e-5;
+                    fails += !ok;
+                    if (rel > worst) worst = rel;
+                    printf(",{\"K\":%d,\"N\":%d,\"kind\":\"qh\",\"bits\":%d,\"kernel\":\"%s\",\"rel_err\":%.3e,\"pass\":%d}",
+                           K, N, bits, qname[v], rel, ok);
+                }
+                free(sh);
+            }
+            free(w);
+        }
+        free(x); free(y); free(yr);
+    }
+    printf("],\"shapes\":%d,\"worst_rel_err\":%.3e,\"fails\":%d,\"pass\":%d}\n", nshapes, worst, fails, fails == 0);
+    return fails ? 3 : 0;
 }
 
 static int cmd_info(int argc, char **argv) {
@@ -327,7 +496,8 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[1], "bench")) rc = cmd_bench(argc, argv);
         else if (!strcmp(argv[1], "gen")) rc = cmd_gen(argc, argv);
         else if (!strcmp(argv[1], "kbench")) rc = cmd_kbench(argc, argv);
+        else if (!strcmp(argv[1], "ktest")) rc = cmd_ktest(argc, argv);
     }
-    if (rc == 2) fprintf(stderr, "usage: saja info|logits|ppl|bench|gen|kbench ... (see main.c)\n");
+    if (rc == 2) fprintf(stderr, "usage: saja info|logits|ppl|bench|gen|kbench|ktest ... (see main.c)\n");
     return rc;
 }

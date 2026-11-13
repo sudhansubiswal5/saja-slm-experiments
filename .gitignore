@@ -22,3 +22,4 @@ step_0/results/local_smoke_test/models/
 
 # compiled LUT benchmark (rebuilt by step0_build_lut.py)
 step_2/results/clustering/lut/lut_bench
+step_5/results/pi/clustering/lut/lut_bench

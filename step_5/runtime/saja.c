@@ -47,6 +47,9 @@ static Mat mat(const Model *m, const char *name) {
     if (!t) { fprintf(stderr, "missing matrix %s\n", name); exit(1); }
     Mat w = {(int)t->bits, (int)t->rows, (int)t->cols, NULL, NULL, NULL};
     const uint8_t *base = m->file + m->hd.weights_off;
+    w.kind = (int)t->kind;
+    if (t->kind == TK_C) { w.codes = base + t->off; w.cb = (const float *)(base + t->scale_off); return w; }       /* v2 */
+    if (t->kind == TK_QH) { w.codes = base + t->off; w.sch = (const __fp16 *)(base + t->scale_off); return w; }  /* v2 */
     if (t->bits == 32) w.f = (const float *)(base + t->off);
     else { w.codes = base + t->off; w.sc = (const float *)(base + t->scale_off); }
     return w;
@@ -72,8 +75,8 @@ int saja_load(Model *m, const char *path, const Ops *ops, ActMode act) {
     fclose(f);
     memcpy(&m->hd, m->file, sizeof m->hd);
     SajbHeader *H = &m->hd;
-    if (memcmp(H->magic, "SAJB", 4) || H->version != 1 || H->file_bytes != (uint32_t)sz || H->gs != GS ||
-        H->n_layers > SAJA_MAX_LAYERS) {
+    if (memcmp(H->magic, "SAJB", 4) || (H->version != 1 && H->version != 2) || H->file_bytes != (uint32_t)sz ||
+        H->gs != GS || H->n_layers > SAJA_MAX_LAYERS || (H->version == 1 && H->k_bits == 32)) {
         fprintf(stderr, "%s: bad .sajb header\n", path);
         return 0;
     }
@@ -97,8 +100,8 @@ int saja_load(Model *m, const char *path, const Ops *ops, ActMode act) {
         L->n_out = d->n_out; L->n_i4 = d->n_i4; L->k4_row = d->k4_row; L->v_row = d->v_row;
 #define T(field, key) snprintf(nm, sizeof nm, "l%u." key, l); field = tptr(m, nm, 1)
 #define M(field, key) snprintf(nm, sizeof nm, "l%u." key, l); field = mat(m, nm)
-        T(L->attn_norm, "attention_norm"); T(L->ffn_norm, "ffn_norm"); T(L->ks, "k_scale");
-        T(L->i4idx, "k_i4idx"); T(L->oidx, "k_oidx");
+        T(L->attn_norm, "attention_norm"); T(L->ffn_norm, "ffn_norm");
+        if (H->k_bits != 32) { T(L->ks, "k_scale"); T(L->i4idx, "k_i4idx"); T(L->oidx, "k_oidx"); }  /* FP32 KV: none */
         M(L->wq, "wq"); M(L->wk, "wk"); M(L->wv, "wv"); M(L->wo, "wo");
         M(L->w1, "w1"); M(L->w2, "w2"); M(L->w3, "w3");
         if (L->svd) { M(L->w1v, "w1v"); M(L->w2v, "w2v"); M(L->w3v, "w3v"); }
@@ -107,6 +110,12 @@ int saja_load(Model *m, const char *path, const Ops *ops, ActMode act) {
         L->sk = (__fp16 *)(m->arena + d->kv_sk); L->sv = (__fp16 *)(m->arena + d->kv_sv);
         L->k4 = m->arena + d->kv_k4; L->k8 = (int8_t *)(m->arena + d->kv_k8);
         L->v = m->arena + d->kv_v; L->vs = (float *)(m->arena + d->kv_vs);
+        if (H->k_bits == 32) { L->kf = (float *)(m->arena + d->kv_k4); L->vf = (float *)(m->arena + d->kv_v); }  /* v2 */
+    }
+    if (H->version == 2) {                         /* count the v2 tensor kinds; A8 kernels do not exist for them */
+        const SajbTensor *Tt = (const SajbTensor *)(m->file + 256 + 64 * H->n_layers + 32 * H->n_buffers);
+        for (uint32_t i = 0; i < H->n_tensors; i++) m->n_v2 += Tt[i].kind == TK_C || Tt[i].kind == TK_QH;
+        if (m->n_v2 && act == ACT_A8) { fprintf(stderr, "%s: no A8 kernels for clustered / fp16-scale tensors\n", path); return 0; }
     }
     m->x = buf(m, "x"); m->xb = buf(m, "xb"); m->q = buf(m, "q"); m->k = buf(m, "k"); m->v = buf(m, "v");
     m->att = buf(m, "att"); m->keyt = buf(m, "keyt"); m->hb = buf(m, "hb"); m->hb2 = buf(m, "hb2");
@@ -128,7 +137,15 @@ static void prep(Model *m, const float *x, int K, int bits) {     /* int8 activa
     if (m->act == ACT_A8 && bits != 32) m->ops->quant_act(m->xq, m->xs, x, K);
 }
 
+static void mv_v2(Model *m, float *y, const Mat *W, const float *x) {   /* version-2 kinds (W-only) */
+    int scalar = m->ops == &OPS_SCALAR;
+    if (W->kind == TK_QH) { (scalar ? mv_qh_scalar : mv_qh_neon)(y, x, W->codes, W->sch, W->rows, W->cols, W->bits); return; }
+    CKern k = m->ckern == CK_AUTO ? (scalar ? CK_GATHER : CK_TBL) : m->ckern;
+    (k == CK_TBL ? mv_c_tbl : k == CK_BUCKET ? mv_c_bucket : mv_c_gather)(y, x, W->codes, W->cb, W->rows, W->cols, W->bits);
+}
+
 static void mv(Model *m, float *y, const Mat *W, const float *x) {
+    if (W->kind >= TK_C) { mv_v2(m, y, W, x); return; }
     if (W->bits == 32) m->ops->mv_f32(y, x, W->f, W->rows, W->cols);
     else if (m->act == ACT_A8) m->ops->mv_qa8(y, m->xq, m->xs, W->codes, W->sc, W->rows, W->cols, W->bits);
     else m->ops->mv_qf(y, x, W->codes, W->sc, W->rows, W->cols, W->bits);
@@ -137,6 +154,23 @@ static void mv(Model *m, float *y, const Mat *W, const float *x) {
 static void embed(Model *m, int tok, float *out) {
     const Mat *E = &m->emb;
     int D = E->cols;
+    if (E->kind >= TK_C) {                          /* version 2: clustered / fp16-scale embedding row */
+        int G = D / GS, gb = group_bytes(E->bits);
+        const uint8_t *row = E->codes + (size_t)tok * G * gb;
+        for (int g = 0; g < G; g++) {
+            if (E->kind == TK_C) {
+                uint8_t u[GS];
+                unpack_idx_scalar(u, row + g * gb, E->bits);
+                for (int i = 0; i < GS; i++) out[g * GS + i] = E->cb[u[i]];
+            } else {
+                int8_t q[GS];
+                unpack_group_scalar(q, row + g * gb, E->bits);
+                float s = (float)E->sch[(size_t)tok * G + g];
+                for (int i = 0; i < GS; i++) out[g * GS + i] = (float)q[i] * s;
+            }
+        }
+        return;
+    }
     if (E->bits == 32) { memcpy(out, E->f + (size_t)tok * D, D * sizeof(float)); return; }
     int G = D / GS, gb = group_bytes(E->bits);
     const uint8_t *row = E->codes + (size_t)tok * G * gb;
@@ -152,6 +186,11 @@ static inline float clampf(float v, float lo, float hi) { return v < lo ? lo : v
 
 /* ------------------------------------------------------------------ KV ring buffer */
 static void kv_store(Model *m, Layer *L, int t, const float *k, const float *v) {
+    if (m->hd.k_bits == 32) {                     /* version 2: FP32 full cache (slot = t), keys pre-RoPE */
+        memcpy(L->kf + (size_t)t * L->n, k, L->n * sizeof(float));
+        memcpy(L->vf + (size_t)t * L->n, v, L->n * sizeof(float));
+        return;
+    }
     const int s = m->hd.sinks, W = m->hd.window, n = L->n, hd = m->hd.head_dim, h = L->h;
     if (t < s) {                                  /* attention sink: FP16, kept for the whole generation */
         for (int c = 0; c < n; c++) { L->sk[(size_t)t * n + c] = (__fp16)k[c]; L->sv[(size_t)t * n + c] = (__fp16)v[c]; }
@@ -206,7 +245,28 @@ static void val_deq(const Model *m, const Layer *L, int slot, float *out) {   /*
     else for (int c = 0; c < L->n; c += 2) { out[c] = (float)((vr[c / 2] & 15) - 8); out[c + 1] = (float)((vr[c / 2] >> 4) - 8); }
 }
 
+/* version 2: attention over the FP32 full cache (positions 0..t, no re-indexing); same op order as attention() */
+static void attention_f32(Model *m, Layer *L, int t) {
+    const Ops *o = m->ops;
+    const int cap = m->hd.cap, hd = m->hd.head_dim, h = L->h, n = L->n, half = hd / 2, M = t + 1;
+    const float sq = sqrtf((float)hd);
+    o->rope(m->q, h, hd, m->rcos + (size_t)t * half, m->rsin + (size_t)t * half);
+    float *key = m->keyt;
+    for (int mi = 0; mi < M; mi++) {
+        memcpy(key, L->kf + (size_t)mi * n, n * sizeof(float));
+        o->rope(key, h, hd, m->rcos + (size_t)mi * half, m->rsin + (size_t)mi * half);
+        for (int hh = 0; hh < h; hh++) m->att[hh * cap + mi] = o->dot(m->q + hh * hd, key + hh * hd, hd) / sq;
+    }
+    for (int hh = 0; hh < h; hh++) o->softmax(m->att + hh * cap, M);
+    memset(m->q, 0, n * sizeof(float));
+    for (int mi = 0; mi < M; mi++) {
+        const float *val = L->vf + (size_t)mi * n;
+        for (int hh = 0; hh < h; hh++) o->axpy(m->q + hh * hd, m->att[hh * cap + mi], val + hh * hd, hd);
+    }
+}
+
 static void attention(Model *m, Layer *L, int t) {
+    if (m->hd.k_bits == 32) { attention_f32(m, L, t); return; }
     const Ops *o = m->ops;
     const int s = m->hd.sinks, W = m->hd.window, cap = m->hd.cap, hd = m->hd.head_dim, h = L->h, n = L->n, half = hd / 2;
     const int ns = t + 1 < s ? t + 1 : s;

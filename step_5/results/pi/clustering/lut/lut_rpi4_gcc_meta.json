@@ -1,0 +1,58 @@
+{
+  "device": "rpi4_gcc",
+  "cpu": "Raspberry Pi 4 Model B Rev 1.4",
+  "machine": "aarch64",
+  "system": "Linux-6.18.60+rpt-rpi-v8-aarch64-with-glibc2.41",
+  "compiler": "gcc",
+  "flags": [
+    "-O3",
+    "-DGS=32",
+    "-march=native"
+  ],
+  "group_size": 32,
+  "kernels_profiled": 420,
+  "per_layer_rows_skipped": 0,
+  "attention_ctx_for_per_layer": {
+    "tinystories-1m": 128,
+    "tinystories-3m": 128,
+    "tinystories-8m": 128
+  },
+  "dense_fp32_ms_per_token": {
+    "tinystories-1m": 2.065,
+    "tinystories-3m": 5.737,
+    "tinystories-8m": 14.491
+  },
+  "ms_per_token_by_weight_format": {
+    "tinystories-1m": {
+      "w32": 2.065,
+      "w8": 0.772,
+      "w4": 1.904,
+      "w3": 1.679,
+      "wk16": 1.882,
+      "wk8": 3.058
+    },
+    "tinystories-3m": {
+      "w32": 5.737,
+      "w8": 2.019,
+      "w4": 5.221,
+      "w3": 4.622,
+      "wk16": 5.715,
+      "wk8": 8.484
+    },
+    "tinystories-8m": {
+      "w32": 14.491,
+      "w8": 4.789,
+      "w4": 12.893,
+      "w3": 11.402,
+      "wk16": 15.071,
+      "wk8": 21.159
+    }
+  },
+  "clustered_matvec_kernel_chosen": {
+    "lmatvec2": 48,
+    "cmatvec": 48
+  },
+  "profiling_seconds": 29.0,
+  "date": "2026-11-12T01:01:18",
+  "note": "single-threaded decode kernels (batch 1); median of 7 repeats of >=10 ms each; clustered matvec = fastest of cmatvec / lmatvec / lmatvec2 per shape"
+}
