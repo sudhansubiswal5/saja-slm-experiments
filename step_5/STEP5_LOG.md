@@ -415,3 +415,6 @@ Step 6 (evaluation) — waiting for the user's definition.
 - **Published results untouched:** `git diff --stat` on the published `step_5/results` (outside `clustering/`),
   `step_2`, `step_3` and `step_4` is empty.
 - **Not committed:** waiting for the user's approval (branch `experiments` → remote `saja`).
+
+### C10. Committed and pushed (user: "Commit and push")
+- Commit `7a847c8` on `experiments` (202 files: runtime additions, new scripts + notebook, plan, log, README, `rpi_access.md`, `.gitignore` rule for the compiled Pi `lut_bench`, and `results/{kaggle,pi,}/clustering/`), pushed to `saja` main (`0ed4d11..7a847c8`). The Step 6 working-tree changes were left uncommitted.
