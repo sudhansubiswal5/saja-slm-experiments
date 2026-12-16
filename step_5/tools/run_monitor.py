@@ -93,7 +93,8 @@ def probe():
     errs = []
     for host, cmd in tries:
         try:
-            r = subprocess.run(cmd, input=PROBE, capture_output=True, text=True, timeout=40, errors="replace")
+            r = subprocess.run(cmd, input=PROBE.encode(), capture_output=True, timeout=40)   # bytes: text mode on Windows sends \r\n
+            r.stdout, r.stderr = (x.decode("utf-8", "replace") for x in (r.stdout, r.stderr))
         except subprocess.TimeoutExpired:
             errs.append(f"{host}: timed out")
             continue
