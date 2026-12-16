@@ -132,6 +132,9 @@ function render(){
  draw();
 }
 $('stg').onclick=e=>{const b=e.target.closest('button');if(!b)return;STG=b.dataset.s;render()};
-async function poll(){try{const r=await fetch('/api/state',{cache:'no-store'});S=await r.json();render()}catch(e){$('err').hidden=false;$('err').textContent='The monitor on this PC is not answering. Is run_monitor.py still running?'}setTimeout(poll,10000)}
+/* one live tab: the newest tab wins; older monitor tabs close, or stop if the browser does not let them close */
+let retired=false;const tabs='BroadcastChannel'in window?new BroadcastChannel('pi-run-monitor'):null,tabId=Date.now()+Math.random();
+if(tabs){tabs.onmessage=e=>{if(e.data<tabId||retired)return;retired=true;window.close();document.title='(old tab) Pi run monitor';$('err').hidden=false;$('err').textContent='The monitor is open in a newer tab. You can close this one.'};tabs.postMessage(tabId)}
+async function poll(){if(retired)return;try{const r=await fetch('/api/state',{cache:'no-store'});S=await r.json();render()}catch(e){$('err').hidden=false;$('err').textContent='The monitor on this PC is not answering. Is run_monitor.py still running?'}setTimeout(poll,10000)}
 poll();
 }</script></body></html>

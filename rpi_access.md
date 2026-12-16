@@ -63,7 +63,7 @@ the Pi). Every 30 s it makes one SSH connection with the key above and runs only
 `vcgencmd`). It serves **http://localhost:8090** with runs done / running / queued, the expected finish time, the
 value of each run as it finishes, temperature, heat-guard pauses, throttle flags and the log tail.
 
-Without `--host` it tries `rpi.local`, then **10.10.60.98** (address on 16 Dec), each IP first with the saved
+Without `--host` it tries **10.10.60.98** (address on 16 Dec), then `rpi.local`, the IP first with the saved
 `rpi.local` host key. If the Pi has a new address, pass it: `run_monitor.bat --host 10.10.6x.y`.
 
 ```bat

@@ -28,7 +28,7 @@ from pathlib import Path
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("--plan", choices=["r7", "step5"], default="r7",
                 help="r7: Step 5 v3 R7 (bench + PPL, ~/saja/step5_v3); step5: November PPL run (~/saja/results)")
-ap.add_argument("--host", default="", help="Pi address; default: try rpi.local, then 10.10.60.98 (last seen, 16 Dec)")
+ap.add_argument("--host", default="", help="Pi address; default: try 10.10.60.98 (last seen, 16 Dec), then rpi.local")
 ap.add_argument("--user", default="sudhansu_biswal")
 ap.add_argument("--key", default="~/.ssh/id_ed25519_rpi")
 ap.add_argument("--alias", default="rpi.local", help="HostKeyAlias, so an IP uses the saved rpi.local host key")
@@ -44,7 +44,7 @@ A = ap.parse_args()
 V3 = "~/saja/step5_v3"
 if not A.results:
     A.results = V3 + "/results" if A.plan == "r7" else "~/saja/results"
-HOSTS = [A.host] if A.host else ["rpi.local", "10.10.60.98"]
+HOSTS = [A.host] if A.host else ["10.10.60.98", "rpi.local"]   # the IP first: rpi.local often does not resolve on NITD Wi-Fi
 
 
 def pi_path(p):  # ~ means the Pi's home, expanded by the Pi's shell
@@ -125,7 +125,7 @@ THROTTLE = [(0, "under-voltage"), (1, "clock capped"), (2, "throttled"), (3, "so
 MODELS = ["tinystories-1m", "tinystories-3m", "tinystories-8m"]
 
 hist = collections.deque(maxlen=2880)      # (unix, temp) from our own reads, about a day at 30 s
-HOST = "this machine" if A.local else (A.host or "rpi.local / 10.10.60.98")
+HOST = "this machine" if A.local else (A.host or "10.10.60.98 / rpi.local")
 state = dict(ok=False, error="first read pending", host=HOST)
 lock = threading.Lock()
 
@@ -200,10 +200,22 @@ def plan_r7(sec, log):
                 for key in ((st, k[0], k[2] == "-"), (st, k[0]), (st,)):
                     exp.setdefault(key, []).append(d["s"])
     exp = {k: med(v) for k, v in exp.items()}
+    # PPL seconds per (ms per token) of the file's own speed run. One finished run of a model says little about its
+    # other files: the FP32 file runs first and is the slowest, so a per-model median is far too long.
+    rate = {}
+    for k, d in done["ppl"].items():
+        ms = (done["bench"].get(k) or {}).get("value")
+        if d["s"] and ms:
+            rate.setdefault(k[2] == "-", []).append(d["s"] / ms)
+            rate.setdefault("all", []).append(d["s"] / ms)
+    rate = {k: med(v) for k, v in rate.items()}
     jobs = []
     for st in ("bench", "ppl"):
         for k in r7_keys():
             e = exp.get((st, k[0], k[2] == "-")) or exp.get((st, k[0])) or exp.get((st,))
+            ms = (done["bench"].get(k) or {}).get("value")
+            if st == "ppl" and ms and rate:
+                e = (rate.get(k[2] == "-") or rate["all"]) * ms
             j = dict(stage=st, model=k[0].replace("tinystories-", ""), config=k[1], act=k[2],
                      expected_s=round(e) if e else None)
             if k in done[st]:
@@ -216,8 +228,13 @@ def plan_r7(sec, log):
     # finish time: bench runs one at a time, PPL runs 3 at a time
     rem = lambda j: max(0, (j["expected_s"] or 0) - j.get("elapsed_s", 0))
     todo = [j for j in jobs if j["status"] != "done"]
-    nppl = sum(1 for j in todo if j["stage"] == "ppl" and j["status"] == "running") or 3
-    left = sum(rem(j) for j in todo if j["stage"] == "bench") + sum(rem(j) for j in todo if j["stage"] == "ppl") / nppl
+    free = sorted(rem(j) for j in todo if j["stage"] == "ppl" and j["status"] == "running")
+    free = [0] * (3 - len(free)) + free               # seconds until each of the 3 PPL workers is free
+    for j in todo:                                    # queued files go to the first free worker, in run order
+        if j["stage"] == "ppl" and j["status"] == "queued":
+            free.sort()
+            free[0] += rem(j)
+    left = sum(rem(j) for j in todo if j["stage"] == "bench") + max(free)
     unknown = any(j["expected_s"] is None for j in todo)
     return jobs, len([1 for k in running]), left, unknown
 
