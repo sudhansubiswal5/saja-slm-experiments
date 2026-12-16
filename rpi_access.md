@@ -55,3 +55,21 @@ ssh -i ~/.ssh/id_ed25519_rpi sudhansu_biswal@rpi.local 'cd ~/saja && (setsid noh
 ```
 
 No passwords or keys are stored in this file.
+
+## Run progress monitor (PC side, read-only)
+
+`step_5/tools/run_monitor.py` runs on the PC (Python standard library and the Windows OpenSSH client, nothing on
+the Pi). Every 30 s it makes one SSH connection with the key above and runs only read commands (`cat`, `tail`, `ps`,
+`find`, `vcgencmd`). It serves **http://localhost:8090** with runs done / running / queued, the expected finish time,
+PPL per file as runs finish, temperature, heat-guard pauses, throttle flags and the log tail.
+
+```bat
+step_5\tools\run_monitor.bat                                   :: rpi.local, newest log in ~/saja/results
+step_5\tools\run_monitor.bat --host 10.10.60.132 --log ~/saja/results/phase3.log
+step_5\tools\run_monitor.bat --results ~/saja/results6 --sajb ~/saja/sajb6
+```
+
+The job list is every `.sajb` under `--sajb` times `--acts` (f32, a8; a8 is skipped for files whose plan has no
+quantized matrix). Finished runs are read from log lines like `19:34:46 tinystories-3m F20_kd a8: PPL 4.3094 (518 s)`;
+running ones from `ps` (`runtime/saja ppl <file>.sajb ... --act a8`). Expected durations are seconds per file byte
+from finished runs of the same model and mode.

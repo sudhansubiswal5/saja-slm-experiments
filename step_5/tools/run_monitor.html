@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pi run monitor</title>
+<!-- A mockup of a read-only progress monitor for long benchmark runs on a Raspberry Pi. It shows how many evaluation runs are done, which are running with their progress, the estimated finish time, a board of results per model and configuration, the CPU temperature with heat-guard pauses, throttling flags and the latest log lines. -->
+
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#221f1c);--ink:light-dark(#111,#eeeae4);--mute:light-dark(#5d5853,#a59e96);--line:light-dark(#d6d1ca,#3a3531);--acc:#c8371e;--acc2:light-dark(#c8371e,#ff6a4d);--ok:light-dark(#111,#eeeae4);--q:light-dark(#efece8,#2b2724)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+h2{font-size:20px;margin:0 0 4px;line-height:1.2}p{margin:0}
+.sub{color:var(--mute);font-size:14px}
+.top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:8px;font-size:14px;color:var(--mute)}
+.dot.bad{background:#c8371e}.dot.idle{background:#9a928a}.err{background:var(--acc);color:#fff;border-radius:8px;padding:10px 14px;margin-top:12px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2e9e5b;margin-right:6px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end;margin-top:22px}
+.big{font-size:clamp(40px,7vw,72px);font-weight:800;line-height:1}
+.big small{font-size:.35em;font-weight:500;color:var(--mute)}
+.eta{text-align:right}.eta .big{color:var(--acc2)}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.eta{text-align:left}}
+.prog{grid-column:1/-1;height:14px;border-radius:7px;background:var(--q);overflow:hidden;display:flex}
+.prog i{display:block;height:100%}
+.main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.scroll{overflow-x:auto}
+table{border-collapse:separate;border-spacing:4px;width:100%;font-variant-numeric:tabular-nums}
+th{font-size:13px;color:var(--mute);font-weight:500;text-align:center;padding:2px}
+th.l,td.l{text-align:left;white-space:nowrap;font-size:14px;color:var(--mute);padding-right:6px}
+td.j{height:44px;min-width:64px;border-radius:5px;text-align:center;font-size:14px;font-weight:700;position:relative;overflow:hidden}
+td.done{background:var(--ok);color:var(--bg)}
+td.run{background:var(--q);color:var(--ink);outline:2px solid var(--acc);outline-offset:-2px}
+td.run b{position:absolute;left:0;bottom:0;height:4px;background:var(--acc)}
+td.q{background:var(--q);color:var(--mute);font-weight:400}
+td.na{background:transparent}
+.key{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.runs{display:grid;gap:10px;margin-top:10px}
+.r .h{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.r .h span:last-child{color:var(--mute);font-variant-numeric:tabular-nums}
+.track{height:8px;background:var(--q);border-radius:4px;overflow:hidden;margin-top:4px}.track i{display:block;height:100%;background:var(--acc)}
+svg{display:block;width:100%}
+.flags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.flags span{font-size:13px;border:1px solid var(--line);border-radius:4px;padding:2px 8px}
+.flags span.on{border-color:var(--acc);color:var(--acc2)}
+.log{font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;max-height:260px;overflow:auto;margin-top:8px}
+.log .w{color:var(--acc2)}
+.side{display:grid;gap:16px;align-content:start}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.flag{font-size:12px;color:var(--mute);border:1px dashed var(--mute);border-radius:4px;padding:1px 6px}
+</style></head><body>
+<header class="band"><div class="wrap">
+<h1>Pi run monitor</h1>
+<div class="top"><span><span class="dot idle" id="dot"></span><span id="host">connecting</span> · read-only</span><span id="logn"></span><span id="wk"></span><span id="upd"></span></div>
+<div class="err" id="err" hidden></div>
+<div class="hero">
+ <div><div class="big" id="done">–</div><p class="sub" id="doneSub"></p></div>
+ <div class="eta"><div class="big" id="eta">–</div><p class="sub" id="etaSub"></p></div>
+ <div class="prog" id="prog"></div>
+</div>
+</div></header>
+<main class="band" style="padding-top:0"><div class="wrap">
+<div class="main">
+ <div class="panel"><h2>Every run</h2><p class="sub">Held-out PPL as each run finishes. f32 = FP32 activations, a8 = INT8 activations.</p>
+  <div class="scroll" style="margin-top:8px"><table id="board"></table></div>
+  <div class="key"><span><i style="background:var(--ok)"></i>done, PPL</span><span><i style="background:var(--q);outline:2px solid var(--acc);outline-offset:-2px"></i>running</span><span><i style="background:var(--q)"></i>queued</span></div>
+ </div>
+ <div class="side">
+  <div class="panel"><h2>Running now</h2><div class="runs" id="runs"></div></div>
+  <div class="panel"><h2>Temperature</h2><p class="sub" id="tSub"></p><svg id="tc" height="150" aria-label="CPU temperature"></svg>
+   <div class="flags" id="flags"></div></div>
+ </div>
+</div>
+<div class="panel" style="margin-top:16px"><h2>Log</h2><p class="sub" id="logSub"></p><div class="log" id="log"></div></div>
+<p class="note">Reads the Pi over SSH with cat, tail, ps, find and vcgencmd only. Expected durations come from finished runs (seconds per file byte); the expected finish time assumes the same number of workers keeps running.</p>
+</div></main>
+<script>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const dur=s=>s==null?'?':s>=3600?(s/3600|0)+' h '+Math.round(s%3600/60)+' min':Math.max(0,Math.round(s/60))+' min';
+const clock=t=>{const d=new Date(t*1000);return d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})};
+const nm=c=>c.replace('rpi3bplus_kv8','Pi 3 B+ (FP32)').replace('esp32s3','ESP32-S3').replace(/_kd$/,' distilled');
+let S=null;
+function draw(){const s=$('tc');if(!S)return;const w=s.clientWidth||300,H=150,lo=40,hi=90;
+ const pts=(S.temps||[]).filter(p=>p[0]>S.now-3600);if(!pts.length){s.setAttribute('viewBox','0 0 300 40');s.style.height='40px';s.innerHTML='<text x="0" y="24" font-size="13" fill="var(--mute)">No temperature reading yet.</text>';return}s.style.height='';
+ const t0=S.now-3600,x=t=>(t-t0)/3600*w,y=v=>H-18-(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo)*(H-26);
+ const line=v=>`<line x1="0" x2="${w}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-dasharray="4 4"/><text x="${w-4}" y="${y(v)-4}" text-anchor="end" font-size="12" fill="var(--mute)">${v} °C</text>`;
+ s.setAttribute('viewBox',`0 0 ${w} ${H}`);
+ s.innerHTML=line(82)+line(72)+`<polyline fill="none" stroke="var(--acc)" stroke-width="2" points="${pts.map(p=>x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1)).join(' ')}"/><text x="0" y="${H-2}" font-size="12" fill="var(--mute)">${clock(t0)}</text><text x="${w}" y="${H-2}" font-size="12" text-anchor="end" fill="var(--mute)">${clock(S.now)}</text>`}
+const ro=new ResizeObserver(draw);ro.observe($('tc'));
+function render(){
+ $('err').hidden=S.ok;$('err').textContent=S.ok?'':'Cannot read the Pi: '+(S.error||'')+(S.jobs?' Showing the last good read.':'');
+ $('host').textContent=S.host||'';$('dot').className='dot '+(!S.ok?'bad':S.status==='running'?'':'idle');
+ if(S.read_at)$('upd').textContent='read '+clock(S.read_at)+', every '+(S.every|0)+' s';
+ if(!S.jobs)return;
+ const J=S.jobs,done=J.filter(j=>j.status==='done'),run=J.filter(j=>j.status==='running');
+ $('logn').textContent=S.log_name||'no log found';$('wk').textContent=S.status+(S.workers?', '+S.workers+' workers':'');
+ $('done').innerHTML=`${done.length}<small> of ${J.length} runs done</small>`;
+ $('doneSub').textContent=`${run.length} running, ${J.length-done.length-run.length} queued`;
+ if(S.status==='finished'){$('eta').textContent='done';$('etaSub').textContent='the log reports the phase finished'}
+ else if(S.eta_s!=null&&run.length){$('eta').textContent=clock(S.now+S.eta_s);$('etaSub').textContent='expected finish, about '+dur(S.eta_s)+' left'+(S.eta_partial?' (some durations unknown)':'')}
+ else{$('eta').textContent='–';$('etaSub').textContent=S.status==='stopped'?'the run stopped, see the log':'no run in progress'}
+ $('prog').innerHTML=`<i style="width:${done.length/J.length*100}%;background:var(--ok)"></i><i style="width:${run.length/J.length*100}%;background:var(--acc)"></i>`;
+ const M=[...new Set(J.map(j=>j.model))].sort((a,b)=>parseFloat(b)-parseFloat(a)),A=[...new Set(J.map(j=>j.act))];
+ const O=['rpi3bplus_kv8','esp32s3','F30','F20','F15','F12','F20_T25'],rk=c=>{const b=c.replace(/_kd$/,''),i=O.indexOf(b);return (i<0?99:i)*2+(c.endsWith('_kd')?1:0)};
+ const C=[...new Set(J.map(j=>j.config))].sort((a,b)=>rk(a)-rk(b)||a.localeCompare(b));
+ let h='<tr><th class="l"></th>'+M.map(m=>`<th colspan="${A.length}">${esc(m.toUpperCase())}</th>`).join('')+'</tr><tr><th class="l">File</th>'+M.map(()=>A.map(a=>`<th>${esc(a)}</th>`).join('')).join('')+'</tr>';
+ for(const c of C){h+=`<tr><td class="l">${esc(nm(c))}</td>`;for(const m of M)for(const a of A){const j=J.find(x=>x.model===m&&x.config===c&&x.act===a);
+  if(!j)h+='<td class="j na"></td>';
+  else if(j.status==='done')h+=`<td class="j done" title="${esc(j.t)}, ${j.s} s">${j.ppl.toFixed(3)}</td>`;
+  else if(j.status==='running'){const p=j.expected_s?Math.min(.99,j.elapsed_s/j.expected_s):null;h+=`<td class="j run">${p==null?dur(j.elapsed_s):Math.round(p*100)+' %'}<b style="width:${(p??0)*100}%"></b></td>`}
+  else h+='<td class="j q">queued</td>'}
+  h+='</tr>'}
+ $('board').innerHTML=h;
+ $('runs').innerHTML=run.length?run.map(j=>{const p=j.expected_s?Math.min(.99,j.elapsed_s/j.expected_s):0;return `<div class="r"><div class="h"><span>${esc(j.model.toUpperCase())} ${esc(nm(j.config))} · ${esc(j.act)}</span><span>${dur(j.elapsed_s)}${j.expected_s?' of ~'+dur(j.expected_s):''}</span></div><div class="track"><i style="width:${p*100}%"></i></div></div>`}).join(''):'<p class="sub">No PPL run in progress.</p>'+(S.other_procs||[]).map(p=>`<p class="sub">${esc(p)}</p>`).join('');
+ const lastH=(S.heat||[]).slice(-1)[0],nP=(S.heat||[]).filter(e=>e.kind==='pause').length;
+ $('tSub').textContent=(S.temp!=null?`Now ${S.temp.toFixed(1)} °C. `:'')+(nP?`Heat guard pauses in this log: ${nP}${lastH?', last '+lastH.kind+' at '+lastH.t:''}.`:'No heat-guard pauses in this log.');
+ $('flags').innerHTML=S.flags.map(f=>`<span class="${f.on?'on':''}">${esc(f.label)} ${f.on?'yes':'no'}</span>`).join('');
+ $('logSub').textContent='Last lines of '+(S.log_name||'the log');
+ const L=$('log'),stick=L.scrollTop+L.clientHeight>=L.scrollHeight-8;
+ L.innerHTML=S.tail.map(l=>`<div class="${/heat|STOP|rror/.test(l)?'w':''}">${esc(l)}</div>`).join('');if(stick)L.scrollTop=1e9;
+ draw();
+}
+async function poll(){try{const r=await fetch('/api/state',{cache:'no-store'});S=await r.json();render()}catch(e){$('err').hidden=false;$('err').textContent='The monitor on this PC is not answering. Is run_monitor.py still running?'}setTimeout(poll,10000)}
+poll();
+}</script></body></html>
