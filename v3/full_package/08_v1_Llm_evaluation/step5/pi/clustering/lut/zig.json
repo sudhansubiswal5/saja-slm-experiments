@@ -1,0 +1,5 @@
+{
+ "available": false,
+ "found": null,
+ "note": "nothing installed; zig LUT only if already present"
+}

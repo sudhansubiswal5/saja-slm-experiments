@@ -1,0 +1,17 @@
+{
+ "A1 PPLs recomputed": 607,
+ "A2 allocations re-added and checked against F / S / T": 607,
+ "A3 unseen-window PPLs recomputed": 466,
+ "A4 comparisons re-computed": 216,
+ "A4 CIs re-bootstrapped": 49,
+ "A5 repro rows compared": 72,
+ "A6 ILP optimality comparisons": 343,
+ "A7 M2 allocations checked": 252,
+ "A7 M2 'all' vs main run": 15,
+ "A7 M6 points checked": 156
+}
+4 problem(s)
+ - A4 BORDERLINE on-off fp16 both tinystories-8m esp32s3_kv4: stored includes 0 [-0.0002, +0.0084], other draws [+0.0001, +0.0082]
+ - A4 BORDERLINE on-off fp16 path A only tinystories-8m esp32s3_kv4: stored includes 0 [-0.0002, +0.0084], other draws [+0.0001, +0.0082]
+ - A4 BORDERLINE on-off fp16 both tinystories-8m F20_T25: stored below 0 [-0.0071, -0.0002], other draws [-0.0068, +0.0000]
+ - A4 BORDERLINE on-off fp16 path A only tinystories-8m F20_T25: stored below 0 [-0.0056, -0.0001], other draws [-0.0051, +0.0002]

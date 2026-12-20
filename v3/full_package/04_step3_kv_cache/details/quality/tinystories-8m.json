@@ -1,0 +1,1257 @@
+{
+ "model": "tinystories-8m",
+ "rows": [
+  {
+   "part": "quant",
+   "scheme": "fp32",
+   "capacity": 256,
+   "kv_bytes": 4718592,
+   "kv": {
+    "name": "fp32",
+    "k_bits": 32,
+    "v_bits": 32,
+    "k_mode": "channel",
+    "k_out_frac": 0.0,
+    "sinks": 0,
+    "window": null
+   },
+   "ppl": {
+    "calib": 3.64051295882728,
+    "eval": 3.563890484153625,
+    "rest": 4.160886465142564,
+    "cstream": 4.127789165622078
+   },
+   "seconds": 27.246423482894897
+  },
+  {
+   "part": "quant",
+   "scheme": "k8t_v8",
+   "capacity": 256,
+   "kv_bytes": 1327104,
+   "kv": {
+    "name": "k8t_v8",
+    "k_bits": 8,
+    "v_bits": 8,
+    "k_mode": "token",
+    "k_out_frac": 0.0,
+    "sinks": 0,
+    "window": null
+   },
+   "ppl": {
+    "calib": 3.6405868852761936,
+    "eval": 3.563978628104016,
+    "rest": 4.161119229753775,
+    "cstream": 4.127962233314627
+   },
+   "seconds": 32.39303159713745
+  },
+  {
+   "part": "quant",
+   "scheme": "k8c_v8",
+   "capacity": 256,
+   "kv_bytes": 1262592,
+   "kv": {
+    "name": "k8c_v8",
+    "k_bits": 8,
+    "v_bits": 8,
+    "k_mode": "channel",
+    "k_out_frac": 0.0,
+    "sinks": 0,
+    "window": null
+   },
+   "ppl": {
+    "calib": 3.64092504072402,
+    "eval": 3.5644927060015603,
+    "rest": 4.161301483014222,
+    "cstream": 4.129734163404709
+   },
+   "seconds": 38.49862766265869,
+   "mean_clip_ratio": 0.9336154513888888
+  },
+  {
+   "part": "quant",
+   "scheme": "k4t_v4",
+   "capacity": 256,
+   "kv_bytes": 737280,
+   "kv": {
+    "name": "k4t_v4",
+    "k_bits": 4,
+    "v_bits": 4,
+    "k_mode": "token",
+    "k_out_frac": 0.0,
+    "sinks": 0,
+    "window": null
+   },
+   "ppl": {
+    "calib": 3.697470713142564,
+    "eval": 3.625791860202253,
+    "rest": 4.231757243253406,
+    "cstream": 4.189491218518148
+   },
+   "seconds": 31.126709938049316
+  },
+  {
+   "part": "quant",
+   "scheme": "k4c_v4",
+   "capacity": 256,
+   "kv_bytes": 672768,
+   "kv": {
+    "name": "k4c_v4",
+    "k_bits": 4,
+    "v_bits": 4,
+    "k_mode": "channel",
+    "k_out_frac": 0.0,
+    "sinks": 0,
+    "window": null
+   },
+   "ppl": {
+    "calib": 3.6960033173411495,
+    "eval": 3.6188499776350667,
+    "rest": 4.222246485521323,
+    "cstream": 4.206847925449602
+   },
+   "seconds": 34.023865699768066,
+   "mean_clip_ratio": 0.666796875
+  },
+  {
+   "part": "quant",
+   "scheme": "k4c_o32_v4",
+   "capacity": 256,
+   "kv_bytes": 682272,
+   "kv": {
+    "name": "k4c_o32_v4",
+    "k_bits": 4,
+    "v_bits": 4,
+    "k_mode": "channel",
+    "k_out_frac": 0.03125,
+    "sinks": 0,
+    "window": null
+   },
+   "ppl": {
+    "calib": 3.6917122826068196,
+    "eval": 3.6152617629692068,
+    "rest": 4.217406159320555,
+    "cstream": 4.1978669618035065
+   },
+   "seconds": 34.49125695228577,
+   "mean_clip_ratio": 0.6737196180555556
+  },
+  {
+   "part": "quant",
+   "scheme": "k4c_o16_v4",
+   "capacity": 256,
+   "kv_bytes": 691488,
+   "kv": {
+    "name": "k4c_o16_v4",
+    "k_bits": 4,
+    "v_bits": 4,
+    "k_mode": "channel",
+    "k_out_frac": 0.0625,
+    "sinks": 0,
+    "window": null
+   },
+   "ppl": {
+    "calib": 3.6862554726822077,
+    "eval": 3.6114319221878337,
+    "rest": 4.212715372048675,
+    "cstream": 4.19107332386571
+   },
+   "seconds": 34.27790451049805,
+   "mean_clip_ratio": 0.6815321180555555
+  },
+  {
+   "part": "quant",
+   "scheme": "k4c_o8_v4",
+   "capacity": 256,
+   "kv_bytes": 709920,
+   "kv": {
+    "name": "k4c_o8_v4",
+    "k_bits": 4,
+    "v_bits": 4,
+    "k_mode": "channel",
+    "k_out_frac": 0.125,
+    "sinks": 0,
+    "window": null
+   },
+   "ppl": {
+    "calib": 3.6745091630615923,
+    "eval": 3.599201944289002,
+    "rest": 4.202781105422382,
+    "cstream": 4.181003796549483
+   },
+   "seconds": 34.77152729034424,
+   "mean_clip_ratio": 0.6983723958333332
+  },
+  {
+   "part": "quant",
+   "scheme": "k4c_o16_v8",
+   "capacity": 256,
+   "kv_bytes": 986400,
+   "kv": {
+    "name": "k4c_o16_v8",
+    "k_bits": 4,
+    "v_bits": 8,
+    "k_mode": "channel",
+    "k_out_frac": 0.0625,
+    "sinks": 0,
+    "window": null
+   },
+   "ppl": {
+    "calib": 3.675374376300309,
+    "eval": 3.598404828409757,
+    "rest": 4.198795819573566,
+    "cstream": 4.176924608040692
+   },
+   "seconds": 34.31744647026062,
+   "mean_clip_ratio": 0.6815321180555555
+  },
+  {
+   "part": "quant",
+   "scheme": "k4c_o16_v4_s4",
+   "capacity": 256,
+   "kv_bytes": 717696,
+   "kv": {
+    "name": "k4c_o16_v4_s4",
+    "k_bits": 4,
+    "v_bits": 4,
+    "k_mode": "channel",
+    "k_out_frac": 0.0625,
+    "sinks": 4,
+    "window": null
+   },
+   "ppl": {
+    "calib": 3.6878859600390923,
+    "eval": 3.6170220565467153,
+    "rest": 4.220519287934235,
+    "cstream": 4.205439418668479
+   },
+   "seconds": 39.16145849227905,
+   "mean_clip_ratio": 0.6797743055555555
+  },
+  {
+   "part": "window",
+   "scheme": "fp32_s0w32",
+   "capacity": 32,
+   "kv_bytes": 589824,
+   "kv": {
+    "name": "fp32_s0w32",
+    "k_bits": 32,
+    "v_bits": 32,
+    "k_mode": "channel",
+    "k_out_frac": 0.0,
+    "sinks": 0,
+    "window": 32
+   },
+   "ppl": {
+    "calib": 4.448069020781381,
+    "eval": 4.126786098978162,
+    "rest": 4.872875481804825,
+    "cstream": 4.748195896421277
+   },
+   "seconds": 26.925539016723633
+  },
+  {
+   "part": "window",
+   "scheme": "fp32_s1w31",
+   "capacity": 32,
+   "kv_bytes": 589824,
+   "kv": {
+    "name": "fp32_s1w31",
+    "k_bits": 32,
+    "v_bits": 32,
+    "k_mode": "channel",
+    "k_out_frac": 0.0,
+    "sinks": 1,
+    "window": 31
+   },
+   "ppl": {
+    "calib": 4.722630211957045,
+    "eval": 4.148752855830327,
+    "rest": 4.8968744460141,
+    "cstream": 4.773797946470059
+   },
+   "seconds": 32.52936506271362
+  },
+  {
+   "part": "window",
+   "scheme": "fp32_s4w28",
+   "capacity": 32,
+   "kv_bytes": 589824,
+   "kv": {
+    "name": "fp32_s4w28",
+    "k_bits": 32,
+    "v_bits": 32,
+    "k_mode": "channel",
+    "k_out_frac": 0.0,
+    "sinks": 4,
+    "window": 28
+   },
+   "ppl": {
+    "calib": 4.79221351680485,
+    "eval": 4.2339640275233075,
+    "rest": 5.002450174266468,
+    "cstream": 4.883969410918685
+   },
+   "seconds": 33.76856541633606
+  },
+  {
+   "part": "window",
+   "scheme": "fp32_s0w64",
+   "capacity": 64,
+   "kv_bytes": 1179648,
+   "kv": {
+    "name": "fp32_s0w64",
+    "k_bits": 32,
+    "v_bits": 32,
+    "k_mode": "channel",
+    "k_out_frac": 0.0,
+    "sinks": 0,
+    "window": 64
+   },
+   "ppl": {
+    "calib": 3.9080272523528827,
+    "eval": 3.714035359482743,
+    "rest": 4.3569531738308935,
+    "cstream": 4.289950755334086
+   },
+   "seconds": 26.739545583724976
+  },
+  {
+   "part": "window",
+   "scheme": "fp32_s1w63",
+   "capacity": 64,
+   "kv_bytes": 1179648,
+   "kv": {
+    "name": "fp32_s1w63",
+    "k_bits": 32,
+    "v_bits": 32,
+    "k_mode": "channel",
+    "k_out_frac": 0.0,
+    "sinks": 1,
+    "window": 63
+   },
+   "ppl": {
+    "calib": 3.9673683580011487,
+    "eval": 3.719094605271007,
+    "rest": 4.36209125353567,
+    "cstream": 4.29565483257271
+   },
+   "seconds": 32.65403938293457
+  },
+  {
+   "part": "window",
+   "scheme": "fp32_s4w60",
+   "capacity": 64,
+   "kv_bytes": 1179648,
+   "kv": {
+    "name": "fp32_s4w60",
+    "k_bits": 32,
+    "v_bits": 32,
+    "k_mode": "channel",
+    "k_out_frac": 0.0,
+    "sinks": 4,
+    "window": 60
+   },
+   "ppl": {
+    "calib": 3.980705781947039,
+    "eval": 3.73415881528318,
+    "rest": 4.383435339986972,
+    "cstream": 4.316200999930597
+   },
+   "seconds": 33.06346273422241
+  },
+  {
+   "part": "window",
+   "scheme": "fp32_s0w128",
+   "capacity": 128,
+   "kv_bytes": 2359296,
+   "kv": {
+    "name": "fp32_s0w128",
+    "k_bits": 32,
+    "v_bits": 32,
+    "k_mode": "channel",
+    "k_out_frac": 0.0,
+    "sinks": 0,
+    "window": 128
+   },
+   "ppl": {
+    "calib": 3.695980257900985,
+    "eval": 3.582622404079201,
+    "rest": 4.185521411829293,
+    "cstream": 4.151044068591171
+   },
+   "seconds": 27.007670640945435
+  },
+  {
+   "part": "window",
+   "scheme": "fp32_s1w127",
+   "capacity": 128,
+   "kv_bytes": 2359296,
+   "kv": {
+    "name": "fp32_s1w127",
+    "k_bits": 32,
+    "v_bits": 32,
+    "k_mode": "channel",
+    "k_out_frac": 0.0,
+    "sinks": 1,
+    "window": 127
+   },
+   "ppl": {
+    "calib": 3.6953554509573245,
+    "eval": 3.5833093039041204,
+    "rest": 4.186064160002138,
+    "cstream": 4.150763423469539
+   },
+   "seconds": 32.9998083114624
+  },
+  {
+   "part": "window",
+   "scheme": "fp32_s4w124",
+   "capacity": 128,
+   "kv_bytes": 2359296,
+   "kv": {
+    "name": "fp32_s4w124",
+    "k_bits": 32,
+    "v_bits": 32,
+    "k_mode": "channel",
+    "k_out_frac": 0.0,
+    "sinks": 4,
+    "window": 124
+   },
+   "ppl": {
+    "calib": 3.698709222787298,
+    "eval": 3.584272524505528,
+    "rest": 4.187405729899286,
+    "cstream": 4.153277352256205
+   },
+   "seconds": 33.9091637134552
+  },
+  {
+   "part": "window",
+   "scheme": "k4c_o16_v4_s0w32",
+   "capacity": 32,
+   "kv_bytes": 94752,
+   "kv": {
+    "name": "k4c_o16_v4_s0w32",
+    "k_bits": 4,
+    "v_bits": 4,
+    "k_mode": "channel",
+    "k_out_frac": 0.0625,
+    "sinks": 0,
+    "window": 32
+   },
+   "ppl": {
+    "calib": 4.480406803135384,
+    "eval": 4.157643503704133,
+    "rest": 4.908806836131094,
+    "cstream": 4.781961283251015
+   },
+   "seconds": 34.1039080619812,
+   "mean_clip_ratio": 0.6815321180555555
+  },
+  {
+   "part": "window",
+   "scheme": "k4c_o16_v4_s1w31",
+   "capacity": 32,
+   "kv_bytes": 101304,
+   "kv": {
+    "name": "k4c_o16_v4_s1w31",
+    "k_bits": 4,
+    "v_bits": 4,
+    "k_mode": "channel",
+    "k_out_frac": 0.0625,
+    "sinks": 1,
+    "window": 31
+   },
+   "ppl": {
+    "calib": 4.781576000797422,
+    "eval": 4.184121300918083,
+    "rest": 4.934756722543158,
+    "cstream": 4.811511947460564
+   },
+   "seconds": 45.597012519836426,
+   "mean_clip_ratio": 0.6797743055555555
+  },
+  {
+   "part": "window",
+   "scheme": "k4c_o16_v4_s4w28",
+   "capacity": 32,
+   "kv_bytes": 120960,
+   "kv": {
+    "name": "k4c_o16_v4_s4w28",
+    "k_bits": 4,
+    "v_bits": 4,
+    "k_mode": "channel",
+    "k_out_frac": 0.0625,
+    "sinks": 4,
+    "window": 28
+   },
+   "ppl": {
+    "calib": 4.853946024881369,
+    "eval": 4.271918244098246,
+    "rest": 5.044631538251327,
+    "cstream": 4.932598779376094
+   },
+   "seconds": 39.1105420589447,
+   "mean_clip_ratio": 0.6797743055555555
+  },
+  {
+   "part": "window",
+   "scheme": "k4c_o16_v4_s0w64",
+   "capacity": 64,
+   "kv_bytes": 180000,
+   "kv": {
+    "name": "k4c_o16_v4_s0w64",
+    "k_bits": 4,
+    "v_bits": 4,
+    "k_mode": "channel",
+    "k_out_frac": 0.0625,
+    "sinks": 0,
+    "window": 64
+   },
+   "ppl": {
+    "calib": 3.9469316894955115,
+    "eval": 3.753761721278008,
+    "rest": 4.399009549140589,
+    "cstream": 4.336713913212055
+   },
+   "seconds": 34.26690316200256,
+   "mean_clip_ratio": 0.6815321180555555
+  },
+  {
+   "part": "window",
+   "scheme": "k4c_o16_v4_s1w63",
+   "capacity": 64,
+   "kv_bytes": 186552,
+   "kv": {
+    "name": "k4c_o16_v4_s1w63",
+    "k_bits": 4,
+    "v_bits": 4,
+    "k_mode": "channel",
+    "k_out_frac": 0.0625,
+    "sinks": 1,
+    "window": 63
+   },
+   "ppl": {
+    "calib": 4.017836326784442,
+    "eval": 3.759989053261036,
+    "rest": 4.407377773430629,
+    "cstream": 4.349562028475607
+   },
+   "seconds": 41.809794425964355,
+   "mean_clip_ratio": 0.6797743055555555
+  },
+  {
+   "part": "window",
+   "scheme": "k4c_o16_v4_s4w60",
+   "capacity": 64,
+   "kv_bytes": 206208,
+   "kv": {
+    "name": "k4c_o16_v4_s4w60",
+    "k_bits": 4,
+    "v_bits": 4,
+    "k_mode": "channel",
+    "k_out_frac": 0.0625,
+    "sinks": 4,
+    "window": 60
+   },
+   "ppl": {
+    "calib": 4.0303663090148945,
+    "eval": 3.7773269764560937,
+    "rest": 4.4306342096295595,
+    "cstream": 4.371745073023214
+   },
+   "seconds": 38.91265892982483,
+   "mean_clip_ratio": 0.6797743055555555
+  },
+  {
+   "part": "window",
+   "scheme": "k4c_o16_v4_s0w128",
+   "capacity": 128,
+   "kv_bytes": 350496,
+   "kv": {
+    "name": "k4c_o16_v4_s0w128",
+    "k_bits": 4,
+    "v_bits": 4,
+    "k_mode": "channel",
+    "k_out_frac": 0.0625,
+    "sinks": 0,
+    "window": 128
+   },
+   "ppl": {
+    "calib": 3.7398718272809894,
+    "eval": 3.6265037236005013,
+    "rest": 4.2341217165717,
+    "cstream": 4.206628941720821
+   },
+   "seconds": 34.22956967353821,
+   "mean_clip_ratio": 0.6815321180555555
+  },
+  {
+   "part": "window",
+   "scheme": "k4c_o16_v4_s1w127",
+   "capacity": 128,
+   "kv_bytes": 357048,
+   "kv": {
+    "name": "k4c_o16_v4_s1w127",
+    "k_bits": 4,
+    "v_bits": 4,
+    "k_mode": "channel",
+    "k_out_frac": 0.0625,
+    "sinks": 1,
+    "window": 127
+   },
+   "ppl": {
+    "calib": 3.741658997293765,
+    "eval": 3.6339047982202852,
+    "rest": 4.241923541245187,
+    "cstream": 4.221037177185905
+   },
+   "seconds": 43.06873273849487,
+   "mean_clip_ratio": 0.6797743055555555
+  },
+  {
+   "part": "window",
+   "scheme": "k4c_o16_v4_s4w124",
+   "capacity": 128,
+   "kv_bytes": 376704,
+   "kv": {
+    "name": "k4c_o16_v4_s4w124",
+    "k_bits": 4,
+    "v_bits": 4,
+    "k_mode": "channel",
+    "k_out_frac": 0.0625,
+    "sinks": 4,
+    "window": 124
+   },
+   "ppl": {
+    "calib": 3.7444243169400533,
+    "eval": 3.634575388737357,
+    "rest": 4.242523964189196,
+    "cstream": 4.222328586230003
+   },
+   "seconds": 39.04869508743286,
+   "mean_clip_ratio": 0.6797743055555555
+  },
+  {
+   "part": "cand",
+   "scheme": "n3_k4v4_s4w60",
+   "capacity": 64,
+   "kv_bytes": 206208,
+   "kv": {
+    "name": "n3_k4v4_s4w60",
+    "k_bits": 4,
+    "v_bits": 4,
+    "k_mode": "channel",
+    "k_out_frac": 0.0625,
+    "sinks": 4,
+    "window": 60
+   },
+   "ppl": {
+    "calib": 4.0303663163443355,
+    "eval": 3.7773269698600127,
+    "rest": 4.430634211154515,
+    "cstream": 4.371745090070262
+   },
+   "seconds": 38.905863761901855,
+   "mean_clip_ratio": 0.6797743055555555
+  },
+  {
+   "part": "cand",
+   "scheme": "n3_k4v8_s4w60",
+   "capacity": 64,
+   "kv_bytes": 275328,
+   "kv": {
+    "name": "n3_k4v8_s4w60",
+    "k_bits": 4,
+    "v_bits": 8,
+    "k_mode": "channel",
+    "k_out_frac": 0.0625,
+    "sinks": 4,
+    "window": 60
+   },
+   "ppl": {
+    "calib": 4.018086666143214,
+    "eval": 3.7646070559889715,
+    "rest": 4.416468893413836,
+    "cstream": 4.358822446378739
+   },
+   "seconds": 38.58052134513855,
+   "mean_clip_ratio": 0.6797743055555555
+  },
+  {
+   "part": "cand",
+   "scheme": "n3_k4v4_s4w124",
+   "capacity": 128,
+   "kv_bytes": 376704,
+   "kv": {
+    "name": "n3_k4v4_s4w124",
+    "k_bits": 4,
+    "v_bits": 4,
+    "k_mode": "channel",
+    "k_out_frac": 0.0625,
+    "sinks": 4,
+    "window": 124
+   },
+   "ppl": {
+    "calib": 3.7444243200828717,
+    "eval": 3.6345754001616037,
+    "rest": 4.242523965091092,
+    "cstream": 4.222328589758093
+   },
+   "seconds": 38.923567056655884,
+   "mean_clip_ratio": 0.6797743055555555
+  },
+  {
+   "part": "cand",
+   "scheme": "n3_k4v8_s4w124",
+   "capacity": 128,
+   "kv_bytes": 519552,
+   "kv": {
+    "name": "n3_k4v8_s4w124",
+    "k_bits": 4,
+    "v_bits": 8,
+    "k_mode": "channel",
+    "k_out_frac": 0.0625,
+    "sinks": 4,
+    "window": 124
+   },
+   "ppl": {
+    "calib": 3.7334705942109796,
+    "eval": 3.6219540111034454,
+    "rest": 4.228689138344106,
+    "cstream": 4.206967340452487
+   },
+   "seconds": 38.97835350036621,
+   "mean_clip_ratio": 0.6797743055555555
+  },
+  {
+   "part": "cand",
+   "scheme": "n3_k4v4_s4w252",
+   "capacity": 256,
+   "kv_bytes": 717696,
+   "kv": {
+    "name": "n3_k4v4_s4w252",
+    "k_bits": 4,
+    "v_bits": 4,
+    "k_mode": "channel",
+    "k_out_frac": 0.0625,
+    "sinks": 4,
+    "window": 252
+   },
+   "ppl": {
+    "calib": 3.6878859651980314,
+    "eval": 3.617022045598719,
+    "rest": 4.220519285840728,
+    "cstream": 4.205439447951624
+   },
+   "seconds": 32.34409284591675,
+   "mean_clip_ratio": 0.6797743055555555
+  },
+  {
+   "part": "cand",
+   "scheme": "n6_k8v8_full",
+   "capacity": 256,
+   "kv_bytes": 1262592,
+   "kv": {
+    "name": "n6_k8v8_full",
+    "k_bits": 8,
+    "v_bits": 8,
+    "k_mode": "channel",
+    "k_out_frac": 0.0,
+    "sinks": 0,
+    "window": null
+   },
+   "ppl": {
+    "calib": 3.6409250519291607,
+    "eval": 3.564492703511791,
+    "rest": 4.161301478464706,
+    "cstream": 4.129734170306149
+   },
+   "seconds": 34.376121282577515,
+   "mean_clip_ratio": 0.9336154513888888
+  },
+  {
+   "part": "cand",
+   "scheme": "n6_k8v8_s4w124",
+   "capacity": 128,
+   "kv_bytes": 653184,
+   "kv": {
+    "name": "n6_k8v8_s4w124",
+    "k_bits": 8,
+    "v_bits": 8,
+    "k_mode": "channel",
+    "k_out_frac": 0.0,
+    "sinks": 4,
+    "window": 124
+   },
+   "ppl": {
+    "calib": 3.6989459584679927,
+    "eval": 3.586755768565693,
+    "rest": 4.189969289147015,
+    "cstream": 4.161143004119111
+   },
+   "seconds": 42.97894310951233,
+   "mean_clip_ratio": 0.9329210069444444
+  },
+  {
+   "part": "cand",
+   "scheme": "n6_k8v8_s4w252",
+   "capacity": 256,
+   "kv_bytes": 1279872,
+   "kv": {
+    "name": "n6_k8v8_s4w252",
+    "k_bits": 8,
+    "v_bits": 8,
+    "k_mode": "channel",
+    "k_out_frac": 0.0,
+    "sinks": 4,
+    "window": 252
+   },
+   "ppl": {
+    "calib": 3.6408115996076282,
+    "eval": 3.5673219502348466,
+    "rest": 4.164751636576572,
+    "cstream": 4.138169165787014
+   },
+   "seconds": 32.07168245315552,
+   "mean_clip_ratio": 0.9329210069444444
+  },
+  {
+   "part": "cand",
+   "scheme": "n6_k4v8_s4w252",
+   "capacity": 256,
+   "kv_bytes": 1008000,
+   "kv": {
+    "name": "n6_k4v8_s4w252",
+    "k_bits": 4,
+    "v_bits": 8,
+    "k_mode": "channel",
+    "k_out_frac": 0.0625,
+    "sinks": 4,
+    "window": 252
+   },
+   "ppl": {
+    "calib": 3.677318054388576,
+    "eval": 3.60504396585347,
+    "rest": 4.207037497050321,
+    "cstream": 4.190702132290068
+   },
+   "seconds": 35.3071653842926,
+   "mean_clip_ratio": 0.6797743055555555
+  },
+  {
+   "part": "ablation",
+   "scheme": "k8c_v8_noclip",
+   "capacity": 256,
+   "kv_bytes": 1262592,
+   "kv": {
+    "name": "k8c_v8_noclip",
+    "k_bits": 8,
+    "v_bits": 8,
+    "k_mode": "channel",
+    "k_out_frac": 0.0,
+    "sinks": 0,
+    "window": null,
+    "fp": 32,
+    "clip": false,
+    "kivi": []
+   },
+   "ppl": {
+    "calib": 3.6406088076920713,
+    "eval": 3.564404149324014,
+    "rest": 4.161200267108763,
+    "cstream": 4.129423568904436
+   },
+   "seconds": 32.06076097488403,
+   "mean_clip_ratio": 1.0
+  },
+  {
+   "part": "ablation",
+   "scheme": "k4c_v4_noclip",
+   "capacity": 256,
+   "kv_bytes": 672768,
+   "kv": {
+    "name": "k4c_v4_noclip",
+    "k_bits": 4,
+    "v_bits": 4,
+    "k_mode": "channel",
+    "k_out_frac": 0.0,
+    "sinks": 0,
+    "window": null,
+    "fp": 32,
+    "clip": false,
+    "kivi": []
+   },
+   "ppl": {
+    "calib": 3.682279199854126,
+    "eval": 3.6035611306685134,
+    "rest": 4.204587810432915,
+    "cstream": 4.1729034570805466
+   },
+   "seconds": 31.75566816329956,
+   "mean_clip_ratio": 1.0
+  },
+  {
+   "part": "ablation",
+   "scheme": "k4c_o16_v4_noclip",
+   "capacity": 256,
+   "kv_bytes": 691488,
+   "kv": {
+    "name": "k4c_o16_v4_noclip",
+    "k_bits": 4,
+    "v_bits": 4,
+    "k_mode": "channel",
+    "k_out_frac": 0.0625,
+    "sinks": 0,
+    "window": null,
+    "fp": 32,
+    "clip": false,
+    "kivi": []
+   },
+   "ppl": {
+    "calib": 3.677970206979555,
+    "eval": 3.5975789003693595,
+    "rest": 4.198860797111735,
+    "cstream": 4.167866902752581
+   },
+   "seconds": 31.93103003501892,
+   "mean_clip_ratio": 1.0
+  },
+  {
+   "part": "ablation",
+   "scheme": "n3_k4v8_s4w60_noclip",
+   "capacity": 64,
+   "kv_bytes": 275328,
+   "kv": {
+    "name": "n3_k4v8_s4w60_noclip",
+    "k_bits": 4,
+    "v_bits": 8,
+    "k_mode": "channel",
+    "k_out_frac": 0.0625,
+    "sinks": 4,
+    "window": 60,
+    "fp": 32,
+    "clip": false,
+    "kivi": []
+   },
+   "ppl": {
+    "calib": 4.002778164717017,
+    "eval": 3.75326469990954,
+    "rest": 4.407151080644596,
+    "cstream": 4.343870240073721
+   },
+   "seconds": 39.22559642791748,
+   "mean_clip_ratio": 1.0
+  },
+  {
+   "part": "ablation",
+   "scheme": "k4v8_s0w64",
+   "capacity": 64,
+   "kv_bytes": 253728,
+   "kv": {
+    "name": "k4v8_s0w64",
+    "k_bits": 4,
+    "v_bits": 8,
+    "k_mode": "channel",
+    "k_out_frac": 0.0625,
+    "sinks": 0,
+    "window": 64
+   },
+   "ppl": {
+    "calib": 3.933494199559772,
+    "eval": 3.7401412388550224,
+    "rest": 4.383449762259544,
+    "cstream": 4.322400926607332
+   },
+   "seconds": 33.95370101928711,
+   "mean_clip_ratio": 0.6815321180555555
+  },
+  {
+   "part": "ablation",
+   "scheme": "k4v8_s0w128",
+   "capacity": 128,
+   "kv_bytes": 497952,
+   "kv": {
+    "name": "k4v8_s0w128",
+    "k_bits": 4,
+    "v_bits": 8,
+    "k_mode": "channel",
+    "k_out_frac": 0.0625,
+    "sinks": 0,
+    "window": 128
+   },
+   "ppl": {
+    "calib": 3.7282524379232607,
+    "eval": 3.613538010592079,
+    "rest": 4.2198389498091995,
+    "cstream": 4.193307112213929
+   },
+   "seconds": 31.18783211708069,
+   "mean_clip_ratio": 0.6815321180555555
+  },
+  {
+   "part": "baseline",
+   "scheme": "stream16_s4w12",
+   "capacity": 16,
+   "kv_bytes": 147456,
+   "kv": {
+    "name": "stream16_s4w12",
+    "k_bits": 32,
+    "v_bits": 32,
+    "k_mode": "channel",
+    "k_out_frac": 0.0,
+    "sinks": 4,
+    "window": 12,
+    "fp": 16,
+    "clip": true,
+    "kivi": []
+   },
+   "ppl": {
+    "calib": 7.0767680595681455,
+    "eval": 5.487464290128023,
+    "rest": 6.4268511704290505,
+    "cstream": 6.301914127617482
+   },
+   "seconds": 33.249829053878784
+  },
+  {
+   "part": "baseline",
+   "scheme": "stream16_s4w28",
+   "capacity": 32,
+   "kv_bytes": 294912,
+   "kv": {
+    "name": "stream16_s4w28",
+    "k_bits": 32,
+    "v_bits": 32,
+    "k_mode": "channel",
+    "k_out_frac": 0.0,
+    "sinks": 4,
+    "window": 28,
+    "fp": 16,
+    "clip": true,
+    "kivi": []
+   },
+   "ppl": {
+    "calib": 4.792179459766495,
+    "eval": 4.233956759744335,
+    "rest": 5.002449959906674,
+    "cstream": 4.883960922564782
+   },
+   "seconds": 33.153098344802856
+  },
+  {
+   "part": "baseline",
+   "scheme": "stream16_s4w60",
+   "capacity": 64,
+   "kv_bytes": 589824,
+   "kv": {
+    "name": "stream16_s4w60",
+    "k_bits": 32,
+    "v_bits": 32,
+    "k_mode": "channel",
+    "k_out_frac": 0.0,
+    "sinks": 4,
+    "window": 60,
+    "fp": 16,
+    "clip": true,
+    "kivi": []
+   },
+   "ppl": {
+    "calib": 3.980715104285951,
+    "eval": 3.7341553054096432,
+    "rest": 4.38343664879326,
+    "cstream": 4.316202044621519
+   },
+   "seconds": 33.314215660095215
+  },
+  {
+   "part": "baseline",
+   "scheme": "stream16_s4w124",
+   "capacity": 128,
+   "kv_bytes": 1179648,
+   "kv": {
+    "name": "stream16_s4w124",
+    "k_bits": 32,
+    "v_bits": 32,
+    "k_mode": "channel",
+    "k_out_frac": 0.0,
+    "sinks": 4,
+    "window": 124,
+    "fp": 16,
+    "clip": true,
+    "kivi": []
+   },
+   "ppl": {
+    "calib": 3.6987133863713755,
+    "eval": 3.584268480800064,
+    "rest": 4.187406993358156,
+    "cstream": 4.153271239743793
+   },
+   "seconds": 35.03842520713806
+  },
+  {
+   "part": "baseline",
+   "scheme": "stream16_s4w252",
+   "capacity": 256,
+   "kv_bytes": 2359296,
+   "kv": {
+    "name": "stream16_s4w252",
+    "k_bits": 32,
+    "v_bits": 32,
+    "k_mode": "channel",
+    "k_out_frac": 0.0,
+    "sinks": 4,
+    "window": 252,
+    "fp": 16,
+    "clip": true,
+    "kivi": []
+   },
+   "ppl": {
+    "calib": 3.6405167355528687,
+    "eval": 3.5638904804196017,
+    "rest": 4.160886929483954,
+    "cstream": 4.127775717624568
+   },
+   "seconds": 28.088645219802856
+  },
+  {
+   "part": "baseline",
+   "scheme": "kivi4_R128",
+   "capacity": 256,
+   "kv_bytes": 1551456,
+   "kv": {
+    "name": "kivi4_R128",
+    "k_bits": 4,
+    "v_bits": 4,
+    "k_mode": "kivi",
+    "k_out_frac": 0.0,
+    "sinks": 0,
+    "window": null,
+    "fp": 32,
+    "clip": true,
+    "kivi": [
+     32,
+     128
+    ]
+   },
+   "ppl": {
+    "calib": 3.640530145608552,
+    "eval": 3.564107296843372,
+    "rest": 4.161287019663195,
+    "cstream": 4.128168949090154
+   },
+   "seconds": 42.479607343673706
+  },
+  {
+   "part": "baseline",
+   "scheme": "kivi4_R32",
+   "capacity": 256,
+   "kv_bytes": 943200,
+   "kv": {
+    "name": "kivi4_R32",
+    "k_bits": 4,
+    "v_bits": 4,
+    "k_mode": "kivi",
+    "k_out_frac": 0.0,
+    "sinks": 0,
+    "window": null,
+    "fp": 32,
+    "clip": true,
+    "kivi": [
+     32,
+     32
+    ]
+   },
+   "ppl": {
+    "calib": 3.642135223338287,
+    "eval": 3.5647090515340984,
+    "rest": 4.162711159061105,
+    "cstream": 4.129519558371338
+   },
+   "seconds": 42.08041596412659
+  },
+  {
+   "part": "baseline",
+   "scheme": "kivi2_R128",
+   "capacity": 256,
+   "kv_bytes": 1404576,
+   "kv": {
+    "name": "kivi2_R128",
+    "k_bits": 2,
+    "v_bits": 2,
+    "k_mode": "kivi",
+    "k_out_frac": 0.0,
+    "sinks": 0,
+    "window": null,
+    "fp": 32,
+    "clip": true,
+    "kivi": [
+     32,
+     128
+    ]
+   },
+   "ppl": {
+    "calib": 3.6524463612556715,
+    "eval": 3.5721190055076764,
+    "rest": 4.17116165006256,
+    "cstream": 4.136145837168559
+   },
+   "seconds": 42.229310512542725
+  },
+  {
+   "part": "baseline",
+   "scheme": "kivi2_R32",
+   "capacity": 256,
+   "kv_bytes": 685728,
+   "kv": {
+    "name": "kivi2_R32",
+    "k_bits": 2,
+    "v_bits": 2,
+    "k_mode": "kivi",
+    "k_out_frac": 0.0,
+    "sinks": 0,
+    "window": null,
+    "fp": 32,
+    "clip": true,
+    "kivi": [
+     32,
+     32
+    ]
+   },
+   "ppl": {
+    "calib": 3.686439979430645,
+    "eval": 3.6044763305689287,
+    "rest": 4.209931812498477,
+    "cstream": 4.177232556581702
+   },
+   "seconds": 42.702229499816895
+  }
+ ],
+ "tokens": {
+  "calib": 54539,
+  "eval": 131072,
+  "rest": 1507328,
+  "cstream": 54784
+ },
+ "rest": {
+  "set": "step0_rest",
+  "windows": 5888,
+  "tokens": 1507328,
+  "step0_windows": [
+   512,
+   6399
+  ],
+  "target_tokens_set1": [
+   1,
+   131072
+  ],
+  "target_tokens_set2": [
+   131073,
+   1638400
+  ],
+  "identical_windows": 0,
+  "first512_equal_step0_windows": true,
+  "shared_boundary_token": "token 131072 = last target of window 511 and first input of window 512"
+ }
+}

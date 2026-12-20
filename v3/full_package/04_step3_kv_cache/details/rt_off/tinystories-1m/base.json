@@ -1,0 +1,65 @@
+{
+ "model": "tinystories-1m",
+ "run": {
+  "cluster": false,
+  "both": false,
+  "storage": "rt",
+  "lut": "kaggle_cpu_zig",
+  "extra": true,
+  "schemes": [
+   "n3_k4v4_s4w60",
+   "n3_k4v8_s4w60",
+   "n3_k4v4_s4w124",
+   "n3_k4v8_s4w124",
+   "n3_k4v4_s4w252",
+   "n6_k8v8_full",
+   "n6_k8v8_s4w124",
+   "n6_k8v8_s4w252",
+   "n6_k4v8_s4w252",
+   "stream16_s4w12",
+   "stream16_s4w28",
+   "stream16_s4w60",
+   "stream16_s4w124",
+   "stream16_s4w252",
+   "kivi4_R128",
+   "kivi4_R32",
+   "kivi2_R128",
+   "kivi2_R32"
+  ],
+  "name": "rt_off"
+ },
+ "base": {
+  "calib": 5.7019114048096915,
+  "eval": 5.57533144259518,
+  "rest": 6.4165018639541564,
+  "cstream": 6.309045440619265
+ },
+ "tokens": {
+  "calib": 54539,
+  "eval": 131072,
+  "rest": 1507328,
+  "cstream": 54784
+ },
+ "rest": {
+  "set": "step0_rest",
+  "windows": 5888,
+  "tokens": 1507328,
+  "step0_windows": [
+   512,
+   6399
+  ],
+  "target_tokens_set1": [
+   1,
+   131072
+  ],
+  "target_tokens_set2": [
+   131073,
+   1638400
+  ],
+  "identical_windows": 0,
+  "first512_equal_step0_windows": true,
+  "shared_boundary_token": "token 131072 = last target of window 511 and first input of window 512"
+ },
+ "K3": null,
+ "lut_file": "/kaggle/working/step_3_v3_code/lut/lut_kaggle_cpu_zig_per_layer.csv"
+}

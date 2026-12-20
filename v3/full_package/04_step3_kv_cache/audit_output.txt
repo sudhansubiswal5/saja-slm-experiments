@@ -1,0 +1,16 @@
+{
+ "B1 PPLs recomputed": 2484,
+ "B2 allocations re-added": 495,
+ "B6 winners checked": 165,
+ "B3 K1a schemes": 84,
+ "B3 K1a long schemes": 18,
+ "B3 K1b records": 54,
+ "B3 K1b sequential results": 9,
+ "B3 K1c records": 30,
+ "B4 selections": 15,
+ "B7 sequential candidates": 72,
+ "B5 CIs re-bootstrapped": 114,
+ "B5 comparisons recomputed": 309
+}
+1 problem(s)
+ - B5 BORDERLINE design: MSE clip - absmax (INT4 K + outliers) tinystories-3m step1_512: stored includes 0 [-0.0000, +0.0100], other draws [+0.0004, +0.0096]

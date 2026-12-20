@@ -1,0 +1,13 @@
+=== tinystories-8m: dim 256, layers 9, heads 8, hidden 704
+base PPL nan on 0 held-out windows; 54795 calibration tokens; instrumented forward max |dlogit| 0.00e+00
+=== tinystories-8m done: 266 options, timing {'profile_s': 232.91, 'hessian_s': 0.0, 'dppl_s': 0.0, 'kmeans_s': 83.71}
+  tinystories-8m C5 score: {'options': 266, 'rows_recorded': 266, 'max_rel_diff': np.float64(2.368397056251581e-08), 'ok': True}
+  tinystories-8m stories/F20: ['w8', 'a4h8_m4', 'a4h8_m4', 'a8h8_m4', 'a8h8_m4', 'a8h8_m4', 'a8h8_m4', 'a8h8_m4', 'a4h8_m4', 'a8h8_m8'] same as recorded True; stories 3.6362 wiki 193.9353 KL 0.0734; 6,181,916 of 6,203,602 B
+  tinystories-8m stories/F15: ['w4', 'a3h7_m3', 'a3h8_m3', 'a4h8_m4', 'a4h8_m4', 'a4h8_m4', 'a4h8_m4', 'a4h8_m4', 'a4h8_m4', 'a4h8_m4'] same as recorded True; stories 3.8005 wiki 209.2633 KL 0.2357; 4,645,916 of 4,652,702 B
+=== tinystories-8m: dim 256, layers 9, heads 8, hidden 704
+base PPL nan on 0 held-out windows; 54795 calibration tokens; instrumented forward max |dlogit| 0.00e+00
+=== tinystories-8m done: 266 options, timing {'profile_s': 231.42, 'hessian_s': 0.0, 'dppl_s': 0.0}
+  tinystories-8m wiki/F20: ['w8', 'a4h8_m4', 'a4h8_m4', 'a8h8_m4', 'a8h8_m8', 'a8h8_m8', 'a8h8_m4', 'a4h8_m4', 'a4h8_m4', 'a4h8_m4'] same as recorded False; stories 3.6385 wiki 192.4377 KL 0.0631; 6,190,108 of 6,203,602 B
+  tinystories-8m wiki/F15: ['w4', 'a4h6_m3', 'a4h6_m3', 'a4h8_m4', 'a4h8_m4', 'a4h8_m4', 'a4h8_m4', 'a4h8_m4', 'a4h8_m4', 'a4h8_m4'] same as recorded False; stories 3.8446 wiki 203.6748 KL 0.2300; 4,645,916 of 4,652,702 B
+=== part B tinystories-8m: checks {'C5_score': True, 'C5_allocations': True, 'C6': True}, 798.9 s
+DONE

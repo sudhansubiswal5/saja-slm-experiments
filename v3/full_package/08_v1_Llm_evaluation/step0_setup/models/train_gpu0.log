@@ -1,0 +1,51 @@
+TF 2.21.0, Keras 3.13.2, GPUs: ['/physical_device:GPU:0']
+
+=== tinystories-8m: 7,754,496 params, 20,000 steps x 128 x 256 tokens
+held-out loss before training: 7.6428 (ppl 2085.65)
+Epoch 1/20
+1000/1000 - 406s - 406ms/step - loss: 3.5050 - val_loss: 2.1781
+Epoch 2/20
+1000/1000 - 376s - 376ms/step - loss: 1.9232 - val_loss: 1.8166
+Epoch 3/20
+1000/1000 - 376s - 376ms/step - loss: 1.7350 - val_loss: 1.7142
+Epoch 4/20
+1000/1000 - 376s - 376ms/step - loss: 1.6579 - val_loss: 1.6576
+Epoch 5/20
+1000/1000 - 377s - 377ms/step - loss: 1.6113 - val_loss: 1.6169
+Epoch 6/20
+1000/1000 - 377s - 377ms/step - loss: 1.5750 - val_loss: 1.5872
+Epoch 7/20
+1000/1000 - 377s - 377ms/step - loss: 1.5474 - val_loss: 1.5630
+Epoch 8/20
+1000/1000 - 377s - 377ms/step - loss: 1.5234 - val_loss: 1.5425
+Epoch 9/20
+1000/1000 - 377s - 377ms/step - loss: 1.5039 - val_loss: 1.5235
+Epoch 10/20
+1000/1000 - 376s - 376ms/step - loss: 1.4844 - val_loss: 1.5083
+Epoch 11/20
+1000/1000 - 380s - 380ms/step - loss: 1.4682 - val_loss: 1.4919
+Epoch 12/20
+1000/1000 - 376s - 376ms/step - loss: 1.4547 - val_loss: 1.4781
+Epoch 13/20
+1000/1000 - 375s - 375ms/step - loss: 1.4385 - val_loss: 1.4657
+Epoch 14/20
+1000/1000 - 376s - 376ms/step - loss: 1.4256 - val_loss: 1.4538
+Epoch 15/20
+1000/1000 - 377s - 377ms/step - loss: 1.4133 - val_loss: 1.4426
+Epoch 16/20
+1000/1000 - 376s - 376ms/step - loss: 1.4049 - val_loss: 1.4338
+Epoch 17/20
+1000/1000 - 375s - 375ms/step - loss: 1.3959 - val_loss: 1.4264
+Epoch 18/20
+1000/1000 - 376s - 376ms/step - loss: 1.3883 - val_loss: 1.4205
+Epoch 19/20
+1000/1000 - 377s - 377ms/step - loss: 1.3843 - val_loss: 1.4159
+Epoch 20/20
+1000/1000 - 376s - 376ms/step - loss: 1.3786 - val_loss: 1.4133
+held-out loss after training:  1.4133 (ppl 4.11)
+llama2.c export tinystories-8m.bin: 31.05 MB, |run.c - TF| max 1.14e-05, argmax agreement 1.000
+sample: Once upon a time, there was a little girl named Lily. She loved to play outside in the sunshine. One day, she saw a big, scary dog. The dog barked and Lily got scared. She ran to her mommy and said, "Mommy, there's a big, scary dog in the park!"
+
+Mommy said, "Don't worry, Lily. The dog is friendly. 
+
+wrote /kaggle/working/step_0_results/reports/pretraining_summary.json

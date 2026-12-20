@@ -1,0 +1,19 @@
+model,scope,pair,n,rho,top_a,top_b,same_top
+tinystories-1m,all units,k16 vs w4,9,0.8833333333333333,L-1 head,L-1 head,True
+tinystories-1m,attn,k16 vs w4,4,1.0,L3,L3,True
+tinystories-1m,mlp,k16 vs w4,4,-0.39999999999999997,L3,L2,False
+tinystories-1m,all units,k8 vs w3,9,0.9333333333333332,L-1 head,L-1 head,True
+tinystories-1m,attn,k8 vs w3,4,0.7999999999999999,L3,L3,True
+tinystories-1m,mlp,k8 vs w3,4,0.39999999999999997,L0,L3,False
+tinystories-3m,all units,k16 vs w4,13,0.7857142857142857,L-1 head,L-1 head,True
+tinystories-3m,attn,k16 vs w4,6,0.6,L5,L5,True
+tinystories-3m,mlp,k16 vs w4,6,0.6571428571428573,L5,L5,True
+tinystories-3m,all units,k8 vs w3,13,0.5384615384615384,L-1 head,L-1 head,True
+tinystories-3m,attn,k8 vs w3,6,0.8285714285714287,L2,L5,False
+tinystories-3m,mlp,k8 vs w3,6,0.6571428571428573,L5,L5,True
+tinystories-8m,all units,k16 vs w4,19,0.6385964912280702,L-1 head,L-1 head,True
+tinystories-8m,attn,k16 vs w4,9,0.6833333333333333,L4,L4,True
+tinystories-8m,mlp,k16 vs w4,9,0.6666666666666667,L8,L8,True
+tinystories-8m,all units,k8 vs w3,19,0.5157894736842105,L-1 head,L-1 head,True
+tinystories-8m,attn,k8 vs w3,9,0.6833333333333333,L3,L4,False
+tinystories-8m,mlp,k8 vs w3,9,0.38333333333333336,L0,L8,False

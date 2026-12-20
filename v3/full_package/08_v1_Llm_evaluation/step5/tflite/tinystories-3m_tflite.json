@@ -1,0 +1,277 @@
+{
+ "model": "tinystories-3m",
+ "windows": 128,
+ "tokens": 32768,
+ "cap": 256,
+ "mask_bias": -30.0,
+ "keras_fp32_ppl": 3.7131391740621744,
+ "variants": {
+  "fp32": {
+   "file": "tinystories-3m_fp32.tflite",
+   "bytes": 13851252,
+   "ppl": 3.713139183805178,
+   "tokens": 32768,
+   "convert_s": 4.197178363800049,
+   "eval_s": 126.01056861877441,
+   "io": {
+    "k_cache": {
+     "shape": [
+      6,
+      256,
+      192
+     ],
+     "dtype": "float32",
+     "quant": [
+      0.0,
+      0
+     ]
+    },
+    "pos": {
+     "shape": [
+      1
+     ],
+     "dtype": "int32",
+     "quant": [
+      0.0,
+      0
+     ]
+    },
+    "token": {
+     "shape": [
+      1
+     ],
+     "dtype": "int32",
+     "quant": [
+      0.0,
+      0
+     ]
+    },
+    "v_cache": {
+     "shape": [
+      6,
+      256,
+      192
+     ],
+     "dtype": "float32",
+     "quant": [
+      0.0,
+      0
+     ]
+    },
+    "k_new": {
+     "shape": [
+      6,
+      1,
+      192
+     ],
+     "dtype": "float32",
+     "quant": [
+      0.0,
+      0
+     ]
+    },
+    "logits": {
+     "shape": [
+      1,
+      2048
+     ],
+     "dtype": "float32",
+     "quant": [
+      0.0,
+      0
+     ]
+    },
+    "v_new": {
+     "shape": [
+      6,
+      1,
+      192
+     ],
+     "dtype": "float32",
+     "quant": [
+      0.0,
+      0
+     ]
+    }
+   }
+  },
+  "dyn": {
+   "file": "tinystories-3m_dyn.tflite",
+   "bytes": 3673920,
+   "ppl": 3.7167193440664947,
+   "tokens": 32768,
+   "convert_s": 2.0413079261779785,
+   "eval_s": 61.46299910545349,
+   "io": {
+    "k_cache": {
+     "shape": [
+      6,
+      256,
+      192
+     ],
+     "dtype": "float32",
+     "quant": [
+      0.0,
+      0
+     ]
+    },
+    "pos": {
+     "shape": [
+      1
+     ],
+     "dtype": "int32",
+     "quant": [
+      0.0,
+      0
+     ]
+    },
+    "token": {
+     "shape": [
+      1
+     ],
+     "dtype": "int32",
+     "quant": [
+      0.0,
+      0
+     ]
+    },
+    "v_cache": {
+     "shape": [
+      6,
+      256,
+      192
+     ],
+     "dtype": "float32",
+     "quant": [
+      0.0,
+      0
+     ]
+    },
+    "k_new": {
+     "shape": [
+      6,
+      1,
+      192
+     ],
+     "dtype": "float32",
+     "quant": [
+      0.0,
+      0
+     ]
+    },
+    "logits": {
+     "shape": [
+      1,
+      2048
+     ],
+     "dtype": "float32",
+     "quant": [
+      0.0,
+      0
+     ]
+    },
+    "v_new": {
+     "shape": [
+      6,
+      1,
+      192
+     ],
+     "dtype": "float32",
+     "quant": [
+      0.0,
+      0
+     ]
+    }
+   }
+  },
+  "int8": {
+   "file": "tinystories-3m_int8.tflite",
+   "bytes": 3687320,
+   "ppl": 4.540642714092337,
+   "tokens": 32768,
+   "convert_s": 34.92118525505066,
+   "eval_s": 52.43737316131592,
+   "io": {
+    "k_cache": {
+     "shape": [
+      6,
+      256,
+      192
+     ],
+     "dtype": "int8",
+     "quant": [
+      0.08876818418502808,
+      1
+     ]
+    },
+    "pos": {
+     "shape": [
+      1
+     ],
+     "dtype": "int32",
+     "quant": [
+      0.0,
+      0
+     ]
+    },
+    "token": {
+     "shape": [
+      1
+     ],
+     "dtype": "int32",
+     "quant": [
+      0.0,
+      0
+     ]
+    },
+    "v_cache": {
+     "shape": [
+      6,
+      256,
+      192
+     ],
+     "dtype": "int8",
+     "quant": [
+      0.0327400341629982,
+      -5
+     ]
+    },
+    "k_new": {
+     "shape": [
+      6,
+      1,
+      192
+     ],
+     "dtype": "int8",
+     "quant": [
+      0.07897953689098358,
+      6
+     ]
+    },
+    "logits": {
+     "shape": [
+      1,
+      2048
+     ],
+     "dtype": "int8",
+     "quant": [
+      0.15595394372940063,
+      -26
+     ]
+    },
+    "v_new": {
+     "shape": [
+      6,
+      1,
+      192
+     ],
+     "dtype": "int8",
+     "quant": [
+      0.031231697648763657,
+      1
+     ]
+    }
+   }
+  }
+ }
+}

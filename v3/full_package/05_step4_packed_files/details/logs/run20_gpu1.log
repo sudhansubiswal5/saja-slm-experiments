@@ -1,0 +1,5 @@
+### step4_v3.py --models tinystories-3m --clustered
+    eval set step0_rest: {'set': 'step0_rest', 'windows': 5888, 'tokens': 1507328, 'step0_windows': [512, 6399], 'target_tokens_set1': [1, 131072], 'target_tokens_set2': [131073, 1638400], 'identical_windows': 0, 'first512_equal_step0_windows': True, 'shared_boundary_token': 'token 131072 = last target of window 511 and first input of window 512'}
+    [clustered] tinystories-3m on_F20: 2,455,424 B (model 2,455,424), units ['L0 mlp k16', 'L1 mlp k16', 'L2 mlp k16', 'L3 mlp k16', 'L4 attn k16', 'L4 mlp k16'], PPL from file 4.4016, dW 0e+00, plan []
+    [clustered] tinystories-3m on_F15: 1,848,128 B (model 1,848,128), units ['L0 mlp k16', 'L1 mlp k16', 'L2 attn k16', 'L2 mlp k16', 'L3 attn k16', 'L3 mlp k16', 'L4 attn k16', 'L4 mlp k16', 'L5 attn k16', 'L5 mlp k16'], PPL from file 4.5446, dW 0e+00, plan []
+    [clustered] tinystories-3m on_F12: 1,492,352 B (model 1,492,352), units ['head k16', 'L0 attn k16', 'L0 mlp k16', 'L1 attn k16', 'L1 mlp k8', 'L2 attn k16', 'L2 mlp k8', 'L3 attn k16', 'L3 mlp k16', 'L4 attn k16', 'L4 mlp k16', 'L5 attn k16', 'L5 mlp k16'], PPL from file 4.8493, dW 0e+00, plan []

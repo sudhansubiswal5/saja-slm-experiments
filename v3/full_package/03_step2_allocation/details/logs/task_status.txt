@@ -1,0 +1,18 @@
+reeval00 exit 0 905 s: --models tinystories-8m --reeval off on off16 on16
+reeval01 exit 0 309 s: --models tinystories-3m --reeval off on off16 on16
+reeval02 exit 0 174 s: --models tinystories-1m --reeval off on off16 on16
+run00 exit 0 1044 s: --models tinystories-8m --main on
+run01 exit 0 640 s: --models tinystories-8m --main on16
+run02 exit 0 3006 s: --models tinystories-8m --ablation
+run03 exit 0 2304 s: --models tinystories-8m --latency
+run04 exit 0 363 s: --models tinystories-8m --main off
+run05 exit 0 242 s: --models tinystories-8m --main off16
+run06 exit 0 805 s: --models tinystories-8m --main off_gcc on_gcc
+run07 exit 0 252 s: --models tinystories-8m --main repro
+run08 exit 0 664 s: --models tinystories-3m --main on on16
+run09 exit 0 922 s: --models tinystories-3m --ablation
+run10 exit 0 919 s: --models tinystories-3m --latency
+run11 exit 0 652 s: --models tinystories-3m --main off off16 off_gcc on_gcc repro
+run12 exit 0 521 s: --models tinystories-1m --main on on16 off off16 off_gcc on_gcc repro
+run13 exit 0 379 s: --models tinystories-1m --ablation
+run14 exit 0 398 s: --models tinystories-1m --latency

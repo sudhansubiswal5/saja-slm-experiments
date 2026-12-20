@@ -1,0 +1,3 @@
+### step3_v3.py --models tinystories-8m --seq rt_on
+    eval set step0_rest: {'set': 'step0_rest', 'windows': 5888, 'tokens': 1507328, 'step0_windows': [512, 6399], 'target_tokens_set1': [1, 131072], 'target_tokens_set2': [131073, 1638400], 'identical_windows': 0, 'first512_equal_step0_windows': True, 'shared_boundary_token': 'token 131072 = last target of window 511 and first input of window 512'}
+[E] rt_on tinystories-8m: joint n3_k4v8_s4w60 3.8323; weights->cache n3_k4v8_s4w60 3.8385; cache->weights n3_k4v8_s4w60 3.8323

@@ -1,0 +1,42 @@
+{
+  "model": "tinystories-8m",
+  "config": {
+    "name": "tinystories-8m",
+    "dim": 256,
+    "n_layers": 9,
+    "n_heads": 8,
+    "vocab_size": 2048,
+    "max_seq_len": 256,
+    "n_kv_heads": 8,
+    "multiple_of": 32,
+    "hidden_dim": 704,
+    "norm_eps": 1e-05,
+    "rope_theta": 10000.0,
+    "head_dim": 32,
+    "n_params": 7754496
+  },
+  "train": {
+    "lr": 0.0006,
+    "steps": 20000,
+    "batch": 128,
+    "seq_len": 256,
+    "tokens_seen": 655360000,
+    "replicas": 1,
+    "mixed_precision": true,
+    "seconds": 7560.2,
+    "tokens_per_s": 86686
+  },
+  "heldout_loss_before": 7.6428,
+  "heldout_ppl_before": 2085.653,
+  "heldout_loss_after": 1.4133,
+  "heldout_ppl_after": 4.11,
+  "final_train_loss": 1.3786,
+  "llama2c_bin": "tinystories-8m.bin",
+  "llama2c_bin_bytes": 31050780,
+  "export_check": {
+    "max_abs_logit_diff": 1.1444091796875e-05,
+    "argmax_agreement": 1.0,
+    "passed": true
+  },
+  "sample": "Once upon a time, there was a little girl named Lily. She loved to play outside in the sunshine. One day, she saw a big, scary dog. The dog barked and Lily got scared. She ran to her mommy and said, \"Mommy, there's a big, scary dog in the park!\"\n\nMommy said, \"Don't worry, Lily. The dog is friendly. He won't hurt you.\" Lily felt better and went back to playing. She saw a man with a big, red ball. He was throwing the ball and catching it. Lily wanted to play too, so she threw the ball too. The man caught it and gave it back to Lily.\n\nLily was so happy"
+}

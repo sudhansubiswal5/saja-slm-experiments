@@ -1,0 +1,130 @@
+[{"stream_name":"stderr","time":8.365489943,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.365533204,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.365539264,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.365543029,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.000500057,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.000543262,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.000548463,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.000552485,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":23.416776219,"data":"STEP0_CODE       /kaggle/working/step_0_code\n"}
+,{"stream_name":"stdout","time":23.416805161,"data":"STEP0_RESULTS    /kaggle/input/notebooks/sudhansubiswal5/step-0/step_0_results\n"}
+,{"stream_name":"stdout","time":23.416808616,"data":"STEP1_PUBLISHED  /kaggle/input/notebooks/sudhansubiswal5/step1/step_1_results\n"}
+,{"stream_name":"stdout","time":23.416811328,"data":"STEP1_OUT        /kaggle/working/step_1_v3_results\n"}
+,{"stream_name":"stdout","time":23.416813801,"data":"STEP2_LUT_DIR    /kaggle/working/step_1_v3_code/lut\n"}
+,{"stream_name":"stdout","time":23.416816179,"data":"STEP1_V3_REF     /kaggle/working/step_1_v3_code/refs\n"}
+,{"stream_name":"stdout","time":23.416818555,"data":"['lut', 'refs', 'step1_config.py', 'step1_profile.py', 'step1_v3.py', 'step2_allocate.py', 'step2_config.py'] ['clustering', 'kl_profile', 'tier1']\n"}
+,{"stream_name":"stdout","time":28.343611879,"data":"ortools install: ok\n"}
+,{"stream_name":"stdout","time":28.343647423,"data":"name, memory.total [MiB]\n"}
+,{"stream_name":"stdout","time":28.343654136,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":28.343662284,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":28.343664862,"data":"\n"}
+,{"stream_name":"stdout","time":49.969334322,"data":"eval windows: 512 x 256 tokens from /kaggle/input/notebooks/sudhansubiswal5/step-0/step_0_results/data/val.bin -\u003e /kaggle/working/step_1_v3_results/data/eval_windows.npz\n"}
+,{"stream_name":"stdout","time":49.969370368,"data":"K2 eval windows identical to the published file: True\n"}
+,{"stream_name":"stdout","time":49.969375607,"data":" \n"}
+,{"stream_name":"stdout","time":50.184252242,"data":"2 GPU(s): {'0': ['tinystories-8m'], '1': ['tinystories-1m', 'tinystories-3m']}\n"}
+,{"stream_name":"stdout","time":110.024206899,"data":"12:18 GPU0: L 0 mlp   k16           S=2.344e-03  sal=1.347e+05  BI=3.369e-03  dPPL=+0.0092 | L 0 attn  k8            S=4.051e-03  sal=1.728e+05  BI=4.826e-03  dPPL=+0.0137\n"}
+,{"stream_name":"stdout","time":110.02524584,"data":"12:18 GPU1: L 2 attn  prune_head1   S=8.109e-02  sal=1.280e+05  BI=1.379e-02  dPPL=+0.4742 | L 2 attn  prune_head2   S=8.662e-02  sal=1.248e+05  BI=1.651e-02  dPPL=+0.5488\n"}
+,{"stream_name":"stdout","time":170.036453978,"data":"12:19 GPU0: L 1 attn  w8            S=3.123e-06  sal=5.513e+03  BI=2.608e-06  dPPL=-0.0000 | L 1 mlp   w8            S=3.123e-06  sal=7.788e+03  BI=2.999e-06  dPPL=+0.0000\n"}
+,{"stream_name":"stdout","time":170.036548898,"data":"12:19 GPU1: WARNING:tensorflow:5 out of the last 8 calls to \u003cfunction Profiler.activation_norms.\u003clocals\u003e.run at 0x7c74ad44 | base PPL nan on 0 held-out windows; 13542 calibration tokens; instrumented forward max |dlogit| 0.00e+00\n"}
+,{"stream_name":"stdout","time":230.032179106,"data":"12:20 GPU0: L 1 attn  prune_head6   S=5.286e-03  sal=1.081e+05  BI=3.120e-03  dPPL=+0.0186 | L 1 attn  prune_head7   S=8.281e-03  sal=1.166e+05  BI=2.975e-03  dPPL=+0.0301\n"}
+,{"stream_name":"stdout","time":230.033194571,"data":"12:20 GPU1: L 0 attn  prune_head5   S=1.903e-02  sal=1.267e+05  BI=8.052e-03  dPPL=+0.0774 | L 0 attn  heads5        S=6.758e-03  sal=1.058e+05  BI=2.051e-03  dPPL=+0.0217\n"}
+,{"stream_name":"stdout","time":290.042228168,"data":"12:21 GPU0: L 2 mlp   svd32         S=1.881e-01  sal=1.418e+06  BI=6.146e-02  dPPL=+0.7459 | L 2 mlp   svd64         S=1.165e-01  sal=1.188e+06  BI=4.578e-02  dPPL=+0.4587\n"}
+,{"stream_name":"stdout","time":290.042275546,"data":"12:21 GPU1: L 2 attn  k8            S=3.281e-02  sal=1.907e+05  BI=1.378e-02  dPPL=+0.1543 | L 2 mlp   k8            S=1.768e-02  sal=2.626e+05  BI=9.062e-03  dPPL=+0.0770\n"}
+,{"stream_name":"stdout","time":350.039232852,"data":"12:22 GPU0: L 3 attn  w3            S=1.297e-02  sal=3.225e+05  BI=8.059e-03  dPPL=+0.0468 | L 3 mlp   w3            S=1.319e-02  sal=5.392e+05  BI=8.734e-03  dPPL=+0.0489\n"}
+,{"stream_name":"stdout","time":350.040213258,"data":"12:22 GPU1: L 3 block drop          S=7.465e-01  sal=2.600e+06  BI=1.868e-01  dPPL=+5.0459 | L 4 attn  w8            S=8.887e-06  sal=6.100e+03  BI=3.697e-06  dPPL=+0.0000\n"}
+,{"stream_name":"stdout","time":410.041005514,"data":"12:23 GPU0: L 3 attn  heads3        S=1.185e-01  sal=8.636e+05  BI=4.118e-02  dPPL=+0.4465 | L 3 attn  heads2        S=1.748e-01  sal=1.037e+06  BI=5.303e-02  dPPL=+0.6677\n"}
+,{"stream_name":"stdout","time":410.043721461,"data":"12:23 GPU1: L 5 attn  prune_head2   S=8.281e-02  sal=2.381e+05  BI=2.113e-02  dPPL=+0.3718 | L 5 attn  prune_head3   S=9.603e-02  sal=2.447e+05  BI=1.931e-02  dPPL=+0.3653\n"}
+,{"stream_name":"stdout","time":470.047029469,"data":"12:24 GPU0: L 4 attn  prune_head2   S=3.071e-02  sal=1.860e+05  BI=1.089e-02  dPPL=+0.1043 | L 4 attn  prune_head3   S=1.867e-02  sal=1.746e+05  BI=6.998e-03  dPPL=+0.0632\n"}
+,{"stream_name":"stdout","time":470.048206108,"data":"12:24 GPU1: L-1 head  k8            S=7.952e-02  sal=2.633e+06  BI=9.601e-03  dPPL=+0.3466 | Hessian traces (validation reference) ...\n"}
+,{"stream_name":"stdout","time":530.049763936,"data":"12:25 GPU0: L 5 attn  k16           S=2.328e-03  sal=1.846e+05  BI=1.232e-03  dPPL=+0.0073 | L 5 mlp   k16           S=2.479e-03  sal=2.879e+05  BI=1.814e-03  dPPL=+0.0085\n"}
+,{"stream_name":"stdout","time":530.050719627,"data":"12:25 GPU1: === tinystories-3m: dim 192, layers 6, heads 6, hidden 512 | base PPL nan on 0 held-out windows; 13542 calibration tokens; instrumented forward max |dlogit| 0.00e+00\n"}
+,{"stream_name":"stdout","time":590.051457919,"data":"12:26 GPU0: L 5 attn  heads1        S=1.532e-01  sal=1.395e+06  BI=3.481e-02  dPPL=+0.5619 | L 5 block drop          S=4.223e-01  sal=4.572e+06  BI=1.273e-01  dPPL=+1.7709\n"}
+,{"stream_name":"stdout","time":590.052246465,"data":"12:26 GPU1: [W] tinystories-3m: 86 allocations in 24 s; FP32 PPL on 128 windows 3.7131; with k16/k8: 75 | === tinystories-3m: all parts in 379 s\n"}
+,{"stream_name":"stdout","time":650.054457043,"data":"12:27 GPU0: L 6 attn  prune_head4   S=1.207e-02  sal=2.374e+05  BI=2.525e-03  dPPL=+0.0374 | L 6 attn  prune_head5   S=1.103e-02  sal=2.109e+05  BI=3.556e-03  dPPL=+0.0381\n"}
+,{"stream_name":"stdout","time":650.055508171,"data":"12:27 GPU1: [W] tinystories-3m: 86 allocations in 24 s; FP32 PPL on 128 windows 3.7131; with k16/k8: 75 | === tinystories-3m: all parts in 379 s\n"}
+,{"stream_name":"stdout","time":710.055948316,"data":"12:28 GPU0: L 7 attn  k8            S=5.716e-03  sal=3.511e+05  BI=2.520e-03  dPPL=+0.0209 | L 7 mlp   k8            S=9.217e-03  sal=6.801e+05  BI=6.852e-03  dPPL=+0.0345\n"}
+,{"stream_name":"stdout","time":710.056809603,"data":"12:28 GPU1: [W] tinystories-3m: 86 allocations in 24 s; FP32 PPL on 128 windows 3.7131; with k16/k8: 75 | === tinystories-3m: all parts in 379 s\n"}
+,{"stream_name":"stdout","time":770.059674002,"data":"12:29 GPU0: L 8 attn  w8            S=3.326e-06  sal=1.112e+04  BI=2.128e-06  dPPL=+0.0000 | L 8 mlp   w8            S=9.558e-06  sal=2.239e+04  BI=5.634e-06  dPPL=+0.0001\n"}
+,{"stream_name":"stdout","time":770.06072249,"data":"12:29 GPU1: [W] tinystories-3m: 86 allocations in 24 s; FP32 PPL on 128 windows 3.7131; with k16/k8: 75 | === tinystories-3m: all parts in 379 s\n"}
+,{"stream_name":"stdout","time":830.060943852,"data":"12:30 GPU0: L 8 attn  prune_head6   S=9.659e-03  sal=2.429e+05  BI=3.544e-03  dPPL=+0.0349 | L 8 attn  prune_head7   S=4.464e-02  sal=2.817e+05  BI=1.287e-02  dPPL=+0.1409\n"}
+,{"stream_name":"stdout","time":830.061850502,"data":"12:30 GPU1: [W] tinystories-3m: 86 allocations in 24 s; FP32 PPL on 128 windows 3.7131; with k16/k8: 75 | === tinystories-3m: all parts in 379 s\n"}
+,{"stream_name":"stdout","time":890.066120353,"data":"12:31 GPU0: L-1 head  k8            S=4.572e-02  sal=2.800e+06  BI=7.956e-03  dPPL=+0.1663 | Hessian traces (validation reference) ...\n"}
+,{"stream_name":"stdout","time":890.067398085,"data":"12:31 GPU1: [W] tinystories-3m: 86 allocations in 24 s; FP32 PPL on 128 windows 3.7131; with k16/k8: 75 | === tinystories-3m: all parts in 379 s\n"}
+,{"stream_name":"stdout","time":950.067974963,"data":"12:32 GPU0: [P] tinystories-8m: 266 options, K1 |diff| 5.3e-08, timing {'profile_s': 251.7, 'hessian_s': 76.68, 'dppl_s':  | === tinystories-8m: dim 256, layers 9, heads 8, hidden 704\n"}
+,{"stream_name":"stdout","time":950.068779324,"data":"12:32 GPU1: [W] tinystories-3m: 86 allocations in 24 s; FP32 PPL on 128 windows 3.7131; with k16/k8: 75 | === tinystories-3m: all parts in 379 s\n"}
+,{"stream_name":"stdout","time":1010.079291959,"data":"12:33 GPU0: === tinystories-8m: dim 256, layers 9, heads 8, hidden 704 | base PPL nan on 0 held-out windows; 6708 calibration tokens; instrumented forward max |dlogit| 0.00e+00\n"}
+,{"stream_name":"stdout","time":1010.079325447,"data":"12:33 GPU1: [W] tinystories-3m: 86 allocations in 24 s; FP32 PPL on 128 windows 3.7131; with k16/k8: 75 | === tinystories-3m: all parts in 379 s\n"}
+,{"stream_name":"stdout","time":1070.076271916,"data":"12:34 GPU0: WARNING:tensorflow:5 out of the last 8 calls to \u003cfunction Profiler.activation_norms.\u003clocals\u003e.run at 0x7ab40d95 | base PPL nan on 0 held-out windows; 13542 calibration tokens; instrumented forward max |dlogit| 0.00e+00\n"}
+,{"stream_name":"stdout","time":1070.077052209,"data":"12:34 GPU1: [W] tinystories-3m: 86 allocations in 24 s; FP32 PPL on 128 windows 3.7131; with k16/k8: 75 | === tinystories-3m: all parts in 379 s\n"}
+,{"stream_name":"stdout","time":1130.07869299,"data":"12:35 GPU0: [C] tinystories-8m: {8: {'profile_s': 10.27, 'hessian_s': 0.0, 'dppl_s': 0.0}, 16: {'profile_s': 17.8, 'hessia | [W] tinystories-8m: allocator vs profile PPL max |diff| 6.94e-08\n"}
+,{"stream_name":"stdout","time":1130.079549659,"data":"12:35 GPU1: [W] tinystories-3m: 86 allocations in 24 s; FP32 PPL on 128 windows 3.7131; with k16/k8: 75 | === tinystories-3m: all parts in 379 s\n"}
+,{"stream_name":"stdout","time":1190.081472593,"data":"12:36 GPU0: [W] tinystories-8m: 87 allocations in 48 s; FP32 PPL on 128 windows 3.1673; with k16/k8: 80 | === tinystories-8m: all parts in 1111 s\n"}
+,{"stream_name":"stdout","time":1190.082286202,"data":"12:36 GPU1: [W] tinystories-3m: 86 allocations in 24 s; FP32 PPL on 128 windows 3.7131; with k16/k8: 75 | === tinystories-3m: all parts in 379 s\n"}
+,{"stream_name":"stdout","time":1190.083527163,"data":"--- GPU0 exit 0, log tail ---\n"}
+,{"stream_name":"stdout","time":1190.083559428,"data":"  L-1 head  w8            S=3.301e-05  sal=7.925e+04  BI=5.482e-06  dPPL=+0.0001\n"}
+,{"stream_name":"stdout","time":1190.083578943,"data":"  L-1 head  w4            S=1.026e-02  sal=1.439e+06  BI=1.763e-03  dPPL=+0.0352\n"}
+,{"stream_name":"stdout","time":1190.083583746,"data":"  L-1 head  w3            S=5.665e-02  sal=3.353e+06  BI=9.171e-03  dPPL=+0.2071\n"}
+,{"stream_name":"stdout","time":1190.083588134,"data":"  L-1 head  k16           S=1.273e-02  sal=1.476e+06  BI=2.239e-03  dPPL=+0.0493\n"}
+,{"stream_name":"stdout","time":1190.08359237,"data":"  L-1 head  k8            S=4.572e-02  sal=2.800e+06  BI=7.956e-03  dPPL=+0.1663\n"}
+,{"stream_name":"stdout","time":1190.083596563,"data":"Hessian traces (validation reference) ...\n"}
+,{"stream_name":"stdout","time":1190.083610916,"data":"=== tinystories-8m done: 266 options, timing {'profile_s': 251.7, 'hessian_s': 76.68, 'dppl_s': 466.88, 'fisher_s': 8.4, 'kmeans_s': 70.36}\n"}
+,{"stream_name":"stdout","time":1190.08361443,"data":"[P] tinystories-8m: 266 options, K1 |diff| 5.3e-08, timing {'profile_s': 251.7, 'hessian_s': 76.68, 'dppl_s': 466.88, 'fisher_s': 8.4, 'kmeans_s': 70.36}\n"}
+,{"stream_name":"stdout","time":1190.083618318,"data":"=== tinystories-8m: dim 256, layers 9, heads 8, hidden 704\n"}
+,{"stream_name":"stdout","time":1190.083621631,"data":"base PPL nan on 0 held-out windows; 1468 calibration tokens; instrumented forward max |dlogit| 0.00e+00\n"}
+,{"stream_name":"stdout","time":1190.083625021,"data":"=== tinystories-8m done: 266 options, timing {'profile_s': 10.27, 'hessian_s': 0.0, 'dppl_s': 0.0}\n"}
+,{"stream_name":"stdout","time":1190.083628476,"data":"=== tinystories-8m: dim 256, layers 9, heads 8, hidden 704\n"}
+,{"stream_name":"stdout","time":1190.083631756,"data":"base PPL nan on 0 held-out windows; 3192 calibration tokens; instrumented forward max |dlogit| 0.00e+00\n"}
+,{"stream_name":"stdout","time":1190.083635121,"data":"=== tinystories-8m done: 266 options, timing {'profile_s': 17.8, 'hessian_s': 0.0, 'dppl_s': 0.0}\n"}
+,{"stream_name":"stdout","time":1190.083638567,"data":"=== tinystories-8m: dim 256, layers 9, heads 8, hidden 704\n"}
+,{"stream_name":"stdout","time":1190.083641591,"data":"base PPL nan on 0 held-out windows; 6708 calibration tokens; instrumented forward max |dlogit| 0.00e+00\n"}
+,{"stream_name":"stdout","time":1190.083645323,"data":"=== tinystories-8m done: 266 options, timing {'profile_s': 33.63, 'hessian_s': 0.0, 'dppl_s': 0.0}\n"}
+,{"stream_name":"stdout","time":1190.083648676,"data":"=== tinystories-8m: dim 256, layers 9, heads 8, hidden 704\n"}
+,{"stream_name":"stdout","time":1190.083655055,"data":"WARNING:tensorflow:5 out of the last 8 calls to \u003cfunction Profiler.activation_norms.\u003clocals\u003e.run at 0x7ab40d95ce00\u003e triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.\n"}
+,{"stream_name":"stdout","time":1190.083671784,"data":"base PPL nan on 0 held-out windows; 13542 calibration tokens; instrumented forward max |dlogit| 0.00e+00\n"}
+,{"stream_name":"stdout","time":1190.083675772,"data":"=== tinystories-8m done: 266 options, timing {'profile_s': 65.06, 'hessian_s': 0.0, 'dppl_s': 0.0}\n"}
+,{"stream_name":"stdout","time":1190.083679658,"data":"[C] tinystories-8m: {8: {'profile_s': 10.27, 'hessian_s': 0.0, 'dppl_s': 0.0}, 16: {'profile_s': 17.8, 'hessian_s': 0.0, 'dppl_s': 0.0}, 32: {'profile_s': 33.63, 'hessian_s': 0.0, 'dppl_s': 0.0}, 64: {'profile_s': 65.06, 'hessian_s': 0.0, 'dppl_s': 0.0}}\n"}
+,{"stream_name":"stdout","time":1190.083689229,"data":"[W] tinystories-8m: allocator vs profile PPL max |diff| 6.94e-08\n"}
+,{"stream_name":"stdout","time":1190.083693236,"data":"[W] tinystories-8m: 87 allocations in 48 s; FP32 PPL on 128 windows 3.1673; with k16/k8: 80\n"}
+,{"stream_name":"stdout","time":1190.083696662,"data":"=== tinystories-8m: all parts in 1111 s\n"}
+,{"stream_name":"stdout","time":1190.083699918,"data":"--- GPU1 exit 0, log tail ---\n"}
+,{"stream_name":"stdout","time":1190.083703184,"data":"  L 5 block drop          S=1.217e+00  sal=3.686e+06  BI=2.781e-01  dPPL=+9.8909\n"}
+,{"stream_name":"stdout","time":1190.083706496,"data":"  L-1 head  w8            S=5.118e-05  sal=7.625e+04  BI=7.361e-06  dPPL=+0.0001\n"}
+,{"stream_name":"stdout","time":1190.083709864,"data":"  L-1 head  w4            S=1.834e-02  sal=1.379e+06  BI=2.353e-03  dPPL=+0.0776\n"}
+,{"stream_name":"stdout","time":1190.083713207,"data":"  L-1 head  w3            S=1.000e-01  sal=3.201e+06  BI=1.253e-02  dPPL=+0.4460\n"}
+,{"stream_name":"stdout","time":1190.083716531,"data":"  L-1 head  k16           S=2.203e-02  sal=1.379e+06  BI=2.582e-03  dPPL=+0.0957\n"}
+,{"stream_name":"stdout","time":1190.083719959,"data":"  L-1 head  k8            S=7.952e-02  sal=2.633e+06  BI=9.601e-03  dPPL=+0.3466\n"}
+,{"stream_name":"stdout","time":1190.083723301,"data":"Hessian traces (validation reference) ...\n"}
+,{"stream_name":"stdout","time":1190.083726589,"data":"=== tinystories-3m done: 155 options, timing {'profile_s': 75.12, 'hessian_s': 39.79, 'dppl_s': 130.72, 'fisher_s': 4.86, 'kmeans_s': 26.98}\n"}
+,{"stream_name":"stdout","time":1190.083730162,"data":"[P] tinystories-3m: 155 options, K1 |diff| 0.0e+00, timing {'profile_s': 75.12, 'hessian_s': 39.79, 'dppl_s': 130.72, 'fisher_s': 4.86, 'kmeans_s': 26.98}\n"}
+,{"stream_name":"stdout","time":1190.083733754,"data":"=== tinystories-3m: dim 192, layers 6, heads 6, hidden 512\n"}
+,{"stream_name":"stdout","time":1190.083737098,"data":"base PPL nan on 0 held-out windows; 1468 calibration tokens; instrumented forward max |dlogit| 0.00e+00\n"}
+,{"stream_name":"stdout","time":1190.083740517,"data":"=== tinystories-3m done: 155 options, timing {'profile_s': 4.64, 'hessian_s': 0.0, 'dppl_s': 0.0}\n"}
+,{"stream_name":"stdout","time":1190.083744441,"data":"=== tinystories-3m: dim 192, layers 6, heads 6, hidden 512\n"}
+,{"stream_name":"stdout","time":1190.083749421,"data":"base PPL nan on 0 held-out windows; 3192 calibration tokens; instrumented forward max |dlogit| 0.00e+00\n"}
+,{"stream_name":"stdout","time":1190.083756842,"data":"=== tinystories-3m done: 155 options, timing {'profile_s': 6.53, 'hessian_s': 0.0, 'dppl_s': 0.0}\n"}
+,{"stream_name":"stdout","time":1190.083772032,"data":"=== tinystories-3m: dim 192, layers 6, heads 6, hidden 512\n"}
+,{"stream_name":"stdout","time":1190.083775832,"data":"base PPL nan on 0 held-out windows; 6708 calibration tokens; instrumented forward max |dlogit| 0.00e+00\n"}
+,{"stream_name":"stdout","time":1190.08377997,"data":"=== tinystories-3m done: 155 options, timing {'profile_s': 10.79, 'hessian_s': 0.0, 'dppl_s': 0.0}\n"}
+,{"stream_name":"stdout","time":1190.083783601,"data":"=== tinystories-3m: dim 192, layers 6, heads 6, hidden 512\n"}
+,{"stream_name":"stdout","time":1190.083787459,"data":"base PPL nan on 0 held-out windows; 13542 calibration tokens; instrumented forward max |dlogit| 0.00e+00\n"}
+,{"stream_name":"stdout","time":1190.083791212,"data":"=== tinystories-3m done: 155 options, timing {'profile_s': 19.82, 'hessian_s': 0.0, 'dppl_s': 0.0}\n"}
+,{"stream_name":"stdout","time":1190.083794981,"data":"[C] tinystories-3m: {8: {'profile_s': 4.64, 'hessian_s': 0.0, 'dppl_s': 0.0}, 16: {'profile_s': 6.53, 'hessian_s': 0.0, 'dppl_s': 0.0}, 32: {'profile_s': 10.79, 'hessian_s': 0.0, 'dppl_s': 0.0}, 64: {'profile_s': 19.82, 'hessian_s': 0.0, 'dppl_s': 0.0}}\n"}
+,{"stream_name":"stdout","time":1190.083802407,"data":"[W] tinystories-3m: allocator vs profile PPL max |diff| 1.88e-07\n"}
+,{"stream_name":"stdout","time":1190.083805691,"data":"[W] tinystories-3m: 86 allocations in 24 s; FP32 PPL on 128 windows 3.7131; with k16/k8: 75\n"}
+,{"stream_name":"stdout","time":1190.083809069,"data":"=== tinystories-3m: all parts in 379 s\n"}
+,{"stream_name":"stdout","time":1190.083812279,"data":"wall time 1140 s\n"}
+,{"stream_name":"stdout","time":1206.272025951,"data":"tinystories-1m: rho(KL) 0.9979, rel 0.9902, Fisher 0.9894, Hessian 0.9754\n"}
+,{"stream_name":"stdout","time":1206.272063167,"data":"tinystories-3m: rho(KL) 0.9976, rel 0.9895, Fisher 0.9785, Hessian 0.9497\n"}
+,{"stream_name":"stdout","time":1206.272066846,"data":"tinystories-8m: rho(KL) 0.9971, rel 0.9784, Fisher 0.9705, Hessian 0.9314\n"}
+,{"stream_name":"stdout","time":1206.272069514,"data":"report -\u003e /kaggle/working/step_1_v3_results/STEP1_V3_RUN_REPORT.md; checks pass: True\n"}
+,{"stream_name":"stdout","time":1206.272072421,"data":" \n"}
+,{"stream_name":"stdout","time":1206.272074719,"data":"download /kaggle/working/step1v3_results.zip\n"}
+,{"stream_name":"stderr","time":1208.790344639,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1208.790373268,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1208.953572385,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1208.953598035,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1209.747865471,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1209.823905489,"data":"[NbConvertApp] Writing 23241 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1212.353626208,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1212.88366255,"data":"[NbConvertApp] Writing 316268 bytes to __results__.html\n"}
+]

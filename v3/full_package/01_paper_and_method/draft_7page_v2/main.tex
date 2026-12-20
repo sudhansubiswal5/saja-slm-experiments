@@ -1,0 +1,668 @@
+%% main.tex -- SAJA, 7-page version (v2).
+%% Structural template: Deeploy (Scherer et al., IEEE two-column journal layout):
+%%   I Introduction / II Related Work (A-C) / III Method / IV Model / V Platform / VI Results (A-G) / VII Conclusion.
+%% Overleaf: Compiler = pdfLaTeX, bibliography = BibTeX (automatic). No image files are needed:
+%% Fig. 1 is TikZ, Figs. 2-3 are pgfplots drawn from the recorded values.
+%% Every number below is taken from saja-slm-experiments-main (source file noted in a comment next to each float).
+\documentclass[journal]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\newcommand{\saja}{SAJA}
+\newcommand{\ppl}{\mathrm{PPL}}
+\newcommand{\cmark}{$\checkmark$}
+\newcommand{\xmark}{$\times$}
+
+%% ---------------- page-fit knobs (see PAGE_FIT_GUIDE.md) ----------------
+\newcommand{\floatgap}{-2pt}   % space trimmed after each table/figure body
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+
+\begin{document}
+
+\title{\saja: Sensitivity-Aware Compression Allocation for Decoder Small Language Models under Edge Device Budgets}
+
+\author{Sudhansu~Biswal%
+\thanks{S. Biswal is with the National Institute of Technology Delhi, Delhi, India (e-mail: 252211028@nitdelhi.ac.in).}}
+
+\markboth{}{Biswal: Sensitivity-Aware Compression Allocation for Decoder Small Language Models}
+
+\maketitle
+
+%% ===================================================================== ABSTRACT
+\begin{abstract}
+Decoder small language models (SLMs) on edge devices must respect storage, memory and per-token latency budgets
+simultaneously, and during autoregressive decoding the key--value (KV) cache competes with activations for RAM. This
+paper presents \saja, a retraining-free framework that assigns every transformer layer a weight bit-width, a number of
+attention heads, an MLP rank or a block removal, together with a KV-cache scheme, under explicit device budgets. \saja\
+scores each compression option with a forward-only output-logit error, selects one option per layer with an exact
+integer linear program (ILP), and refines the solution on end-to-end calibration perplexity. A bounded cache with
+per-channel quantized keys keeps decoding memory constant. On 1M-, 3M- and 8M-parameter Llama-style decoders trained on
+TinyStories, the score reaches Spearman correlations of 0.988, 0.987 and 0.979 with the measured perplexity change. At
+15\% of FP32 storage, \saja\ lowers held-out perplexity from 12.885, 7.078 and 4.837 (uniform INT3) to 7.332, 4.773 and
+3.801. Under a microcontroller-class budget of 6,291,456\,B storage and 327,680\,B RAM, the bounded cache reduces the
+perplexity increase of the 8M model from +2.82 to +0.28. On one Raspberry Pi~4 core, this model decodes at
+3.365\,ms/token in a 270.4\,KB arena, against 72.424\,ms/token and 2,663.1\,KB for TensorFlow Lite Micro with INT8
+post-training quantization.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Small language models, TinyML, mixed-precision quantization, structured pruning, KV cache, integer linear programming,
+edge deployment.
+\end{IEEEkeywords}
+
+%% ===================================================================== I. INTRODUCTION
+\section{Introduction}
+\IEEEPARstart{L}{anguage} models with fewer than ten million parameters can generate fluent, coherent text when they
+are trained on a narrow corpus such as TinyStories~\cite{eldan2023tinystories}. Models of this size bring text
+generation within reach of devices that have no network connection and no accelerator. Running a decoder on such a
+device, however, differs from running an encoder. Every generated token streams the full weight set once, and the
+attention layers read a key--value (KV) cache whose size grows with the context. On a memory-constrained target the
+cache, the activations and, when they are not stored in flash, the weights all share one RAM budget, while the weights
+alone must also fit the storage budget and the decoding loop must meet a per-token latency target.
+
+Compression research offers many tools for this setting, but each addresses one axis. Surveys of large language model
+(LLM) compression report that existing methods still depend heavily on manual design choices~\cite{zhu2024survey}.
+Depth pruning~\cite{kim2024shortened}, layer-selective rank reduction~\cite{sharma2024laser}, outlier-aware mixed
+precision~\cite{lee2024owq} and sensitivity-aware sparsity~\cite{shao2024oneshot} each optimise a single compression
+family, and the latter two rely on second-order information whose estimation is expensive. Deployment-oriented work
+has shown that small transformers can run on microcontroller-class hardware: MCUBERT~\cite{yang2024mcubert} brings
+encoder-only BERT models to commodity microcontrollers but leaves the KV cache of decoders open, and
+Deeploy~\cite{scherer2024deeploy} deploys a TinyStories decoder on a heterogeneous RISC-V system-on-chip with uniform
+8-bit quantization. No existing method chooses mixed compression per layer for a decoder SLM against storage, RAM and
+latency budgets at once, treats the KV cache as part of that choice, and does so from forward passes only.
+
+This paper closes that gap with \saja. Its contributions are as follows.
+\begin{enumerate}
+\item A forward-only sensitivity table $S(l,o)$ that ranks single-option damage with Spearman $\rho \geq 0.979$
+against the measured perplexity change, above a Hessian-trace score, at 13--16\% of the Hessian profiling time.
+\item An exact budget-constrained ILP over weight bit-width, kept attention heads, MLP rank and block removal, followed by
+a greedy refinement on end-to-end calibration perplexity.
+\item A bounded, quantized KV cache (attention sinks, a ring window, per-channel INT4 keys with INT8 outlier channels)
+whose exact byte count enters the RAM constraint.
+\item A packed model format, a static memory planner and a NEON C runtime, verified on a Raspberry Pi~4 against
+TensorFlow Lite (TFLite) and TensorFlow Lite Micro (TFLM), with bootstrap confidence intervals and the negative results
+of the study.
+\end{enumerate}
+
+Section~\ref{sec:related} reviews related work. Section~\ref{sec:saja} describes the allocation method,
+Section~\ref{sec:model} the target models and their cache, and Section~\ref{sec:platform} the budgets and runtime.
+Section~\ref{sec:results} reports the results and Section~\ref{sec:conclusion} concludes. All timings were measured on
+a Raspberry Pi~4; the microcontroller budget is evaluated through exact byte counts, not on a board.
+
+%% ===================================================================== II. RELATED WORK
+\section{Related Work}\label{sec:related}
+
+\subsection{Small Decoder Language Models}
+TinyStories~\cite{eldan2023tinystories} is a synthetic corpus of short stories restricted to a young child's
+vocabulary. Models trained on it with fewer than ten million parameters, and even a single transformer block, produce
+grammatical multi-paragraph stories, which makes the corpus a practical testbed for very small decoders. The
+text-to-text study of Raffel et~al.~\cite{raffel2020t5} compared encoder--decoder and decoder-only architectures at
+scale and showed how strongly the pre-training corpus shapes downstream quality. The decoders used here follow the Llama~2
+design~\cite{touvron2023llama2} and the single-file C inference style of llama2.c~\cite{karpathy2023llama2c}.
+
+\subsection{Compression and Sensitivity-Aware Allocation}
+Zhu et~al.~\cite{zhu2024survey} group LLM compression into quantization, pruning, knowledge distillation and low-rank
+factorization, and note the remaining accuracy gap to uncompressed models. In quantization, OWQ~\cite{lee2024owq} keeps
+weight columns that a Hessian-based metric marks as outlier-sensitive in FP16 and quantizes the rest, while
+LUT-GEMM~\cite{park2024lutgemm} shows that the speed of quantized inference depends on the kernel and removes
+dequantization through look-up tables. In pruning, Shortened LLaMA~\cite{kim2024shortened} removes whole blocks and
+obtains real speed-ups in memory-bound, small-batch decoding, but needs retraining at aggressive rates;
+Wanda~\cite{sun2024wanda} scores weights by magnitude times input activation norm; and the BERTology
+survey~\cite{rogers2020primer} documents that many attention heads are redundant. In low-rank methods,
+LASER~\cite{sharma2024laser} replaces selected weight matrices with truncated singular value decompositions (SVD), with
+the layer and rank found by a per-model search. Deep Compression~\cite{han2016deepcompression} combined pruning, weight
+sharing through codebooks and entropy coding in one pipeline.
+
+Allocation methods distribute a compression budget across layers according to a sensitivity estimate.
+HAWQ-V2~\cite{dong2020hawqv2} weights quantization error by the Hessian trace, estimated with Hutchinson's stochastic
+method~\cite{hutchinson1989trace}, and Shao et~al.~\cite{shao2024oneshot} use the same trace to assign per-layer
+sparsity. These estimates require Hessian--vector products, each method allocates a single compression family, and the
+budget is a compression ratio rather than device storage, RAM and latency.
+
+\subsection{Deployment on Extreme Edge Devices}
+TFLM~\cite{david2021tflm} executes quantized models through an interpreter with a static tensor arena and portable
+reference kernels. MCUBERT~\cite{yang2024mcubert} combines a microcontroller-aware architecture search for embedding
+compression with fine-grained scheduling and runs BERT-tiny and BERT-mini on commodity microcontrollers with sequences
+of more than 512 tokens in under 256\,KB of memory; it targets encoders only. Deeploy~\cite{scherer2024deeploy} is a
+compiler that co-optimises tiling and static memory allocation with constraint programming in
+OR-Tools~\cite{perron_ortools}; it quantizes all matrix-multiplication weights and activations to 8~bits and schedules
+the KV caches of a TinyStories decoder into on-chip memory. For large models, StreamingLLM~\cite{xiao2024streamingllm}
+keeps a few attention-sink tokens plus a sliding window, KIVI~\cite{liu2024kivi} quantizes keys per channel and values
+per token, and KVQuant~\cite{hooper2024kvquant} quantizes keys before the rotary embedding and isolates outliers. These
+cache techniques are evaluated on accelerator-class hardware and are not coupled to a per-layer weight allocation under
+a RAM budget, which is the combination \saja\ addresses.
+
+%% ===================================================================== III. SAJA
+\section{\saja: Sensitivity-Aware Allocation}\label{sec:saja}
+
+\subsection{Overview and Problem Formulation}
+Fig.~\ref{fig:pipeline} summarises the framework. A decoder has $L$ transformer blocks and a tied embedding/classifier,
+indexed $l=-1$. For every block, the catalogue $\mathcal{O}_l$ combines an attention weight width
+$b_a\in\{32,8,4,3\}$ with $h\in\{1,\dots,H\}$ kept heads and an MLP width $b_m\in\{32,8,4,3\}$ with either full rank or an
+SVD rank $r$; removing the whole block is one further option. The tied classifier chooses among
+$\{32,8,4,3\}$ bits. This gives 193, 385 and 513 options per layer for the 1M, 3M and 8M models. Each option $o$ of layer
+$l$ carries a storage cost $s_{l,o}$, a RAM cost $r_{l,o}$ (KV-cache bytes, plus weight bytes when the weights reside in
+RAM), a latency $t_{l,o}$ read from a measured kernel look-up table (LUT), and a sensitivity cost $c_{l,o}$. A device
+supplies a budget triple $(F,R,T)$ for storage, RAM and latency per token. Weights are quantized group-wise with
+symmetric round-to-nearest over groups $g$ of 32 values:
+\begin{equation}
+\hat{w} = \sigma_g \cdot \mathrm{clip}\!\left(\left\lfloor w/\sigma_g \right\rceil, -q, q\right),\quad
+\sigma_g=\frac{\max_{w\in g}|w|}{q},\quad q=2^{b-1}-1. \label{eq:quant}
+\end{equation}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, minimum width=2.45cm,
+              minimum height=0.78cm, inner sep=2pt},
+  hl/.style={box, fill=gray!15},
+  arr/.style={-{Latex[length=1.6mm]}, thick}]
+  \node[box] (data) at (0,0) {TinyStories decoders\\1M / 3M / 8M};
+  \node[box] (cat)  at (2.85,0) {Option catalogue\\bits, heads, rank, drop};
+  \node[box] (lut)  at (5.7,0) {Kernel latency LUT\\(354 kernels)};
+  \node[hl]  (sens) at (0,-1.3) {Forward-only\\sensitivity $S(l,o)$};
+  \node[hl]  (ilp)  at (2.85,-1.3) {Exact ILP under\\$F$, $R$, $T$};
+  \node[hl]  (ref)  at (5.7,-1.3) {Greedy refinement\\(calibration PPL)};
+  \node[hl]  (kv)   at (0,-2.6) {Bounded quantized\\KV cache};
+  \node[box] (pack) at (2.85,-2.6) {Packed model file\\+ static arena};
+  \node[box] (rt)   at (5.7,-2.6) {NEON C runtime\\(Raspberry Pi 4)};
+  \draw[arr] (data) -- node[left, font=\tiny]{calib.} (sens);
+  \draw[arr] (cat) -- (sens);
+  \draw[arr] (cat) -- (ilp);
+  \draw[arr] (lut) -- node[right, font=\tiny, pos=0.35]{$t_{l,o}$} (ilp);
+  \draw[arr] (sens) -- node[above, font=\tiny]{$c_{l,o}$} (ilp);
+  \draw[arr] ([yshift=2pt]ilp.east) -- ([yshift=2pt]ref.west);
+  \draw[arr] ([yshift=-2pt]ref.west) -- ([yshift=-2pt]ilp.east);
+  \draw[arr] (kv) -- node[left, font=\tiny, pos=0.6]{KV bytes} (ilp);
+  \draw[arr] (ref) -- (pack);
+  \draw[arr] (pack) -- (rt);
+\end{tikzpicture}
+\caption{\saja\ pipeline. Shaded blocks are the allocation stages; the KV-cache scheme enters the RAM constraint of the
+ILP, and the selected allocation is packed and executed by the C runtime.}
+\label{fig:pipeline}
+\vspace{\floatgap}
+\end{figure}
+
+\subsection{Forward-Only Sensitivity Profiling}
+Each option is applied alone to the uncompressed model, and its damage is measured on the output logits
+$\mathbf{Y}$ over a calibration set $\mathcal{C}$:
+\begin{equation}
+S(l,o) = \frac{\lVert \mathbf{Y} - \mathbf{Y}_{l,o} \rVert_F^2}{\lVert \mathbf{Y} \rVert_F^2}, \label{eq:sens}
+\end{equation}
+where $\mathbf{Y}_{l,o}$ are the logits with option $o$ applied to layer $l$. Only forward passes are required. Heads
+are removed in increasing order of their single-head score. As a second-order reference, a HAWQ-V2-style
+score~\cite{dong2020hawqv2} weights the parameter perturbation $\Delta W_o$ by the average Hessian trace of each matrix
+$W$ in the layer,
+\begin{equation}
+\mathcal{H}(l,o) = \sum_{W\in l} \frac{\operatorname{tr}(\mathbf{H}_W)}{n_W}\,\lVert \Delta W_o \rVert_2^2,
+\label{eq:hess}
+\end{equation}
+with $\operatorname{tr}(\mathbf{H}_W)$ estimated from 64 Hutchinson probes~\cite{hutchinson1989trace} and $n_W$ the
+number of entries of $W$. The cost of a combined option is the sum of its single-option scores, e.g.
+\begin{equation}
+c_{l,\,a4h6\_m4r96} = S(l,\mathrm{attn\,w4}) + S(l,\mathrm{heads\,6}) + S(l,\mathrm{mlp\,w4}) + S(l,\mathrm{svd\,96}).
+\label{eq:additive}
+\end{equation}
+
+\subsection{Budget-Constrained ILP and Greedy Refinement}
+With binary variables $x_{l,o}$ that select option $o$ for layer $l$, the allocation is
+\begin{align}
+\min_{x}\quad & \textstyle\sum_{l}\sum_{o\in\mathcal{O}_l} c_{l,o}\,x_{l,o} \label{eq:obj}\\
+\text{s.t.}\quad & \textstyle\sum_{l}\sum_{o} s_{l,o}\,x_{l,o} \le F, \label{eq:store}\\
+& \textstyle A + \sum_{l}\sum_{o} r_{l,o}\,x_{l,o} \le R, \label{eq:ram}\\
+& \textstyle\sum_{l}\sum_{o} t_{l,o}\,x_{l,o} \le T, \label{eq:lat}\\
+& \textstyle\sum_{o} x_{l,o} = 1\ \ \forall l,\qquad x_{l,o}\in\{0,1\}, \label{eq:onehot}
+\end{align}
+where $A$ is the activation working set. Options that are no better than another option of the same layer on cost,
+storage, RAM and latency are removed before solving, which preserves optimality. The program is solved with
+SCIP~\cite{scip} through OR-Tools~\cite{perron_ortools}; in the main allocation experiment every solve was proven
+optimal in 0.01--4.7\,s.
+
+Single-option scores rank options well, but they do not add up linearly once many layers are compressed together: in the
+tight scenarios, the Spearman correlation between summed $S$ and calibration perplexity across evaluated allocations
+fell to between $-0.85$ and $0.41$. \saja\ therefore refines the ILP solution on calibration data
+(Algorithm~\ref{alg:refine}). For the current allocation it measures each layer's in-context damage $\delta_l$ by
+restoring that layer to FP32, and rescales the costs of the layer as
+\begin{equation}
+c_{l,o} \leftarrow c_{l,o}\,\frac{\delta_l}{\hat{\delta}_l},\qquad \hat{\delta}_l = c_{l,o_l}, \label{eq:rescale}
+\end{equation}
+where $o_l$ is the option currently assigned to layer $l$. Held-out data are never used for selection.
+
+\begin{algorithm}[t]
+\caption{Exact allocation with greedy refinement}\label{alg:refine}
+\small
+\begin{algorithmic}[1]
+\REQUIRE costs $c_{l,o}$, budgets $(F,R,T)$, calibration set $\mathcal{C}$
+\ENSURE allocation $x$
+\STATE remove dominated options from every $\mathcal{O}_l$
+\STATE $x \leftarrow$ ILP solution of (\ref{eq:obj})--(\ref{eq:onehot}); $p \leftarrow \ppl_{\mathcal{C}}(x)$
+\LOOP
+  \FORALL{layers $l$}
+    \STATE $\delta_l \leftarrow p - \ppl_{\mathcal{C}}(x \text{ with } l \text{ in FP32})$; rescale $c_{l,\cdot}$ by (\ref{eq:rescale})
+  \ENDFOR
+  \STATE $\mathcal{K} \leftarrow$ 4 best untried ILP solutions under the new costs
+  \STATE $\mathcal{K} \leftarrow \mathcal{K}\,\cup$ best feasible single-layer swap of each layer
+  \STATE $x' \leftarrow \arg\min_{y\in\mathcal{K}} \ppl_{\mathcal{C}}(y)$
+  \IF{$\ppl_{\mathcal{C}}(x') < p$}
+    \STATE $x \leftarrow x'$; $p \leftarrow \ppl_{\mathcal{C}}(x')$
+  \ELSE
+    \STATE \textbf{return} $x$
+  \ENDIF
+\ENDLOOP
+\end{algorithmic}
+\end{algorithm}
+
+%% ===================================================================== IV. MODEL
+\section{Small Language Model}\label{sec:model}
+
+\subsection{Architecture and Training}
+The three decoders follow the Llama~2 block~\cite{touvron2023llama2} with RMSNorm, rotary position embeddings, a SwiGLU
+MLP and a tied embedding, a 2,048-token SentencePiece vocabulary trained on 200,000 stories, a head dimension of 32 and a
+context of 256 tokens (Table~\ref{tab:models}). They were trained from scratch in TensorFlow on the 2,119,233 TinyStories
+training stories (544M tokens) with batch 128 on Kaggle GPUs and exported to the llama2.c
+format~\cite{karpathy2023llama2c}, whose reloaded logits matched the trained models with full argmax agreement.
+
+\begin{table}[t]
+%% source: step_0/results/models/*/summary.json, step_0/results/STEP0_RESULTS.md, step_6/results/STEP6_REPORT.md (F, fp32)
+\centering
+\caption{Target decoders. FP32 perplexity on 512 held-out windows of 256 tokens with 95\% bootstrap intervals.}
+\label{tab:models}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcrcc@{}}
+\toprule
+Model & $d$ / $L$ / $H$ / $d_{\mathrm{ff}}$ & Params & Steps$\times$batch & FP32 PPL [95\% CI] \\
+\midrule
+1M & 128 / 4 / 4 / 352 & 1,066,112 & 10k$\times$128 & 5.575 [5.443, 5.719] \\
+3M & 192 / 6 / 6 / 512 & 3,049,920 & 15k$\times$128 & 4.197 [4.100, 4.298] \\
+8M & 256 / 9 / 8 / 704 & 7,754,496 & 20k$\times$128 & 3.564 [3.483, 3.646] \\
+\bottomrule
+\end{tabular}
+\vspace{\floatgap}
+\end{table}
+
+\subsection{Autoregressive Generation with a Bounded Quantized KV Cache}
+In the generation phase, each block appends one key and one value vector per head to its cache. In the trained models,
+the largest key channel is about three times the median channel (up to 3.9 times), whereas for values
+the ratio is 1.5--1.8. Keys are therefore quantized per channel, before the rotary embedding, with static scales
+calibrated offline (absolute maximum followed by a per-channel clipping search over ratios 0.5--1.0); the 1/16 of
+channels with the largest magnitude stay in INT8 and the rest use INT4. Values use per-token scales, one per token and
+head over 32 values. Following StreamingLLM~\cite{xiao2024streamingllm}, the cache holds $n_s=4$ sink tokens in FP16
+and a ring buffer of the last $W$ tokens; keys are rotated with their cache position when read, so no attention
+distance exceeds $n_s+W-1$. The nominal cache size is
+\begin{equation}
+M_{\mathrm{KV}} = \frac{2\,L\,h_{\mathrm{kv}}\,d_h\,(n_s+W)\,b}{8}\ \text{bytes}, \label{eq:kv}
+\end{equation}
+and the exact count used in (\ref{eq:ram}) adds the key scales, the outlier bitmask, the value scales and the FP16 sinks,
+per layer and per number of kept heads. The window $W$ and the key/value widths are selected by re-solving the ILP for
+each candidate scheme.
+
+\subsection{Quantization Setup}
+Weights use (\ref{eq:quant}) at 8, 4 or 3 bits with FP32 scales. On the device, activations entering each
+matrix--vector product are quantized to INT8 per group of 32 values (denoted A8). Sensitivity profiling and selection use
+256 calibration stories (54,795 tokens).
+
+%% ===================================================================== V. PLATFORM
+\section{Target Platform and Runtime}\label{sec:platform}
+
+\subsection{Device Budgets}
+Two device budgets are used. The microcontroller-class budget (an ESP32-S3-class target, referred to as the MCU budget)
+is $F=6{,}291{,}456$\,B of flash, $R=327{,}680$\,B of SRAM and $T=200$\,ms/token, with weights kept in flash. The
+Raspberry Pi~3~B+ budget is $F=33{,}554{,}432$\,B, $R=67{,}108{,}864$\,B and $T=25$\,ms/token, with weights in RAM. In
+addition, compression scenarios F30, F20, F15 and F12 limit storage to that percentage of the FP32 model, and F20+T25
+also limits the LUT latency to 25\% of the dense FP32 latency. No microcontroller board was used: the MCU budget is
+checked through exact file and arena byte counts.
+
+\subsection{Runtime Integration}
+The selected allocation is written to a packed model file: bit-packed INT8, INT4 or INT3 codes with one FP32 scale per
+32 weights, the two factors of every SVD-reduced matrix, attention matrices from which removed heads are physically cut,
+no data for dropped blocks, and the static key scales and outlier bitmask of the cache. A byte-exact size model
+reproduces all 35 runtime files. The C runtime provides scalar and NEON matrix--vector kernels for 8, 4 and 3 bits,
+with an A8 activation path in the style of the quantized llama2.c kernel~\cite{karpathy2023llama2c}, and maintains the
+ring-buffer cache. A static planner places a persistent
+region (residual stream and every layer's cache) and the transient activations, assigned by a liveness-based greedy
+first-fit, into one arena; the runtime performs two allocations at load time and none per token. All matrix dimensions
+are multiples of 32, so no kernel takes a remainder path.
+
+\subsection{Deployment Setup}
+All timings were measured on a Raspberry Pi~4 Model~B (Cortex-A72 at 1.8\,GHz, 2\,GB, gcc~14.2 with \texttt{-O3
+-mcpu=cortex-a72}) on one pinned core after a 0.5\,s warm-up, as the median of five runs of 256 greedy tokens, with
+cycle counts from the performance-monitoring unit. A thermal log confirms that every timed run finished before the
+first throttling flag. The Pi~4 replaces the Pi~3~B+ named in the budget, so its latencies are not Pi~3~B+ latencies.
+The allocation itself used a LUT of 354 decode kernels measured on the Kaggle CPU (median of seven repeats).
+
+%% ===================================================================== VI. RESULTS
+\section{Results}\label{sec:results}
+
+\subsection{Evaluation Setup}
+Perplexity (PPL) is reported on 512 held-out windows of 256 tokens (131,072 tokens) from the TinyStories validation
+split, which no selection step sees. Intervals are 95\% bootstrap intervals (about $\pm$2.5\% of PPL), and differences
+between methods use a paired bootstrap. The baselines are the best uniform bit-width that fits the budget, the same ILP
+with the Hessian score (\ref{eq:hess}) as cost (Hessian-ILP), with and without refinement, and TFLite post-training
+quantization (PTQ) executed by TFLM.
+
+\subsection{Microbenchmarks}
+Lower bit-width is not automatically faster. On the Kaggle CPU with plain C kernels, a $256\times704$ matrix--vector
+product took 203, 39, 210 and 207\,$\mu$s at FP32, INT8, INT4 and INT3, because unpacking dominates. With the NEON
+kernels on the Pi~4 and A8 activations, the same shape costs 0.37, 0.43 and 0.79 cycles per multiply--accumulate at
+INT8, INT4 and INT3, against 1.27 for FP32. End to end, NEON is 1.3--9.4$\times$ faster than the scalar code. A
+16-entry codebook kernel runs at 0.95--1.00 of the INT4 cycle count, so codebooks bring storage and quality, not speed,
+consistent with the kernel dependence observed for LUT-GEMM~\cite{park2024lutgemm}. Structure also matters: at matched
+parameter count on the 8M model (all INT8), dropping block~4 saved 11.1\% of decode time at PPL 5.502, while removing
+three heads in layers 1--8 saved 17.6\% at PPL 8.076 (base 3.348, 128 windows). On this core, width removal saved more
+time than depth removal, but at a larger quality cost, unlike the GPU setting of Shortened LLaMA~\cite{kim2024shortened}.
+These results motivate using measured latencies rather than bit-width as the latency model.
+
+\subsection{Sensitivity Proxy Evaluation}
+Table~\ref{tab:proxy} compares single-option proxies with the true perplexity change on the held-out set. The
+output-logit error $S$ is the best of the four forward metrics of the original study and exceeds the Hessian score on
+all three models. A supplementary comparison found that the Kullback--Leibler divergence of the logits ranks options even better
+(0.996--0.997) at the same forward-only cost; \saja\ retains $S$ because all reported allocations were computed with
+it, and the KL proxy is a direct candidate for future allocation. A random proxy gives $\rho\approx 0$. Per family, $S$
+stays above 0.9 for quantization, SVD, heads and block removal, except the 3M block removal (0.886 over six points).
+
+Profiling is cheap: with only eight calibration stories, $S$ keeps $\rho\geq 0.980$ and takes 3.4, 5.5 and 12.3\,s,
+against 21.1, 41.5 and 79.8\,s for the Hessian traces and 23.9, 113.9 and 438.0\,s for measuring every perplexity
+change. Summed over layers, $S$ ranks complete allocations across budgets with $\rho$ of 0.98--0.99, but within the
+tightest budget (F12) only with 0.67--0.78, which is where refinement is needed.
+
+\begin{table}[t]
+%% source: step_1/results/STEP1_RESULTS.md (S, local, block influence, saliency, Hessian); step_6/results/STEP6_REPORT.md A (KL, Fisher, weight MSE, random)
+\centering
+\caption{Spearman $\rho$ between single-option proxies and the measured $\Delta$PPL (67 / 129 / 228 layer--option
+pairs).}
+\label{tab:proxy}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Proxy & 1M & 3M & 8M \\
+\midrule
+$S$, output-logit error (\ref{eq:sens}) & \textbf{0.988} & \textbf{0.987} & \textbf{0.979} \\
+Block-output error & 0.967 & 0.973 & 0.964 \\
+Block influence ($1-\cos$) & 0.968 & 0.975 & 0.964 \\
+Activation-weighted saliency~\cite{sun2024wanda} & 0.887 & 0.866 & 0.851 \\
+Weight MSE & 0.931 & 0.944 & 0.930 \\
+Fisher & 0.981 & 0.981 & 0.974 \\
+Hessian trace (\ref{eq:hess}) & 0.955 & 0.947 & 0.932 \\
+\midrule
+KL divergence of logits & 0.997 & 0.997 & 0.996 \\
+Random (100 draws) & 0.008 & $-$0.014 & 0.012 \\
+\bottomrule
+\end{tabular}
+\vspace{\floatgap}
+\end{table}
+
+\subsection{End-to-End Allocation}
+Table~\ref{tab:alloc} and Fig.~\ref{fig:budget} report held-out perplexity for the budget scenarios. At F15, \saja\
+lowers perplexity by 5.553, 2.304 and 1.036 relative to uniform INT3, each with a paired interval below zero. For the
+8M model at F15, the ILP gives the tied classifier and blocks 2--8 INT4, keeps blocks 0--1 at INT3 and removes one head
+in block~0. At F12 and under the latency limit, no uniform setting fits, while \saja\ returns valid models. Because the INT4 and
+INT3 kernels of the allocation LUT were slower than INT8, the latency-limited solutions favour INT8 weights, head
+removal and block removal over 4-bit weights. Under the Pi~3~B+ budget every model fits in FP32, and the ILP returns the
+uncompressed model. At F30 every
+method ties with uniform INT8 (8M: $P(\text{better})=0.466$), so the benefit is confined to tight budgets. Refinement
+never increased held-out perplexity and improved 11 of 24 scenarios, most under the tightest budgets.
+
+Against the Hessian-ILP, \saja\ ties at F20 on the 3M and 8M models and at F15 on the 8M model, is better at F15 on
+the 3M model (4.773 against 4.792, paired interval below zero), and wins clearly at F12 (8M: 5.185 against 6.154) and under the latency limit, where the unrefined Hessian-ILP collapses to 763.912 on the 8M model. The Hessian
+cost is not uniformly worse: on the 1M model, the refined Hessian-ILP is lower at F15 (7.213 against 7.332) and at
+F20+T25 (52.463 against 55.919). Two extensions are reported separately from these training-free results. Optional
+knowledge distillation~\cite{hinton2015kd} with straight-through gradients~\cite{bengio2013ste} closes 25--92\% of the
+gap to FP32 (8M MCU budget: 3.848 to 3.775), and codebook weights in the spirit of Deep
+Compression~\cite{han2016deepcompression} lower the 8M F12 perplexity from 5.19 to 3.90.
+
+\begin{table}[t]
+%% source: step_2/results/STEP2_RESULTS.md and step_6/results/STEP6_REPORT.md (C, F); "--": no uniform setting fits
+\centering
+\caption{Held-out PPL per budget. H-ILP: Hessian-ILP; +R: with refinement; ``--'': no uniform setting fits.
+Best value per row in bold.}
+\label{tab:alloc}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Model & Budget & Uniform & H-ILP & H-ILP+R & \saja\ ILP & \saja+R \\
+\midrule
+1M & F20 & 6.299 & 5.998 & \textbf{5.990} & 5.998 & \textbf{5.990} \\
+   & F15 & 12.885 & 7.337 & \textbf{7.213} & 7.693 & 7.332 \\
+   & F12 & -- & 24.245 & 20.047 & 16.619 & \textbf{16.242} \\
+   & F20+T25 & -- & 83.210 & \textbf{52.463} & 56.737 & 55.919 \\
+\midrule
+3M & F20 & 4.512 & \textbf{4.359} & \textbf{4.359} & \textbf{4.359} & \textbf{4.359} \\
+   & F15 & 7.078 & 4.792 & 4.792 & \textbf{4.773} & \textbf{4.773} \\
+   & F12 & -- & 10.751 & 10.751 & 8.048 & \textbf{8.019} \\
+   & F20+T25 & -- & 142.464 & 24.782 & 19.855 & \textbf{18.713} \\
+\midrule
+8M & F20 & 3.724 & \textbf{3.638} & \textbf{3.638} & 3.639 & 3.639 \\
+   & F15 & 4.837 & \textbf{3.801} & \textbf{3.801} & \textbf{3.801} & \textbf{3.801} \\
+   & F12 & -- & 6.154 & 6.154 & 5.507 & \textbf{5.185} \\
+   & F20+T25 & -- & 763.912 & 9.344 & 8.572 & \textbf{7.748} \\
+\bottomrule
+\end{tabular}
+\vspace{\floatgap}
+\end{table}
+
+\begin{figure}[t]
+%% source: Table II values; F30 from step_6/results/STEP6_REPORT.md F (F30_uniform, F30_ilp_refined)
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=4.3cm,
+  xlabel={Storage budget (\% of FP32)}, ylabel={Held-out PPL},
+  xlabel style={font=\footnotesize}, ylabel style={font=\footnotesize},
+  ymode=log, xmin=10.5, xmax=31.5, ymin=3, ymax=20,
+  xtick={12,15,20,30}, ytick={3,4,5,7,10,15,20},
+  yticklabels={3,4,5,7,10,15,20},
+  tick label style={font=\scriptsize},
+  legend style={font=\tiny, at={(0.99,0.99)}, anchor=north east, legend columns=2, inner sep=1pt},
+  every axis plot/.append style={thick, mark size=1.6pt}]
+\addplot[black, mark=*] coordinates {(12,16.242) (15,7.332) (20,5.990) (30,5.578)};
+\addlegendentry{1M \saja}
+\addplot[black, dashed, mark=o] coordinates {(15,12.885) (20,6.299) (30,5.578)};
+\addlegendentry{1M uniform}
+\addplot[blue, mark=square*] coordinates {(12,8.019) (15,4.773) (20,4.359) (30,4.198)};
+\addlegendentry{3M \saja}
+\addplot[blue, dashed, mark=square] coordinates {(15,7.078) (20,4.512) (30,4.198)};
+\addlegendentry{3M uniform}
+\addplot[red, mark=triangle*] coordinates {(12,5.185) (15,3.801) (20,3.639) (30,3.564)};
+\addlegendentry{8M \saja}
+\addplot[red, dashed, mark=triangle] coordinates {(15,4.837) (20,3.724) (30,3.564)};
+\addlegendentry{8M uniform}
+\end{axis}
+\end{tikzpicture}
+\caption{Held-out PPL versus storage budget for \saja\ (ILP with refinement) and the best uniform setting. Uniform
+quantization has no feasible setting at F12.}
+\label{fig:budget}
+\vspace{\floatgap}
+\end{figure}
+
+\subsection{KV-Cache Compression and Long Generation}
+Table~\ref{tab:kv} isolates the cache at the full 256-token context. An INT8 cache costs no measurable perplexity. At
+INT4, per-channel keys roughly halve the error of per-token keys on the 1M and 3M models, outlier channels add a small
+gain for 2.7\% more cache bytes, and INT8 values remove about a third of the remaining error. Window length matters more
+than sinks for these models: a 128-token FP32 window costs only +0.02, a 64-token window +0.15 to +0.19, and at equal
+capacity adding sinks did not help (8M, $W=64$: +0.150 without sinks against +0.170 with four).
+
+Fig.~\ref{fig:longgen} follows 32 streams of 2,048 tokens, eight times the trained context. The full FP32 cache breaks
+down once attention distances exceed 256 positions and reaches a perplexity of 53.4 with 36.0\,MB of cache on the 8M
+model, whereas the bounded INT4 caches stay flat at 4.47 (201.4\,KB) and 4.19 (367.9\,KB). A NumPy decoder that holds the
+real packed cache confirms the byte model exactly (45,824, 103,104 and 206,208\,B for the three models with a 60-token
+window) and keeps that size from token 128 to token 1,024 of a sampled generation, where a dense FP32 cache would have
+grown to 4.2, 9.4 and 18.9\,MB. Under the MCU budget the
+effect is decisive. With a full 256-token cache, the cache took about 290\,KB of the 320\,KB RAM, the ILP had to prune
+heads heavily, and the 8M model lost +2.820 perplexity with an INT4 cache and +10.2 with an INT8 cache. The bounded cache with four sinks, a 60-token window, INT4 keys
+and INT8 values leaves room to keep all eight heads in every block and reduces the loss to +0.284 (PPL 3.848). Solving
+weights and cache sequentially, in either order, gives exactly the same result at this budget (5.5753, 4.2715 and
+3.8476), so the gain comes from the cache design rather than from a joint search.
+
+\begin{table}[t]
+%% source: step_3/results/STEP3_RESULTS.md section 2 (full 256-token context)
+\centering
+\caption{KV-cache schemes at the full 256-token context: 8M cache size and $\Delta$PPL relative to FP32.}
+\label{tab:kv}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrccc@{}}
+\toprule
+Scheme & KV (8M) & 1M & 3M & 8M \\
+\midrule
+INT8 K and V & 1.23\,MB & +0.000 & +0.000 & +0.001 \\
+INT4 per-token K and V & 720\,KB & +0.276 & +0.119 & +0.062 \\
+INT4 per-channel K, INT4 V & 657\,KB & +0.111 & +0.075 & +0.055 \\
+\quad + INT8 outlier channels & 675\,KB & +0.108 & +0.062 & +0.048 \\
+\quad + outliers, INT8 V & 963\,KB & +0.067 & +0.042 & +0.035 \\
+\bottomrule
+\end{tabular}
+\vspace{\floatgap}
+\end{table}
+
+\begin{figure}[t]
+%% source: step_3/results/STEP3_REPORT.md section 3c, tinystories-8m rows (dense_fp32, stream_k4c_o16_v4_s4w60, _s4w124)
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=4.0cm,
+  xlabel={Token position (end of 256-token bucket)}, ylabel={PPL},
+  xlabel style={font=\footnotesize}, ylabel style={font=\footnotesize},
+  ymode=log, xmin=200, xmax=2100, ymin=3, ymax=200,
+  xtick={256,512,768,1024,1280,1536,1792,2048},
+  ytick={4,10,30,100}, yticklabels={4,10,30,100},
+  tick label style={font=\scriptsize},
+  legend style={font=\tiny, at={(0.99,0.55)}, anchor=east, inner sep=1pt},
+  every axis plot/.append style={thick, mark size=1.5pt}]
+\addplot[black, mark=*] coordinates {(256,4.41) (512,13.75) (768,88.63) (1024,92.62) (1280,108.92) (1536,94.26)
+  (1792,100.91) (2048,128.80)};
+\addlegendentry{Full FP32 cache (36.0\,MB at end)}
+\addplot[red, mark=triangle*] coordinates {(256,4.69) (512,4.61) (768,4.30) (1024,4.47) (1280,4.50) (1536,4.31)
+  (1792,4.43) (2048,4.45)};
+\addlegendentry{4 sinks + 60, INT4 (201.4\,KB)}
+\addplot[blue, mark=square*] coordinates {(256,4.48) (512,4.30) (768,4.03) (1024,4.17) (1280,4.18) (1536,4.06)
+  (1792,4.15) (2048,4.17)};
+\addlegendentry{4 sinks + 124, INT4 (367.9\,KB)}
+\end{axis}
+\end{tikzpicture}
+\caption{8M perplexity per 256-token bucket over 2,048 generated positions (32 streams). The bounded caches keep memory
+fixed and perplexity flat beyond the 256-token training context.}
+\label{fig:longgen}
+\vspace{\floatgap}
+\end{figure}
+
+\subsection{Comparison with TinyML Compilers}
+The C runtime reproduces the simulator: argmax agreement with the reference decoder is 99.4--100\%, held-out
+perplexity is identical, and A8 activations cost at most 0.13\% of perplexity. Table~\ref{tab:device} lists the MCU-budget
+models on the Pi~4. All three fit the 6,291,456\,B file and 327,680\,B arena limits and decode in 1.805--3.365\,ms/token.
+With the ring buffer in use, the 8M model stays at 3.45--3.52\,ms/token from token 64 to token 1,023 (2.97 for the first
+64 tokens), so time and memory per token remain constant. In this model 43\% of the decode time is spent in MLP
+matrix--vector products and 28\% in attention with cache access. For reference, the uncompressed 8M model with an INT8
+full-context cache, which satisfies the Pi~3~B+ budget, runs at 11.769\,ms/token with a 1,236.8\,KB arena; every
+measured configuration stays far below the 25\,ms/token budget.
+
+For the TFLM comparison, the FP32 models were exported to TFLite as a single-token decoding step with the KV cache as
+input and output tensors and evaluated on the first 128 held-out windows. Full-integer TFLite PTQ raises 8M perplexity
+to 4.568, whereas the \saja\ MCU-budget model reaches 3.415 on the same windows while running 21.5$\times$ faster with a
+9.8$\times$ smaller arena. The FP32 TFLite model remains more accurate (3.167) but needs a 9,563.3\,KB arena. On the
+smaller models, TFLM INT8 needs 16.220 and 35.744\,ms/token with 644.9 and 1,370.8\,KB arenas at perplexity 6.102 and
+4.541, against 0.882 and 1.694\,ms/token, 163.1 and 259.2\,KB, and 5.385 and 3.916 for the \saja\ F20 models. TFLM
+runs its portable reference kernels on this Cortex-A core, so the speed gap includes kernel quality as well as
+compression.
+
+\begin{table}[t]
+%% source: (a) README Step 6 Pi re-validation table + step_5/results/STEP5_REPORT.md sections 1-3 (8M);
+%%         (b) step_5/results/STEP5_REPORT.md section 5. Sizes in KB as reported by each tool.
+\centering
+\caption{Raspberry Pi~4 (one core, NEON, A8). (a) MCU-budget models, full held-out set. (b) 8M model against TFLite
+on TFLM, first 128 held-out windows.}
+\label{tab:device}
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}llrrcc@{}}
+\toprule
+\multicolumn{6}{@{}l}{(a) MCU-budget models} \\
+Model & KV scheme & File (B) & Arena (B) & ms/token & PPL \\
+\midrule
+1M & K8/V8, full 256 & 4,304,576 & 288,144 & 1.805 & 5.575 \\
+3M & K4/V8, 4+124 & 5,870,272 & 265,376 & 2.794 & 4.272 \\
+8M & K4/V8, 4+60 & 6,221,120 & 276,864 & 3.365 & 3.848 \\
+\midrule
+\multicolumn{6}{@{}l}{(b) 8M deployment} \\
+\multicolumn{2}{@{}l}{Deployment} & Model (KB) & Arena (KB) & ms/token & PPL \\
+\midrule
+\multicolumn{2}{@{}l}{TFLite FP32 on TFLM} & 32,430.8 & 9,563.3 & 34.556 & 3.167 \\
+\multicolumn{2}{@{}l}{TFLite full-INT8 PTQ on TFLM} & 8,495.9 & 2,663.1 & 72.424 & 4.568 \\
+\multicolumn{2}{@{}l}{\saja\ MCU-budget model} & 6,075.3 & 270.4 & \textbf{3.365} & 3.415 \\
+\bottomrule
+\end{tabular}
+\vspace{\floatgap}
+\end{table}
+
+\subsection{Comparison with the State of the Art}
+Because the prior systems target different hardware, models and metrics, Table~\ref{tab:sota} compares capabilities
+rather than numbers. MCUBERT and Deeploy establish that transformers fit microcontroller-class memory, but neither
+allocates compression per layer by sensitivity; the LLM compression methods allocate within one family and do not
+consider device budgets or the KV cache. \saja\ is the only listed method that covers all seven properties.
+
+\begin{table}[t]
+%% source: Literature_Review_final.xlsx (methodology / limitation columns) and the base papers
+\centering
+\caption{Capability comparison. Dec.: decoder model; Layer: per-layer allocation; Multi: several compression families;
+Dev.: device storage/RAM/latency budgets; KV: KV-cache compression; H-free: no second-order information; T-free: no
+retraining required.}
+\label{tab:sota}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Method & Dec. & Layer & Multi & Dev. & KV & H-free & T-free \\
+\midrule
+MCUBERT~\cite{yang2024mcubert} & \xmark & \xmark & \xmark & \cmark & \xmark & \cmark & \xmark \\
+Deeploy~\cite{scherer2024deeploy} & \cmark & \xmark & \xmark & \cmark & \xmark & -- & -- \\
+OWQ~\cite{lee2024owq} & \cmark & \cmark & \xmark & \xmark & \xmark & \xmark & \cmark \\
+Shao et al.~\cite{shao2024oneshot} & \cmark & \cmark & \xmark & \xmark & \xmark & \xmark & \cmark \\
+LASER~\cite{sharma2024laser} & \cmark & \cmark & \xmark & \xmark & \xmark & \cmark & \cmark \\
+Shortened LLaMA~\cite{kim2024shortened} & \cmark & \cmark & \xmark & \xmark & \xmark & \cmark & \xmark \\
+\saja\ (ours) & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark \\
+\bottomrule
+\end{tabular}
+\vspace{\floatgap}
+\end{table}
+
+The study has clear limits. No microcontroller was run, so the MCU budget is supported by byte counts only and no
+energy is reported; latencies come from a Pi~4 rather than the Pi~3~B+ of the budget. Quality is measured as TinyStories
+perplexity only. The KL proxy ranks options better than $S$, refinement is needed because summed scores are not additive
+at tight budgets, the refined Hessian-ILP wins two 1M scenarios, and codebooks improve quality but not speed. Finally,
+the allocation-time storage model counted weights only; the exact runtime-file model was needed to re-solve the 3M
+MCU-budget model so that its file fits.
+
+%% ===================================================================== VII. CONCLUSION
+\section{Conclusion}\label{sec:conclusion}
+This paper presented \saja, a retraining-free method that allocates weight bit-width, attention heads, MLP rank, block
+removal and a KV-cache scheme per layer of a decoder SLM under storage, RAM and latency budgets. A forward-only
+output-logit score ranks compression options with $\rho$ of 0.979--0.988 at a fraction of the cost of Hessian traces,
+an exact ILP with greedy refinement improves on uniform quantization wherever the budget is tight, and a bounded,
+per-channel quantized cache keeps decoding memory constant and makes the MCU budget reachable for the 8M model with a
+perplexity increase of +0.284. On a Raspberry Pi~4 core, the resulting model decodes 21.5 times faster than TFLM INT8
+with a smaller arena and lower perplexity. Future work will run the packed models on microcontroller boards with energy
+measurement, evaluate downstream tasks beyond TinyStories perplexity, and allocate with the KL proxy.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

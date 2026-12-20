@@ -1,0 +1,128 @@
+{
+  "tinystories-1m": {
+    "model": "tinystories-1m",
+    "config": {
+      "name": "tinystories-1m",
+      "dim": 128,
+      "n_layers": 4,
+      "n_heads": 4,
+      "vocab_size": 2048,
+      "max_seq_len": 256,
+      "n_kv_heads": 4,
+      "multiple_of": 32,
+      "hidden_dim": 352,
+      "norm_eps": 1e-05,
+      "rope_theta": 10000.0,
+      "head_dim": 32,
+      "n_params": 1066112
+    },
+    "train": {
+      "lr": 0.001,
+      "steps": 10000,
+      "batch": 128,
+      "seq_len": 256,
+      "tokens_seen": 327680000,
+      "replicas": 1,
+      "mixed_precision": true,
+      "seconds": 889.4,
+      "tokens_per_s": 368440
+    },
+    "heldout_loss_before": 7.6086,
+    "heldout_ppl_before": 2015.489,
+    "heldout_loss_after": 1.8476,
+    "heldout_ppl_after": 6.345,
+    "final_train_loss": 1.8286,
+    "llama2c_bin": "tinystories-1m.bin",
+    "llama2c_bin_bytes": 4297244,
+    "export_check": {
+      "max_abs_logit_diff": 1.239776611328125e-05,
+      "argmax_agreement": 1.0,
+      "passed": true
+    },
+    "sample": "Once upon a time, there was a little girl named Lily. She loved to play outside in the sunshine. One day, she saw a big, scary dog running towards her. The dog was scared and ran away.\n\nLily's mom came to the house and saw the dog. She told Lily that the dog was not safe. Lily felt sad and scared. She wanted to help the dog.\n\nThey went to the dog and said, \"Don't worry, we will help you.\" They walked to the dog and the dog's owner. They walked to the dog and said, \"Hello, dog. What's your name?\"\n\nThe dog barked and licked Lily's face. Lily was happy"
+  },
+  "tinystories-3m": {
+    "model": "tinystories-3m",
+    "config": {
+      "name": "tinystories-3m",
+      "dim": 192,
+      "n_layers": 6,
+      "n_heads": 6,
+      "vocab_size": 2048,
+      "max_seq_len": 256,
+      "n_kv_heads": 6,
+      "multiple_of": 32,
+      "hidden_dim": 512,
+      "norm_eps": 1e-05,
+      "rope_theta": 10000.0,
+      "head_dim": 32,
+      "n_params": 3049920
+    },
+    "train": {
+      "lr": 0.0008,
+      "steps": 15000,
+      "batch": 128,
+      "seq_len": 256,
+      "tokens_seen": 491520000,
+      "replicas": 1,
+      "mixed_precision": true,
+      "seconds": 2777.6,
+      "tokens_per_s": 176961
+    },
+    "heldout_loss_before": 7.6366,
+    "heldout_ppl_before": 2072.649,
+    "heldout_loss_after": 1.5707,
+    "heldout_ppl_after": 4.81,
+    "final_train_loss": 1.5443,
+    "llama2c_bin": "tinystories-3m.bin",
+    "llama2c_bin_bytes": 12232476,
+    "export_check": {
+      "max_abs_logit_diff": 1.2874603271484375e-05,
+      "argmax_agreement": 1.0,
+      "passed": true
+    },
+    "sample": "Once upon a time, there was a little girl named Lily. She loved to play outside in the sunshine. One day, she saw a big, scary dog. The dog was barking and running around. Lily was scared and didn't know what to do.\n\nSuddenly, a man came and took Lily's hand. He said, \"Don't worry, I'll protect you.\" He took Lily's hand and they walked together. They walked and walked until they reached the park. Lily was happy to be safe and warm.\n\nAfter a while, the man said, \"I'm glad you're safe. I'm glad you're safe.\" Lily smiled and said, \"I"
+  },
+  "tinystories-8m": {
+    "model": "tinystories-8m",
+    "config": {
+      "name": "tinystories-8m",
+      "dim": 256,
+      "n_layers": 9,
+      "n_heads": 8,
+      "vocab_size": 2048,
+      "max_seq_len": 256,
+      "n_kv_heads": 8,
+      "multiple_of": 32,
+      "hidden_dim": 704,
+      "norm_eps": 1e-05,
+      "rope_theta": 10000.0,
+      "head_dim": 32,
+      "n_params": 7754496
+    },
+    "train": {
+      "lr": 0.0006,
+      "steps": 20000,
+      "batch": 128,
+      "seq_len": 256,
+      "tokens_seen": 655360000,
+      "replicas": 1,
+      "mixed_precision": true,
+      "seconds": 7560.2,
+      "tokens_per_s": 86686
+    },
+    "heldout_loss_before": 7.6428,
+    "heldout_ppl_before": 2085.653,
+    "heldout_loss_after": 1.4133,
+    "heldout_ppl_after": 4.11,
+    "final_train_loss": 1.3786,
+    "llama2c_bin": "tinystories-8m.bin",
+    "llama2c_bin_bytes": 31050780,
+    "export_check": {
+      "max_abs_logit_diff": 1.1444091796875e-05,
+      "argmax_agreement": 1.0,
+      "passed": true
+    },
+    "sample": "Once upon a time, there was a little girl named Lily. She loved to play outside in the sunshine. One day, she saw a big, scary dog. The dog barked and Lily got scared. She ran to her mommy and said, \"Mommy, there's a big, scary dog in the park!\"\n\nMommy said, \"Don't worry, Lily. The dog is friendly. He won't hurt you.\" Lily felt better and went back to playing. She saw a man with a big, red ball. He was throwing the ball and catching it. Lily wanted to play too, so she threw the ball too. The man caught it and gave it back to Lily.\n\nLily was so happy"
+  }
+}

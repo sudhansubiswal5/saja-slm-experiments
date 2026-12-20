@@ -1,0 +1,6 @@
+checks failed in the run: ['K6_data', 'K7_numpy_decoder']
+verdicts: {'A1': 'corrected', 'A2': 'corrected', 'A3': 'supported', 'A4': 'supported for .saja; .sajb bytes not checked (only on the Pi)', 'A5': 'descriptive', 'A6': 'corrected', 'A7': 'descriptive'}
+recomputed: {"plans": 52, "code groups": 107640, "f32 blobs": 1006, "saja files": 42, "clustered files": 10, "recorded blobs": 1473, "values": 1000, "CIs re-bootstrapped": 47, "KD rows": 104, "C runtime rows": 52, "published files": 74}
+MCU files: [('1m', 'esp32s3', 4304576, 291984), ('3m', 'esp32s3', 5870272, 265376), ('8m', 'esp32s3', 6234816, 306896), ('8m', 'esp32s3_kd', 6234816, 306896), ('8m', 'on_esp32s3', 6277376, 276864)]
+intervals that touch 0 with other draws: none
+ERRORS: 0

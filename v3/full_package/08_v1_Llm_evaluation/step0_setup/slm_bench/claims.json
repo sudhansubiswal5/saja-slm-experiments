@@ -1,0 +1,78 @@
+{
+  "S1": {
+    "verdict": "supported",
+    "rule": "J/token 1M < 3M < 8M, repeat ranges not overlapping",
+    "j_per_token_range": {
+      "1M": [
+        0.06442,
+        0.06664
+      ],
+      "3M": [
+        0.13791,
+        0.14322
+      ],
+      "8M": [
+        0.23388,
+        0.23983
+      ]
+    },
+    "repeats": {
+      "1M": 3,
+      "3M": 3,
+      "8M": 3
+    }
+  },
+  "S2": {
+    "verdict": "supported for 3M, 8M; 1M invalid",
+    "rule": "step-energy x published steps vs power x published time within 15 % (all models)",
+    "rel_diff": {
+      "1M": 0.9049,
+      "3M": 0.031,
+      "8M": 0.0412
+    },
+    "measured_over_published_s_per_step": {
+      "1M": 10.52,
+      "3M": 1.03,
+      "8M": 0.96
+    },
+    "invalid": {
+      "1M": "measured s/step > 1.5x published: train.bin read lazily from disk, the measurement is disk-bound (re-run with the tokens in RAM not done)"
+    }
+  },
+  "S3": {
+    "verdict": "not testable",
+    "reason": "RAPL not readable on the Kaggle CPU (plan: no estimate)"
+  },
+  "S4": {
+    "verdict": "supported",
+    "measure": "runtime_s",
+    "rule": "k16 / INT4 > 1 in every repeat (zig cc)",
+    "ratio_min_max": {
+      "1M": [
+        2.644,
+        2.769
+      ],
+      "3M": [
+        2.702,
+        3.274
+      ],
+      "8M": [
+        2.948,
+        3.161
+      ]
+    }
+  },
+  "S5": {
+    "verdict": "supported",
+    "measure": "runtime_s",
+    "rule": "INT8 lowest in every repeat, every compiler and model",
+    "int8_lowest": {
+      "gcc 1M": "5/5",
+      "gcc 3M": "5/5",
+      "gcc 8M": "5/5",
+      "zig cc 1M": "5/5",
+      "zig cc 3M": "5/5",
+      "zig cc 8M": "5/5"
+    }
+  }
+}

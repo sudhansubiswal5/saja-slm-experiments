@@ -1,0 +1,74 @@
+{
+ "model": "tinystories-1m",
+ "config": {
+  "name": "tinystories-1m",
+  "dim": 128,
+  "n_layers": 4,
+  "n_heads": 4,
+  "vocab_size": 2048,
+  "max_seq_len": 256,
+  "n_kv_heads": 4,
+  "multiple_of": 32,
+  "hidden_dim": 352,
+  "norm_eps": 1e-05,
+  "rope_theta": 10000.0,
+  "head_dim": 32,
+  "n_params": 1066112
+ },
+ "base_ppl": NaN,
+ "eval_windows": 0,
+ "eval_tokens": 0,
+ "calibration_stories": 8,
+ "calibration_tokens": 1468,
+ "n_options": 85,
+ "head_order_least_sensitive_first": {
+  "0": [
+   1,
+   0,
+   2,
+   3
+  ],
+  "1": [
+   0,
+   2,
+   1,
+   3
+  ],
+  "2": [
+   1,
+   2,
+   0,
+   3
+  ],
+  "3": [
+   1,
+   2,
+   3,
+   0
+  ]
+ },
+ "instrumented_forward_max_abs_diff": 0.0,
+ "hutchinson_samples": 64,
+ "timing_s": {
+  "profile_s": 2.3,
+  "hessian_s": 0.0,
+  "dppl_s": 0.0
+ },
+ "passes": {
+  "profile_forward_batches": 85,
+  "dppl_forward_batches": 0,
+  "hvp_batches": 0
+ },
+ "total_s": 3.0,
+ "gpu": [
+  "/physical_device:GPU:0"
+ ],
+ "score": "S = out_err = KL(p_FP32 || p_option), mean over calibration tokens; out_err_s = relative logit error ||Y - Y_o||^2 / ||Y||^2 (the published Step 1 S)",
+ "n_options_by_family": {
+  "quant": 27,
+  "cluster": 18,
+  "svd": 8,
+  "heads": 28,
+  "drop": 4
+ }
+}

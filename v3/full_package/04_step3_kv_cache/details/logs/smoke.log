@@ -1,0 +1,119 @@
+    eval set step0_rest: {'set': 'step0_rest', 'windows': 128, 'tokens': 32768, 'step0_windows': [512, 639], 'target_tokens_set1': [1, 131072], 'target_tokens_set2': [131073, 163840], 'identical_windows': 0, 'first512_equal_step0_windows': True, 'shared_boundary_token': 'token 131072 = last target of window 511 and first input of window 512'}
+[A] tinystories-1m quant     fp32                     cache 256 tok KV   1024.0 KB  calib 5.7019 eval 5.5753 rest 7.6657 cstream 6.3090
+[A] tinystories-1m quant     k8c_v8                   cache 256 tok KV    274.0 KB  calib 5.7021 eval 5.5753 rest 7.6662 cstream 6.3080
+[A] tinystories-1m quant     k4t_v4                   cache 256 tok KV    160.0 KB  calib 5.9857 eval 5.8511 rest 8.0295 cstream 6.6223
+[A] tinystories-1m quant     k4c_v4                   cache 256 tok KV    146.0 KB  calib 5.8134 eval 5.6864 rest 7.8136 cstream 6.4544
+[A] tinystories-1m quant     k4c_o16_v4               cache 256 tok KV    150.1 KB  calib 5.8039 eval 5.6838 rest 7.8087 cstream 6.4473
+[A] tinystories-1m quant     k4c_o16_v8               cache 256 tok KV    214.1 KB  calib 5.7702 eval 5.6427 rest 7.7533 cstream 6.4008
+[A] tinystories-1m window    fp32_s0w64               cache  64 tok KV    256.0 KB  calib 6.0075 eval 5.7394 rest 7.9496 cstream 6.5013
+[A] tinystories-1m window    fp32_s4w60               cache  64 tok KV    256.0 KB  calib 6.1492 eval 5.7687 rest 7.9867 cstream 6.5332
+[A] tinystories-1m cand      n3_k4v8_s4w60            cache  64 tok KV     59.8 KB  calib 6.2274 eval 5.8286 rest 8.0686 cstream 6.6173
+[A] tinystories-1m ablation  k4c_v4_noclip            cache 256 tok KV    146.0 KB  calib 5.8285 eval 5.6836 rest 7.8346 cstream 6.4377
+[A] tinystories-1m ablation  n3_k4v8_s4w60_noclip     cache  64 tok KV     59.8 KB  calib 6.2161 eval 5.8301 rest 8.0780 cstream 6.6150
+[A] tinystories-1m ablation  k4v8_s0w64               cache  64 tok KV     55.1 KB  calib 6.0662 eval 5.7943 rest 8.0185 cstream 6.5707
+[A] tinystories-1m baseline  stream16_s4w28           cache  32 tok KV     64.0 KB  calib 7.3872 eval 6.4073 rest 9.0051 cstream 7.2565
+[A] tinystories-1m baseline  kivi4_R32                cache 256 tok KV    204.7 KB  calib 5.7084 eval 5.5794 rest 7.6668 cstream 6.3156
+[A] tinystories-1m baseline  kivi2_R128               cache 256 tok KV    304.8 KB  calib 5.7346 eval 5.6010 rest 7.6971 cstream 6.3415
+[B] tinystories-1m dense_fp32                 KV at 2048    8192.0 KB  PPL 68.7309  7.63 39.44 88.67 96.48 141.89 86.83 130.61 120.19
+[B] tinystories-1m n3_k4v8_s4w60              KV at 2048      59.8 KB  PPL 7.6204  8.02 10.16 7.05 7.53 6.77 8.13 6.69 7.14
+[B] tinystories-1m stream16_s4w28             KV at 2048      64.0 KB  PPL 8.6852  8.88 11.65 7.54 8.22 7.52 9.76 8.38 8.21
+[B] tinystories-1m kivi4_R32                  KV at 2048    1324.7 KB  PPL 69.1208  7.64 39.46 89.16 97.72 143.19 87.38 132.44 119.64
+[C] tinystories-1m ref_k4c_o16_v4_s4w60     300 tok max|dlogit| 1.12e-04 argmax 1.0000 PPL 8.5689 / 8.5689 bytes 45824 / 45824
+[C] tinystories-1m n3_k4v8_s4w124           300 tok max|dlogit| 3.75e-01 argmax 1.0000 PPL 8.1958 / 8.1978 bytes 115456 / 115456
+[C] tinystories-1m n6_k8v8_s4w252           300 tok max|dlogit| 4.59e-03 argmax 1.0000 PPL 7.9698 / 7.9698 bytes 284416 / 284416
+[C] tinystories-1m stream16_s4w28           256 tok max|dlogit| 3.78e-03 argmax 1.0000 PPL 8.3967 / 8.3967 bytes 65536 / 65536
+WARNING:tensorflow:5 out of the last 5 calls to <function KVSim.logits_fn.<locals>.<lambda>.<locals>.<lambda> at 0x7f1bdfa38b80> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+[C] tinystories-1m kivi4_R32                256 tok max|dlogit| 7.67e-02 argmax 1.0000 PPL 6.9352 / 6.9358 bytes 209600 / 209600
+    eval set step0_rest: {'set': 'step0_rest', 'windows': 128, 'tokens': 32768, 'step0_windows': [512, 639], 'target_tokens_set1': [1, 131072], 'target_tokens_set2': [131073, 163840], 'identical_windows': 0, 'first512_equal_step0_windows': True, 'shared_boundary_token': 'token 131072 = last target of window 511 and first input of window 512'}
+=== repro tinystories-1m: base calib 5.701911 eval 5.575331 rest 7.665677 cstream 6.309045
+[D] repro tinystories-1m n3_k4v4_s4w60      file 4,280,256 (ok) RAM 58.5 KB calib 6.2749 eval 5.8660 rest 8.1228 cstream 6.6617 win A clust 0 [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32] 10 s
+[D] repro tinystories-1m n3_k4v8_s4w60      file 4,280,256 (ok) RAM 73.5 KB calib 6.2274 eval 5.8286 rest 8.0686 cstream 6.6173 win A clust 0 [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32] 8 s
+[D] repro tinystories-1m n6_k8v8_s4w252     file 4,304,576 (ok) RAM 294.5 KB calib 5.7025 eval 5.5818 rest 7.6777 cstream 6.3309 win A clust 0 [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32] 9 s
+    eval set step0_rest: {'set': 'step0_rest', 'windows': 128, 'tokens': 32768, 'step0_windows': [512, 639], 'target_tokens_set1': [1, 131072], 'target_tokens_set2': [131073, 163840], 'identical_windows': 0, 'first512_equal_step0_windows': True, 'shared_boundary_token': 'token 131072 = last target of window 511 and first input of window 512'}
+=== rt_off tinystories-1m: base calib 5.701911 eval 5.575331 rest 7.665677 cstream 6.309045
+[D] rt_off tinystories-1m n3_k4v4_s4w60      file 4,280,256 (ok) RAM 58.5 KB calib 6.2749 eval 5.8660 rest 8.1228 cstream 6.6617 win A clust 0 [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32] 10 s
+[D] rt_off tinystories-1m n3_k4v8_s4w60      file 4,280,256 (ok) RAM 73.5 KB calib 6.2274 eval 5.8286 rest 8.0686 cstream 6.6173 win A clust 0 [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32] 9 s
+[D] rt_off tinystories-1m n6_k8v8_s4w252     file 4,304,576 (ok) RAM 294.5 KB calib 5.7025 eval 5.5818 rest 7.6777 cstream 6.3309 win A clust 0 [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32] 8 s
+[D] rt_off tinystories-1m stream16_s4w28     file 4,272,064 (ok) RAM 77.2 KB calib 7.3872 eval 6.4073 rest 9.0051 cstream 7.2565 win A clust 0 [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32] 5 s
+[D] rt_off tinystories-1m kivi4_R32          file 4,300,736 (ok) RAM 221.4 KB calib 5.7084 eval 5.5794 rest 7.6668 cstream 6.3156 win A clust 0 [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32] 6 s
+    eval set step0_rest: {'set': 'step0_rest', 'windows': 128, 'tokens': 32768, 'step0_windows': [512, 639], 'target_tokens_set1': [1, 131072], 'target_tokens_set2': [131073, 163840], 'identical_windows': 0, 'first512_equal_step0_windows': True, 'shared_boundary_token': 'token 131072 = last target of window 511 and first input of window 512'}
+=== rt_on tinystories-1m: base calib 5.701911 eval 5.575331 rest 7.665677 cstream 6.309045
+[D] rt_on tinystories-1m n3_k4v4_s4w60      file 4,280,256 (ok) RAM 58.5 KB calib 6.2749 eval 5.8660 rest 8.1228 cstream 6.6617 win A clust 0 [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32] 19 s
+[D] rt_on tinystories-1m n3_k4v8_s4w60      file 4,280,256 (ok) RAM 73.5 KB calib 6.2274 eval 5.8286 rest 8.0686 cstream 6.6173 win A clust 0 [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32] 17 s
+[D] rt_on tinystories-1m n6_k8v8_s4w252     file 4,304,576 (ok) RAM 294.5 KB calib 5.7025 eval 5.5818 rest 7.6777 cstream 6.3309 win A clust 0 [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32] 17 s
+[D] rt_on tinystories-1m stream16_s4w28     file 4,272,064 (ok) RAM 77.2 KB calib 7.3872 eval 6.4073 rest 9.0051 cstream 7.2565 win B clust 0 [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32] 7 s
+[D] rt_on tinystories-1m kivi4_R32          file 4,300,736 (ok) RAM 221.4 KB calib 5.7084 eval 5.5794 rest 7.6668 cstream 6.3156 win A clust 0 [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32] 9 s
+    eval set step0_rest: {'set': 'step0_rest', 'windows': 128, 'tokens': 32768, 'step0_windows': [512, 639], 'target_tokens_set1': [1, 131072], 'target_tokens_set2': [131073, 163840], 'identical_windows': 0, 'first512_equal_step0_windows': True, 'shared_boundary_token': 'token 131072 = last target of window 511 and first input of window 512'}
+=== wt_off tinystories-1m: base calib 5.701911 eval 5.575331 rest 7.665677 cstream 6.309045
+[D] wt_off tinystories-1m n3_k4v8_s4w60      file 4,280,256 (ok) RAM 73.5 KB calib 6.2274 eval 5.8286 rest 8.0686 cstream 6.6173 win A clust 0 [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32] 10 s
+    eval set step0_rest: {'set': 'step0_rest', 'windows': 128, 'tokens': 32768, 'step0_windows': [512, 639], 'target_tokens_set1': [1, 131072], 'target_tokens_set2': [131073, 163840], 'identical_windows': 0, 'first512_equal_step0_windows': True, 'shared_boundary_token': 'token 131072 = last target of window 511 and first input of window 512'}
+=== wt_on tinystories-1m: base calib 5.701911 eval 5.575331 rest 7.665677 cstream 6.309045
+[D] wt_on tinystories-1m n3_k4v8_s4w60      file 4,280,256 (ok) RAM 73.5 KB calib 6.2274 eval 5.8286 rest 8.0686 cstream 6.6173 win A clust 0 [w32 a32h4_m32 a32h4_m32 a32h4_m32 a32h4_m32] 19 s
+    eval set step0_rest: {'set': 'step0_rest', 'windows': 128, 'tokens': 32768, 'step0_windows': [512, 639], 'target_tokens_set1': [1, 131072], 'target_tokens_set2': [131073, 163840], 'identical_windows': 0, 'first512_equal_step0_windows': True, 'shared_boundary_token': 'token 131072 = last target of window 511 and first input of window 512'}
+[E] repro tinystories-1m: joint n6_k8v8_s4w252 5.5818; weights->cache n6_k8v8_s4w252 5.5818; cache->weights n6_k8v8_s4w252 5.5818
+    eval set step0_rest: {'set': 'step0_rest', 'windows': 128, 'tokens': 32768, 'step0_windows': [512, 639], 'target_tokens_set1': [1, 131072], 'target_tokens_set2': [131073, 163840], 'identical_windows': 0, 'first512_equal_step0_windows': True, 'shared_boundary_token': 'token 131072 = last target of window 511 and first input of window 512'}
+[E] rt_off tinystories-1m: joint n6_k8v8_s4w252 5.5818; weights->cache n6_k8v8_s4w252 5.5818; cache->weights n6_k8v8_s4w252 5.5818
+    eval set step0_rest: {'set': 'step0_rest', 'windows': 128, 'tokens': 32768, 'step0_windows': [512, 639], 'target_tokens_set1': [1, 131072], 'target_tokens_set2': [131073, 163840], 'identical_windows': 0, 'first512_equal_step0_windows': True, 'shared_boundary_token': 'token 131072 = last target of window 511 and first input of window 512'}
+[E] rt_on tinystories-1m: joint n6_k8v8_s4w252 5.5818; weights->cache n6_k8v8_s4w252 5.5818; cache->weights n6_k8v8_s4w252 5.5818
+# Step 3 (v3): run report (generated by `step3_v3.py --report`)
+
+Models: ['1M']. Runs: ['repro', 'rt_off', 'rt_on', 'wt_off', 'wt_on'].
+
+Paired bootstrap: 1,000 resamples (seed 0), percentile 95 % CI, one index set per model and set.
+
+## Checks
+
+- **K1a_published_step3: pass** `{"max_abs": 2.5287832183806813e-07}`
+- **K1b_repro_step6kl: pass** `{"max_abs": 2.863417050136263e-07}`
+- **K1c_recorded_clustering: FAIL** `{"max_abs": null}`
+- **K2_file_bytes: pass** `{"files": 50, "mismatches": []}`
+- **K3_codebooks: pass** `{"checked": 4}`
+- **K4_base_ppl: pass** `{"max_abs": 1.2981080210749951e-08}`
+- **K5_budget: pass** `{"allocations": 45, "violations": []}`
+- **K6_unseen_set: pass** `{"info": {"set": "step0_rest", "windows": 128, "tokens": 32768, "step0_windows": [512, 639], "target_tokens_set1": [1, 131072], "target_tokens_set2": [131073, 163840], "identical_windows": 0, "first512_equal_step0_windows": true, "shared_boundary_token": "token 131072 = last target of window 511 and first input of window 512"}}`
+- **K7_solver: pass** `{"counts": {"optimal": 153}, "note": "'infeasible' appears only for K-best alternatives after no-good cuts, or for a scheme that does not fit", "max_first_solve_s": [0.0138, "rt_on", "tinystories-1m", "kivi4_R32"]}`
+- **K8_packed_bytes: pass** `{"cases": 125, "bad": []}`
+- **K9_reference_decoders: pass** `{}`
+
+## Verdicts (automatic)
+
+| claim | verdict | evidence |
+|---|---|---|
+| V1 | supported | `{"decoders": 5, "failed": []}` |
+| V2 | descriptive | `{"rows": 16}` |
+| V3 | supported | `{"allocations": 45, "ram_mismatches": []}` |
+| V4 | supported | `{"rows": [{"run": "repro", "model": "tinystories-1m", "selected": "n6_k8v8_s4w252", "calib": 5.7025098990130765, "runner_up": "n3_k4v8_s4w60", "runner_up_calib": 6.2273593412135995, "cstream_pick": "n6_k8v8_s4w252", "n_candidates": 3, "calib_diff_to_runner_up": [-0.524849442200523, -0.561295373837026, -0.49073424793578174], "eval": {"best": "n6_k8v8_s4w252", "ppl_selected": 5.581796745552799, "ppl_best": 5.581796745552799, "regret": 0.0, "ci": [0.0, 0.0], "ok": true, "cstream_regret": 0.0}, "rest": {"best": "n6_k8v8_s4w252", "ppl_selected": 7.677674061610851, "ppl_best": 7.677674061610851, "re` |
+| V5 | supported | `{"sequential_worse_than_joint": []}` |
+| V6 | None | `{"v3_setting": [{"storage": "rt", "model": "tinystories-1m", "scheme_off": "n6_k8v8_s4w252", "scheme_on": "n6_k8v8_s4w252", "same_allocation": true, "clustered": [], "n_k16": 0, "n_k8": 0, "file_bytes_on": 4304576, "file_bytes_off": 4304576, "file_fits_on": true, "file_fits_off": true, "calib_off": 5.702509883058734, "calib_on": 5.702509865508956, "eval": [0.0, 0.0, 0.0, 5.581796737755118, 5.5817967546500915], "rest": [0.0, 0.0, 0.0, 7.6776740830620245, 7.677674075911633]}, {"storage": "wt", "model": "tinystories-1m", "scheme_off": "n3_k4v8_s4w60", "scheme_on": "n3_k4v8_s4w60", "same_allocatio` |
+| V7 | descriptive | `{"better_everywhere": false, "rows": [{"run": "rt_off", "model": "tinystories-1m", "baseline": "StreamingLLM-only FP16", "selected": "stream16_s4w28", "eval_set": "step1_512", "ppl_a": 5.581796737755118, "ppl_b": 6.407343803568477, "diff": -0.8255470658133586, "ci_lo": -0.8667555462666251, "ci_hi": -0.7895437552793994, "sig": "below 0"}, {"run": "rt_off", "model": "tinystories-1m", "baseline": "StreamingLLM-only FP16", "selected": "stream16_s4w28", "eval_set": "step0_rest", "ppl_a": 7.6776740830620245, "ppl_b": 9.00508170221406, "diff": -1.3274076191520354, "ci_lo": -1.4418702549506375, "ci_hi` |
+
+## A. Cache on FP32 weights (dPPL vs FP32; 512 / unseen)
+
+| part | scheme | 1M KV KB | 1M PPL 512 (dPPL) | 1M unseen dPPL |
+|---|---|---|---|---|
+| quant | fp32 | 1024.0 | 5.5753 (+0.0000) | +0.0000 |
+| quant | k8c_v8 | 274.0 | 5.5753 (-0.0000) | +0.0005 |
+| quant | k4t_v4 | 160.0 | 5.8511 (+0.2757) | +0.3638 |
+| quant | k4c_v4 | 146.0 | 5.6864 (+0.1111) | +0.1480 |
+| quant | k4c_o16_v4 | 150.1 | 5.6838 (+0.1085) | +0.1430 |
+| quant | k4c_o16_v8 | 214.1 | 5.6427 (+0.0674) | +0.0876 |
+| window | fp32_s0w64 | 256.0 | 5.7394 (+0.1640) | +0.2840 |
+| window | fp32_s4w60 | 256.0 | 5.7687 (+0.1934) | +0.3210 |
+| cand | n3_k4v8_s4w60 | 59.8 | 5.8286 (+0.2532) | +0.4029 |
+| ablation | k4c_v4_noclip | 146.0 | 5.6836 (+0.1083) | +0.1690 |
+| ablation | n3_k4v8_s4w60_noclip | 59.8 | 5.8301 (+0.2548) | +0.4123 |
+| ablation | k4v8_s0w64 | 55.1 | 5.7943 (+0.2189) | +0.3528 |
+| baseline | stream16_s4w28 | 64.0 | 6.4073 (+0.8320) | +1.3394 |
+| baseline | kivi4_R32 | 204.7 | 5.5794 (+0.0041) | +0.0011 |
+| baseline | kivi2_R128 | 304.8 | 5.6010 (+0.0257) | +0.0314 |
+
+## B. Long generation (32 x 2,048 tokens)
+
+| model | scheme | KV KB at the end | PPL | buckets |
+|---|---|---|---|---|
+| 1M | dense_fp32 | 8192.0 | 68.731 | 7.63 39.44 88.67 96.48 141.89 86.83 130.61 120.19 |
+| 1M | n3_k4v8_s4w60 | 59.8 | 7.620 | 8.02 10.16 7.05 7.53 6.77 8.13 6.69 7.14 |
+| 1M | stream16_s4w28 | 64.0 | 8.685 | 8.88 11.65 7.54 8.22 7.52 9.76 8.38 8.21 |
+| 1M | kivi4_R32 | 1324.7 | 69.121 | 7.64 39.46 89.16 97.72 143.19 87.38 132.44 119.64 |
+... 59 comparisons; checks {'K1a_published_step3': True, 'K1b_repro_step6kl': True, 'K1c_recorded_clustering': False, 'K2_file_bytes': True, 'K3_codebooks': True, 'K4_base_ppl': True, 'K5_budget': True, 'K6_unseen_set': True, 'K7_solver': True, 'K8_packed_bytes': True, 'K9_reference_decoders': True}; verdicts {'V1': 'supported', 'V2': 'descriptive', 'V3': 'supported', 'V4': 'supported', 'V5': 'supported', 'V6': None, 'V7': 'descriptive'}
+SMOKE OK

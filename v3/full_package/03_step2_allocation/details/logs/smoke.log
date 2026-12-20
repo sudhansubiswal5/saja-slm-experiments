@@ -1,0 +1,218 @@
+=== repro tinystories-1m: base PPL calib 5.701911 held-out 5.575331
+--- repro tinystories-1m esp32s3_kv4: F 6.000 MB, RAM 320 KB, T 200.000 ms, options 776 -> 449
+    uniform                    S=0.0000e+00 st 4.067 MB ram 151 KB lat 1.171 ms calib 5.7019 val 5.5753 (dPPL -0.0000) feas True
+    ilp                        S=0.0000e+00 st 4.067 MB ram 151 KB lat 1.171 ms calib 5.7019 val 5.5753 (dPPL +0.0000) feas True
+    ilp_refined                S=0.0000e+00 st 4.067 MB ram 151 KB lat 1.171 ms calib 5.7019 val 5.5753 (dPPL -0.0000) feas True
+--- repro tinystories-1m F15: F 0.610 MB, RAM inf KB, T inf ms, options 776 -> 446
+    uniform                    S=6.6860e-01 st 0.512 MB ram 279 KB lat 1.462 ms calib 13.2922 val 12.8851 (dPPL +7.3097) feas True
+    ilp                        S=2.3622e-01 st 0.607 MB ram 279 KB lat 1.482 ms calib 7.4982 val 7.2270 (dPPL +1.6516) feas True
+    ilp_refined                S=2.3622e-01 st 0.607 MB ram 279 KB lat 1.482 ms calib 7.4982 val 7.2270 (dPPL +1.6516) feas True
+=== repro tinystories-1m done
+=== off tinystories-1m: base PPL calib 5.701911 held-out 5.575331
+--- off tinystories-1m esp32s3_kv4: F 6.000 MB, RAM 320 KB, T 200.000 ms, options 776 -> 343
+    uniform                    S=0.0000e+00 st 4.067 MB ram 151 KB lat 1.399 ms calib 5.7019 val 5.5753 (dPPL -0.0000) feas True
+    ilp                        S=0.0000e+00 st 4.067 MB ram 151 KB lat 1.399 ms calib 5.7019 val 5.5753 (dPPL +0.0000) feas True
+    ilp_refined                S=0.0000e+00 st 4.067 MB ram 151 KB lat 1.399 ms calib 5.7019 val 5.5753 (dPPL -0.0000) feas True
+    hessian_ilp                S=0.0000e+00 st 4.067 MB ram 151 KB lat 1.399 ms calib 5.7019 val 5.5753 (dPPL -0.0000) feas True
+    hessian_ilp_refined        S=0.0000e+00 st 4.067 MB ram 151 KB lat 1.399 ms calib 5.7019 val 5.5753 (dPPL -0.0000) feas True
+--- off tinystories-1m F15: F 0.610 MB, RAM inf KB, T inf ms, options 776 -> 329
+    uniform                    S=6.6860e-01 st 0.512 MB ram 279 KB lat 1.039 ms calib 13.2922 val 12.8851 (dPPL +7.3097) feas True
+    ilp                        S=2.3622e-01 st 0.607 MB ram 279 KB lat 0.568 ms calib 7.4982 val 7.2270 (dPPL +1.6516) feas True
+    ilp_refined                S=2.3622e-01 st 0.607 MB ram 279 KB lat 0.568 ms calib 7.4982 val 7.2270 (dPPL +1.6516) feas True
+    hessian_ilp                S=4.8103e-01 st 0.607 MB ram 279 KB lat 0.573 ms calib 7.5593 val 7.3370 (dPPL +1.7617) feas True
+    hessian_ilp_refined        S=5.0106e-01 st 0.607 MB ram 279 KB lat 0.568 ms calib 7.4578 val 7.2125 (dPPL +1.6371) feas True
+=== off tinystories-1m done
+=== on tinystories-1m: base PPL calib 5.701911 held-out 5.575331
+    K3 {'k16/w1.0': {'weights': 45056, 'index_mismatches': 0, 'max_abs_codebook_diff': 0.0, 'kmeans_iters': 167, 'dequantized_max_abs_diff': 0.0}, 'k8/w1.0': {'weights': 45056, 'index_mismatches': 0, 'max_abs_codebook_diff': 0.0, 'kmeans_iters': 88, 'dequantized_max_abs_diff': 0.0}}
+--- on tinystories-1m esp32s3_kv4: F 6.000 MB, RAM 320 KB, T 200.000 ms, options 1018 -> 471
+    uniform                    S=0.0000e+00 st 4.067 MB ram 151 KB lat 1.399 ms calib 5.7019 val 5.5753 (dPPL -0.0000) feas True
+    uniform_cluster            S=1.2699e-01 st 0.514 MB ram 151 KB lat 0.898 ms calib 6.5633 val 6.4052 (dPPL +0.8299) feas True
+    ilp                        S=0.0000e+00 st 4.067 MB ram 151 KB lat 1.399 ms calib 5.7019 val 5.5753 (dPPL -0.0000) feas True
+    ilp_refined                S=0.0000e+00 st 4.067 MB ram 151 KB lat 1.399 ms calib 5.7019 val 5.5753 (dPPL -0.0000) feas True
+    ilp_refined_both           S=0.0000e+00 st 4.067 MB ram 151 KB lat 1.399 ms calib 5.7019 val 5.5753 (dPPL +0.0000) feas True
+    hessian_ilp                S=0.0000e+00 st 4.067 MB ram 151 KB lat 1.399 ms calib 5.7019 val 5.5753 (dPPL -0.0000) feas True
+    hessian_ilp_refined        S=0.0000e+00 st 4.067 MB ram 151 KB lat 1.399 ms calib 5.7019 val 5.5753 (dPPL -0.0000) feas True
+    hessian_ilp_refined_both   S=0.0000e+00 st 4.067 MB ram 151 KB lat 1.399 ms calib 5.7019 val 5.5753 (dPPL -0.0000) feas True
+--- on tinystories-1m F15: F 0.610 MB, RAM inf KB, T inf ms, options 1018 -> 451
+    uniform                    S=6.6860e-01 st 0.512 MB ram 279 KB lat 1.039 ms calib 13.2922 val 12.8851 (dPPL +7.3097) feas True
+    uniform_cluster            S=1.2699e-01 st 0.514 MB ram 279 KB lat 0.975 ms calib 6.5633 val 6.4052 (dPPL +0.8299) feas True
+    ilp                        S=1.0456e-01 st 0.607 MB ram 279 KB lat 0.697 ms calib 6.4338 val 6.2495 (dPPL +0.6742) feas True
+    ilp_refined                S=1.0609e-01 st 0.607 MB ram 279 KB lat 0.778 ms calib 6.3893 val 6.2422 (dPPL +0.6669) feas True
+    ilp_refined_both           S=1.0664e-01 st 0.599 MB ram 279 KB lat 0.826 ms calib 6.3848 val 6.2450 (dPPL +0.6697) feas True
+    hessian_ilp                S=2.3449e-01 st 0.607 MB ram 279 KB lat 0.778 ms calib 6.3893 val 6.2422 (dPPL +0.6669) feas True
+    hessian_ilp_refined        S=2.3449e-01 st 0.607 MB ram 279 KB lat 0.778 ms calib 6.3893 val 6.2422 (dPPL +0.6669) feas True
+    hessian_ilp_refined_both   S=2.3522e-01 st 0.599 MB ram 279 KB lat 0.826 ms calib 6.3848 val 6.2450 (dPPL +0.6697) feas True
+=== on tinystories-1m done
+=== off16 tinystories-1m: base PPL calib 5.701911 held-out 5.575331
+--- off16 tinystories-1m esp32s3_kv4: F 6.000 MB, RAM 320 KB, T 200.000 ms, options 776 -> 339
+    uniform                    S=0.0000e+00 st 4.067 MB ram 151 KB lat 1.399 ms calib 5.7019 val 5.5753 (dPPL +0.0000) feas True
+    ilp                        S=0.0000e+00 st 4.067 MB ram 151 KB lat 1.399 ms calib 5.7019 val 5.5753 (dPPL +0.0000) feas True
+    ilp_refined                S=0.0000e+00 st 4.067 MB ram 151 KB lat 1.399 ms calib 5.7019 val 5.5753 (dPPL -0.0000) feas True
+--- off16 tinystories-1m F15: F 0.610 MB, RAM inf KB, T inf ms, options 776 -> 325
+    uniform                    S=1.1517e-01 st 0.576 MB ram 279 KB lat 0.410 ms calib 6.5021 val 6.2995 (dPPL +0.7242) feas True
+    ilp                        S=1.0532e-01 st 0.607 MB ram 279 KB lat 0.406 ms calib 6.4416 val 6.2435 (dPPL +0.6682) feas True
+    ilp_refined                S=1.0746e-01 st 0.607 MB ram 279 KB lat 0.406 ms calib 6.4197 val 6.2327 (dPPL +0.6574) feas True
+=== off16 tinystories-1m done
+=== on16 tinystories-1m: base PPL calib 5.701911 held-out 5.575331
+    K3 {'k16/w1.0': {'weights': 45056, 'index_mismatches': 0, 'max_abs_codebook_diff': 0.0, 'kmeans_iters': 167, 'dequantized_max_abs_diff': 0.0}, 'k8/w1.0': {'weights': 45056, 'index_mismatches': 0, 'max_abs_codebook_diff': 0.0, 'kmeans_iters': 88, 'dequantized_max_abs_diff': 0.0}}
+--- on16 tinystories-1m esp32s3_kv4: F 6.000 MB, RAM 320 KB, T 200.000 ms, options 1018 -> 480
+    uniform                    S=0.0000e+00 st 4.067 MB ram 151 KB lat 1.399 ms calib 5.7019 val 5.5753 (dPPL +0.0000) feas True
+    uniform_cluster            S=1.2699e-01 st 0.514 MB ram 151 KB lat 0.898 ms calib 6.5633 val 6.4052 (dPPL +0.8299) feas True
+    ilp                        S=0.0000e+00 st 4.067 MB ram 151 KB lat 1.399 ms calib 5.7019 val 5.5753 (dPPL -0.0000) feas True
+    ilp_refined                S=0.0000e+00 st 4.067 MB ram 151 KB lat 1.399 ms calib 5.7019 val 5.5753 (dPPL -0.0000) feas True
+    ilp_refined_both           S=0.0000e+00 st 4.067 MB ram 151 KB lat 1.399 ms calib 5.7019 val 5.5753 (dPPL -0.0000) feas True
+--- on16 tinystories-1m F15: F 0.610 MB, RAM inf KB, T inf ms, options 1018 -> 460
+    uniform                    S=1.1517e-01 st 0.576 MB ram 279 KB lat 0.410 ms calib 6.5021 val 6.2995 (dPPL +0.7242) feas True
+    uniform_cluster            S=1.2699e-01 st 0.514 MB ram 279 KB lat 0.975 ms calib 6.5633 val 6.4052 (dPPL +0.8299) feas True
+    ilp                        S=9.6851e-02 st 0.607 MB ram 279 KB lat 0.693 ms calib 6.3533 val 6.1840 (dPPL +0.6087) feas True
+    ilp_refined                S=9.6851e-02 st 0.607 MB ram 279 KB lat 0.693 ms calib 6.3533 val 6.1840 (dPPL +0.6087) feas True
+    ilp_refined_both           S=9.7401e-02 st 0.603 MB ram 279 KB lat 0.740 ms calib 6.3499 val 6.1887 (dPPL +0.6133) feas True
+=== on16 tinystories-1m done
+=== off_gcc tinystories-1m: base PPL calib 5.701911 held-out 5.575331
+--- off_gcc tinystories-1m F20_T25: F 0.813 MB, RAM inf KB, T 0.307 ms, options 776 -> 442
+    ilp                        S=1.9410e+00 st 0.811 MB ram 150 KB lat 0.306 ms calib 51.1567 val 51.6750 (dPPL +46.0997) feas True
+    ilp_refined                S=2.0470e+00 st 0.812 MB ram 118 KB lat 0.307 ms calib 46.5833 val 47.4825 (dPPL +41.9072) feas True
+=== off_gcc tinystories-1m done
+=== on_gcc tinystories-1m: base PPL calib 5.701911 held-out 5.575331
+    K3 {'k16/w1.0': {'weights': 45056, 'index_mismatches': 0, 'max_abs_codebook_diff': 0.0, 'kmeans_iters': 167, 'dequantized_max_abs_diff': 0.0}, 'k8/w1.0': {'weights': 45056, 'index_mismatches': 0, 'max_abs_codebook_diff': 0.0, 'kmeans_iters': 88, 'dequantized_max_abs_diff': 0.0}}
+--- on_gcc tinystories-1m F20_T25: F 0.813 MB, RAM inf KB, T 0.307 ms, options 1018 -> 454
+    ilp                        S=1.9410e+00 st 0.811 MB ram 150 KB lat 0.306 ms calib 51.1567 val 51.6750 (dPPL +46.0997) feas True
+    ilp_refined                S=2.0470e+00 st 0.812 MB ram 118 KB lat 0.307 ms calib 46.5833 val 47.4825 (dPPL +41.9072) feas True
+    ilp_refined_both           S=2.0470e+00 st 0.812 MB ram 118 KB lat 0.307 ms calib 46.5833 val 47.4825 (dPPL +41.9072) feas True
+=== on_gcc tinystories-1m done
+    eval set step0_rest: {'set': 'step0_rest', 'windows': 256, 'tokens': 65536, 'step0_windows': [512, 767], 'target_tokens_set1': [1, 131072], 'target_tokens_set2': [131073, 196608], 'identical_windows': 0, 'first512_equal_step0_windows': True, 'shared_boundary_token': 'token 131072 = last target of window 511 and first input of window 512'}
+=== reeval tinystories-1m on step0_rest: base PPL 6.6999 (65,536 tokens)
+    off        F15            uniform          val PPL step0_rest 15.4189 (512 windows 12.8851)
+    off        F15            ilp              val PPL step0_rest 8.6673 (512 windows 7.2270)
+    off        F15            ilp_refined      val PPL step0_rest 8.6673 (512 windows 7.2270) [cached]
+    off        F15            hessian_ilp      val PPL step0_rest 8.7770 (512 windows 7.3370)
+    off        F15            hessian_ilp_refined val PPL step0_rest 8.6942 (512 windows 7.2125)
+    off        esp32s3_kv4    uniform          val PPL step0_rest 6.6999 (512 windows 5.5753)
+    off        esp32s3_kv4    ilp              val PPL step0_rest 6.6999 (512 windows 5.5753) [cached]
+    off        esp32s3_kv4    ilp_refined      val PPL step0_rest 6.6999 (512 windows 5.5753) [cached]
+    off        esp32s3_kv4    hessian_ilp      val PPL step0_rest 6.6999 (512 windows 5.5753) [cached]
+    off        esp32s3_kv4    hessian_ilp_refined val PPL step0_rest 6.6999 (512 windows 5.5753) [cached]
+    on         F15            uniform          val PPL step0_rest 15.4189 (512 windows 12.8851) [cached]
+    on         F15            uniform_cluster  val PPL step0_rest 7.6563 (512 windows 6.4052)
+    on         F15            ilp              val PPL step0_rest 7.4773 (512 windows 6.2495)
+    on         F15            ilp_refined      val PPL step0_rest 7.4602 (512 windows 6.2422)
+    on         F15            ilp_refined_both val PPL step0_rest 7.4722 (512 windows 6.2450)
+    on         F15            hessian_ilp      val PPL step0_rest 7.4602 (512 windows 6.2422) [cached]
+    on         F15            hessian_ilp_refined val PPL step0_rest 7.4602 (512 windows 6.2422) [cached]
+    on         F15            hessian_ilp_refined_both val PPL step0_rest 7.4722 (512 windows 6.2450) [cached]
+    on         esp32s3_kv4    uniform          val PPL step0_rest 6.6999 (512 windows 5.5753) [cached]
+    on         esp32s3_kv4    uniform_cluster  val PPL step0_rest 7.6563 (512 windows 6.4052) [cached]
+    on         esp32s3_kv4    ilp              val PPL step0_rest 6.6999 (512 windows 5.5753) [cached]
+    on         esp32s3_kv4    ilp_refined      val PPL step0_rest 6.6999 (512 windows 5.5753) [cached]
+    on         esp32s3_kv4    ilp_refined_both val PPL step0_rest 6.6999 (512 windows 5.5753) [cached]
+    on         esp32s3_kv4    hessian_ilp      val PPL step0_rest 6.6999 (512 windows 5.5753) [cached]
+    on         esp32s3_kv4    hessian_ilp_refined val PPL step0_rest 6.6999 (512 windows 5.5753) [cached]
+    on         esp32s3_kv4    hessian_ilp_refined_both val PPL step0_rest 6.6999 (512 windows 5.5753) [cached]
+    off16      F15            uniform          val PPL step0_rest 7.5988 (512 windows 6.2995)
+    off16      F15            ilp              val PPL step0_rest 7.5247 (512 windows 6.2435)
+    off16      F15            ilp_refined      val PPL step0_rest 7.5172 (512 windows 6.2327)
+    off16      esp32s3_kv4    uniform          val PPL step0_rest 6.6999 (512 windows 5.5753) [cached]
+    off16      esp32s3_kv4    ilp              val PPL step0_rest 6.6999 (512 windows 5.5753) [cached]
+    off16      esp32s3_kv4    ilp_refined      val PPL step0_rest 6.6999 (512 windows 5.5753) [cached]
+    on16       F15            uniform          val PPL step0_rest 7.5988 (512 windows 6.2995) [cached]
+    on16       F15            uniform_cluster  val PPL step0_rest 7.6563 (512 windows 6.4052) [cached]
+    on16       F15            ilp              val PPL step0_rest 7.4022 (512 windows 6.1840)
+    on16       F15            ilp_refined      val PPL step0_rest 7.4022 (512 windows 6.1840) [cached]
+    on16       F15            ilp_refined_both val PPL step0_rest 7.4133 (512 windows 6.1887)
+    on16       esp32s3_kv4    uniform          val PPL step0_rest 6.6999 (512 windows 5.5753) [cached]
+    on16       esp32s3_kv4    uniform_cluster  val PPL step0_rest 7.6563 (512 windows 6.4052) [cached]
+    on16       esp32s3_kv4    ilp              val PPL step0_rest 6.6999 (512 windows 5.5753) [cached]
+    on16       esp32s3_kv4    ilp_refined      val PPL step0_rest 6.6999 (512 windows 5.5753) [cached]
+    on16       esp32s3_kv4    ilp_refined_both val PPL step0_rest 6.6999 (512 windows 5.5753) [cached]
+=== reeval tinystories-1m done: 14 distinct allocations, 3 s
+    [M2] tinystories-1m F15          bits               ilp 7.2270 refined 7.2270 (68 options)
+    [M2] tinystories-1m F15          bits+k             ilp 6.2495 refined 6.2450 (150 options)
+    [M2] tinystories-1m F15          all                ilp 6.2495 refined 6.2450 (1018 options)
+    [M6] tinystories-1m kaggle_cpu_zig/off T 0.250: refined 6.2595 (0.368 ms)
+    [M6] tinystories-1m kaggle_cpu_zig/off T 0.100: refined 129.5657 (0.147 ms)
+    [M6] tinystories-1m kaggle_cpu_zig/on T 0.250: refined 6.2595 (0.368 ms)
+    [M6] tinystories-1m kaggle_cpu_zig/on T 0.100: refined 129.5657 (0.147 ms)
+    [M6] tinystories-1m kaggle_cpu/off T 0.250: refined 47.4825 (0.307 ms)
+    [M6] tinystories-1m kaggle_cpu/on T 0.250: refined 47.4825 (0.307 ms)
+# Step 2 (v3): run report (generated by `step2_v3.py --report`)
+
+Models found: ['1M']. Runs: {'1M': ['repro', 'off', 'on', 'off16', 'on16', 'off_gcc', 'on_gcc']}.
+
+Paired bootstrap: 1,000 resamples over windows (seed 0), percentile 95 % CI, one index set per model and window set. Differences below 1e-4 PPL between identical allocations count as 0.
+
+## Checks
+
+- **K1_repro_vs_step6kl:** {"passed": true, "max_abs_dppl": 1.3500159212753715e-07}
+- **K2_storage:** {"tinystories-1m": {"repro": {"scale_bytes": 4, "all_k16": 538972, "all_k8": 404924, "uniform_w32": 4264476, "uniform_w8": 1202716, "uniform_w4": 670236, "uniform_w3": 537116}, "off": {"scale_bytes": 4, "all_k16": 538972, "all_k8": 404924, "uniform_w32": 4264476, "uniform_w8": 1202716, "uniform_w4": 670236, "uniform_w3": 537116}, "on": {"scale_bytes": 4, "all_k16": 538972, "all_k8": 404924, "uniform_w32": 4264476, "uniform_w8": 1202716, "uniform_w4": 670236, "uniform_w3": 537116}, "off16": {"scale_bytes": 2, "all_k16": 538972, "all_k8": 404924, "uniform_w32": 4264476, "uniform_w8": 1136156, "uniform_w4": 603676, "uniform_w3": 470556}, "on16": {"scale_bytes": 2, "all_k16": 538972, "all_k8": 404924, "uniform_w32": 4264476, "uniform_w8": 1136156, "uniform_w4": 603676, "uniform_w3": 470556}, "off_gcc": {"scale_bytes": 4, "all_k16": 538972, "all_k8": 404924, "uniform_w32": 4264476, "uniform_w
+- **K3_codebooks:** {"tinystories-1m": {"on": {"k16/w1.0": 0, "k8/w1.0": 0}, "on16": {"k16/w1.0": 0, "k8/w1.0": 0}, "on_gcc": {"k16/w1.0": 0, "k8/w1.0": 0}}}
+- **K4_base_ppl:** {"tinystories-1m": {"step1v3": 5.575331438700856, "per_run": {"repro": 5.575331433508424, "off": 5.57533144259518, "on": 5.575331436104641, "off16": 5.575331430912208, "on16": 5.575331436104641, "off_gcc": 5.575331425719776, "on_gcc": 5.575331427017884}, "ok": true}}
+- **K5_budget_violations:** {"passed": true, "allocations": 53}
+- **K7_solver_status:** {"passed": true, "counts": {"optimal": 211}, "note": "'infeasible' can appear only for K-best alternatives after no-good cuts"}
+- **K6_second_set:** {"tinystories-1m": {"set": "step0_rest", "windows": 256, "tokens": 65536, "step0_windows": [512, 767], "target_tokens_set1": [1, 131072], "target_tokens_set2": [131073, 196608], "identical_windows": 0, "first512_equal_step0_windows": true, "shared_boundary_token": "token 131072 = last target of window 511 and first input of window 512"}}
+
+K1: 6 of 6 rows pass.
+
+## Verdicts (automatic; the summary document may refine them)
+
+| claim | verdict | evidence |
+|---|---|---|
+| S1 | supported | `{"max_first_solve_s": 0.8794751167297363, "at": ["tinystories-1m", "on_gcc", "F20_T25"], "n_first_solves": 12, "non_optimal_first_solves": [], "max_any_solve_s": 1.3142}` |
+| S2 | corrected | `{"counts": {"repro": {"improved": 0, "worse": 0, "sig_worse": 0, "unchanged": 2, "missing": 0}, "off": {"improved": 0, "worse": 0, "sig_worse": 0, "unchanged": 2, "missing": 0}, "on": {"improved": 1, "worse": 0, "sig_worse": 0, "unchanged": 1, "missing": 0}, "off16": {"improved": 1, "worse": 0, "sig_worse": 0, "unchanged": 1, "missing": 0}, "on16": {"improved": 0, "worse": 1, "sig_worse": 0, "unchanged": 1, "missing": 0}, "off_gcc": {"improved": 1, "worse": 0, "sig_worse": 0, "unchanged": 0, "missing": 0}, "on_gcc": {"improved": 1, "worse": 0, "sig_worse": 0, "unchanged": 0, "missing": 0}}, "on_detail": {"improved": [["1M", "F15", -0.0045, -0.0211, 0.0133]], "worse": []}}` |
+| S4 | None | `{"measured_range": [-0.981972743022606, -0.981972743022606], "text_range": [-0.106, -9.301], "ci_below_0_all": null, "range_within_10pct": false, "detail": {"tinystories-1m F15": [-0.981972743022606, -1.0183874578894723, -0.9446465605199459], "tinystories-1m F12": null}}` |
+| S5 | rejected | `{"text": {"tinystories-1m": -3.27, "tinystories-3m": -1.0, "tinystories-8m": -0.36}, "measured": {"tinystories-1m": null}}` |
+| S6 | corrected | `{"detail": {"step1_512": {"tinystories-1m": {"fp32": -0.981972743022606, "fp16": -0.04404331207609413, "ci16": [-0.062297508796580095, -0.025366564044276955], "smaller": true}}, "step0_rest": {"tinystories-1m": {"fp32": -1.1951095790450887, "fp16": -0.10394239898545088, "ci16": [-0.13342810280292824, -0.0744682048809765], "smaller": true}}}, "smaller_all_models": true, "gain_gone_at_8m_f15_both_sets": null}` |
+| S7 | supported | `{"cases": 2, "violations": [], "use_of_budget_on": {"tinystories-1m esp32s3_kv4": {"storage": 0.6778, "ram": 0.4711, "latency": 0.007, "binding (>= 0.95)": []}}, "cases_where_something_other_than_ram_binds": [], "nothing_binds": ["tinystories-1m esp32s3_kv4"]}` |
+| S8 | None | `{"zig": {}, "gcc": {"tinystories-1m": [0.0, 0.0, 0.0]}}` |
+| S9 | supported | `{"cases": 8, "significant_losses_both_paths": [], "significant_losses_path_A_only": []}` |
+
+## Refined PPL and the k16 / k8 gain (on - off, both paths vs path A), 512 windows
+
+| model | scenario | scales | off | on | diff [95 % CI] | same alloc | clustered units (on) |
+|---|---|---|---|---|---|---|---|
+| 1M | F15 | fp16 | 6.2327 | 6.1887 | -0.0440 [-0.0623, -0.0254] | False | L0 attn k16 L0 mlp k16 L1 mlp k16 L2 mlp k16 L3 mlp k16 |
+| 1M | esp32s3_kv4 | fp16 | 5.5753 | 5.5753 | +0.0000 [+0.0000, +0.0000] | True | - |
+| 1M | F15 | fp32 | 7.2270 | 6.2450 | -0.9820 [-1.0184, -0.9446] | False | head k16 L0 attn k16 L0 mlp k16 L1 mlp k16 L2 mlp k16 L3 mlp k16 |
+| 1M | esp32s3_kv4 | fp32 | 5.5753 | 5.5753 | +0.0000 [+0.0000, +0.0000] | True | - |
+| 1M | F20_T25 | gcc | 47.4825 | 47.4825 | +0.0000 [+0.0000, +0.0000] | True | - |
+
+## Baselines: refined minus baseline, 512 windows
+
+| model | run | scenario | baseline | refined PPL | baseline PPL | diff [95 % CI] |
+|---|---|---|---|---|---|---|
+| 1M | off | esp32s3_kv4 | uniform | 5.5753 | 5.5753 | +0.0000 [+0.0000, +0.0000] |
+| 1M | off | esp32s3_kv4 | ilp | 5.5753 | 5.5753 | +0.0000 [+0.0000, +0.0000] |
+| 1M | off | esp32s3_kv4 | hessian_ilp | 5.5753 | 5.5753 | +0.0000 [+0.0000, +0.0000] |
+| 1M | off | esp32s3_kv4 | hessian_ilp_refined | 5.5753 | 5.5753 | +0.0000 [+0.0000, +0.0000] |
+| 1M | off | F15 | uniform | 7.2270 | 12.8851 | -5.6581 [-5.8345, -5.4925] |
+| 1M | off | F15 | ilp | 7.2270 | 7.2270 | +0.0000 [+0.0000, +0.0000] |
+| 1M | off | F15 | hessian_ilp | 7.2270 | 7.3370 | -0.1101 [-0.1390, -0.0803] |
+| 1M | off | F15 | hessian_ilp_refined | 7.2270 | 7.2125 | +0.0145 [-0.0124, +0.0418] |
+| 1M | on | esp32s3_kv4 | uniform | 5.5753 | 5.5753 | +0.0000 [+0.0000, +0.0000] |
+| 1M | on | esp32s3_kv4 | uniform_cluster | 5.5753 | 6.4052 | -0.8299 [-0.8620, -0.8033] |
+| 1M | on | esp32s3_kv4 | ilp | 5.5753 | 5.5753 | +0.0000 [+0.0000, +0.0000] |
+| 1M | on | esp32s3_kv4 | hessian_ilp | 5.5753 | 5.5753 | +0.0000 [+0.0000, +0.0000] |
+| 1M | on | esp32s3_kv4 | hessian_ilp_refined | 5.5753 | 5.5753 | +0.0000 [+0.0000, +0.0000] |
+| 1M | on | esp32s3_kv4 | hessian_ilp_refined_both | 5.5753 | 5.5753 | +0.0000 [+0.0000, +0.0000] |
+| 1M | on | F15 | uniform | 6.2450 | 12.8851 | -6.6401 [-6.8368, -6.4503] |
+| 1M | on | F15 | uniform_cluster | 6.2450 | 6.4052 | -0.1602 [-0.1702, -0.1493] |
+| 1M | on | F15 | ilp | 6.2450 | 6.2495 | -0.0045 [-0.0211, +0.0133] |
+| 1M | on | F15 | hessian_ilp | 6.2450 | 6.2422 | +0.0028 [-0.0033, +0.0092] |
+| 1M | on | F15 | hessian_ilp_refined | 6.2450 | 6.2422 | +0.0028 [-0.0033, +0.0092] |
+| 1M | on | F15 | hessian_ilp_refined_both | 6.2450 | 6.2450 | +0.0000 [+0.0000, +0.0000] |
+
+## M2: option-family ablation (refined PPL; difference to the full option space)
+
+| model | scenario | variant | options | refined PPL | variant - all [95 % CI] |
+|---|---|---|---|---|---|
+| 1M | F15 | bits | 68 | 7.2270 | +0.9820 [+0.9446, +1.0184] |
+| 1M | F15 | bits+k | 150 | 6.2450 | -0.0000 [-0.0000, +0.0000] |
+| 1M | F15 | all | 1018 | 6.2450 | +0.0000 [+0.0000, +0.0000] |
+
+## M6: latency sweep (F = 20 % of FP32; T = fraction of the dense FP32 latency of the same LUT)
+
+| model | LUT | k16/k8 | T frac | T ms | refined PPL | latency ms | clustered units | on - off [95 % CI] |
+|---|---|---|---|---|---|---|---|---|
+| 1M | kaggle_cpu_zig | off | 0.25 | 0.369 | 6.2595 | 0.368 | 0 | - |
+| 1M | kaggle_cpu_zig | off | 0.1 | 0.148 | 129.5657 | 0.147 | 0 | - |
+... report written to /kaggle/working/smoke/STEP2_V3_RUN_REPORT.md; 18 comparisons, checks: {'K1_repro_vs_step6kl': True, 'K2_storage': '-', 'K3_codebooks': '-', 'K4_base_ppl': '-', 'K5_budget_violations': True, 'K7_solver_status': True, 'K6_second_set': '-'}
+SMOKE OK

@@ -1,0 +1,46 @@
+workload,compiler,model,metric,medal,points,entity,value
+"G1 generate 1,000 tokens",,all,runtime_s_mean,gold,3,tinystories-1m,1.7929333333333333
+"G1 generate 1,000 tokens",,all,runtime_s_mean,silver,2,tinystories-3m,2.1864666666666666
+"G1 generate 1,000 tokens",,all,runtime_s_mean,bronze,1,tinystories-8m,3.5946333333333333
+"G1 generate 1,000 tokens",,all,flops,gold,3,tinystories-1m,679477248000
+"G1 generate 1,000 tokens",,all,flops,silver,2,tinystories-3m,1862270976000
+"G1 generate 1,000 tokens",,all,flops,bronze,1,tinystories-8m,4571791360000
+"G1 generate 1,000 tokens",,all,energy_kwh_mean,gold,3,tinystories-1m,1.8159814814814833e-05
+"G1 generate 1,000 tokens",,all,energy_kwh_mean,silver,2,tinystories-3m,3.9246296296296014e-05
+"G1 generate 1,000 tokens",,all,energy_kwh_mean,bronze,1,tinystories-8m,6.594472222222235e-05
+"G1 generate 1,000 tokens",,all,co2_kg_mean,gold,3,tinystories-1m,4.604602644444449e-06
+"G1 generate 1,000 tokens",,all,co2_kg_mean,silver,2,tinystories-3m,9.951290888888818e-06
+"G1 generate 1,000 tokens",,all,co2_kg_mean,bronze,1,tinystories-8m,1.6720943766666697e-05
+"G1 generate 1,000 tokens",,all,cost_usd_mean,gold,3,tinystories-1m,2.723972222222225e-06
+"G1 generate 1,000 tokens",,all,cost_usd_mean,silver,2,tinystories-3m,5.886944444444402e-06
+"G1 generate 1,000 tokens",,all,cost_usd_mean,bronze,1,tinystories-8m,9.891708333333353e-06
+G2 held-out evaluation,,all,runtime_s_mean,gold,3,tinystories-1m,2.8614
+G2 held-out evaluation,,all,runtime_s_mean,silver,2,tinystories-3m,6.8958
+G2 held-out evaluation,,all,runtime_s_mean,bronze,1,tinystories-8m,14.7291
+G2 held-out evaluation,,all,flops,gold,3,tinystories-1m,4348654387200
+G2 held-out evaluation,,all,flops,silver,2,tinystories-3m,11918534246400
+G2 held-out evaluation,,all,flops,bronze,1,tinystories-8m,29259464704000
+G2 held-out evaluation,,all,energy_kwh_mean,gold,3,tinystories-1m,5.3506111111111196e-05
+G2 held-out evaluation,,all,energy_kwh_mean,silver,2,tinystories-3m,0.00012681138888888906
+G2 held-out evaluation,,all,energy_kwh_mean,bronze,1,tinystories-8m,0.0002708972222222221
+G2 held-out evaluation,,all,co2_kg_mean,gold,3,tinystories-1m,1.3567009533333355e-05
+G2 held-out evaluation,,all,co2_kg_mean,silver,2,tinystories-3m,3.215429576666671e-05
+G2 held-out evaluation,,all,co2_kg_mean,bronze,1,tinystories-8m,6.868869966666663e-05
+G2 held-out evaluation,,all,cost_usd_mean,gold,3,tinystories-1m,8.025916666666679e-06
+G2 held-out evaluation,,all,cost_usd_mean,silver,2,tinystories-3m,1.9021708333333357e-05
+G2 held-out evaluation,,all,cost_usd_mean,bronze,1,tinystories-8m,4.0634583333333315e-05
+G3 pre-training (300 steps),,all,runtime_s_mean,gold,3,tinystories-3m,57.3305
+G3 pre-training (300 steps),,all,runtime_s_mean,silver,2,tinystories-8m,108.7286
+G3 pre-training (300 steps),,all,runtime_s_mean,bronze,1,tinystories-1m,280.5933
+G3 pre-training (300 steps),,all,flops,gold,3,tinystories-1m,78275778969600
+G3 pre-training (300 steps),,all,flops,silver,2,tinystories-3m,214533616435200
+G3 pre-training (300 steps),,all,flops,bronze,1,tinystories-8m,526670364672000
+G3 pre-training (300 steps),,all,energy_kwh_mean,gold,3,tinystories-3m,0.0010551255555555558
+G3 pre-training (300 steps),,all,energy_kwh_mean,silver,2,tinystories-8m,0.002004928333333334
+G3 pre-training (300 steps),,all,energy_kwh_mean,bronze,1,tinystories-1m,0.0027024683333333336
+G3 pre-training (300 steps),,all,co2_kg_mean,gold,3,tinystories-3m,0.00026753763586666676
+G3 pre-training (300 steps),,all,co2_kg_mean,silver,2,tinystories-8m,0.0005083696282000002
+G3 pre-training (300 steps),,all,co2_kg_mean,bronze,1,tinystories-1m,0.0006852378706000001
+G3 pre-training (300 steps),,all,cost_usd_mean,gold,3,tinystories-3m,0.00015826883333333337
+G3 pre-training (300 steps),,all,cost_usd_mean,silver,2,tinystories-8m,0.0003007392500000001
+G3 pre-training (300 steps),,all,cost_usd_mean,bronze,1,tinystories-1m,0.00040537025000000003

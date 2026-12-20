@@ -1,0 +1,10 @@
+{
+ "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+ "uname": "Linux 6.18.60+rpt-rpi-v8 aarch64",
+ "board": "Raspberry Pi 4 Model B Rev 1.4",
+ "os": "Debian GNU/Linux 13 (trixie)",
+ "cflags": "CFLAGS  ?= -O3 -mcpu=$(CPU) -std=gnu11 -Wall -Wextra -Wno-unused-parameter -fno-fast-math",
+ "saja2_sha1": "17296830c5fe76be0db896472ea9aa055b62c7b9",
+ "published_saja_sha1": "76873dfe6ecb3fe0fb6957fa6769268801bbf967",
+ "scalar_extra_flags": "-fno-tree-vectorize -fno-tree-slp-vectorize (kernels_scalar.c)"
+}

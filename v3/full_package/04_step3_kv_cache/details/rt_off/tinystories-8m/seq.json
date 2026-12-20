@@ -1,0 +1,224 @@
+{
+ "model": "tinystories-8m",
+ "run": "rt_off",
+ "weights_then_cache": {
+  "names": [
+   "w8",
+   "a4h8_m4",
+   "a4h8_m4",
+   "a8h8_m4",
+   "a8h8_m4",
+   "a8h8_m4",
+   "a8h8_m4",
+   "a8h8_m4",
+   "a4h8_m4",
+   "a8h8_m8"
+  ],
+  "clustered": [],
+  "winner": "A",
+  "candidates": [
+   {
+    "scheme": "n3_k4v4_s4w60",
+    "kv_bytes": 206208,
+    "ram_bytes": 226176,
+    "file_bytes": 6212928,
+    "fits": true,
+    "ppl": {
+     "calib": 4.108845801981972,
+     "eval": 3.8620010905878943,
+     "rest": 4.5230748164257335,
+     "cstream": 4.464088270924643
+    }
+   },
+   {
+    "scheme": "n3_k4v8_s4w60",
+    "kv_bytes": 275328,
+    "ram_bytes": 295296,
+    "file_bytes": 6212928,
+    "fits": true,
+    "ppl": {
+     "calib": 4.094055924302237,
+     "eval": 3.845761377455989,
+     "rest": 4.5075811760702305,
+     "cstream": 4.448926632788816
+    }
+   },
+   {
+    "scheme": "n3_k4v4_s4w124",
+    "kv_bytes": 376704,
+    "ram_bytes": 398720,
+    "file_bytes": 6221120,
+    "fits": false
+   },
+   {
+    "scheme": "n3_k4v8_s4w124",
+    "kv_bytes": 519552,
+    "ram_bytes": 541568,
+    "file_bytes": 6221120,
+    "fits": false
+   },
+   {
+    "scheme": "n3_k4v4_s4w252",
+    "kv_bytes": 717696,
+    "ram_bytes": 743808,
+    "file_bytes": 6237504,
+    "fits": false
+   },
+   {
+    "scheme": "n6_k8v8_s4w124",
+    "kv_bytes": 653184,
+    "ram_bytes": 675200,
+    "file_bytes": 6220544,
+    "fits": false
+   },
+   {
+    "scheme": "n6_k8v8_s4w252",
+    "kv_bytes": 1279872,
+    "ram_bytes": 1305984,
+    "file_bytes": 6236928,
+    "fits": false
+   },
+   {
+    "scheme": "n6_k4v8_s4w252",
+    "kv_bytes": 1008000,
+    "ram_bytes": 1034112,
+    "file_bytes": 6237504,
+    "fits": false
+   }
+  ],
+  "selected": "n3_k4v8_s4w60",
+  "ppl": {
+   "calib": 4.094055924302237,
+   "eval": 3.845761377455989,
+   "rest": 4.5075811760702305,
+   "cstream": 4.448926632788816
+  },
+  "file_bytes": 6212928,
+  "ram_bytes": 295296
+ },
+ "cache_then_weights": {
+  "schemes": [
+   {
+    "scheme": "n3_k4v4_s4w60",
+    "ram_all_heads": 226176,
+    "fits": true,
+    "fp32_with_kv": 4.03036631916335
+   },
+   {
+    "scheme": "n3_k4v8_s4w60",
+    "ram_all_heads": 295296,
+    "fits": true,
+    "fp32_with_kv": 4.018086692561221
+   },
+   {
+    "scheme": "n3_k4v4_s4w124",
+    "ram_all_heads": 398720,
+    "fits": false,
+    "fp32_with_kv": 3.7444243221780833
+   },
+   {
+    "scheme": "n3_k4v8_s4w124",
+    "ram_all_heads": 541568,
+    "fits": false,
+    "fp32_with_kv": 3.73347058637692
+   },
+   {
+    "scheme": "n3_k4v4_s4w252",
+    "ram_all_heads": 743808,
+    "fits": false,
+    "fp32_with_kv": 3.68788596365035
+   },
+   {
+    "scheme": "n6_k8v8_s4w124",
+    "ram_all_heads": 675200,
+    "fits": false,
+    "fp32_with_kv": 3.6989459439796435
+   },
+   {
+    "scheme": "n6_k8v8_s4w252",
+    "ram_all_heads": 1305984,
+    "fits": false,
+    "fp32_with_kv": 3.6408115996076282
+   },
+   {
+    "scheme": "n6_k4v8_s4w252",
+    "ram_all_heads": 1034112,
+    "fits": false,
+    "fp32_with_kv": 3.6773180615903938
+   }
+  ],
+  "selected": "n3_k4v8_s4w60",
+  "names": [
+   "w8",
+   "a4h8_m4",
+   "a4h8_m4",
+   "a8h8_m4",
+   "a8h8_m4",
+   "a8h8_m4",
+   "a8h8_m4",
+   "a8h8_m4",
+   "a4h8_m4",
+   "a8h8_m8"
+  ],
+  "ppl": {
+   "calib": 4.094055923156812,
+   "eval": 3.845761372083522,
+   "rest": 4.507581179446893,
+   "cstream": 4.448926635267104
+  }
+ },
+ "joint": {
+  "selected": "n3_k4v4_s4w124",
+  "names": [
+   "w8",
+   "a8h3_m4",
+   "a8h3_m4",
+   "a8h7_m4",
+   "a8h8_m4",
+   "a8h8_m4",
+   "a8h6_m4",
+   "a8h8_m8",
+   "a4h8_m4",
+   "a8h7_m8"
+  ],
+  "ppl": {
+   "calib": 4.091963410333171,
+   "eval": 4.085270834127869,
+   "rest": 4.719242937232956,
+   "cstream": 4.719786493138012
+  }
+ },
+ "solves": [
+  {
+   "n_vars": 1906,
+   "k": 1,
+   "n_excluded": 0,
+   "status": [
+    "optimal"
+   ],
+   "solve_s": [
+    0.2493
+   ],
+   "wall_s": 0.3656
+  },
+  {
+   "n_vars": 1906,
+   "k": 4,
+   "n_excluded": 1,
+   "status": [
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal"
+   ],
+   "solve_s": [
+    0.1563,
+    0.0623,
+    0.0626,
+    0.0567
+   ],
+   "wall_s": 0.3849
+  }
+ ],
+ "seconds": 129.69818568229675
+}

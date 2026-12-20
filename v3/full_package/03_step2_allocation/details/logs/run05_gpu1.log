@@ -1,0 +1,32 @@
+=== off16 tinystories-8m: base PPL calib 3.640513 held-out 3.563890
+--- off16 tinystories-8m rpi3bplus_kv8: F 32.000 MB, RAM 65536 KB, T 25.000 ms, options 4621 -> 1832
+    uniform                    S=0.0000e+00 st 29.581 MB ram 31487 KB lat 10.348 ms calib 3.6405 val 3.5639 (dPPL +0.0000) feas True
+    ilp                        S=0.0000e+00 st 29.581 MB ram 31487 KB lat 10.348 ms calib 3.6405 val 3.5639 (dPPL +0.0000) feas True
+    ilp_refined                S=0.0000e+00 st 29.581 MB ram 31487 KB lat 10.348 ms calib 3.6405 val 3.5639 (dPPL +0.0000) feas True
+--- off16 tinystories-8m esp32s3_kv8: F 6.000 MB, RAM 320 KB, T 200.000 ms, options 4621 -> 1832
+    ilp                        S=6.7614e-01 st 5.971 MB ram 309 KB lat 1.258 ms calib 12.8463 val 13.5242 (dPPL +9.9603) feas True
+    ilp_refined                S=6.7614e-01 st 5.971 MB ram 309 KB lat 1.258 ms calib 12.8463 val 13.5242 (dPPL +9.9603) feas True
+--- off16 tinystories-8m esp32s3_kv4: F 6.000 MB, RAM 320 KB, T 200.000 ms, options 4621 -> 1886
+    ilp                        S=3.1442e-01 st 5.869 MB ram 319 KB lat 1.404 ms calib 6.4244 val 6.7755 (dPPL +3.2116) feas True
+    ilp_refined                S=3.3503e-01 st 5.961 MB ram 319 KB lat 1.434 ms calib 6.0302 val 6.2615 (dPPL +2.6976) feas True
+--- off16 tinystories-8m F30: F 8.874 MB, RAM inf KB, T inf ms, options 4621 -> 1832
+    uniform                    S=1.2978e-04 st 7.871 MB ram 1196 KB lat 1.925 ms calib 3.6413 val 3.5644 (dPPL +0.0005) feas True
+    ilp                        S=1.2205e-04 st 8.605 MB ram 1196 KB lat 2.200 ms calib 3.6411 val 3.5644 (dPPL +0.0005) feas True
+    ilp_refined                S=1.2205e-04 st 8.605 MB ram 1196 KB lat 2.200 ms calib 3.6411 val 3.5644 (dPPL +0.0005) feas True
+--- off16 tinystories-8m F20: F 5.916 MB, RAM inf KB, T inf ms, options 4621 -> 1832
+    uniform                    S=4.1973e-02 st 4.176 MB ram 1196 KB lat 2.328 ms calib 3.8003 val 3.7239 (dPPL +0.1600) feas True
+    ilp                        S=1.4456e-02 st 5.824 MB ram 1196 KB lat 2.149 ms calib 3.6975 val 3.6212 (dPPL +0.0573) feas True
+    ilp_refined                S=1.4456e-02 st 5.824 MB ram 1196 KB lat 2.149 ms calib 3.6975 val 3.6212 (dPPL +0.0573) feas True
+--- off16 tinystories-8m F15: F 4.437 MB, RAM inf KB, T inf ms, options 4621 -> 1832
+    uniform                    S=4.1973e-02 st 4.176 MB ram 1196 KB lat 2.328 ms calib 3.8003 val 3.7239 (dPPL +0.1600) feas True
+    ilp                        S=3.1748e-02 st 4.426 MB ram 1196 KB lat 2.304 ms calib 3.7609 val 3.6873 (dPPL +0.1234) feas True
+    ilp_refined                S=3.1748e-02 st 4.426 MB ram 1196 KB lat 2.304 ms calib 3.7609 val 3.6873 (dPPL +0.1234) feas True
+--- off16 tinystories-8m F12: F 3.550 MB, RAM inf KB, T inf ms, options 4621 -> 1832
+    uniform                    S=2.3756e-01 st 3.252 MB ram 1196 KB lat 6.881 ms calib 4.9093 val 4.8365 (dPPL +1.2726) feas True
+    ilp                        S=1.2979e-01 st 3.545 MB ram 1131 KB lat 5.031 ms calib 4.2273 val 4.1710 (dPPL +0.6071) feas True
+    ilp_refined                S=1.3102e-01 st 3.545 MB ram 1131 KB lat 5.031 ms calib 4.2155 val 4.1690 (dPPL +0.6051) feas True
+--- off16 tinystories-8m F20_T25: F 5.916 MB, RAM inf KB, T 2.587 ms, options 4621 -> 1832
+    uniform                    S=4.1973e-02 st 4.176 MB ram 1196 KB lat 2.328 ms calib 3.8003 val 3.7239 (dPPL +0.1600) feas True
+    ilp                        S=1.4456e-02 st 5.824 MB ram 1196 KB lat 2.149 ms calib 3.6975 val 3.6212 (dPPL +0.0573) feas True
+    ilp_refined                S=1.4456e-02 st 5.824 MB ram 1196 KB lat 2.149 ms calib 3.6975 val 3.6212 (dPPL +0.0573) feas True
+=== off16 tinystories-8m done

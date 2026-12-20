@@ -1,0 +1,3 @@
+audit: 1845 checks, 2 problems
+A4 W1 tinystories-3m on F15 PPL [(-1.3516573820658095, -1.8519816898361228, -0.8816207215866143), (-1.3516573820658095, -2.613904636082566, -0.051784201674024644)] includes 0
+verdict W1 12 0 {'verdict': 'corrected', 'hold': 11, 'above': 0, 'cases': 12, 'informative_models': ['tinystories-3m', 'tinystories-8m']}

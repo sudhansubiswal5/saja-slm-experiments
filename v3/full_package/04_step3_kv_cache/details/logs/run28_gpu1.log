@@ -1,0 +1,72 @@
+### step3_v3.py --models tinystories-1m --quality --long --ref
+    eval set step0_rest: {'set': 'step0_rest', 'windows': 5888, 'tokens': 1507328, 'step0_windows': [512, 6399], 'target_tokens_set1': [1, 131072], 'target_tokens_set2': [131073, 1638400], 'identical_windows': 0, 'first512_equal_step0_windows': True, 'shared_boundary_token': 'token 131072 = last target of window 511 and first input of window 512'}
+[A] tinystories-1m quant     fp32                     cache 256 tok KV   1024.0 KB  calib 5.7019 eval 5.5753 rest 6.4165 cstream 6.3090
+[A] tinystories-1m quant     k8t_v8                   cache 256 tok KV    288.0 KB  calib 5.7031 eval 5.5765 rest 6.4175 cstream 6.3096
+[A] tinystories-1m quant     k8c_v8                   cache 256 tok KV    274.0 KB  calib 5.7021 eval 5.5753 rest 6.4171 cstream 6.3080
+[A] tinystories-1m quant     k4t_v4                   cache 256 tok KV    160.0 KB  calib 5.9857 eval 5.8511 rest 6.7296 cstream 6.6223
+[A] tinystories-1m quant     k4c_v4                   cache 256 tok KV    146.0 KB  calib 5.8134 eval 5.6864 rest 6.5527 cstream 6.4544
+[A] tinystories-1m quant     k4c_o32_v4               cache 256 tok KV    148.1 KB  calib 5.8079 eval 5.6887 rest 6.5472 cstream 6.4505
+[A] tinystories-1m quant     k4c_o16_v4               cache 256 tok KV    150.1 KB  calib 5.8039 eval 5.6838 rest 6.5425 cstream 6.4473
+[A] tinystories-1m quant     k4c_o8_v4                cache 256 tok KV    154.1 KB  calib 5.7898 eval 5.6709 rest 6.5259 cstream 6.4254
+[A] tinystories-1m quant     k4c_o16_v8               cache 256 tok KV    214.1 KB  calib 5.7702 eval 5.6427 rest 6.4951 cstream 6.4008
+[A] tinystories-1m quant     k4c_o16_v4_s4            cache 256 tok KV    155.8 KB  calib 5.8117 eval 5.6892 rest 6.5522 cstream 6.4630
+[A] tinystories-1m window    fp32_s0w32               cache  32 tok KV    128.0 KB  calib 6.6965 eval 6.2545 rest 7.2695 cstream 7.0763
+[A] tinystories-1m window    fp32_s1w31               cache  32 tok KV    128.0 KB  calib 7.2354 eval 6.2916 rest 7.3063 cstream 7.1181
+[A] tinystories-1m window    fp32_s4w28               cache  32 tok KV    128.0 KB  calib 7.3872 eval 6.4073 rest 7.4309 cstream 7.2565
+[A] tinystories-1m window    fp32_s0w64               cache  64 tok KV    256.0 KB  calib 6.0075 eval 5.7394 rest 6.6301 cstream 6.5013
+[A] tinystories-1m window    fp32_s1w63               cache  64 tok KV    256.0 KB  calib 6.1147 eval 5.7483 rest 6.6375 cstream 6.5072
+[A] tinystories-1m window    fp32_s4w60               cache  64 tok KV    256.0 KB  calib 6.1492 eval 5.7687 rest 6.6621 cstream 6.5332
+[A] tinystories-1m window    fp32_s0w128              cache 128 tok KV    512.0 KB  calib 5.7542 eval 5.5915 rest 6.4370 cstream 6.3295
+[A] tinystories-1m window    fp32_s1w127              cache 128 tok KV    512.0 KB  calib 5.7576 eval 5.5926 rest 6.4378 cstream 6.3296
+[A] tinystories-1m window    fp32_s4w124              cache 128 tok KV    512.0 KB  calib 5.7656 eval 5.5945 rest 6.4394 cstream 6.3343
+[A] tinystories-1m window    k4c_o16_v4_s0w32         cache  32 tok KV     20.6 KB  calib 6.8056 eval 6.3471 rest 7.3828 cstream 7.1936
+[A] tinystories-1m window    k4c_o16_v4_s1w31         cache  32 tok KV     22.0 KB  calib 7.3867 eval 6.3838 rest 7.4220 cstream 7.2472
+[A] tinystories-1m window    k4c_o16_v4_s4w28         cache  32 tok KV     26.2 KB  calib 7.5535 eval 6.4974 rest 7.5460 cstream 7.3783
+[A] tinystories-1m window    k4c_o16_v4_s0w64         cache  64 tok KV     39.1 KB  calib 6.1084 eval 5.8377 rest 6.7462 cstream 6.6210
+[A] tinystories-1m window    k4c_o16_v4_s1w63         cache  64 tok KV     40.5 KB  calib 6.2413 eval 5.8481 rest 6.7600 cstream 6.6380
+[A] tinystories-1m window    k4c_o16_v4_s4w60         cache  64 tok KV     44.8 KB  calib 6.2749 eval 5.8660 rest 6.7820 cstream 6.6617
+[A] tinystories-1m window    k4c_o16_v4_s0w128        cache 128 tok KV     76.1 KB  calib 5.8508 eval 5.6975 rest 6.5590 cstream 6.4567
+[A] tinystories-1m window    k4c_o16_v4_s1w127        cache 128 tok KV     77.5 KB  calib 5.8731 eval 5.7044 rest 6.5712 cstream 6.4777
+[A] tinystories-1m window    k4c_o16_v4_s4w124        cache 128 tok KV     81.8 KB  calib 5.8787 eval 5.7018 rest 6.5698 cstream 6.4795
+[A] tinystories-1m cand      n3_k4v4_s4w60            cache  64 tok KV     44.8 KB  calib 6.2749 eval 5.8660 rest 6.7820 cstream 6.6617
+[A] tinystories-1m cand      n3_k4v8_s4w60            cache  64 tok KV     59.8 KB  calib 6.2274 eval 5.8286 rest 6.7359 cstream 6.6173
+[A] tinystories-1m cand      n3_k4v4_s4w124           cache 128 tok KV     81.8 KB  calib 5.8787 eval 5.7018 rest 6.5698 cstream 6.4795
+[A] tinystories-1m cand      n3_k4v8_s4w124           cache 128 tok KV    112.8 KB  calib 5.8353 eval 5.6671 rest 6.5267 cstream 6.4412
+[A] tinystories-1m cand      n3_k4v4_s4w252           cache 256 tok KV    155.8 KB  calib 5.8117 eval 5.6892 rest 6.5522 cstream 6.4630
+[A] tinystories-1m cand      n6_k8v8_full             cache 256 tok KV    274.0 KB  calib 5.7021 eval 5.5753 rest 6.4171 cstream 6.3080
+[A] tinystories-1m cand      n6_k8v8_s4w124           cache 128 tok KV    141.8 KB  calib 5.7660 eval 5.5991 rest 6.4477 cstream 6.3526
+[A] tinystories-1m cand      n6_k8v8_s4w252           cache 256 tok KV    277.8 KB  calib 5.7025 eval 5.5818 rest 6.4269 cstream 6.3309
+[A] tinystories-1m cand      n6_k4v8_s4w252           cache 256 tok KV    218.8 KB  calib 5.7689 eval 5.6528 rest 6.5088 cstream 6.4222
+[A] tinystories-1m ablation  k8c_v8_noclip            cache 256 tok KV    274.0 KB  calib 5.7025 eval 5.5754 rest 6.4170 cstream 6.3082
+[A] tinystories-1m ablation  k4c_v4_noclip            cache 256 tok KV    146.0 KB  calib 5.8285 eval 5.6836 rest 6.5485 cstream 6.4377
+[A] tinystories-1m ablation  k4c_o16_v4_noclip        cache 256 tok KV    150.1 KB  calib 5.8155 eval 5.6711 rest 6.5350 cstream 6.4237
+[A] tinystories-1m ablation  n3_k4v8_s4w60_noclip     cache  64 tok KV     59.8 KB  calib 6.2161 eval 5.8301 rest 6.7349 cstream 6.6150
+[A] tinystories-1m ablation  k4v8_s0w64               cache  64 tok KV     55.1 KB  calib 6.0662 eval 5.7943 rest 6.6961 cstream 6.5707
+[A] tinystories-1m ablation  k4v8_s0w128              cache 128 tok KV    108.1 KB  calib 5.8202 eval 5.6559 rest 6.5123 cstream 6.4147
+[A] tinystories-1m baseline  stream16_s4w12           cache  16 tok KV     32.0 KB  calib 10.3161 eval 7.8163 rest 9.0164 cstream 8.8474
+[A] tinystories-1m baseline  stream16_s4w28           cache  32 tok KV     64.0 KB  calib 7.3872 eval 6.4073 rest 7.4309 cstream 7.2565
+[A] tinystories-1m baseline  stream16_s4w60           cache  64 tok KV    128.0 KB  calib 6.1492 eval 5.7687 rest 6.6621 cstream 6.5332
+[A] tinystories-1m baseline  stream16_s4w124          cache 128 tok KV    256.0 KB  calib 5.7656 eval 5.5945 rest 6.4394 cstream 6.3343
+[A] tinystories-1m baseline  stream16_s4w252          cache 256 tok KV    512.0 KB  calib 5.7019 eval 5.5753 rest 6.4165 cstream 6.3091
+[A] tinystories-1m baseline  kivi4_R128               cache 256 tok KV    336.7 KB  calib 5.7034 eval 5.5760 rest 6.4174 cstream 6.3101
+[A] tinystories-1m baseline  kivi4_R32                cache 256 tok KV    204.7 KB  calib 5.7084 eval 5.5794 rest 6.4210 cstream 6.3156
+[A] tinystories-1m baseline  kivi2_R128               cache 256 tok KV    304.8 KB  calib 5.7346 eval 5.6010 rest 6.4452 cstream 6.3415
+[A] tinystories-1m baseline  kivi2_R32                cache 256 tok KV    148.8 KB  calib 5.8550 eval 5.7047 rest 6.5611 cstream 6.4716
+[B] tinystories-1m dense_fp32                 KV at 2048    8192.0 KB  PPL 66.7729  6.68 28.67 100.91 102.11 121.68 108.64 119.39 126.82
+[B] tinystories-1m window_fp32_s0w64          KV at 2048     256.0 KB  PPL 6.5814  6.88 6.95 6.30 6.43 6.61 6.44 6.51 6.56
+[B] tinystories-1m stream_fp32_s4w60          KV at 2048     256.0 KB  PPL 6.6248  6.89 6.98 6.38 6.47 6.66 6.47 6.55 6.62
+[B] tinystories-1m stream_k4c_o16_v4_s4w60    KV at 2048      44.8 KB  PPL 6.7495  7.01 7.12 6.50 6.60 6.77 6.59 6.65 6.78
+[B] tinystories-1m stream_k4c_o16_v4_s4w124   KV at 2048      81.8 KB  PPL 6.4534  6.83 6.75 6.22 6.31 6.44 6.28 6.36 6.45
+[B] tinystories-1m stream_k4c_o16_v4_s4w252   KV at 2048     155.8 KB  PPL 6.4290  6.83 6.73 6.21 6.27 6.39 6.25 6.34 6.44
+[B] tinystories-1m n3_k4v8_s4w60              KV at 2048      59.8 KB  PPL 6.7016  6.94 7.07 6.46 6.56 6.72 6.56 6.62 6.72
+[B] tinystories-1m n3_k4v8_s4w124             KV at 2048     112.8 KB  PPL 6.4109  6.78 6.72 6.19 6.27 6.38 6.25 6.32 6.40
+[B] tinystories-1m n6_k8v8_s4w252             KV at 2048     277.8 KB  PPL 6.2819  6.70 6.55 6.07 6.12 6.25 6.10 6.21 6.28
+[B] tinystories-1m stream16_s4w28             KV at 2048      64.0 KB  PPL 7.6116  7.74 8.01 7.31 7.63 7.55 7.40 7.64 7.62
+[B] tinystories-1m kivi4_R32                  KV at 2048    1324.7 KB  PPL 67.0889  6.69 28.77 101.71 102.82 122.56 108.93 119.78 127.42
+[B] tinystories-1m kivi2_R32                  KV at 2048     820.8 KB  PPL 76.0852  6.83 33.34 118.45 118.22 141.60 124.91 136.51 145.97
+[C] tinystories-1m ref_k4c_o16_v4_s4w60     640 tok max|dlogit| 6.47e-02 argmax 1.0000 PPL 9.0897 / 9.0896 bytes 45824 / 45824
+[C] tinystories-1m n3_k4v8_s4w124           640 tok max|dlogit| 1.83e-02 argmax 1.0000 PPL 8.6207 / 8.6205 bytes 115456 / 115456
+[C] tinystories-1m n6_k8v8_s4w252           640 tok max|dlogit| 3.26e-02 argmax 1.0000 PPL 8.3452 / 8.3446 bytes 284416 / 284416
+[C] tinystories-1m stream16_s4w28           256 tok max|dlogit| 3.78e-03 argmax 1.0000 PPL 8.3967 / 8.3967 bytes 65536 / 65536
+WARNING:tensorflow:5 out of the last 5 calls to <function KVSim.logits_fn.<locals>.<lambda>.<locals>.<lambda> at 0x7e9a149e5da0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+[C] tinystories-1m kivi4_R32                256 tok max|dlogit| 7.67e-02 argmax 1.0000 PPL 6.9352 / 6.9358 bytes 209600 / 209600

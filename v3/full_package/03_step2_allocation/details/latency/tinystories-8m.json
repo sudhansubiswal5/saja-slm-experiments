@@ -1,0 +1,3825 @@
+{
+  "model": "tinystories-8m",
+  "points": [
+    {
+      "lut": "kaggle_cpu_zig",
+      "cluster": false,
+      "F_frac": 0.2,
+      "T_frac": 0.5,
+      "T_ms": 5.1740905,
+      "fp32_lat_ms": 10.348181,
+      "uniform": {
+        "bits": 4,
+        "val_ppl": 3.723929222438994,
+        "latency_ms": 2.3277569999999996,
+        "storage_bytes": 4863004
+      },
+      "status": "optimal",
+      "solves": [
+        {
+          "tag": "lat/kaggle_cpu_zig/off/T0.5",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            0.1472
+          ],
+          "wall_s": 0.2665
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/off/T0.5",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.1017,
+            0.0414,
+            0.0756,
+            0.0805
+          ],
+          "wall_s": 0.3533
+        }
+      ],
+      "ilp": {
+        "names": [
+          "w8",
+          "a4h8_m4",
+          "a4h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a4h8_m4",
+          "a8h8_m8"
+        ],
+        "storage_bytes": 6181916,
+        "latency_ms": 2.189523,
+        "calib_ppl": 3.7086473350204914,
+        "val_ppl": 3.636188741234992,
+        "dppl": 0.07229825749625851,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      },
+      "refined": {
+        "names": [
+          "w8",
+          "a4h8_m4",
+          "a4h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a4h8_m4",
+          "a8h8_m8"
+        ],
+        "storage_bytes": 6181916,
+        "latency_ms": 2.189523,
+        "calib_ppl": 3.70864732671972,
+        "val_ppl": 3.6361887391184515,
+        "dppl": 0.07229825537971823,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      }
+    },
+    {
+      "lut": "kaggle_cpu_zig",
+      "cluster": false,
+      "F_frac": 0.2,
+      "T_frac": 0.25,
+      "T_ms": 2.58704525,
+      "fp32_lat_ms": 10.348181,
+      "uniform": {
+        "bits": 4,
+        "val_ppl": 3.723929219404337,
+        "latency_ms": 2.3277569999999996,
+        "storage_bytes": 4863004
+      },
+      "status": "optimal",
+      "solves": [
+        {
+          "tag": "lat/kaggle_cpu_zig/off/T0.25",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            0.2084
+          ],
+          "wall_s": 0.2421
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/off/T0.25",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.0976,
+            0.0413,
+            0.0672,
+            0.0827
+          ],
+          "wall_s": 0.3396
+        }
+      ],
+      "ilp": {
+        "names": [
+          "w8",
+          "a4h8_m4",
+          "a4h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a4h8_m4",
+          "a8h8_m8"
+        ],
+        "storage_bytes": 6181916,
+        "latency_ms": 2.189523,
+        "calib_ppl": 3.708647302855004,
+        "val_ppl": 3.6361887285357493,
+        "dppl": 0.07229824479701596,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      },
+      "refined": {
+        "names": [
+          "w8",
+          "a4h8_m4",
+          "a4h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a4h8_m4",
+          "a8h8_m8"
+        ],
+        "storage_bytes": 6181916,
+        "latency_ms": 2.189523,
+        "calib_ppl": 3.7086473236069315,
+        "val_ppl": 3.6361887353086786,
+        "dppl": 0.0722982515699453,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      }
+    },
+    {
+      "lut": "kaggle_cpu_zig",
+      "cluster": false,
+      "F_frac": 0.2,
+      "T_frac": 0.2,
+      "T_ms": 2.0696362,
+      "fp32_lat_ms": 10.348181,
+      "status": "optimal",
+      "solves": [
+        {
+          "tag": "lat/kaggle_cpu_zig/off/T0.2",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            3.1891
+          ],
+          "wall_s": 3.2297
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/off/T0.2",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.545,
+            0.6402,
+            0.5958,
+            0.8826
+          ],
+          "wall_s": 2.7557
+        }
+      ],
+      "ilp": {
+        "names": [
+          "w8",
+          "a4h3_m4",
+          "a4h5_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m8",
+          "a4h8_m4",
+          "a4h8_m8"
+        ],
+        "storage_bytes": 6157340,
+        "latency_ms": 2.060315,
+        "calib_ppl": 3.8222525032750467,
+        "val_ppl": 3.789719164138353,
+        "dppl": 0.22582868039961967,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      },
+      "refined": {
+        "names": [
+          "w8",
+          "a4h3_m4",
+          "a4h5_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m8",
+          "a4h8_m4",
+          "a4h8_m8"
+        ],
+        "storage_bytes": 6157340,
+        "latency_ms": 2.060315,
+        "calib_ppl": 3.8222524968587637,
+        "val_ppl": 3.789719172079618,
+        "dppl": 0.22582868834088465,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      }
+    },
+    {
+      "lut": "kaggle_cpu_zig",
+      "cluster": false,
+      "F_frac": 0.2,
+      "T_frac": 0.175,
+      "T_ms": 1.810931675,
+      "fp32_lat_ms": 10.348181,
+      "status": "optimal",
+      "solves": [
+        {
+          "tag": "lat/kaggle_cpu_zig/off/T0.175",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            5.6324
+          ],
+          "wall_s": 5.6744
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/off/T0.175",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            1.7203,
+            0.6648,
+            0.7791,
+            1.1626
+          ],
+          "wall_s": 4.3829
+        }
+      ],
+      "ilp": {
+        "names": [
+          "w8",
+          "a4h3_m4",
+          "a4h3_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h7_m4",
+          "a8h8_m8",
+          "a4h3_m8",
+          "a4h3_m8"
+        ],
+        "storage_bytes": 6145052,
+        "latency_ms": 1.810907,
+        "calib_ppl": 4.363483986810388,
+        "val_ppl": 4.372256145657713,
+        "dppl": 0.8083656619189794,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      },
+      "refined": {
+        "names": [
+          "w8",
+          "a4h3_m4",
+          "a4h3_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h7_m4",
+          "a8h8_m8",
+          "a4h3_m8",
+          "a4h3_m8"
+        ],
+        "storage_bytes": 6145052,
+        "latency_ms": 1.810907,
+        "calib_ppl": 4.363483980706363,
+        "val_ppl": 4.372256163981627,
+        "dppl": 0.8083656802428933,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      }
+    },
+    {
+      "lut": "kaggle_cpu_zig",
+      "cluster": false,
+      "F_frac": 0.2,
+      "T_frac": 0.15,
+      "T_ms": 1.55222715,
+      "fp32_lat_ms": 10.348181,
+      "status": "optimal",
+      "solves": [
+        {
+          "tag": "lat/kaggle_cpu_zig/off/T0.15",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            0.9943
+          ],
+          "wall_s": 1.0314
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/off/T0.15",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            1.3641,
+            4.4527,
+            2.2889,
+            1.8923
+          ],
+          "wall_s": 10.0535
+        }
+      ],
+      "ilp": {
+        "names": [
+          "w8",
+          "a4h3_m4",
+          "a4h3_m4",
+          "a8h2_m4",
+          "a8h8_m8",
+          "a4h8_m8",
+          "a4h4_m8",
+          "a4h3_m8",
+          "a4h3_m8",
+          "a4h3_m8"
+        ],
+        "storage_bytes": 6194204,
+        "latency_ms": 1.5477150000000002,
+        "calib_ppl": 5.8259647271768555,
+        "val_ppl": 5.9712303030188645,
+        "dppl": 2.407339819280131,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      },
+      "refined": {
+        "names": [
+          "w8",
+          "a4h3_m4",
+          "a4h3_m4",
+          "a8h2_m4",
+          "a8h8_m8",
+          "a4h8_m8",
+          "a4h4_m8",
+          "a4h3_m8",
+          "a4h3_m8",
+          "a4h3_m8"
+        ],
+        "storage_bytes": 6194204,
+        "latency_ms": 1.5477150000000002,
+        "calib_ppl": 5.825964709247138,
+        "val_ppl": 5.9712303322148585,
+        "dppl": 2.4073398484761253,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      }
+    },
+    {
+      "lut": "kaggle_cpu_zig",
+      "cluster": false,
+      "F_frac": 0.2,
+      "T_frac": 0.125,
+      "T_ms": 1.293522625,
+      "fp32_lat_ms": 10.348181,
+      "status": "optimal",
+      "solves": [
+        {
+          "tag": "lat/kaggle_cpu_zig/off/T0.125",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            3.1106
+          ],
+          "wall_s": 3.1497
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/off/T0.125",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            2.6608,
+            1.6229,
+            1.6518,
+            2.0051
+          ],
+          "wall_s": 7.998
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/off/T0.125",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 5,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            2.5831,
+            4.2236,
+            3.1911,
+            6.5066
+          ],
+          "wall_s": 16.5617
+        }
+      ],
+      "ilp": {
+        "names": [
+          "w8",
+          "a8h1_m4",
+          "a8h2_m8r128",
+          "a8h1_m8r128",
+          "a4h8_m8",
+          "a8h4_m8",
+          "a4h3_m8",
+          "a8h2_m8",
+          "a4h3_m8",
+          "a4h3_m8"
+        ],
+        "storage_bytes": 6143004,
+        "latency_ms": 1.292688,
+        "calib_ppl": 8.756935610362564,
+        "val_ppl": 9.341554420197236,
+        "dppl": 5.777663936458502,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      },
+      "refined": {
+        "names": [
+          "w8",
+          "a4h2_m4",
+          "a4h2_m8r128",
+          "a8h1_m8r128",
+          "a8h8_m8",
+          "a8h8_m8",
+          "a4h3_m8",
+          "a8h2_m8",
+          "a4h2_m8r128",
+          "a8h2_m8"
+        ],
+        "storage_bytes": 6191132,
+        "latency_ms": 1.292454,
+        "calib_ppl": 8.02151711929951,
+        "val_ppl": 8.304939279961976,
+        "dppl": 4.741048796223243,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      }
+    },
+    {
+      "lut": "kaggle_cpu_zig",
+      "cluster": false,
+      "F_frac": 0.2,
+      "T_frac": 0.1,
+      "T_ms": 1.0348181,
+      "fp32_lat_ms": 10.348181,
+      "status": "optimal",
+      "solves": [
+        {
+          "tag": "lat/kaggle_cpu_zig/off/T0.1",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            0.3326
+          ],
+          "wall_s": 0.366
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/off/T0.1",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.3548,
+            0.2791,
+            0.6354,
+            0.5568
+          ],
+          "wall_s": 1.8785
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/off/T0.1",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 5,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.2113,
+            0.4598,
+            0.3175,
+            0.3342
+          ],
+          "wall_s": 1.3706
+        }
+      ],
+      "ilp": {
+        "names": [
+          "w8",
+          "a8h1_m8",
+          "a8h1_m8r128",
+          "a8h1_m8r128",
+          "a8h3_m8",
+          "a8h2_m8r128",
+          "a8h3_m8",
+          "a8h2_m8r128",
+          "a8h2_m8",
+          "a8h1_m8"
+        ],
+        "storage_bytes": 5899292,
+        "latency_ms": 1.032973,
+        "calib_ppl": 19.087364505177636,
+        "val_ppl": 20.518035809421864,
+        "dppl": 16.95414532568313,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      },
+      "refined": {
+        "names": [
+          "w8",
+          "a8h1_m8",
+          "a8h1_m8r128",
+          "a8h1_m8r128",
+          "a8h8_m8",
+          "a8h2_m8",
+          "a4h3_m8",
+          "a8h2_m8",
+          "drop",
+          "a8h1_m8"
+        ],
+        "storage_bytes": 5737500,
+        "latency_ms": 1.033922,
+        "calib_ppl": 15.129163178979574,
+        "val_ppl": 15.91175513456273,
+        "dppl": 12.347864650823997,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      }
+    },
+    {
+      "lut": "kaggle_cpu_zig",
+      "cluster": false,
+      "F_frac": 0.2,
+      "T_frac": 0.075,
+      "T_ms": 0.776113575,
+      "fp32_lat_ms": 10.348181,
+      "status": "optimal",
+      "solves": [
+        {
+          "tag": "lat/kaggle_cpu_zig/off/T0.075",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            0.1165
+          ],
+          "wall_s": 0.1509
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/off/T0.075",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.7404,
+            0.8671,
+            0.8426,
+            0.9984
+          ],
+          "wall_s": 3.4994
+        }
+      ],
+      "ilp": {
+        "names": [
+          "w8",
+          "a8h1_m8",
+          "drop",
+          "a8h1_m8r128",
+          "a4h3_m8r128",
+          "a8h2_m8r128",
+          "a4h3_m8r128",
+          "a8h2_m8r128",
+          "drop",
+          "a8h1_m8"
+        ],
+        "storage_bytes": 4276252,
+        "latency_ms": 0.7751330000000001,
+        "calib_ppl": 50.52085686590663,
+        "val_ppl": 52.549648048863915,
+        "dppl": 48.98575756512518,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      },
+      "refined": {
+        "names": [
+          "w8",
+          "a8h1_m8",
+          "drop",
+          "a8h1_m8r128",
+          "a4h3_m8r128",
+          "a8h2_m8r128",
+          "a4h3_m8r128",
+          "a8h2_m8r128",
+          "drop",
+          "a8h1_m8"
+        ],
+        "storage_bytes": 4276252,
+        "latency_ms": 0.7751330000000001,
+        "calib_ppl": 50.520856583214574,
+        "val_ppl": 52.549647559457185,
+        "dppl": 48.98575707571845,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      }
+    },
+    {
+      "lut": "kaggle_cpu_zig",
+      "cluster": false,
+      "F_frac": 0.2,
+      "T_frac": 0.05,
+      "T_ms": 0.51740905,
+      "fp32_lat_ms": 10.348181,
+      "status": "optimal",
+      "solves": [
+        {
+          "tag": "lat/kaggle_cpu_zig/off/T0.05",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            0.251
+          ],
+          "wall_s": 0.286
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/off/T0.05",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.8174,
+            0.988,
+            1.0884,
+            1.0275
+          ],
+          "wall_s": 3.9808
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/off/T0.05",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 5,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            1.1062,
+            1.1437,
+            1.1069,
+            1.178
+          ],
+          "wall_s": 4.5821
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/off/T0.05",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 9,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.9757,
+            1.1753,
+            1.1387,
+            1.192
+          ],
+          "wall_s": 4.5345
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/off/T0.05",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 12,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            1.1497,
+            1.2234,
+            1.2387,
+            1.2306
+          ],
+          "wall_s": 4.8921
+        }
+      ],
+      "ilp": {
+        "names": [
+          "w8",
+          "a8h1_m8",
+          "drop",
+          "drop",
+          "a8h3_m8r128",
+          "a8h2_m8r64",
+          "a8h2_m8r64",
+          "drop",
+          "drop",
+          "a8h1_m8r128"
+        ],
+        "storage_bytes": 2785308,
+        "latency_ms": 0.510523,
+        "calib_ppl": 356.88571963754424,
+        "val_ppl": 363.16929234547524,
+        "dppl": 359.6054018617365,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      },
+      "refined": {
+        "names": [
+          "w8",
+          "a8h1_m8",
+          "drop",
+          "drop",
+          "a8h3_m8",
+          "a8h2_m8r128",
+          "a8h2_m8r128",
+          "drop",
+          "drop",
+          "drop"
+        ],
+        "storage_bytes": 2939932,
+        "latency_ms": 0.510146,
+        "calib_ppl": 259.6776200716083,
+        "val_ppl": 257.55687246723045,
+        "dppl": 253.99298198349172,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      }
+    },
+    {
+      "lut": "kaggle_cpu_zig",
+      "cluster": true,
+      "F_frac": 0.2,
+      "T_frac": 0.5,
+      "T_ms": 5.1740905,
+      "fp32_lat_ms": 10.348181,
+      "uniform": {
+        "bits": 4,
+        "val_ppl": 3.7239292168032025,
+        "latency_ms": 2.3277569999999996,
+        "storage_bytes": 4863004
+      },
+      "status": "optimal",
+      "solves": [
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.5",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            0.3879
+          ],
+          "wall_s": 0.4289
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.5",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.3314,
+            0.2933,
+            0.4235,
+            0.2748
+          ],
+          "wall_s": 1.3835
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.5",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            0.1444
+          ],
+          "wall_s": 0.1796
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.5",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.098,
+            0.0453,
+            0.0668,
+            0.0834
+          ],
+          "wall_s": 0.3456
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.5",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.2459,
+            0.1461,
+            0.1644,
+            0.2521
+          ],
+          "wall_s": 0.8695
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.5",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 6,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.2123,
+            0.5354,
+            0.5158,
+            0.5314
+          ],
+          "wall_s": 1.86
+        }
+      ],
+      "ilp": {
+        "names": [
+          "w8",
+          "a4h8_m4",
+          "a4h8_m4",
+          "a8h8_m4",
+          "a8h8_mk16",
+          "a8h8_m8",
+          "a8h8_mk16",
+          "a8h8_mk16",
+          "a4h8_mk16",
+          "a8h8_m8"
+        ],
+        "storage_bytes": 6182684,
+        "latency_ms": 3.236699,
+        "calib_ppl": 3.701298871449684,
+        "val_ppl": 3.631153197155887,
+        "dppl": 0.06726271632139369,
+        "feasible": true,
+        "n_clustered": 4,
+        "winner": "A"
+      },
+      "refined": {
+        "names": [
+          "w8",
+          "a4h8_m4",
+          "a4h8_m4",
+          "a8h8_m4",
+          "a8h8_mk16",
+          "a8h8_m8",
+          "a8h8_mk16",
+          "a8h8_mk16",
+          "a4h8_mk16",
+          "a8h8_m8"
+        ],
+        "storage_bytes": 6182684,
+        "latency_ms": 3.236699,
+        "calib_ppl": 3.7012988657542114,
+        "val_ppl": 3.6311531958877215,
+        "dppl": 0.06726271505322812,
+        "feasible": true,
+        "n_clustered": 4,
+        "winner": "A"
+      }
+    },
+    {
+      "lut": "kaggle_cpu_zig",
+      "cluster": true,
+      "F_frac": 0.2,
+      "T_frac": 0.25,
+      "T_ms": 2.58704525,
+      "fp32_lat_ms": 10.348181,
+      "uniform": {
+        "bits": 4,
+        "val_ppl": 3.723929222438994,
+        "latency_ms": 2.3277569999999996,
+        "storage_bytes": 4863004
+      },
+      "status": "optimal",
+      "solves": [
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.25",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            0.4571
+          ],
+          "wall_s": 0.4974
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.25",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.4276,
+            0.1067,
+            0.1235,
+            0.1445
+          ],
+          "wall_s": 0.8725
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.25",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            0.2186
+          ],
+          "wall_s": 0.255
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.25",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.1096,
+            0.0435,
+            0.073,
+            0.082
+          ],
+          "wall_s": 0.3646
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.25",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.5665,
+            0.1115,
+            0.1382,
+            0.3971
+          ],
+          "wall_s": 1.2839
+        }
+      ],
+      "ilp": {
+        "names": [
+          "w8",
+          "a4h7_m4",
+          "a4h8_m4",
+          "a8h8_m4",
+          "a8h8_mk16",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m8",
+          "ak16h8_m4",
+          "a4h8_m8"
+        ],
+        "storage_bytes": 6200796,
+        "latency_ms": 2.5841250000000002,
+        "calib_ppl": 3.7096880993794263,
+        "val_ppl": 3.636673388052228,
+        "dppl": 0.07278290721773484,
+        "feasible": true,
+        "n_clustered": 2,
+        "winner": "B"
+      },
+      "refined": {
+        "names": [
+          "w8",
+          "a4h8_m4",
+          "a4h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a4h8_m4",
+          "a8h8_m8"
+        ],
+        "storage_bytes": 6181916,
+        "latency_ms": 2.189523,
+        "calib_ppl": 3.708647310636977,
+        "val_ppl": 3.636188726842517,
+        "dppl": 0.0722982460080237,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "B"
+      }
+    },
+    {
+      "lut": "kaggle_cpu_zig",
+      "cluster": true,
+      "F_frac": 0.2,
+      "T_frac": 0.2,
+      "T_ms": 2.0696362,
+      "fp32_lat_ms": 10.348181,
+      "status": "optimal",
+      "solves": [
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.2",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            2.9205
+          ],
+          "wall_s": 2.9669
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.2",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            1.0614,
+            0.6471,
+            0.662,
+            0.9615
+          ],
+          "wall_s": 3.3946
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.2",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            3.1593
+          ],
+          "wall_s": 3.1989
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.2",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.4939,
+            0.6733,
+            0.5777,
+            0.5548
+          ],
+          "wall_s": 2.3553
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.2",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.7716,
+            0.5418,
+            0.6542,
+            0.839
+          ],
+          "wall_s": 2.8692
+        }
+      ],
+      "ilp": {
+        "names": [
+          "w8",
+          "a4h3_m4",
+          "a4h5_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m8",
+          "a4h8_m4",
+          "a4h8_m8"
+        ],
+        "storage_bytes": 6157340,
+        "latency_ms": 2.060315,
+        "calib_ppl": 3.8222524920465517,
+        "val_ppl": 3.789719182667971,
+        "dppl": 0.22582870183347747,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "B"
+      },
+      "refined": {
+        "names": [
+          "w8",
+          "a4h3_m4",
+          "a4h5_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m8",
+          "a4h8_m4",
+          "a4h8_m8"
+        ],
+        "storage_bytes": 6157340,
+        "latency_ms": 2.060315,
+        "calib_ppl": 3.8222524856302686,
+        "val_ppl": 3.789719167667804,
+        "dppl": 0.2258286868333106,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "B"
+      }
+    },
+    {
+      "lut": "kaggle_cpu_zig",
+      "cluster": true,
+      "F_frac": 0.2,
+      "T_frac": 0.175,
+      "T_ms": 1.810931675,
+      "fp32_lat_ms": 10.348181,
+      "status": "optimal",
+      "solves": [
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.175",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            6.2365
+          ],
+          "wall_s": 6.2871
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.175",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            1.4211,
+            0.9135,
+            1.6513,
+            1.3746
+          ],
+          "wall_s": 5.4296
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.175",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            5.6084
+          ],
+          "wall_s": 5.6475
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.175",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            2.5565,
+            0.6278,
+            1.1794,
+            0.7932
+          ],
+          "wall_s": 5.2102
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.175",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            1.6044,
+            0.9579,
+            2.2614,
+            0.9659
+          ],
+          "wall_s": 5.8583
+        }
+      ],
+      "ilp": {
+        "names": [
+          "w8",
+          "a4h3_m4",
+          "a4h3_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h7_m4",
+          "a8h8_m8",
+          "a4h3_m8",
+          "a4h3_m8"
+        ],
+        "storage_bytes": 6145052,
+        "latency_ms": 1.810907,
+        "calib_ppl": 4.363483969719117,
+        "val_ppl": 4.372256147693704,
+        "dppl": 0.8083656668592103,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      },
+      "refined": {
+        "names": [
+          "w8",
+          "a4h3_m4",
+          "a4h3_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h7_m4",
+          "a8h8_m8",
+          "a4h3_m8",
+          "a4h3_m8"
+        ],
+        "storage_bytes": 6145052,
+        "latency_ms": 1.810907,
+        "calib_ppl": 4.363483976433544,
+        "val_ppl": 4.372256150747689,
+        "dppl": 0.8083656699131958,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      }
+    },
+    {
+      "lut": "kaggle_cpu_zig",
+      "cluster": true,
+      "F_frac": 0.2,
+      "T_frac": 0.15,
+      "T_ms": 1.55222715,
+      "fp32_lat_ms": 10.348181,
+      "status": "optimal",
+      "solves": [
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.15",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            1.4393
+          ],
+          "wall_s": 1.4858
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.15",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            1.369,
+            1.8064,
+            2.0854,
+            2.3631
+          ],
+          "wall_s": 7.6887
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.15",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            0.9968
+          ],
+          "wall_s": 1.0334
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.15",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            1.9307,
+            1.2475,
+            0.8109,
+            2.7731
+          ],
+          "wall_s": 6.8156
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.15",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            2.6549,
+            2.1007,
+            1.1408,
+            1.5338
+          ],
+          "wall_s": 7.4958
+        }
+      ],
+      "ilp": {
+        "names": [
+          "w8",
+          "a4h3_m4",
+          "a4h3_m4",
+          "a8h2_m4",
+          "a8h8_m8",
+          "a4h8_m8",
+          "a4h4_m8",
+          "a4h3_m8",
+          "a4h3_m8",
+          "a4h3_m8"
+        ],
+        "storage_bytes": 6194204,
+        "latency_ms": 1.5477150000000002,
+        "calib_ppl": 5.8259647027272425,
+        "val_ppl": 5.971230321092575,
+        "dppl": 2.4073398402580817,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      },
+      "refined": {
+        "names": [
+          "w8",
+          "a4h3_m4",
+          "a4h3_m4",
+          "a8h2_m4",
+          "a8h8_m8",
+          "a4h8_m8",
+          "a4h4_m8",
+          "a4h3_m8",
+          "a4h3_m8",
+          "a4h3_m8"
+        ],
+        "storage_bytes": 6194204,
+        "latency_ms": 1.5477150000000002,
+        "calib_ppl": 5.825964740216651,
+        "val_ppl": 5.9712303169217185,
+        "dppl": 2.407339836087225,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      }
+    },
+    {
+      "lut": "kaggle_cpu_zig",
+      "cluster": true,
+      "F_frac": 0.2,
+      "T_frac": 0.125,
+      "T_ms": 1.293522625,
+      "fp32_lat_ms": 10.348181,
+      "status": "optimal",
+      "solves": [
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.125",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            3.2133
+          ],
+          "wall_s": 3.2579
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.125",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            4.606,
+            2.7504,
+            3.0542,
+            2.8166
+          ],
+          "wall_s": 13.2884
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.125",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 5,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            2.7821,
+            3.7062,
+            3.7083,
+            5.1158
+          ],
+          "wall_s": 15.3748
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.125",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            3.1089
+          ],
+          "wall_s": 3.1483
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.125",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            2.6282,
+            2.9566,
+            2.2894,
+            2.3066
+          ],
+          "wall_s": 10.2372
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.125",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 5,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            2.7718,
+            5.5892,
+            3.7154,
+            3.7779
+          ],
+          "wall_s": 15.9504
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.125",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            2.8484,
+            5.5035,
+            5.8161,
+            5.2104
+          ],
+          "wall_s": 19.4405
+        }
+      ],
+      "ilp": {
+        "names": [
+          "w8",
+          "a8h1_m4",
+          "a8h2_m8r128",
+          "a8h1_m8r128",
+          "a4h8_m8",
+          "a8h4_m8",
+          "a4h3_m8",
+          "a8h2_m8",
+          "a4h3_m8",
+          "a4h3_m8"
+        ],
+        "storage_bytes": 6143004,
+        "latency_ms": 1.292688,
+        "calib_ppl": 8.756935534412744,
+        "val_ppl": 9.341554437597235,
+        "dppl": 5.777663956762742,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      },
+      "refined": {
+        "names": [
+          "w8",
+          "a4h2_m4",
+          "a4h2_m8r128",
+          "a8h1_m8r128",
+          "a8h8_m8",
+          "a8h8_m8",
+          "a4h3_m8",
+          "a8h2_m8",
+          "a4h2_m8r128",
+          "a8h2_m8"
+        ],
+        "storage_bytes": 6191132,
+        "latency_ms": 1.292454,
+        "calib_ppl": 8.02151711705527,
+        "val_ppl": 8.304939264492821,
+        "dppl": 4.741048783658329,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      }
+    },
+    {
+      "lut": "kaggle_cpu_zig",
+      "cluster": true,
+      "F_frac": 0.2,
+      "T_frac": 0.1,
+      "T_ms": 1.0348181,
+      "fp32_lat_ms": 10.348181,
+      "status": "optimal",
+      "solves": [
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.1",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            0.5297
+          ],
+          "wall_s": 0.5725
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.1",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.5172,
+            1.2093,
+            1.3648,
+            1.3111
+          ],
+          "wall_s": 4.4602
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.1",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 5,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.9586,
+            1.3843,
+            1.5196,
+            1.4851
+          ],
+          "wall_s": 5.677
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.1",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            0.3468
+          ],
+          "wall_s": 0.3816
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.1",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.3686,
+            0.2842,
+            0.6562,
+            0.5508
+          ],
+          "wall_s": 1.9099
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.1",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 5,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.2133,
+            0.4792,
+            0.3162,
+            0.3263
+          ],
+          "wall_s": 1.3856
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.1",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.9874,
+            1.3939,
+            1.4311,
+            1.5518
+          ],
+          "wall_s": 5.422
+        }
+      ],
+      "ilp": {
+        "names": [
+          "w8",
+          "a8h1_m8",
+          "a8h1_m8r128",
+          "a8h1_m8r128",
+          "a8h3_m8",
+          "a8h2_m8r128",
+          "a8h3_m8",
+          "a8h2_m8r128",
+          "a8h2_m8",
+          "a8h1_m8"
+        ],
+        "storage_bytes": 5899292,
+        "latency_ms": 1.032973,
+        "calib_ppl": 19.087364473136343,
+        "val_ppl": 20.518035847639684,
+        "dppl": 16.95414536680519,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      },
+      "refined": {
+        "names": [
+          "w8",
+          "a8h1_m8",
+          "a8h1_m8r128",
+          "a8h1_m8r128",
+          "a8h8_m8",
+          "a8h2_m8",
+          "a4h3_m8",
+          "a8h2_m8",
+          "drop",
+          "a8h1_m8"
+        ],
+        "storage_bytes": 5737500,
+        "latency_ms": 1.033922,
+        "calib_ppl": 15.129163178979574,
+        "val_ppl": 15.911755223476591,
+        "dppl": 12.347864742642098,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      }
+    },
+    {
+      "lut": "kaggle_cpu_zig",
+      "cluster": true,
+      "F_frac": 0.2,
+      "T_frac": 0.075,
+      "T_ms": 0.776113575,
+      "fp32_lat_ms": 10.348181,
+      "status": "optimal",
+      "solves": [
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.075",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            0.1388
+          ],
+          "wall_s": 0.1816
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.075",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.9881,
+            1.1125,
+            1.1465,
+            1.1866
+          ],
+          "wall_s": 4.4949
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.075",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            0.1218
+          ],
+          "wall_s": 0.1572
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.075",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.7653,
+            0.8778,
+            0.8745,
+            1.0404
+          ],
+          "wall_s": 3.6092
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.075",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.9955,
+            1.1509,
+            1.1744,
+            1.213
+          ],
+          "wall_s": 4.5914
+        }
+      ],
+      "ilp": {
+        "names": [
+          "w8",
+          "a8h1_m8",
+          "drop",
+          "a8h1_m8r128",
+          "a4h3_m8r128",
+          "a8h2_m8r128",
+          "a4h3_m8r128",
+          "a8h2_m8r128",
+          "drop",
+          "a8h1_m8"
+        ],
+        "storage_bytes": 4276252,
+        "latency_ms": 0.7751330000000001,
+        "calib_ppl": 50.52085709206029,
+        "val_ppl": 52.54964780416055,
+        "dppl": 48.985757323326055,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      },
+      "refined": {
+        "names": [
+          "w8",
+          "a8h1_m8",
+          "drop",
+          "a8h1_m8r128",
+          "a4h3_m8r128",
+          "a8h2_m8r128",
+          "a4h3_m8r128",
+          "a8h2_m8r128",
+          "drop",
+          "a8h1_m8"
+        ],
+        "storage_bytes": 4276252,
+        "latency_ms": 0.7751330000000001,
+        "calib_ppl": 50.52085641359934,
+        "val_ppl": 52.549647632868194,
+        "dppl": 48.9857571520337,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      }
+    },
+    {
+      "lut": "kaggle_cpu_zig",
+      "cluster": true,
+      "F_frac": 0.2,
+      "T_frac": 0.05,
+      "T_ms": 0.51740905,
+      "fp32_lat_ms": 10.348181,
+      "status": "optimal",
+      "solves": [
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.05",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            1.0428
+          ],
+          "wall_s": 1.0855
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.05",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            1.2536,
+            1.5733,
+            1.6845,
+            1.6562
+          ],
+          "wall_s": 6.2376
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.05",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 5,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            1.5848,
+            1.5477,
+            1.601,
+            1.6361
+          ],
+          "wall_s": 6.4276
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.05",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 9,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            1.4239,
+            1.7954,
+            1.7675,
+            1.8238
+          ],
+          "wall_s": 6.8702
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.05",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 13,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            1.5677,
+            1.6983,
+            1.723,
+            1.8254
+          ],
+          "wall_s": 6.8803
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.05",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            0.2606
+          ],
+          "wall_s": 0.2968
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.05",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.8419,
+            1.0347,
+            1.0993,
+            1.0719
+          ],
+          "wall_s": 4.0958
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.05",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 5,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            1.0794,
+            1.217,
+            1.2207,
+            1.1276
+          ],
+          "wall_s": 4.6983
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.05",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 9,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.9337,
+            1.1869,
+            1.155,
+            1.1819
+          ],
+          "wall_s": 4.5137
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.05",
+          "n_vars": 1837,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 12,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            1.1537,
+            1.2238,
+            1.2403,
+            1.1988
+          ],
+          "wall_s": 4.8741
+        },
+        {
+          "tag": "lat/kaggle_cpu_zig/on/T0.05",
+          "n_vars": 2246,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            1.5109,
+            2.0484,
+            1.9466,
+            1.9646
+          ],
+          "wall_s": 7.5277
+        }
+      ],
+      "ilp": {
+        "names": [
+          "w8",
+          "a8h1_m8",
+          "drop",
+          "drop",
+          "a8h3_m8r128",
+          "a8h2_m8r64",
+          "a8h2_m8r64",
+          "drop",
+          "drop",
+          "a8h1_m8r128"
+        ],
+        "storage_bytes": 2785308,
+        "latency_ms": 0.510523,
+        "calib_ppl": 356.8857176405718,
+        "val_ppl": 363.16929437484185,
+        "dppl": 359.60540389400734,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      },
+      "refined": {
+        "names": [
+          "w8",
+          "a8h1_m8",
+          "drop",
+          "drop",
+          "a8h3_m8",
+          "a8h2_m8r128",
+          "a8h2_m8r128",
+          "drop",
+          "drop",
+          "drop"
+        ],
+        "storage_bytes": 2939932,
+        "latency_ms": 0.510146,
+        "calib_ppl": 259.6776186185688,
+        "val_ppl": 257.55687318683607,
+        "dppl": 253.99298270600158,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      }
+    },
+    {
+      "lut": "kaggle_cpu",
+      "cluster": false,
+      "F_frac": 0.2,
+      "T_frac": 0.75,
+      "T_ms": 7.229214750000001,
+      "fp32_lat_ms": 9.638953,
+      "status": "optimal",
+      "solves": [
+        {
+          "tag": "lat/kaggle_cpu/off/T0.75",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            1.9528
+          ],
+          "wall_s": 2.0011
+        },
+        {
+          "tag": "lat/kaggle_cpu/off/T0.75",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            1.1793,
+            1.1938,
+            1.52,
+            1.6001
+          ],
+          "wall_s": 5.566
+        },
+        {
+          "tag": "lat/kaggle_cpu/off/T0.75",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 5,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            1.3509,
+            0.6966,
+            0.4742,
+            0.4121
+          ],
+          "wall_s": 3.003
+        }
+      ],
+      "ilp": {
+        "names": [
+          "w8",
+          "a4h6_m4",
+          "a4h8_m4",
+          "a4h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a4h8_m4",
+          "a4h8_m8",
+          "a4h8_m8",
+          "a4h8_m8"
+        ],
+        "storage_bytes": 6157340,
+        "latency_ms": 7.2023909999999995,
+        "calib_ppl": 3.7208815474492334,
+        "val_ppl": 3.65410519936524,
+        "dppl": 0.09021471023291738,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      },
+      "refined": {
+        "names": [
+          "w8",
+          "a4h6_m4",
+          "a4h8_m4",
+          "a4h8_m4",
+          "a8h8_m4",
+          "a8h8_m8",
+          "a4h8_m4",
+          "a4h8_m4",
+          "a4h8_m8",
+          "a4h8_m8"
+        ],
+        "storage_bytes": 6157340,
+        "latency_ms": 7.2023909999999995,
+        "calib_ppl": 3.7167863422405127,
+        "val_ppl": 3.6537063574124264,
+        "dppl": 0.08981586828010402,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      }
+    },
+    {
+      "lut": "kaggle_cpu",
+      "cluster": false,
+      "F_frac": 0.2,
+      "T_frac": 0.5,
+      "T_ms": 4.8194765,
+      "fp32_lat_ms": 9.638953,
+      "status": "optimal",
+      "solves": [
+        {
+          "tag": "lat/kaggle_cpu/off/T0.5",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            2.0708
+          ],
+          "wall_s": 2.13
+        },
+        {
+          "tag": "lat/kaggle_cpu/off/T0.5",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            2.1754,
+            3.9163,
+            5.5393,
+            7.0775
+          ],
+          "wall_s": 18.7759
+        },
+        {
+          "tag": "lat/kaggle_cpu/off/T0.5",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 5,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            1.9162,
+            2.9674,
+            2.3273,
+            2.5021
+          ],
+          "wall_s": 9.7832
+        }
+      ],
+      "ilp": {
+        "names": [
+          "w8",
+          "a3h3_m3",
+          "a4h3_m3",
+          "a8h7_m3",
+          "a8h8_m3",
+          "a8h7_m3",
+          "a8h5_m8",
+          "a8h7_m8",
+          "a8h6_m8",
+          "a8h6_m8"
+        ],
+        "storage_bytes": 6200348,
+        "latency_ms": 4.804665,
+        "calib_ppl": 4.4743913675467795,
+        "val_ppl": 4.520332869712065,
+        "dppl": 0.9564423805797424,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      },
+      "refined": {
+        "names": [
+          "w8",
+          "a4h3_m3",
+          "a8h3_m3r128",
+          "a8h7_m3",
+          "a8h8_m3",
+          "a8h8_m8",
+          "a8h7_m8",
+          "a8h7_m3",
+          "a3h8_m8",
+          "a8h6_m8"
+        ],
+        "storage_bytes": 6196252,
+        "latency_ms": 4.817883,
+        "calib_ppl": 4.4116625266143386,
+        "val_ppl": 4.4438383824059144,
+        "dppl": 0.879947893273592,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      }
+    },
+    {
+      "lut": "kaggle_cpu",
+      "cluster": false,
+      "F_frac": 0.2,
+      "T_frac": 0.35,
+      "T_ms": 3.37363355,
+      "fp32_lat_ms": 9.638953,
+      "status": "optimal",
+      "solves": [
+        {
+          "tag": "lat/kaggle_cpu/off/T0.35",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            5.6163
+          ],
+          "wall_s": 5.67
+        },
+        {
+          "tag": "lat/kaggle_cpu/off/T0.35",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            1.8559,
+            3.7523,
+            3.5028,
+            4.1068
+          ],
+          "wall_s": 13.2843
+        },
+        {
+          "tag": "lat/kaggle_cpu/off/T0.35",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 5,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            3.1487,
+            3.5305,
+            3.5171,
+            3.3632
+          ],
+          "wall_s": 13.6382
+        },
+        {
+          "tag": "lat/kaggle_cpu/off/T0.35",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 9,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            4.5033,
+            2.6622,
+            4.2925,
+            5.0635
+          ],
+          "wall_s": 16.8912
+        },
+        {
+          "tag": "lat/kaggle_cpu/off/T0.35",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 13,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            4.3744,
+            4.1351,
+            4.5351,
+            4.218
+          ],
+          "wall_s": 17.3318
+        }
+      ],
+      "ilp": {
+        "names": [
+          "w8",
+          "a3h3_m3",
+          "a8h2_m3r128",
+          "a8h5_m8r128",
+          "a8h8_m3",
+          "a8h6_m8",
+          "a8h5_m8",
+          "a8h7_m8r128",
+          "a8h5_m8",
+          "a8h4_m8"
+        ],
+        "storage_bytes": 6194204,
+        "latency_ms": 3.368852,
+        "calib_ppl": 6.15352129326386,
+        "val_ppl": 6.247188709046416,
+        "dppl": 2.6832982199140933,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      },
+      "refined": {
+        "names": [
+          "w8",
+          "a3h3_m3",
+          "a8h3_m3r128",
+          "a8h6_m3",
+          "a8h8_m8",
+          "a8h8_m8",
+          "a8h5_m8",
+          "a8h6_m8r128",
+          "a8h3_m8r128",
+          "a8h3_m8"
+        ],
+        "storage_bytes": 6194204,
+        "latency_ms": 3.367746,
+        "calib_ppl": 5.754797047597175,
+        "val_ppl": 5.8553455536887755,
+        "dppl": 2.291455064556453,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      }
+    },
+    {
+      "lut": "kaggle_cpu",
+      "cluster": false,
+      "F_frac": 0.2,
+      "T_frac": 0.25,
+      "T_ms": 2.40973825,
+      "fp32_lat_ms": 9.638953,
+      "status": "optimal",
+      "solves": [
+        {
+          "tag": "lat/kaggle_cpu/off/T0.25",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            2.042
+          ],
+          "wall_s": 2.1019
+        },
+        {
+          "tag": "lat/kaggle_cpu/off/T0.25",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            1.1129,
+            0.9173,
+            0.7637,
+            0.9903
+          ],
+          "wall_s": 3.8629
+        },
+        {
+          "tag": "lat/kaggle_cpu/off/T0.25",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 5,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            2.0235,
+            0.7653,
+            0.7783,
+            0.9676
+          ],
+          "wall_s": 4.6085
+        },
+        {
+          "tag": "lat/kaggle_cpu/off/T0.25",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 9,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            2.9169,
+            5.085,
+            4.471,
+            3.1628
+          ],
+          "wall_s": 15.7074
+        }
+      ],
+      "ilp": {
+        "names": [
+          "w8",
+          "a3h2_m3",
+          "a8h3_m8r128",
+          "a8h5_m8r128",
+          "a8h8_m8r128",
+          "a8h7_m8r128",
+          "a8h4_m8",
+          "a8h7_m8r128",
+          "a8h5_m8r128",
+          "a8h4_m8"
+        ],
+        "storage_bytes": 6202396,
+        "latency_ms": 2.408843,
+        "calib_ppl": 8.098387492567703,
+        "val_ppl": 8.324274743797266,
+        "dppl": 4.7603842546649435,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      },
+      "refined": {
+        "names": [
+          "w8",
+          "a3h2_m3",
+          "a4h2_m8r128",
+          "a8h7_m8",
+          "a8h8_m8",
+          "a8h8_m8",
+          "a8h4_m8r128",
+          "a8h4_m8r64",
+          "a8h4_m8",
+          "a8h2_m8r128"
+        ],
+        "storage_bytes": 6201884,
+        "latency_ms": 2.407418,
+        "calib_ppl": 7.650480623056499,
+        "val_ppl": 7.795458199273528,
+        "dppl": 4.231567710141206,
+        "feasible": true,
+        "n_clustered": 0,
+        "winner": "A"
+      }
+    },
+    {
+      "lut": "kaggle_cpu",
+      "cluster": true,
+      "F_frac": 0.2,
+      "T_frac": 0.75,
+      "T_ms": 7.229214750000001,
+      "fp32_lat_ms": 9.638953,
+      "status": "optimal",
+      "solves": [
+        {
+          "tag": "lat/kaggle_cpu/on/T0.75",
+          "n_vars": 2516,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            0.319
+          ],
+          "wall_s": 0.3627
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.75",
+          "n_vars": 2516,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.2868,
+            0.2333,
+            0.2815,
+            0.4217
+          ],
+          "wall_s": 1.293
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.75",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            1.9533
+          ],
+          "wall_s": 2.0002
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.75",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            1.183,
+            1.1818,
+            1.1054,
+            1.1021
+          ],
+          "wall_s": 4.6387
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.75",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 5,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            1.1417,
+            0.6502,
+            0.5224,
+            0.4168
+          ],
+          "wall_s": 2.8
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.75",
+          "n_vars": 2517,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.3085,
+            0.055,
+            0.1427,
+            0.2829
+          ],
+          "wall_s": 0.8569
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.75",
+          "n_vars": 2517,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 7,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.4438,
+            0.2698,
+            0.3257,
+            0.1705
+          ],
+          "wall_s": 1.2818
+        }
+      ],
+      "ilp": {
+        "names": [
+          "w8",
+          "a4h8_m4",
+          "a4h8_m4",
+          "a8h8_m4",
+          "a8h8_mk16",
+          "a8h8_m8",
+          "a8h8_mk16",
+          "a8h8_mk16",
+          "a4h8_mk16",
+          "a8h8_m8"
+        ],
+        "storage_bytes": 6182684,
+        "latency_ms": 5.824873999999999,
+        "calib_ppl": 3.7012988574698884,
+        "val_ppl": 3.6311531891241713,
+        "dppl": 0.06726270372587217,
+        "feasible": true,
+        "n_clustered": 4,
+        "winner": "B"
+      },
+      "refined": {
+        "names": [
+          "w8",
+          "a4h8_m4",
+          "a8h8_m4",
+          "a8h8_m4",
+          "a8h8_mk16",
+          "a8h8_m8",
+          "a8h8_mk16",
+          "a8h8_mk16",
+          "a4h8_mk16",
+          "a4h8_m8"
+        ],
+        "storage_bytes": 6182684,
+        "latency_ms": 5.824873999999999,
+        "calib_ppl": 3.7012667884755706,
+        "val_ppl": 3.6308617645277934,
+        "dppl": 0.0669712791294943,
+        "feasible": true,
+        "n_clustered": 4,
+        "winner": "B"
+      }
+    },
+    {
+      "lut": "kaggle_cpu",
+      "cluster": true,
+      "F_frac": 0.2,
+      "T_frac": 0.5,
+      "T_ms": 4.8194765,
+      "fp32_lat_ms": 9.638953,
+      "status": "optimal",
+      "solves": [
+        {
+          "tag": "lat/kaggle_cpu/on/T0.5",
+          "n_vars": 2516,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            1.078
+          ],
+          "wall_s": 1.1251
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.5",
+          "n_vars": 2516,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            1.0441,
+            0.5599,
+            0.9723,
+            0.7458
+          ],
+          "wall_s": 3.4001
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.5",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            2.091
+          ],
+          "wall_s": 2.1454
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.5",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            1.9918,
+            2.8078,
+            4.7977,
+            4.5814
+          ],
+          "wall_s": 14.2477
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.5",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 5,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            1.8679,
+            2.6216,
+            2.4541,
+            3.0288
+          ],
+          "wall_s": 10.046
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.5",
+          "n_vars": 2521,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.6936,
+            0.3828,
+            0.5975,
+            0.616
+          ],
+          "wall_s": 2.3644
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.5",
+          "n_vars": 2521,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 11,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            0.6046,
+            1.175,
+            0.513,
+            0.8492
+          ],
+          "wall_s": 3.2169
+        }
+      ],
+      "ilp": {
+        "names": [
+          "w8",
+          "a4h8_mk16",
+          "a8h8_mk16",
+          "a8h8_m8",
+          "a8h8_mk16",
+          "a8h8_mk16",
+          "a8h8_mk16",
+          "a8h8_mk16",
+          "ak16h8_mk16",
+          "a8h8_m8"
+        ],
+        "storage_bytes": 6079068,
+        "latency_ms": 4.723771,
+        "calib_ppl": 3.712469055522453,
+        "val_ppl": 3.6397849640687348,
+        "dppl": 0.07589447867043564,
+        "feasible": true,
+        "n_clustered": 8,
+        "winner": "A"
+      },
+      "refined": {
+        "names": [
+          "w8",
+          "a4h8_mk16",
+          "a8h8_mk16",
+          "a8h8_m8",
+          "a8h8_mk16",
+          "a8h8_mk16",
+          "a8h8_mk16",
+          "a8h8_mk16",
+          "ak16h8_mk16",
+          "a8h8_m8"
+        ],
+        "storage_bytes": 6079068,
+        "latency_ms": 4.723771,
+        "calib_ppl": 3.712469074218433,
+        "val_ppl": 3.639784952628113,
+        "dppl": 0.07589446722981386,
+        "feasible": true,
+        "n_clustered": 8,
+        "winner": "A"
+      }
+    },
+    {
+      "lut": "kaggle_cpu",
+      "cluster": true,
+      "F_frac": 0.2,
+      "T_frac": 0.35,
+      "T_ms": 3.37363355,
+      "fp32_lat_ms": 9.638953,
+      "status": "optimal",
+      "solves": [
+        {
+          "tag": "lat/kaggle_cpu/on/T0.35",
+          "n_vars": 2516,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            49.7244
+          ],
+          "wall_s": 49.7792
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.35",
+          "n_vars": 2516,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            16.2206,
+            16.9057,
+            12.4893,
+            28.3678
+          ],
+          "wall_s": 74.0652
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.35",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            5.7794
+          ],
+          "wall_s": 6.1509
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.35",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            1.9465,
+            4.259,
+            3.8635,
+            5.0864
+          ],
+          "wall_s": 15.2266
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.35",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 5,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            4.0322,
+            3.0714,
+            4.7167,
+            5.3858
+          ],
+          "wall_s": 17.2799
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.35",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 9,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            4.9392,
+            2.5642,
+            4.1519,
+            4.5028
+          ],
+          "wall_s": 16.237
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.35",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 13,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            5.0255,
+            5.6376,
+            5.0844,
+            4.698
+          ],
+          "wall_s": 20.5259
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.35",
+          "n_vars": 2518,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            6.8543,
+            3.9205,
+            5.1178,
+            4.3914
+          ],
+          "wall_s": 20.3664
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.35",
+          "n_vars": 2518,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 8,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            10.3912,
+            6.9983,
+            6.2486,
+            5.5209
+          ],
+          "wall_s": 29.2363
+        }
+      ],
+      "ilp": {
+        "names": [
+          "w8",
+          "a8h2_mk16",
+          "a8h3_m8r128",
+          "a8h7_m8r128",
+          "a8h8_mk16",
+          "a8h7_m8",
+          "a8h5_mk16",
+          "a8h7_mk16",
+          "ak16h8_m8",
+          "a8h7_m8"
+        ],
+        "storage_bytes": 6172700,
+        "latency_ms": 3.367335,
+        "calib_ppl": 4.602313987960245,
+        "val_ppl": 4.708878472789586,
+        "dppl": 1.1449879873912865,
+        "feasible": true,
+        "n_clustered": 5,
+        "winner": "B"
+      },
+      "refined": {
+        "names": [
+          "w8",
+          "a4h2_m8",
+          "a8h2_m8r128",
+          "a8h7_m8",
+          "a8h8_m8",
+          "a8h8_m8",
+          "a8h7_mk16",
+          "ak16h8_mk16",
+          "a8h4_mk16",
+          "a8h4_mk16"
+        ],
+        "storage_bytes": 6186012,
+        "latency_ms": 3.3722540000000003,
+        "calib_ppl": 4.5292618716111175,
+        "val_ppl": 4.576334825436209,
+        "dppl": 1.0124443400379102,
+        "feasible": true,
+        "n_clustered": 5,
+        "winner": "B"
+      }
+    },
+    {
+      "lut": "kaggle_cpu",
+      "cluster": true,
+      "F_frac": 0.2,
+      "T_frac": 0.25,
+      "T_ms": 2.40973825,
+      "fp32_lat_ms": 9.638953,
+      "status": "optimal",
+      "solves": [
+        {
+          "tag": "lat/kaggle_cpu/on/T0.25",
+          "n_vars": 2516,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            9.4983
+          ],
+          "wall_s": 9.5498
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.25",
+          "n_vars": 2516,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            10.7994,
+            10.8985,
+            13.0996,
+            14.9722
+          ],
+          "wall_s": 49.8506
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.25",
+          "n_vars": 2516,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 5,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            9.9116,
+            7.9539,
+            8.1672,
+            7.1368
+          ],
+          "wall_s": 33.2501
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.25",
+          "n_vars": 2516,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 9,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            2.4703,
+            2.2554,
+            2.2189,
+            2.4053
+          ],
+          "wall_s": 9.4252
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.25",
+          "n_vars": 2516,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 13,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            10.1801,
+            10.283,
+            14.1313,
+            10.3108
+          ],
+          "wall_s": 45.0006
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.25",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 1,
+          "n_excluded": 0,
+          "status": [
+            "optimal"
+          ],
+          "solve_s": [
+            2.2203
+          ],
+          "wall_s": 2.3014
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.25",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            1.1231,
+            0.8829,
+            0.7731,
+            0.9766
+          ],
+          "wall_s": 3.8302
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.25",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 5,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            1.8018,
+            0.9097,
+            0.8262,
+            1.0161
+          ],
+          "wall_s": 4.6266
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.25",
+          "n_vars": 2427,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 9,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            4.1963,
+            4.3405,
+            4.4493,
+            3.3385
+          ],
+          "wall_s": 16.4103
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.25",
+          "n_vars": 2516,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 1,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            4.4386,
+            6.107,
+            6.4604,
+            6.855
+          ],
+          "wall_s": 23.9406
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.25",
+          "n_vars": 2516,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 6,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            6.5704,
+            6.5281,
+            7.7782,
+            9.0296
+          ],
+          "wall_s": 29.9806
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.25",
+          "n_vars": 2516,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 15,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            4.1548,
+            2.8469,
+            3.3136,
+            3.1581
+          ],
+          "wall_s": 13.5572
+        },
+        {
+          "tag": "lat/kaggle_cpu/on/T0.25",
+          "n_vars": 2516,
+          "n_groups": 10,
+          "k": 4,
+          "n_excluded": 20,
+          "status": [
+            "optimal",
+            "optimal",
+            "optimal",
+            "optimal"
+          ],
+          "solve_s": [
+            5.5157,
+            2.6579,
+            3.6853,
+            2.9517
+          ],
+          "wall_s": 14.8834
+        }
+      ],
+      "ilp": {
+        "names": [
+          "k16",
+          "a8h2_m8",
+          "a8h2_m8r128",
+          "a8h5_m8r128",
+          "a8h8_mk16",
+          "a8h6_m8r128",
+          "a8h4_m8",
+          "a8h6_m8r128",
+          "a8h5_m8",
+          "a8h4_m8"
+        ],
+        "storage_bytes": 6192412,
+        "latency_ms": 2.403001,
+        "calib_ppl": 7.001487660475573,
+        "val_ppl": 7.169285217477094,
+        "dppl": 3.6053947320787945,
+        "feasible": true,
+        "n_clustered": 2,
+        "winner": "A"
+      },
+      "refined": {
+        "names": [
+          "k16",
+          "a8h3_m8",
+          "a8h2_m8r128",
+          "a8h6_m8r128",
+          "a8h8_mk16",
+          "a8h8_m8",
+          "a8h5_m8",
+          "a8h7_m8",
+          "a8h2_m8r32",
+          "a8h4_m8"
+        ],
+        "storage_bytes": 6185500,
+        "latency_ms": 2.4062780000000004,
+        "calib_ppl": 6.241694965436444,
+        "val_ppl": 6.376899860978621,
+        "dppl": 2.8130093755803216,
+        "feasible": true,
+        "n_clustered": 2,
+        "winner": "A"
+      }
+    }
+  ]
+}

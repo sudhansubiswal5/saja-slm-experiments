@@ -1,0 +1,47 @@
+[
+ {
+  "model": "tinystories-1m",
+  "config": "esp32s3_v6",
+  "file_bytes": 4304576,
+  "weight_bytes": 4300288,
+  "arena_bytes": 288144,
+  "persist_bytes": 279040,
+  "kv_ring_bytes": 278528,
+  "transient_bytes": 9104,
+  "transient_naive_bytes": 18096,
+  "sinks": 0,
+  "window": 256,
+  "full_cache": true,
+  "head_bits": 32
+ },
+ {
+  "model": "tinystories-1m",
+  "config": "esp32s3_v6_bounded",
+  "file_bytes": 4304576,
+  "weight_bytes": 4300288,
+  "arena_bytes": 291984,
+  "persist_bytes": 282880,
+  "kv_ring_bytes": 282368,
+  "transient_bytes": 9104,
+  "transient_naive_bytes": 18096,
+  "sinks": 4,
+  "window": 252,
+  "full_cache": false,
+  "head_bits": 32
+ },
+ {
+  "model": "tinystories-3m",
+  "config": "esp32s3_v6",
+  "file_bytes": 5870272,
+  "weight_bytes": 5863936,
+  "arena_bytes": 265376,
+  "persist_bytes": 255840,
+  "kv_ring_bytes": 255024,
+  "transient_bytes": 9536,
+  "transient_naive_bytes": 19808,
+  "sinks": 4,
+  "window": 124,
+  "full_cache": false,
+  "head_bits": 32
+ }
+]

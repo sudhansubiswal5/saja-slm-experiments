@@ -1,0 +1,45 @@
+{
+  "model": "tinystories-1m",
+  "run": {
+    "cluster": false,
+    "scale": 2,
+    "lut": "kaggle_cpu_zig",
+    "extra": true,
+    "both": false,
+    "hessian": false,
+    "scen": [
+      "rpi3bplus_kv8",
+      "esp32s3_kv8",
+      "esp32s3_kv4",
+      "F30",
+      "F20",
+      "F15",
+      "F12",
+      "F20_T25"
+    ],
+    "name": "off16"
+  },
+  "base_ppl": {
+    "calib": 5.701911398428624,
+    "eval": 5.575331452980044
+  },
+  "checks": {
+    "K2_storage": {
+      "scale_bytes": 2,
+      "all_k16": 538972,
+      "all_k8": 404924,
+      "uniform_w32": 4264476,
+      "uniform_w8": 1136156,
+      "uniform_w4": 603676,
+      "uniform_w3": 470556
+    }
+  },
+  "evals": {
+    "calib": 125,
+    "eval": 24
+  },
+  "tokens": {
+    "calib": 54539,
+    "eval": 131072
+  }
+}

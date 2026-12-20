@@ -1,0 +1,92 @@
+    eval set step0_rest: {'set': 'step0_rest', 'windows': 128, 'tokens': 32768, 'step0_windows': [512, 639], 'target_tokens_set1': [1, 131072], 'target_tokens_set2': [131073, 163840], 'identical_windows': 0, 'first512_equal_step0_windows': True, 'shared_boundary_token': 'token 131072 = last target of window 511 and first input of window 512'}
+=== tinystories-1m: FP32 {'calib': 5.701911187853393, 'eval': 5.575331425719776, 'rest': 7.665677208187692}
+    [training_free] tinystories-1m esp32s3 n6_k8v8_s4w252: saja 4,271,465 B (model 4,264,476), sajb 4,304,576 B (model 4,304,576), arena 291,984; PPL from file 5.5818 / unseen 7.6777; dW 0e+00; decoder argmax 1.0000 PPL 8.7639/8.7637; plan []; 11 s
+        recorded esp32s3: {'recorded_config': 'esp32s3', 'blobs': 38, 'tensors_equal': True, 'different': [], 'max_rel_k_scale_diff': 0.0, 'd_ppl_with_kv_eval': -7.017911940465638e-08, 'd_ppl_with_kv_calib': 0.0}
+    [training_free] tinystories-1m rpi3bplus_kv8 k8c_v8: saja 4,271,466 B (model 4,264,476), sajb 4,304,576 B (model 4,304,576), arena 288,144; PPL from file 5.5753 / unseen 7.6662; dW 0e+00; decoder argmax 1.0000 PPL 6.9056/6.9056; plan []; 8 s
+        recorded rpi3bplus_kv8: {'recorded_config': 'rpi3bplus_kv8', 'blobs': 38, 'tensors_equal': True, 'different': [], 'max_rel_k_scale_diff': 0.0, 'd_ppl_with_kv_eval': 2.1548590201092566e-07, 'd_ppl_with_kv_calib': 0.0}
+    [training_free] tinystories-1m F30 n6_k8v8_s4w252: saja 1,210,556 B (model 1,202,716), sajb 1,242,816 B (model 1,242,816), arena 291,984; PPL from file 5.5846 / unseen 7.6803; dW 0e+00; decoder argmax 1.0000 PPL 8.7802/8.7803; plan []; 4 s
+        recorded F30: {'recorded_config': 'F30', 'blobs': 38, 'tensors_equal': True, 'different': [], 'max_rel_k_scale_diff': 0.0, 'd_ppl_with_kv_eval': -1.1052309023540374e-07, 'd_ppl_with_kv_calib': 0.0}
+    [training_free] tinystories-1m F20 n6_k8v8_s4w252: saja 841,897 B (model 834,076), sajb 874,176 B (model 874,176), arena 291,984; PPL from file 5.9993 / unseen 8.2899; dW 0e+00; decoder argmax 1.0000 PPL 9.6671/9.6670; plan []; 4 s
+        recorded F20: {'recorded_config': 'F20', 'blobs': 38, 'tensors_equal': True, 'different': [], 'max_rel_k_scale_diff': 0.0, 'd_ppl_with_kv_eval': 1.1174638991917618e-07, 'd_ppl_with_kv_calib': 0.0}
+    [training_free] tinystories-1m F15 n6_k8v8_s4w252: saja 644,765 B (model 636,956), sajb 677,056 B (model 677,056), arena 291,984; PPL from file 7.2200 / unseen 9.9642; dW 0e+00; decoder argmax 1.0000 PPL 11.1041/11.1039; plan []; 4 s
+        recorded F15: {'recorded_config': 'F15', 'blobs': 38, 'tensors_equal': True, 'different': [], 'max_rel_k_scale_diff': 0.0, 'd_ppl_with_kv_eval': 2.5215649124277206e-08, 'd_ppl_with_kv_calib': 0.0}
+    [training_free] tinystories-1m F12 n6_k8v8_s4w252: saja 517,753 B (model 510,492), sajb 549,824 B (model 549,824), arena 221,392; PPL from file 16.2779 / unseen 20.9283; dW 0e+00; decoder argmax 1.0000 PPL 23.3435/23.3436; plan []; 4 s
+        recorded F12: {'recorded_config': 'F12', 'blobs': 38, 'tensors_equal': True, 'different': [], 'max_rel_k_scale_diff': 0.0, 'd_ppl_with_kv_eval': -7.579970429105742e-09, 'd_ppl_with_kv_calib': 0.0}
+    [training_free] tinystories-1m F20_T25 n6_k8v8_s4w252: saja 856,109 B (model 848,412), sajb 888,320 B (model 888,320), arena 274,336; PPL from file 6.2836 / unseen 8.5337; dW 0e+00; decoder argmax 1.0000 PPL 10.0652/10.0654; plan []; 4 s
+    [training_free] tinystories-1m F20_T25_gcc n6_k8v8_s4w252: saja 858,582 B (model 851,356), sajb 889,920 B (model 889,920), arena 115,504; PPL from file 47.4856 / unseen 57.3382; dW 0e+00; decoder argmax 1.0000 PPL 57.5290/57.5270; plan []; 4 s
+    [training_free] tinystories-1m F20_T25_orig n6_k8v8_s4w252: saja 846,061 B (model 840,732), sajb 878,144 B (model 878,144), arena 115,504; PPL from file 55.9180 / unseen 64.3675; dW 0e+00; decoder argmax 1.0000 PPL 76.5836/76.5838; plan []; 4 s
+        recorded F20_T25: {'recorded_config': 'F20_T25', 'blobs': 29, 'tensors_equal': True, 'different': [], 'max_rel_k_scale_diff': 0.0, 'd_ppl_with_kv_eval': -1.0415541140673668e-07, 'd_ppl_with_kv_calib': 0.0}
+    eval set step0_rest: {'set': 'step0_rest', 'windows': 128, 'tokens': 32768, 'step0_windows': [512, 639], 'target_tokens_set1': [1, 131072], 'target_tokens_set2': [131073, 163840], 'identical_windows': 0, 'first512_equal_step0_windows': True, 'shared_boundary_token': 'token 131072 = last target of window 511 and first input of window 512'}
+    [kd] step   15  KL 0.6768  calib PPL 10.9858  val PPL 10.7598
+    [kd] step   30  KL 0.4993  calib PPL 9.3813  val PPL 9.1335
+    [kd] tinystories-1m F12 n6_k8v8_s4w252: saja 517,742 B (model 510,492), sajb 549,824 B (model 549,824), arena 221,392; PPL from file 9.1335 / unseen 12.3157; dW 0e+00; decoder argmax 1.0000 PPL 14.8410/14.8409; plan []; 6 s
+[kd] tinystories-1m F12 seed 0: best step 30
+    eval set step0_rest: {'set': 'step0_rest', 'windows': 128, 'tokens': 32768, 'step0_windows': [512, 639], 'target_tokens_set1': [1, 131072], 'target_tokens_set2': [131073, 163840], 'identical_windows': 0, 'first512_equal_step0_windows': True, 'shared_boundary_token': 'token 131072 = last target of window 511 and first input of window 512'}
+    [kd] step   15  KL 0.6736  calib PPL 10.9399  val PPL 10.7508
+    [kd] step   30  KL 0.4830  calib PPL 9.3885  val PPL 9.1708
+    [kd] tinystories-1m F12 n6_k8v8_s4w252: saja 517,742 B (model 510,492), sajb 0 B (model 549,824), arena 0; PPL from file 9.1708 / unseen 12.2897; dW 0e+00; decoder argmax -1.0000 PPL 0.0000/0.0000; plan None; 4 s
+[kd] tinystories-1m F12 seed 1: best step 30
+    eval set step0_rest: {'set': 'step0_rest', 'windows': 128, 'tokens': 32768, 'step0_windows': [512, 639], 'target_tokens_set1': [1, 131072], 'target_tokens_set2': [131073, 163840], 'identical_windows': 0, 'first512_equal_step0_windows': True, 'shared_boundary_token': 'token 131072 = last target of window 511 and first input of window 512'}
+    [clustered] tinystories-1m on_F12: 545,280 B (model 545,280), units ['head k16', 'L0 attn k16', 'L0 mlp k16', 'L1 attn k16', 'L1 mlp k8', 'L2 attn k16', 'L2 mlp k16', 'L3 attn k16', 'L3 mlp k8'], PPL from file 6.9597, dW 0e+00, plan []
+    eval set step0_rest: {'set': 'step0_rest', 'windows': 128, 'tokens': 32768, 'step0_windows': [512, 639], 'target_tokens_set1': [1, 131072], 'target_tokens_set2': [131073, 163840], 'identical_windows': 0, 'first512_equal_step0_windows': True, 'shared_boundary_token': 'token 131072 = last target of window 511 and first input of window 512'}
+[kddata] {'source': 'train.bin (TinyStories train split)', 'train_tokens': 544131846, 'kd_windows': 1920, 'seeds': [0, 1, 2], 'ngram': 64, 'kd_windows_sharing_a_run': {'calibration': 0, 'step1_512': 0, 'step0_rest': 0}, 'planted_overlap_found': True}
+[published] 74 of 74 local .saja files equal the Kaggle output
+[rt] {'compiler': 'clang version 22.1.8', 'command': '-m ziglang cc -O3 -std=gnu11 -ffp-contract=off -fno-sanitize=undefined main.c saja.c kernels_scalar.c neon_stub_x86.c -o /kaggle/working/saja_x86 -lm'}; 11 files, 8 windows
+[rt] 1/11 tinystories-1m/artifacts/esp32s3.sajb: PPL 4.83175 vs 4.83170 (+4.9e-05), greedy 1.00000, 3 s 
+[rt] 2/11 tinystories-1m/artifacts/rpi3bplus_kv8.sajb: PPL 4.81904 vs 4.81904 (-3.6e-06), greedy 1.00000, 3 s 
+[rt] 3/11 tinystories-1m/artifacts/F20_T25_gcc.sajb: PPL 39.80835 vs 39.80783 (+5.2e-04), greedy 1.00000, 2 s 
+[rt] 4/11 tinystories-1m/artifacts/F30.sajb: PPL 4.82802 vs 4.82796 (+6.2e-05), greedy 1.00000, 3 s 
+[rt] 5/11 tinystories-1m/artifacts/F20_T25_orig.sajb: PPL 44.12265 vs 44.12230 (+3.5e-04), greedy 1.00000, 2 s 
+[rt] 6/11 tinystories-1m/artifacts/F20_T25.sajb: PPL 5.46789 vs 5.46787 (+1.6e-05), greedy 0.99951, 4 s 
+[rt] 7/11 tinystories-1m/artifacts/F20.sajb: PPL 5.06309 vs 5.06308 (+2.4e-06), greedy 1.00000, 4 s 
+[rt] 8/11 tinystories-1m/artifacts/F15.sajb: PPL 5.93527 vs 5.93527 (-2.1e-06), greedy 1.00000, 5 s 
+[rt] 9/11 tinystories-1m/artifacts/F12.sajb: PPL 13.02097 vs 13.02112 (-1.5e-04), greedy 1.00000, 7 s 
+[rt] 10/11 tinystories-1m/artifacts/F12_kd.sajb: PPL 7.78149 vs 7.78142 (+6.7e-05), greedy 1.00000, 7 s 
+[rt] 11/11 tinystories-1m/clustered/on_F12.sajb: PPL 5.90136 vs 5.90117 (+1.8e-04), greedy 0.99951, 5 s 
+# Step 4 (v3): run report (generated by `step4_v3.py --report`)
+
+Models ['1M']; 9 training-free, 1 distilled (seed 0) and 1 clustered files; C runtime results: yes.
+
+Paired bootstrap: 1,000 resamples (seed 0), percentile 95 % CI, one index set per model and set.
+
+## Checks
+
+- **K1_step6kl_files: pass** `{"files": 7, "max_abs_dppl": 2.1548590201092566e-07, "max_rel_k_scale": 0.0}`
+- **K2_byte_models: pass** `{"measured_files": 50, "mismatches": [], "weights_only_checked": 12, "weights_only_mismatches": []}`
+- **K3_round_trips: pass** `{"files": 11}`
+- **K4_fp32_ppl: pass** `{"max_abs": 2.169562982601292e-07}`
+- **K5_ppl_from_file: pass** `{"values": 16, "max_abs": 3.489238764586844e-06}`
+- **K6_data: pass** `{"kddata": {"source": "train.bin (TinyStories train split)", "train_tokens": 544131846, "kd_windows": 1920, "seeds": [0, 1, 2], "ngram": 64, "kd_windows_sharing_a_run": {"calibration": 0, "step1_512": 0, "step0_rest": 0}, "planted_overlap_found": true}}`
+- **K7_numpy_decoder: pass** `{"files": 11, "min_argmax": 1.0, "max_dppl": 0.00199360153865058}`
+- **K8_export_deterministic: pass** `{"files": 11}`
+- **K9_memory_plan: pass** `{"files": 11}`
+- **K10_recorded_files: pass** `{"files": 74, "equal": 74}`
+
+## Verdicts (automatic)
+
+| claim | verdict | evidence |
+|---|---|---|
+| A1 | corrected | `{"files": 9, "files_with_feature": {"dropped_blocks": 1, "pruned_heads": 4, "svd": 1, "int8": 5, "int4": 6, "int3": 3, "fp32": 2, "k4_outliers": 0, "k8": 9, "full_cache": 1}}` |
+| A2 | corrected | `{"files": 10, "saja_equals_its_model": 0, "saja_equals_weights_only": 0, "saja_equals_runtime_file": 0, "blobs_plus_28_equal_weights_only": 10, "sajb_equals_runtime_file": 10, "saja_minus_weights_only": [5329, 7840]}` |
+| A3 | supported | `{"files": 11, "sizes_equal": true, "decoded": 11, "max_abs_dppl": 0.0005151643922260973, "min_greedy": 0.99951171875, "over_0_001": [], "errors": [], "mcu_files_fit": [["training_free", "tinystories-1m", "esp32s3", 4304576, 291984, true]], "build": {"compiler": "clang version 22.1.8", "command": "-m ziglang cc -O3 -std=gnu11 -ffp-contract=off -fno-sanitize=undefined main.c saja.c kernels_scalar.c neon_stub_x86.c -o /kaggle/working/saja_x86 -lm"}}` |
+| A4 | supported for .saja; .sajb bytes not checked (only on the Pi) | `{"recorded": 74, "kinds": "f32 / q (INT8, 4, 3) / u8 only", "git": {"step_4/results": {"last_commit": "940c3c1 2026-11-11 23:31:32 +0530 SAJA experiments: steps 0-6 results, Pi runtime and scripts, README", "uncommitted_changes": "none"}, "step_6/results": {"last_commit": "ce10412 2026-11-11 23:51:37 +0530 Step 6: add completed Raspberry Pi re-validation results", "uncommitted_changes": "none"}, "step_6/results_kl": {"last_commit": "not committed", "uncommitted_changes": "?? step_6/results_kl/"}}, "sajb_pi": {"exports": 38, "matched": 38, "size_equals_runtime_file_model": 38, "saja_files_never_exported": {"step4": 0, "step6": 1, "step6kl": 35}}}` |
+| A5 | descriptive | `{"recorded_sajb_clustering": {"files": 26, "with_clustered_tensors": 13, "with_fp16_scales": 11, "versions": {"2": 25, "1": 1}, "size_ok": 26, "other_sajb_files_in_results": 0}, "v3_8m_mcu_bytes": null, "step3_computed": 6277376, "equal": null, "arena": null}` |
+| A6 | corrected | `{"range_v3": [66.75414849689056, 66.75414849689056], "recorded_step6kl": [76.6, 92.5]}` |
+| A7 | descriptive | `{"kd_files": 1, "kd_file_equal_to_a_training_free_file": 0}` |
+
+## Files: bytes
+
+| variant | model | config | KV | .saja B | weights-only model B | blobs + 28 B | .sajb B | runtime-file model B | arena B | KV ring B |
+|---|---|---|---|---|---|---|---|---|---|---|
+| training_free | 1M | esp32s3 | n6_k8v8_s4w252 | 4,271,465 | 4,264,476 | 4,264,476 | 4,304,576 | 4,304,576 | 291,984 | 282,368 |
+| training_free | 1M | rpi3bplus_kv8 | k8c_v8 | 4,271,466 | 4,264,476 | 4,264,476 | 4,304,576 | 4,304,576 | 288,144 | 278,528 |
+| training_free | 1M | F30 | n6_k8v8_s4w252 | 1,210,556 | 1,202,716 | 1,202,716 | 1,242,816 | 1,242,816 | 291,984 | 282,368 |
+| training_free | 1M | F20 | n6_k8v8_s4w252 | 841,897 | 834,076 | 834,076 | 874,176 | 874,176 | 291,984 | 282,368 |
+| training_free | 1M | F15 | n6_k8v8_s4w252 | 644,765 | 636,956 | 636,956 | 677,056 | 677,056 | 291,984 | 282,368 |
+| training_free | 1M | F12 | n6_k8v8_s4w252 | 517,753 | 510,492 | 510,492 | 549,824 | 549,824 | 221,392 | 211,776 |
+| training_free | 1M | F20_T25 | n6_k8v8_s4w252 | 856,109 | 848,412 | 848,412 | 888,320 | 888,320 | 274,336 | 264,720 |
+| training_free | 1M | F20_T25_gcc | n6_k8v8_s4w252 | 858,582 | 851,356 | 851,356 | 889,920 | 889,920 | 115,504 | 105,888 |
+| training_free | 1M | F20_T25_orig | n6_k8v8_s4w252 | 846,061 | 840,732 | 840,732 | 878,144 | 878,144 | 115,504 | 105,888 |
+| kd | 1M | F12 | n6_k8v8_s4w252 | 517,742 | 510,492 | 510,492 | 549,824 | 549,824 | 221,392 | 211,776 |
+checks {'K1_step6kl_files': True, 'K2_byte_models': True, 'K3_round_trips': True, 'K4_fp32_ppl': True, 'K5_ppl_from_file': True, 'K6_data': True, 'K7_numpy_decoder': True, 'K8_export_deterministic': True, 'K9_memory_plan': True, 'K10_recorded_files': True}; verdicts {'A1': 'corrected', 'A2': 'corrected', 'A3': 'supported', 'A4': 'supported for .saja; .sajb bytes not checked (only on the Pi)', 'A5': 'descriptive', 'A6': 'corrected', 'A7': 'descriptive'}
+SMOKE OK
