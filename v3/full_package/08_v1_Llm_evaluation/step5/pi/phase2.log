@@ -1,0 +1,57 @@
+cc -O3 -mcpu=cortex-a72 -std=gnu11 -Wall -Wextra -Wno-unused-parameter -fno-fast-math -c main.c -o main.o
+cc -O3 -mcpu=cortex-a72 -std=gnu11 -Wall -Wextra -Wno-unused-parameter -fno-fast-math -o saja main.o saja.o kernels_neon.o kernels_scalar.o -lm
+15:03:13 tinystories-1m F12: VmHWM 2252 KB (file 550080 B, arena 127680 B)
+15:03:14 tinystories-1m F15: VmHWM 2408 KB (file 675072 B, arena 157168 B)
+15:03:15 tinystories-1m F20: VmHWM 2624 KB (file 874432 B, arena 166992 B)
+15:03:15 tinystories-1m F20_T25: VmHWM 2532 KB (file 878336 B, arena 68672 B)
+15:03:16 tinystories-1m F30: VmHWM 2964 KB (file 1243072 B, arena 166992 B)
+15:03:17 tinystories-1m esp32s3: VmHWM 5972 KB (file 4304832 B, arena 166992 B)
+15:03:18 tinystories-1m rpi3bplus_kv8: VmHWM 6088 KB (file 4304576 B, arena 288144 B)
+15:03:19 tinystories-3m F12: VmHWM 3272 KB (file 1491328 B, arena 215808 B)
+15:03:20 tinystories-3m F15: VmHWM 3664 KB (file 1857856 B, arena 251232 B)
+15:03:21 tinystories-3m F20: VmHWM 4232 KB (file 2435776 B, arena 265376 B)
+15:03:22 tinystories-3m F20_T25: VmHWM 4132 KB (file 2457408 B, arena 130784 B)
+15:03:23 tinystories-3m F30: VmHWM 5244 KB (file 3467968 B, arena 265376 B)
+15:03:24 tinystories-3m esp32s3: VmHWM 8012 KB (file 6294208 B, arena 265376 B)
+15:03:26 tinystories-3m rpi3bplus_kv8: VmHWM 14172 KB (file 12245312 B, arena 636992 B)
+15:03:28 tinystories-8m F12: VmHWM 5468 KB (file 3745536 B, arena 206800 B)
+15:03:29 tinystories-8m F15: VmHWM 6440 KB (file 4676736 B, arena 273184 B)
+15:03:31 tinystories-8m F20: VmHWM 7952 KB (file 6221120 B, arena 276864 B)
+15:03:32 tinystories-8m F20_T25: VmHWM 7836 KB (file 6227072 B, arena 147712 B)
+15:03:34 tinystories-8m F30: VmHWM 10440 KB (file 8768832 B, arena 276864 B)
+15:03:35 tinystories-8m esp32s3: VmHWM 7952 KB (file 6221120 B, arena 276864 B)
+15:03:39 tinystories-8m rpi3bplus_kv8: VmHWM 33172 KB (file 31073024 B, arena 1266464 B)
+15:03:48 LiteRT tinystories-1m fp32: 9.4706374765625
+15:03:53 TFLM tinystories-1m fp32: 6.00074 ms, arena 2273792
+15:04:02 LiteRT tinystories-1m dyn: 8.67878610546875
+15:04:02 TFLM tinystories-1m dyn: Input type: FLOAT32 with filter type: INT8 not supported.
+Node FULLY_CONNECTED (number 28) failed to prepare with status 1
+AllocateTensors failed ms, arena None
+15:04:09 LiteRT tinystories-1m int8: 7.14155835546875
+15:04:21 TFLM tinystories-1m int8: 15.47979 ms, arena 660352
+15:05:10 int8 PPL 8 windows: TFLM 19107.213449 vs LiteRT 4.926638432524809
+15:07:18 SAJA tinystories-1m esp32s3 128 windows: PPL 5.0149 / A8 5.0149
+15:08:31 SAJA tinystories-1m F20 128 windows: PPL 5.3817 / A8 5.3853
+15:09:44 SAJA tinystories-1m F15 128 windows: PPL 6.6764 / A8 6.6819
+15:10:03 LiteRT tinystories-3m fp32: 22.4478333828125
+15:10:16 TFLM tinystories-3m fp32: 14.95844 ms, arena 4979936
+15:10:32 LiteRT tinystories-3m dyn: 18.80201416015625
+15:10:32 TFLM tinystories-3m dyn: Input type: FLOAT32 with filter type: INT8 not supported.
+Node FULLY_CONNECTED (number 32) failed to prepare with status 1
+AllocateTensors failed ms, arena None
+15:10:46 LiteRT tinystories-3m int8: 16.3802786328125
+15:11:14 TFLM tinystories-3m int8: 35.0278 ms, arena 1403648
+15:13:02 int8 PPL 8 windows: TFLM 1149.290234 vs LiteRT 3.832479200404424
+15:16:57 SAJA tinystories-3m esp32s3 128 windows: PPL 3.7712 / A8 3.7727
+15:19:39 SAJA tinystories-3m F20 128 windows: PPL 3.9144 / A8 3.9162
+15:22:16 SAJA tinystories-3m F15 128 windows: PPL 4.2793 / A8 4.2816
+15:22:53 LiteRT tinystories-8m fp32: 45.18857819921875
+15:23:21 TFLM tinystories-8m fp32: 35.03096 ms, arena 9792816
+15:23:54 LiteRT tinystories-8m dyn: 38.9610956171875
+15:23:54 TFLM tinystories-8m dyn: Input type: FLOAT32 with filter type: INT8 not supported.
+Node FULLY_CONNECTED (number 38) failed to prepare with status 1
+AllocateTensors failed ms, arena None
+15:24:21 LiteRT tinystories-8m int8: 32.40698329296875
+15:25:16 TFLM tinystories-8m int8: 71.25091 ms, arena 2726976
+15:28:55 int8 PPL 8 windows: TFLM 691.592911 vs LiteRT 3.393346834432742
+15:34:33 SAJA tinystories-8m esp32s3 128 windows: PPL 3.4147 / A8 3.4154

@@ -1,0 +1,6916 @@
+{
+  "model": "tinystories-8m",
+  "base_ppl": {
+    "calib": 3.6405129598458137,
+    "eval": 3.563890485813191
+  },
+  "scenarios": {
+    "esp32s3_kv8": {
+      "bits": {
+        "families": [],
+        "n_options": 148,
+        "status": "infeasible",
+        "solves": [
+          {
+            "tag": "abl/bits/esp32s3_kv8",
+            "n_vars": 91,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "infeasible"
+            ],
+            "solve_s": [
+              0.0045
+            ],
+            "wall_s": 0.1053
+          }
+        ]
+      },
+      "bits+k": {
+        "families": [
+          "cluster"
+        ],
+        "n_options": 330,
+        "status": "infeasible",
+        "solves": [
+          {
+            "tag": "abl/bits+k/esp32s3_kv8",
+            "n_vars": 196,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "infeasible"
+            ],
+            "solve_s": [
+              0.0076
+            ],
+            "wall_s": 0.0163
+          }
+        ]
+      },
+      "bits+k+heads": {
+        "families": [
+          "cluster",
+          "heads"
+        ],
+        "n_options": 1842,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/bits+k+heads/esp32s3_kv8",
+            "n_vars": 1103,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              2.0236
+            ],
+            "wall_s": 2.084
+          },
+          {
+            "tag": "abl/bits+k+heads/esp32s3_kv8",
+            "n_vars": 1103,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1547,
+              0.1848,
+              0.214,
+              0.2102
+            ],
+            "wall_s": 0.7994
+          },
+          {
+            "tag": "abl/bits+k+heads/esp32s3_kv8",
+            "n_vars": 757,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.1804
+            ],
+            "wall_s": 0.2052
+          },
+          {
+            "tag": "abl/bits+k+heads/esp32s3_kv8",
+            "n_vars": 757,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1807,
+              0.1271,
+              0.1264,
+              0.1388
+            ],
+            "wall_s": 0.601
+          },
+          {
+            "tag": "abl/bits+k+heads/esp32s3_kv8",
+            "n_vars": 1103,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1561,
+              0.1999,
+              0.2093,
+              0.2151
+            ],
+            "wall_s": 0.8159
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w8",
+            "a8h1_m4",
+            "a8h1_m4",
+            "a32h1_m8",
+            "a8h3_m8",
+            "a8h4_m8",
+            "a8h3_m8",
+            "a8h2_m8",
+            "a8h1_m8",
+            "a8h1_m8"
+          ],
+          "storage_bytes": 6263836,
+          "ram_bytes": 316032,
+          "latency_ms": 1.254635,
+          "calib_ppl": 12.877062158688084,
+          "val_ppl": 13.577614421082664,
+          "dppl": 10.013723935269473,
+          "feasible": true,
+          "winner": "B"
+        },
+        "refined": {
+          "names": [
+            "w8",
+            "a8h1_m4",
+            "a8h1_m4",
+            "a32h1_m8",
+            "a8h3_m8",
+            "a8h4_m8",
+            "a8h3_m8",
+            "a8h2_m8",
+            "a8h1_m8",
+            "a8h1_m8"
+          ],
+          "storage_bytes": 6263836,
+          "ram_bytes": 316032,
+          "latency_ms": 1.254635,
+          "calib_ppl": 12.877062039798549,
+          "val_ppl": 13.577614427405233,
+          "dppl": 10.013723941592042,
+          "feasible": true,
+          "winner": "B"
+        }
+      },
+      "bits+k+heads+svd": {
+        "families": [
+          "cluster",
+          "heads",
+          "svd"
+        ],
+        "n_options": 5514,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/bits+k+heads+svd/esp32s3_kv8",
+            "n_vars": 2238,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              1.0573
+            ],
+            "wall_s": 1.1095
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/esp32s3_kv8",
+            "n_vars": 2238,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.7771,
+              0.8293,
+              0.7967,
+              0.7951
+            ],
+            "wall_s": 3.2764
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/esp32s3_kv8",
+            "n_vars": 1829,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.8861
+            ],
+            "wall_s": 0.9263
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/esp32s3_kv8",
+            "n_vars": 1829,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.8842,
+              0.6752,
+              0.7306,
+              0.7479
+            ],
+            "wall_s": 3.0905
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/esp32s3_kv8",
+            "n_vars": 2238,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.7546,
+              0.7824,
+              0.761,
+              0.7688
+            ],
+            "wall_s": 3.1375
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w8",
+            "a8h1_m4",
+            "a8h1_m4",
+            "a32h1_m8",
+            "a8h3_m8",
+            "a8h4_m8",
+            "a8h3_m8",
+            "a8h2_m8",
+            "a8h1_m8",
+            "a8h1_m8"
+          ],
+          "storage_bytes": 6263836,
+          "ram_bytes": 316032,
+          "latency_ms": 1.254635,
+          "calib_ppl": 12.877062086633824,
+          "val_ppl": 13.577614477985788,
+          "dppl": 10.013723992172597,
+          "feasible": true,
+          "winner": "B"
+        },
+        "refined": {
+          "names": [
+            "w8",
+            "a8h1_m4",
+            "a8h1_m4",
+            "a32h1_m8",
+            "a8h3_m8",
+            "a8h4_m8",
+            "a8h3_m8",
+            "a8h2_m8",
+            "a8h1_m8",
+            "a8h1_m8"
+          ],
+          "storage_bytes": 6263836,
+          "ram_bytes": 316032,
+          "latency_ms": 1.254635,
+          "calib_ppl": 12.87706199656599,
+          "val_ppl": 13.577614414760095,
+          "dppl": 10.013723928946904,
+          "feasible": true,
+          "winner": "B"
+        }
+      },
+      "all": {
+        "families": [
+          "cluster",
+          "heads",
+          "svd",
+          "drop"
+        ],
+        "n_options": 5523,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/all/esp32s3_kv8",
+            "n_vars": 2246,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.6982
+            ],
+            "wall_s": 0.7464
+          },
+          {
+            "tag": "abl/all/esp32s3_kv8",
+            "n_vars": 2246,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.4901,
+              1.5488,
+              0.8877,
+              0.8861
+            ],
+            "wall_s": 3.879
+          },
+          {
+            "tag": "abl/all/esp32s3_kv8",
+            "n_vars": 1837,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.4287
+            ],
+            "wall_s": 0.4704
+          },
+          {
+            "tag": "abl/all/esp32s3_kv8",
+            "n_vars": 1837,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              1.0036,
+              0.7121,
+              1.3208,
+              0.9284
+            ],
+            "wall_s": 4.0324
+          },
+          {
+            "tag": "abl/all/esp32s3_kv8",
+            "n_vars": 2246,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.4857,
+              1.902,
+              1.4726,
+              0.8793
+            ],
+            "wall_s": 5.0625
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w8",
+            "a8h1_m4",
+            "a8h1_m4",
+            "a32h1_m8",
+            "a8h3_m8",
+            "a8h4_m8",
+            "a8h3_m8",
+            "a8h2_m8",
+            "a8h1_m8",
+            "a8h1_m8"
+          ],
+          "storage_bytes": 6263836,
+          "ram_bytes": 316032,
+          "latency_ms": 1.254635,
+          "calib_ppl": 12.87706207582568,
+          "val_ppl": 13.577614383147248,
+          "dppl": 10.013723897334057,
+          "feasible": true,
+          "winner": "B"
+        },
+        "refined": {
+          "names": [
+            "w8",
+            "a8h1_m4",
+            "a8h1_m4",
+            "a32h1_m8",
+            "a8h3_m8",
+            "a8h4_m8",
+            "a8h3_m8",
+            "a8h2_m8",
+            "a8h1_m8",
+            "a8h1_m8"
+          ],
+          "storage_bytes": 6263836,
+          "ram_bytes": 316032,
+          "latency_ms": 1.254635,
+          "calib_ppl": 12.877062010976847,
+          "val_ppl": 13.577614414760095,
+          "dppl": 10.013723928946904,
+          "feasible": true,
+          "winner": "B"
+        }
+      },
+      "all-k": {
+        "families": [
+          "heads",
+          "svd",
+          "drop"
+        ],
+        "n_options": 4621,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/all-k/esp32s3_kv8",
+            "n_vars": 1837,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.4273
+            ],
+            "wall_s": 0.4691
+          },
+          {
+            "tag": "abl/all-k/esp32s3_kv8",
+            "n_vars": 1837,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.7323,
+              1.0394,
+              0.9177,
+              0.9058
+            ],
+            "wall_s": 3.6574
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w8",
+            "a8h1_m4",
+            "a8h1_m4",
+            "a32h1_m8",
+            "a8h3_m8",
+            "a8h4_m8",
+            "a8h3_m8",
+            "a8h2_m8",
+            "a8h1_m8",
+            "a8h1_m8"
+          ],
+          "storage_bytes": 6263836,
+          "ram_bytes": 316032,
+          "latency_ms": 1.254635,
+          "calib_ppl": 12.877062032593123,
+          "val_ppl": 13.577614383147248,
+          "dppl": 10.013723897334057,
+          "feasible": true,
+          "winner": "A"
+        },
+        "refined": {
+          "names": [
+            "w8",
+            "a8h1_m4",
+            "a8h1_m4",
+            "a32h1_m8",
+            "a8h3_m8",
+            "a8h4_m8",
+            "a8h3_m8",
+            "a8h2_m8",
+            "a8h1_m8",
+            "a8h1_m8"
+          ],
+          "storage_bytes": 6263836,
+          "ram_bytes": 316032,
+          "latency_ms": 1.254635,
+          "calib_ppl": 12.87706199656599,
+          "val_ppl": 13.577614395792386,
+          "dppl": 10.013723909979195,
+          "feasible": true,
+          "winner": "A"
+        }
+      },
+      "all-heads": {
+        "families": [
+          "cluster",
+          "svd",
+          "drop"
+        ],
+        "n_options": 987,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/all-heads/esp32s3_kv8",
+            "n_vars": 518,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0189
+            ],
+            "wall_s": 0.0348
+          },
+          {
+            "tag": "abl/all-heads/esp32s3_kv8",
+            "n_vars": 518,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0279,
+              0.0278,
+              0.0372,
+              0.0316
+            ],
+            "wall_s": 0.1461
+          },
+          {
+            "tag": "abl/all-heads/esp32s3_kv8",
+            "n_vars": 289,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0095
+            ],
+            "wall_s": 0.0213
+          },
+          {
+            "tag": "abl/all-heads/esp32s3_kv8",
+            "n_vars": 289,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0127,
+              0.0133,
+              0.0141,
+              0.0178
+            ],
+            "wall_s": 0.0733
+          },
+          {
+            "tag": "abl/all-heads/esp32s3_kv8",
+            "n_vars": 518,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0282,
+              0.0283,
+              0.0371,
+              0.0344
+            ],
+            "wall_s": 0.1505
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w32",
+            "a8h8_m8",
+            "drop",
+            "drop",
+            "a32h8_m32",
+            "drop",
+            "drop",
+            "drop",
+            "drop",
+            "drop"
+          ],
+          "storage_bytes": 6216732,
+          "ram_bytes": 292352,
+          "latency_ms": 1.926743,
+          "calib_ppl": 3367.4374637574306,
+          "val_ppl": 3362.8664265711163,
+          "dppl": 3359.302536085303,
+          "feasible": true,
+          "winner": "A"
+        },
+        "refined": {
+          "names": [
+            "w32",
+            "a8h8_m8",
+            "drop",
+            "drop",
+            "a32h8_m32",
+            "drop",
+            "drop",
+            "drop",
+            "drop",
+            "drop"
+          ],
+          "storage_bytes": 6216732,
+          "ram_bytes": 292352,
+          "latency_ms": 1.926743,
+          "calib_ppl": 3367.4374675259637,
+          "val_ppl": 3362.8663889881554,
+          "dppl": 3359.302498502342,
+          "feasible": true,
+          "winner": "A"
+        }
+      },
+      "all-svd": {
+        "families": [
+          "cluster",
+          "heads",
+          "drop"
+        ],
+        "n_options": 1851,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/all-svd/esp32s3_kv8",
+            "n_vars": 1112,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.1753
+            ],
+            "wall_s": 0.2207
+          },
+          {
+            "tag": "abl/all-svd/esp32s3_kv8",
+            "n_vars": 1112,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.3855,
+              0.221,
+              0.2273,
+              0.2283
+            ],
+            "wall_s": 1.0986
+          },
+          {
+            "tag": "abl/all-svd/esp32s3_kv8",
+            "n_vars": 766,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.3498
+            ],
+            "wall_s": 0.3751
+          },
+          {
+            "tag": "abl/all-svd/esp32s3_kv8",
+            "n_vars": 766,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0718,
+              0.1445,
+              0.1457,
+              0.1438
+            ],
+            "wall_s": 0.5336
+          },
+          {
+            "tag": "abl/all-svd/esp32s3_kv8",
+            "n_vars": 1112,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.3252,
+              0.2366,
+              0.2226,
+              0.2231
+            ],
+            "wall_s": 1.0475
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w8",
+            "a8h1_m4",
+            "a8h1_m4",
+            "a32h1_m8",
+            "a8h3_m8",
+            "a8h4_m8",
+            "a8h3_m8",
+            "a8h2_m8",
+            "a8h1_m8",
+            "a8h1_m8"
+          ],
+          "storage_bytes": 6263836,
+          "ram_bytes": 316032,
+          "latency_ms": 1.254635,
+          "calib_ppl": 12.877062025387698,
+          "val_ppl": 13.577614395792386,
+          "dppl": 10.013723909979195,
+          "feasible": true,
+          "winner": "A"
+        },
+        "refined": {
+          "names": [
+            "w8",
+            "a8h1_m4",
+            "a8h1_m4",
+            "a32h1_m8",
+            "a8h3_m8",
+            "a8h4_m8",
+            "a8h3_m8",
+            "a8h2_m8",
+            "a8h1_m8",
+            "a8h1_m8"
+          ],
+          "storage_bytes": 6263836,
+          "ram_bytes": 316032,
+          "latency_ms": 1.254635,
+          "calib_ppl": 12.877061938922582,
+          "val_ppl": 13.577614440050372,
+          "dppl": 10.01372395423718,
+          "feasible": true,
+          "winner": "A"
+        }
+      },
+      "all-drop": {
+        "families": [
+          "cluster",
+          "heads",
+          "svd"
+        ],
+        "n_options": 5514,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/all-drop/esp32s3_kv8",
+            "n_vars": 2238,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              1.1341
+            ],
+            "wall_s": 1.1903
+          },
+          {
+            "tag": "abl/all-drop/esp32s3_kv8",
+            "n_vars": 2238,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.7726,
+              0.7467,
+              0.7684,
+              0.7885
+            ],
+            "wall_s": 3.1584
+          },
+          {
+            "tag": "abl/all-drop/esp32s3_kv8",
+            "n_vars": 1829,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.8534
+            ],
+            "wall_s": 0.8919
+          },
+          {
+            "tag": "abl/all-drop/esp32s3_kv8",
+            "n_vars": 1829,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.8677,
+              0.6731,
+              0.8076,
+              0.7552
+            ],
+            "wall_s": 3.1582
+          },
+          {
+            "tag": "abl/all-drop/esp32s3_kv8",
+            "n_vars": 2238,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.7837,
+              0.7801,
+              0.8044,
+              0.8262
+            ],
+            "wall_s": 3.2684
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w8",
+            "a8h1_m4",
+            "a8h1_m4",
+            "a32h1_m8",
+            "a8h3_m8",
+            "a8h4_m8",
+            "a8h3_m8",
+            "a8h2_m8",
+            "a8h1_m8",
+            "a8h1_m8"
+          ],
+          "storage_bytes": 6263836,
+          "ram_bytes": 316032,
+          "latency_ms": 1.254635,
+          "calib_ppl": 12.877062036195836,
+          "val_ppl": 13.577614484308357,
+          "dppl": 10.013723998495166,
+          "feasible": true,
+          "winner": "B"
+        },
+        "refined": {
+          "names": [
+            "w8",
+            "a8h1_m4",
+            "a8h1_m4",
+            "a32h1_m8",
+            "a8h3_m8",
+            "a8h4_m8",
+            "a8h3_m8",
+            "a8h2_m8",
+            "a8h1_m8",
+            "a8h1_m8"
+          ],
+          "storage_bytes": 6263836,
+          "ram_bytes": 316032,
+          "latency_ms": 1.254635,
+          "calib_ppl": 12.87706207582568,
+          "val_ppl": 13.577614421082664,
+          "dppl": 10.013723935269473,
+          "feasible": true,
+          "winner": "B"
+        }
+      }
+    },
+    "esp32s3_kv4": {
+      "bits": {
+        "families": [],
+        "n_options": 148,
+        "status": "infeasible",
+        "solves": [
+          {
+            "tag": "abl/bits/esp32s3_kv4",
+            "n_vars": 91,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "infeasible"
+            ],
+            "solve_s": [
+              0.0043
+            ],
+            "wall_s": 0.0114
+          }
+        ]
+      },
+      "bits+k": {
+        "families": [
+          "cluster"
+        ],
+        "n_options": 330,
+        "status": "infeasible",
+        "solves": [
+          {
+            "tag": "abl/bits+k/esp32s3_kv4",
+            "n_vars": 196,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "infeasible"
+            ],
+            "solve_s": [
+              0.0071
+            ],
+            "wall_s": 0.0163
+          }
+        ]
+      },
+      "bits+k+heads": {
+        "families": [
+          "cluster",
+          "heads"
+        ],
+        "n_options": 1842,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/bits+k+heads/esp32s3_kv4",
+            "n_vars": 1103,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.1657
+            ],
+            "wall_s": 0.1944
+          },
+          {
+            "tag": "abl/bits+k+heads/esp32s3_kv4",
+            "n_vars": 1103,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.4608,
+              0.471,
+              0.6631,
+              0.5738
+            ],
+            "wall_s": 2.213
+          },
+          {
+            "tag": "abl/bits+k+heads/esp32s3_kv4",
+            "n_vars": 1103,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 5,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.2791,
+              0.2244,
+              0.186,
+              0.3725
+            ],
+            "wall_s": 1.1002
+          },
+          {
+            "tag": "abl/bits+k+heads/esp32s3_kv4",
+            "n_vars": 1103,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 9,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.6064,
+              0.3601,
+              0.4288,
+              0.4506
+            ],
+            "wall_s": 1.8873
+          },
+          {
+            "tag": "abl/bits+k+heads/esp32s3_kv4",
+            "n_vars": 757,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.4817
+            ],
+            "wall_s": 0.5063
+          },
+          {
+            "tag": "abl/bits+k+heads/esp32s3_kv4",
+            "n_vars": 757,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1472,
+              0.1887,
+              0.2712,
+              0.3746
+            ],
+            "wall_s": 1.0096
+          },
+          {
+            "tag": "abl/bits+k+heads/esp32s3_kv4",
+            "n_vars": 757,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 5,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.2454,
+              0.2033,
+              0.2492,
+              0.2252
+            ],
+            "wall_s": 0.9516
+          },
+          {
+            "tag": "abl/bits+k+heads/esp32s3_kv4",
+            "n_vars": 757,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 9,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.2422,
+              0.245,
+              0.221,
+              0.2318
+            ],
+            "wall_s": 0.9784
+          },
+          {
+            "tag": "abl/bits+k+heads/esp32s3_kv4",
+            "n_vars": 1103,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.2491,
+              0.4855,
+              0.4425,
+              0.3564
+            ],
+            "wall_s": 1.5707
+          },
+          {
+            "tag": "abl/bits+k+heads/esp32s3_kv4",
+            "n_vars": 1103,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 6,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.5649,
+              0.3904,
+              0.4738,
+              0.5447
+            ],
+            "wall_s": 2.0124
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w8",
+            "a8h2_m4",
+            "a8h2_m4",
+            "a8h2_m4",
+            "a8h7_mk16",
+            "a8h6_m8",
+            "a8h4_m8",
+            "a8h6_m8",
+            "a8h3_m8",
+            "a8h3_m8"
+          ],
+          "storage_bytes": 6225116,
+          "ram_bytes": 326528,
+          "latency_ms": 1.700526,
+          "calib_ppl": 6.437248380438766,
+          "val_ppl": 6.798183040514995,
+          "dppl": 3.234292554701804,
+          "feasible": true,
+          "winner": "A"
+        },
+        "refined": {
+          "names": [
+            "w8",
+            "a8h2_m4",
+            "a8h2_m4",
+            "a8h6_m8",
+            "a8h6_mk16",
+            "a8h6_m8",
+            "a8h4_m8",
+            "a8h6_m8",
+            "a8h2_m4",
+            "a8h1_m8"
+          ],
+          "storage_bytes": 6225116,
+          "ram_bytes": 326528,
+          "latency_ms": 1.699843,
+          "calib_ppl": 6.042276354125625,
+          "val_ppl": 6.281581917618254,
+          "dppl": 2.7176914318050636,
+          "feasible": true,
+          "winner": "A"
+        }
+      },
+      "bits+k+heads+svd": {
+        "families": [
+          "cluster",
+          "heads",
+          "svd"
+        ],
+        "n_options": 5514,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/bits+k+heads+svd/esp32s3_kv4",
+            "n_vars": 2297,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              1.7057
+            ],
+            "wall_s": 1.8074
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/esp32s3_kv4",
+            "n_vars": 2297,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.9372,
+              0.9815,
+              1.0168,
+              0.9611
+            ],
+            "wall_s": 3.9645
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/esp32s3_kv4",
+            "n_vars": 2297,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 5,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.6166,
+              0.584,
+              0.6541,
+              0.8194
+            ],
+            "wall_s": 2.7598
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/esp32s3_kv4",
+            "n_vars": 2297,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 9,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.9072,
+              1.1108,
+              1.1637,
+              1.2115
+            ],
+            "wall_s": 4.4637
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/esp32s3_kv4",
+            "n_vars": 1884,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.7035
+            ],
+            "wall_s": 0.7445
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/esp32s3_kv4",
+            "n_vars": 1884,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.9575,
+              0.3,
+              0.3541,
+              0.3246
+            ],
+            "wall_s": 1.9908
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/esp32s3_kv4",
+            "n_vars": 1884,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 5,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.5808,
+              0.3849,
+              0.5371,
+              0.8083
+            ],
+            "wall_s": 2.382
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/esp32s3_kv4",
+            "n_vars": 1884,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 9,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.9086,
+              0.4035,
+              0.4676,
+              0.5409
+            ],
+            "wall_s": 2.4118
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/esp32s3_kv4",
+            "n_vars": 2297,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.9175,
+              0.7877,
+              0.8631,
+              0.8238
+            ],
+            "wall_s": 3.4646
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/esp32s3_kv4",
+            "n_vars": 2297,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 6,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              1.3319,
+              1.3007,
+              1.3971,
+              1.6769
+            ],
+            "wall_s": 5.8425
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w8",
+            "a8h2_m4",
+            "a8h2_m4",
+            "a8h2_m4",
+            "a8h7_mk16",
+            "a8h6_m8",
+            "a8h4_m8",
+            "a8h6_m8",
+            "a8h3_m8",
+            "a8h3_m8"
+          ],
+          "storage_bytes": 6225116,
+          "ram_bytes": 326528,
+          "latency_ms": 1.700526,
+          "calib_ppl": 6.437248367831782,
+          "val_ppl": 6.798183023103916,
+          "dppl": 3.234292537290725,
+          "feasible": true,
+          "winner": "B"
+        },
+        "refined": {
+          "names": [
+            "w8",
+            "a8h2_m4",
+            "a8h2_m4",
+            "a8h6_m8",
+            "a8h6_mk16",
+            "a8h6_m8",
+            "a8h4_m8",
+            "a8h6_m8",
+            "a8h2_m4",
+            "a8h1_m8"
+          ],
+          "storage_bytes": 6225116,
+          "ram_bytes": 326528,
+          "latency_ms": 1.699843,
+          "calib_ppl": 6.042276387935493,
+          "val_ppl": 6.281581938093882,
+          "dppl": 2.717691452280691,
+          "feasible": true,
+          "winner": "B"
+        }
+      },
+      "all": {
+        "families": [
+          "cluster",
+          "heads",
+          "svd",
+          "drop"
+        ],
+        "n_options": 5523,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/all/esp32s3_kv4",
+            "n_vars": 2305,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              2.0563
+            ],
+            "wall_s": 2.1106
+          },
+          {
+            "tag": "abl/all/esp32s3_kv4",
+            "n_vars": 2305,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.9169,
+              0.8,
+              0.7501,
+              0.8312
+            ],
+            "wall_s": 3.3761
+          },
+          {
+            "tag": "abl/all/esp32s3_kv4",
+            "n_vars": 2305,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 5,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.6869,
+              0.8042,
+              0.7244,
+              1.0899
+            ],
+            "wall_s": 3.3949
+          },
+          {
+            "tag": "abl/all/esp32s3_kv4",
+            "n_vars": 2305,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 9,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.8245,
+              0.6382,
+              0.8801,
+              0.6256
+            ],
+            "wall_s": 3.3368
+          },
+          {
+            "tag": "abl/all/esp32s3_kv4",
+            "n_vars": 1892,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.6135
+            ],
+            "wall_s": 0.6595
+          },
+          {
+            "tag": "abl/all/esp32s3_kv4",
+            "n_vars": 1892,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.5305,
+              0.2897,
+              0.2832,
+              0.3582
+            ],
+            "wall_s": 1.5166
+          },
+          {
+            "tag": "abl/all/esp32s3_kv4",
+            "n_vars": 1892,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 5,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.3236,
+              0.4368,
+              0.4757,
+              0.4546
+            ],
+            "wall_s": 1.7739
+          },
+          {
+            "tag": "abl/all/esp32s3_kv4",
+            "n_vars": 1892,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 9,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.6063,
+              0.5792,
+              0.4059,
+              0.5687
+            ],
+            "wall_s": 2.2718
+          },
+          {
+            "tag": "abl/all/esp32s3_kv4",
+            "n_vars": 2305,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.6679,
+              0.6855,
+              0.8222,
+              0.6663
+            ],
+            "wall_s": 2.9097
+          },
+          {
+            "tag": "abl/all/esp32s3_kv4",
+            "n_vars": 2305,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 6,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.7115,
+              0.605,
+              0.6734,
+              0.7039
+            ],
+            "wall_s": 2.7826
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w8",
+            "a8h2_m4",
+            "a8h2_m4",
+            "a8h2_m4",
+            "a8h7_mk16",
+            "a8h6_m8",
+            "a8h4_m8",
+            "a8h6_m8",
+            "a8h3_m8",
+            "a8h3_m8"
+          ],
+          "storage_bytes": 6225116,
+          "ram_bytes": 326528,
+          "latency_ms": 1.700526,
+          "calib_ppl": 6.437248402050739,
+          "val_ppl": 6.798183032600868,
+          "dppl": 3.234292546787677,
+          "feasible": true,
+          "winner": "B"
+        },
+        "refined": {
+          "names": [
+            "w8",
+            "a8h2_m4",
+            "a8h2_m4",
+            "a8h6_m8",
+            "a8h6_mk16",
+            "a8h6_m8",
+            "a8h4_m8",
+            "a8h6_m8",
+            "a8h2_m4",
+            "a8h1_m8"
+          ],
+          "storage_bytes": 6225116,
+          "ram_bytes": 326528,
+          "latency_ms": 1.699843,
+          "calib_ppl": 6.042276389625986,
+          "val_ppl": 6.281581920543344,
+          "dppl": 2.717691434730153,
+          "feasible": true,
+          "winner": "B"
+        }
+      },
+      "all-k": {
+        "families": [
+          "heads",
+          "svd",
+          "drop"
+        ],
+        "n_options": 4621,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/all-k/esp32s3_kv4",
+            "n_vars": 1892,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.6195
+            ],
+            "wall_s": 0.6627
+          },
+          {
+            "tag": "abl/all-k/esp32s3_kv4",
+            "n_vars": 1892,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              1.6099,
+              0.3365,
+              0.4166,
+              0.5954
+            ],
+            "wall_s": 3.013
+          },
+          {
+            "tag": "abl/all-k/esp32s3_kv4",
+            "n_vars": 1892,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 5,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.3173,
+              0.4159,
+              0.4504,
+              0.4975
+            ],
+            "wall_s": 1.7926
+          },
+          {
+            "tag": "abl/all-k/esp32s3_kv4",
+            "n_vars": 1892,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 9,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.5004,
+              0.5496,
+              0.4021,
+              0.4441
+            ],
+            "wall_s": 1.9733
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w8",
+            "a4h2_m4",
+            "a8h2_m4",
+            "a8h2_m4",
+            "a8h7_m4",
+            "a8h6_m8",
+            "a8h4_m8",
+            "a8h6_m8",
+            "a8h3_m8",
+            "a8h3_m8"
+          ],
+          "storage_bytes": 6259740,
+          "ram_bytes": 326528,
+          "latency_ms": 1.436133,
+          "calib_ppl": 6.447940280397136,
+          "val_ppl": 6.80143024120082,
+          "dppl": 3.2375397553876293,
+          "feasible": true,
+          "winner": "A"
+        },
+        "refined": {
+          "names": [
+            "w8",
+            "a4h2_m4",
+            "a8h2_m4",
+            "a8h6_m8",
+            "a8h6_m4",
+            "a8h6_m8",
+            "a8h4_m8",
+            "a8h6_m8",
+            "a8h2_m4",
+            "a8h1_m8"
+          ],
+          "storage_bytes": 6259740,
+          "ram_bytes": 326528,
+          "latency_ms": 1.4354500000000001,
+          "calib_ppl": 6.054468145634996,
+          "val_ppl": 6.2884168787629475,
+          "dppl": 2.7245263929497567,
+          "feasible": true,
+          "winner": "A"
+        }
+      },
+      "all-heads": {
+        "families": [
+          "cluster",
+          "svd",
+          "drop"
+        ],
+        "n_options": 987,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/all-heads/esp32s3_kv4",
+            "n_vars": 518,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0262
+            ],
+            "wall_s": 0.0467
+          },
+          {
+            "tag": "abl/all-heads/esp32s3_kv4",
+            "n_vars": 518,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0275,
+              0.0626,
+              0.0668,
+              0.0673
+            ],
+            "wall_s": 0.2443
+          },
+          {
+            "tag": "abl/all-heads/esp32s3_kv4",
+            "n_vars": 289,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0134
+            ],
+            "wall_s": 0.0261
+          },
+          {
+            "tag": "abl/all-heads/esp32s3_kv4",
+            "n_vars": 289,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0126,
+              0.033,
+              0.0513,
+              0.0733
+            ],
+            "wall_s": 0.1881
+          },
+          {
+            "tag": "abl/all-heads/esp32s3_kv4",
+            "n_vars": 518,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0304,
+              0.0637,
+              0.0634,
+              0.0715
+            ],
+            "wall_s": 0.2502
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w32",
+            "a8h8_m8",
+            "drop",
+            "drop",
+            "a8h8_m8",
+            "a8h8_m8",
+            "drop",
+            "drop",
+            "drop",
+            "a8h8_m8"
+          ],
+          "storage_bytes": 5719068,
+          "ram_bytes": 296448,
+          "latency_ms": 1.408619,
+          "calib_ppl": 113.59213988379783,
+          "val_ppl": 110.52535821654432,
+          "dppl": 106.96146773073113,
+          "feasible": true,
+          "winner": "A"
+        },
+        "refined": {
+          "names": [
+            "w32",
+            "a8h8_m8",
+            "drop",
+            "drop",
+            "a8h8_m8",
+            "a8h8_m8",
+            "drop",
+            "drop",
+            "drop",
+            "a8h8_m8"
+          ],
+          "storage_bytes": 5719068,
+          "ram_bytes": 296448,
+          "latency_ms": 1.408619,
+          "calib_ppl": 113.59214013804205,
+          "val_ppl": 110.52535821654432,
+          "dppl": 106.96146773073113,
+          "feasible": true,
+          "winner": "A"
+        }
+      },
+      "all-svd": {
+        "families": [
+          "cluster",
+          "heads",
+          "drop"
+        ],
+        "n_options": 1851,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/all-svd/esp32s3_kv4",
+            "n_vars": 1112,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.1516
+            ],
+            "wall_s": 0.2007
+          },
+          {
+            "tag": "abl/all-svd/esp32s3_kv4",
+            "n_vars": 1112,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.4558,
+              0.5229,
+              0.7213,
+              0.4692
+            ],
+            "wall_s": 2.2062
+          },
+          {
+            "tag": "abl/all-svd/esp32s3_kv4",
+            "n_vars": 1112,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 5,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.5123,
+              0.2177,
+              0.3245,
+              0.3402
+            ],
+            "wall_s": 1.4305
+          },
+          {
+            "tag": "abl/all-svd/esp32s3_kv4",
+            "n_vars": 1112,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 9,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.4049,
+              0.5208,
+              0.6095,
+              0.6103
+            ],
+            "wall_s": 2.2029
+          },
+          {
+            "tag": "abl/all-svd/esp32s3_kv4",
+            "n_vars": 766,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.275
+            ],
+            "wall_s": 0.3026
+          },
+          {
+            "tag": "abl/all-svd/esp32s3_kv4",
+            "n_vars": 766,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0998,
+              0.1936,
+              0.1544,
+              0.1878
+            ],
+            "wall_s": 0.6628
+          },
+          {
+            "tag": "abl/all-svd/esp32s3_kv4",
+            "n_vars": 766,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 5,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.098,
+              0.3486,
+              0.2412,
+              0.2833
+            ],
+            "wall_s": 0.9984
+          },
+          {
+            "tag": "abl/all-svd/esp32s3_kv4",
+            "n_vars": 766,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 9,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.2148,
+              0.3068,
+              0.2583,
+              0.2864
+            ],
+            "wall_s": 1.1001
+          },
+          {
+            "tag": "abl/all-svd/esp32s3_kv4",
+            "n_vars": 1112,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1736,
+              0.2624,
+              0.3194,
+              0.4098
+            ],
+            "wall_s": 1.2124
+          },
+          {
+            "tag": "abl/all-svd/esp32s3_kv4",
+            "n_vars": 1112,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 6,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.4074,
+              0.4266,
+              0.4177,
+              0.6178
+            ],
+            "wall_s": 1.9093
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w8",
+            "a8h2_m4",
+            "a8h2_m4",
+            "a8h2_m4",
+            "a8h7_mk16",
+            "a8h6_m8",
+            "a8h4_m8",
+            "a8h6_m8",
+            "a8h3_m8",
+            "a8h3_m8"
+          ],
+          "storage_bytes": 6225116,
+          "ram_bytes": 326528,
+          "latency_ms": 1.700526,
+          "calib_ppl": 6.437248405652736,
+          "val_ppl": 6.798183046846296,
+          "dppl": 3.234292561033105,
+          "feasible": true,
+          "winner": "B"
+        },
+        "refined": {
+          "names": [
+            "w8",
+            "a8h2_m4",
+            "a8h2_m4",
+            "a8h6_m8",
+            "a8h6_mk16",
+            "a8h6_m8",
+            "a8h4_m8",
+            "a8h6_m8",
+            "a8h2_m4",
+            "a8h1_m8"
+          ],
+          "storage_bytes": 6225116,
+          "ram_bytes": 326528,
+          "latency_ms": 1.699843,
+          "calib_ppl": 6.042276404840428,
+          "val_ppl": 6.281581929318613,
+          "dppl": 2.7176914435054225,
+          "feasible": true,
+          "winner": "B"
+        }
+      },
+      "all-drop": {
+        "families": [
+          "cluster",
+          "heads",
+          "svd"
+        ],
+        "n_options": 5514,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/all-drop/esp32s3_kv4",
+            "n_vars": 2297,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              1.4123
+            ],
+            "wall_s": 1.4674
+          },
+          {
+            "tag": "abl/all-drop/esp32s3_kv4",
+            "n_vars": 2297,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.8044,
+              0.8406,
+              0.7929,
+              0.8409
+            ],
+            "wall_s": 3.3509
+          },
+          {
+            "tag": "abl/all-drop/esp32s3_kv4",
+            "n_vars": 2297,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 5,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.8433,
+              0.6937,
+              0.5944,
+              0.8745
+            ],
+            "wall_s": 3.1155
+          },
+          {
+            "tag": "abl/all-drop/esp32s3_kv4",
+            "n_vars": 2297,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 9,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.9866,
+              1.3395,
+              1.358,
+              1.3608
+            ],
+            "wall_s": 5.1533
+          },
+          {
+            "tag": "abl/all-drop/esp32s3_kv4",
+            "n_vars": 1884,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.7133
+            ],
+            "wall_s": 0.7582
+          },
+          {
+            "tag": "abl/all-drop/esp32s3_kv4",
+            "n_vars": 1884,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.937,
+              0.5235,
+              0.3691,
+              0.3284
+            ],
+            "wall_s": 2.2266
+          },
+          {
+            "tag": "abl/all-drop/esp32s3_kv4",
+            "n_vars": 1884,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 5,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.6791,
+              0.4455,
+              0.6938,
+              0.3667
+            ],
+            "wall_s": 2.2453
+          },
+          {
+            "tag": "abl/all-drop/esp32s3_kv4",
+            "n_vars": 1884,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 9,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.968,
+              0.4519,
+              0.4817,
+              0.886
+            ],
+            "wall_s": 2.85
+          },
+          {
+            "tag": "abl/all-drop/esp32s3_kv4",
+            "n_vars": 2297,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.8949,
+              0.7659,
+              0.8607,
+              0.7763
+            ],
+            "wall_s": 3.3656
+          },
+          {
+            "tag": "abl/all-drop/esp32s3_kv4",
+            "n_vars": 2297,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 6,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              1.1127,
+              1.306,
+              1.3354,
+              1.8145
+            ],
+            "wall_s": 5.6524
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w8",
+            "a8h2_m4",
+            "a8h2_m4",
+            "a8h2_m4",
+            "a8h7_mk16",
+            "a8h6_m8",
+            "a8h4_m8",
+            "a8h6_m8",
+            "a8h3_m8",
+            "a8h3_m8"
+          ],
+          "storage_bytes": 6225116,
+          "ram_bytes": 326528,
+          "latency_ms": 1.700526,
+          "calib_ppl": 6.437248393045752,
+          "val_ppl": 6.798183032600868,
+          "dppl": 3.234292546787677,
+          "feasible": true,
+          "winner": "B"
+        },
+        "refined": {
+          "names": [
+            "w8",
+            "a8h2_m4",
+            "a8h2_m4",
+            "a8h6_m8",
+            "a8h6_mk16",
+            "a8h6_m8",
+            "a8h4_m8",
+            "a8h6_m8",
+            "a8h2_m4",
+            "a8h1_m8"
+          ],
+          "storage_bytes": 6225116,
+          "ram_bytes": 326528,
+          "latency_ms": 1.699843,
+          "calib_ppl": 6.042276399768947,
+          "val_ppl": 6.281581910305531,
+          "dppl": 2.71769142449234,
+          "feasible": true,
+          "winner": "B"
+        }
+      }
+    },
+    "F20": {
+      "bits": {
+        "families": [],
+        "n_options": 148,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/bits/F20",
+            "n_vars": 91,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0155
+            ],
+            "wall_s": 0.0227
+          },
+          {
+            "tag": "abl/bits/F20",
+            "n_vars": 91,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0153,
+              0.0262,
+              0.0471,
+              0.0526
+            ],
+            "wall_s": 0.1532
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w8",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a8h8_m4",
+            "a8h8_m4",
+            "a8h8_m4",
+            "a8h8_m4",
+            "a8h8_m4",
+            "a4h8_m4",
+            "a8h8_m8"
+          ],
+          "storage_bytes": 6181916,
+          "ram_bytes": 1224192,
+          "latency_ms": 2.189523,
+          "calib_ppl": 3.7086473168625553,
+          "val_ppl": 3.636188731922214,
+          "dppl": 0.07229824610902336,
+          "feasible": true,
+          "winner": "A"
+        },
+        "refined": {
+          "names": [
+            "w8",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a8h8_m4",
+            "a8h8_m4",
+            "a8h8_m4",
+            "a8h8_m4",
+            "a8h8_m4",
+            "a4h8_m4",
+            "a8h8_m8"
+          ],
+          "storage_bytes": 6181916,
+          "ram_bytes": 1224192,
+          "latency_ms": 2.189523,
+          "calib_ppl": 3.7086473153061603,
+          "val_ppl": 3.63618874377484,
+          "dppl": 0.07229825796164935,
+          "feasible": true,
+          "winner": "A"
+        }
+      },
+      "bits+k": {
+        "families": [
+          "cluster"
+        ],
+        "n_options": 330,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/bits+k/F20",
+            "n_vars": 196,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0928
+            ],
+            "wall_s": 0.1016
+          },
+          {
+            "tag": "abl/bits+k/F20",
+            "n_vars": 196,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1163,
+              0.1663,
+              0.1648,
+              0.1815
+            ],
+            "wall_s": 0.6401
+          },
+          {
+            "tag": "abl/bits+k/F20",
+            "n_vars": 91,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.015
+            ],
+            "wall_s": 0.0223
+          },
+          {
+            "tag": "abl/bits+k/F20",
+            "n_vars": 91,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0153,
+              0.0192,
+              0.0294,
+              0.0521
+            ],
+            "wall_s": 0.1249
+          },
+          {
+            "tag": "abl/bits+k/F20",
+            "n_vars": 196,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0328,
+              0.0607,
+              0.1039,
+              0.147
+            ],
+            "wall_s": 0.3543
+          },
+          {
+            "tag": "abl/bits+k/F20",
+            "n_vars": 196,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 6,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1687,
+              0.4147,
+              0.1574,
+              0.2206
+            ],
+            "wall_s": 0.984
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w8",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a8h8_m4",
+            "a8h8_mk16",
+            "a8h8_m8",
+            "a8h8_mk16",
+            "a8h8_mk16",
+            "a4h8_mk16",
+            "a8h8_m8"
+          ],
+          "storage_bytes": 6182684,
+          "ram_bytes": 1224192,
+          "latency_ms": 3.236699,
+          "calib_ppl": 3.701298864200901,
+          "val_ppl": 3.6311531925059466,
+          "dppl": 0.0672627066927558,
+          "feasible": true,
+          "winner": "B"
+        },
+        "refined": {
+          "names": [
+            "w8",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a8h8_m4",
+            "a8h8_mk16",
+            "a8h8_m8",
+            "a8h8_mk16",
+            "a8h8_mk16",
+            "a4h8_mk16",
+            "a8h8_m8"
+          ],
+          "storage_bytes": 6182684,
+          "ram_bytes": 1224192,
+          "latency_ms": 3.236699,
+          "calib_ppl": 3.701298851256646,
+          "val_ppl": 3.6311531954649996,
+          "dppl": 0.0672627096518088,
+          "feasible": true,
+          "winner": "B"
+        }
+      },
+      "bits+k+heads": {
+        "families": [
+          "cluster",
+          "heads"
+        ],
+        "n_options": 1842,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/bits+k+heads/F20",
+            "n_vars": 1103,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.1104
+            ],
+            "wall_s": 0.131
+          },
+          {
+            "tag": "abl/bits+k+heads/F20",
+            "n_vars": 1103,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.102,
+              0.2975,
+              0.2069,
+              0.1599
+            ],
+            "wall_s": 0.7998
+          },
+          {
+            "tag": "abl/bits+k+heads/F20",
+            "n_vars": 757,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0265
+            ],
+            "wall_s": 0.0419
+          },
+          {
+            "tag": "abl/bits+k+heads/F20",
+            "n_vars": 757,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.022,
+              0.0236,
+              0.0545,
+              0.0483
+            ],
+            "wall_s": 0.183
+          },
+          {
+            "tag": "abl/bits+k+heads/F20",
+            "n_vars": 1103,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0444,
+              0.0963,
+              0.0998,
+              0.2595
+            ],
+            "wall_s": 0.5298
+          },
+          {
+            "tag": "abl/bits+k+heads/F20",
+            "n_vars": 1103,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 6,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1389,
+              0.3339,
+              0.3776,
+              0.3276
+            ],
+            "wall_s": 1.2126
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w8",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a8h8_m4",
+            "a8h8_mk16",
+            "a8h8_m8",
+            "a8h8_mk16",
+            "a8h8_mk16",
+            "a4h8_mk16",
+            "a8h8_m8"
+          ],
+          "storage_bytes": 6182684,
+          "ram_bytes": 1224192,
+          "latency_ms": 3.236699,
+          "calib_ppl": 3.7012988564343474,
+          "val_ppl": 3.631153197155887,
+          "dppl": 0.06726271134269624,
+          "feasible": true,
+          "winner": "A"
+        },
+        "refined": {
+          "names": [
+            "w8",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a8h8_m4",
+            "a8h8_mk16",
+            "a8h8_m8",
+            "a8h8_mk16",
+            "a8h8_mk16",
+            "a4h8_mk16",
+            "a8h8_m8"
+          ],
+          "storage_bytes": 6182684,
+          "ram_bytes": 1224192,
+          "latency_ms": 3.236699,
+          "calib_ppl": 3.7012988481500244,
+          "val_ppl": 3.6311531950422777,
+          "dppl": 0.06726270922908695,
+          "feasible": true,
+          "winner": "A"
+        }
+      },
+      "bits+k+heads+svd": {
+        "families": [
+          "cluster",
+          "heads",
+          "svd"
+        ],
+        "n_options": 5514,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/bits+k+heads+svd/F20",
+            "n_vars": 2238,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.1585
+            ],
+            "wall_s": 0.2143
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/F20",
+            "n_vars": 2238,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.156,
+              0.2435,
+              0.2926,
+              0.2771
+            ],
+            "wall_s": 1.0264
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/F20",
+            "n_vars": 1829,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0577
+            ],
+            "wall_s": 0.0884
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/F20",
+            "n_vars": 1829,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0492,
+              0.0287,
+              0.0646,
+              0.0594
+            ],
+            "wall_s": 0.287
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/F20",
+            "n_vars": 2238,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1163,
+              0.0551,
+              0.1664,
+              0.306
+            ],
+            "wall_s": 0.7057
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/F20",
+            "n_vars": 2238,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 6,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1855,
+              0.2918,
+              0.4282,
+              0.2023
+            ],
+            "wall_s": 1.1602
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w8",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a8h8_m4",
+            "a8h8_mk16",
+            "a8h8_m8",
+            "a8h8_mk16",
+            "a8h8_mk16",
+            "a4h8_mk16",
+            "a8h8_m8"
+          ],
+          "storage_bytes": 6182684,
+          "ram_bytes": 1224192,
+          "latency_ms": 3.236699,
+          "calib_ppl": 3.7012988481500244,
+          "val_ppl": 3.631153187010562,
+          "dppl": 0.06726270119737121,
+          "feasible": true,
+          "winner": "A"
+        },
+        "refined": {
+          "names": [
+            "w8",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a8h8_m4",
+            "a8h8_mk16",
+            "a8h8_m8",
+            "a8h8_mk16",
+            "a8h8_mk16",
+            "a4h8_mk16",
+            "a8h8_m8"
+          ],
+          "storage_bytes": 6182684,
+          "ram_bytes": 1224192,
+          "latency_ms": 3.236699,
+          "calib_ppl": 3.7012988616120497,
+          "val_ppl": 3.6311531950422777,
+          "dppl": 0.06726270922908695,
+          "feasible": true,
+          "winner": "A"
+        }
+      },
+      "all": {
+        "families": [
+          "cluster",
+          "heads",
+          "svd",
+          "drop"
+        ],
+        "n_options": 5523,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/all/F20",
+            "n_vars": 2246,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.1669
+            ],
+            "wall_s": 0.224
+          },
+          {
+            "tag": "abl/all/F20",
+            "n_vars": 2246,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1272,
+              0.3769,
+              0.2772,
+              0.1808
+            ],
+            "wall_s": 1.0145
+          },
+          {
+            "tag": "abl/all/F20",
+            "n_vars": 1837,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0489
+            ],
+            "wall_s": 0.0776
+          },
+          {
+            "tag": "abl/all/F20",
+            "n_vars": 1837,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.036,
+              0.0288,
+              0.055,
+              0.1317
+            ],
+            "wall_s": 0.3054
+          },
+          {
+            "tag": "abl/all/F20",
+            "n_vars": 2246,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1113,
+              0.0889,
+              0.2099,
+              0.2375
+            ],
+            "wall_s": 0.7017
+          },
+          {
+            "tag": "abl/all/F20",
+            "n_vars": 2246,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 6,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1327,
+              0.2424,
+              0.4089,
+              0.2191
+            ],
+            "wall_s": 1.0565
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w8",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a8h8_m4",
+            "a8h8_mk16",
+            "a8h8_m8",
+            "a8h8_mk16",
+            "a8h8_mk16",
+            "a4h8_mk16",
+            "a8h8_m8"
+          ],
+          "storage_bytes": 6182684,
+          "ram_bytes": 1224192,
+          "latency_ms": 3.236699,
+          "calib_ppl": 3.701298851256646,
+          "val_ppl": 3.6311531882787276,
+          "dppl": 0.06726270246553678,
+          "feasible": true,
+          "winner": "B"
+        },
+        "refined": {
+          "names": [
+            "w8",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a8h8_m4",
+            "a8h8_mk16",
+            "a8h8_m8",
+            "a8h8_mk16",
+            "a8h8_mk16",
+            "a4h8_mk16",
+            "a8h8_m8"
+          ],
+          "storage_bytes": 6182684,
+          "ram_bytes": 1224192,
+          "latency_ms": 3.236699,
+          "calib_ppl": 3.7012988533277267,
+          "val_ppl": 3.6311531903923373,
+          "dppl": 0.06726270457914652,
+          "feasible": true,
+          "winner": "B"
+        }
+      },
+      "all-k": {
+        "families": [
+          "heads",
+          "svd",
+          "drop"
+        ],
+        "n_options": 4621,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/all-k/F20",
+            "n_vars": 1837,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0501
+            ],
+            "wall_s": 0.0796
+          },
+          {
+            "tag": "abl/all-k/F20",
+            "n_vars": 1837,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0374,
+              0.0314,
+              0.0683,
+              0.0565
+            ],
+            "wall_s": 0.2368
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w8",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a8h8_m4",
+            "a8h8_m4",
+            "a8h8_m4",
+            "a8h8_m4",
+            "a8h8_m4",
+            "a4h8_m4",
+            "a8h8_m8"
+          ],
+          "storage_bytes": 6181916,
+          "ram_bytes": 1224192,
+          "latency_ms": 2.189523,
+          "calib_ppl": 3.708647328794913,
+          "val_ppl": 3.6361887289590573,
+          "dppl": 0.07229824314586653,
+          "feasible": true,
+          "winner": "A"
+        },
+        "refined": {
+          "names": [
+            "w8",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a8h8_m4",
+            "a8h8_m4",
+            "a8h8_m4",
+            "a8h8_m4",
+            "a8h8_m4",
+            "a4h8_m4",
+            "a8h8_m8"
+          ],
+          "storage_bytes": 6181916,
+          "ram_bytes": 1224192,
+          "latency_ms": 2.189523,
+          "calib_ppl": 3.7086473298325093,
+          "val_ppl": 3.6361887395417596,
+          "dppl": 0.0722982537285688,
+          "feasible": true,
+          "winner": "A"
+        }
+      },
+      "all-heads": {
+        "families": [
+          "cluster",
+          "svd",
+          "drop"
+        ],
+        "n_options": 987,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/all-heads/F20",
+            "n_vars": 518,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0721
+            ],
+            "wall_s": 0.084
+          },
+          {
+            "tag": "abl/all-heads/F20",
+            "n_vars": 518,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1259,
+              0.0975,
+              0.2392,
+              0.2869
+            ],
+            "wall_s": 0.7783
+          },
+          {
+            "tag": "abl/all-heads/F20",
+            "n_vars": 289,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0253
+            ],
+            "wall_s": 0.0347
+          },
+          {
+            "tag": "abl/all-heads/F20",
+            "n_vars": 289,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0207,
+              0.0182,
+              0.0555,
+              0.0761
+            ],
+            "wall_s": 0.1831
+          },
+          {
+            "tag": "abl/all-heads/F20",
+            "n_vars": 518,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0503,
+              0.0935,
+              0.1195,
+              0.271
+            ],
+            "wall_s": 0.5632
+          },
+          {
+            "tag": "abl/all-heads/F20",
+            "n_vars": 518,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 6,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0936,
+              0.222,
+              0.2258,
+              0.4368
+            ],
+            "wall_s": 0.9956
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w8",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a8h8_m4",
+            "a8h8_mk16",
+            "a8h8_m8",
+            "a8h8_mk16",
+            "a8h8_mk16",
+            "a4h8_mk16",
+            "a8h8_m8"
+          ],
+          "storage_bytes": 6182684,
+          "ram_bytes": 1224192,
+          "latency_ms": 3.236699,
+          "calib_ppl": 3.701298868860833,
+          "val_ppl": 3.631153206033046,
+          "dppl": 0.06726272021985524,
+          "feasible": true,
+          "winner": "B"
+        },
+        "refined": {
+          "names": [
+            "w8",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a8h8_m4",
+            "a8h8_mk16",
+            "a8h8_m8",
+            "a8h8_mk16",
+            "a8h8_mk16",
+            "a4h8_mk16",
+            "a8h8_m8"
+          ],
+          "storage_bytes": 6182684,
+          "ram_bytes": 1224192,
+          "latency_ms": 3.236699,
+          "calib_ppl": 3.701298850221105,
+          "val_ppl": 3.631153181515178,
+          "dppl": 0.06726269570198706,
+          "feasible": true,
+          "winner": "B"
+        }
+      },
+      "all-svd": {
+        "families": [
+          "cluster",
+          "heads",
+          "drop"
+        ],
+        "n_options": 1851,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/all-svd/F20",
+            "n_vars": 1112,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0642
+            ],
+            "wall_s": 0.0852
+          },
+          {
+            "tag": "abl/all-svd/F20",
+            "n_vars": 1112,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0541,
+              0.2759,
+              0.1227,
+              0.1919
+            ],
+            "wall_s": 0.6771
+          },
+          {
+            "tag": "abl/all-svd/F20",
+            "n_vars": 766,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0467
+            ],
+            "wall_s": 0.0666
+          },
+          {
+            "tag": "abl/all-svd/F20",
+            "n_vars": 766,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.035,
+              0.0276,
+              0.0562,
+              0.0454
+            ],
+            "wall_s": 0.2026
+          },
+          {
+            "tag": "abl/all-svd/F20",
+            "n_vars": 1112,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0545,
+              0.0954,
+              0.2421,
+              0.2519
+            ],
+            "wall_s": 0.6732
+          },
+          {
+            "tag": "abl/all-svd/F20",
+            "n_vars": 1112,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 6,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0743,
+              0.2226,
+              0.2575,
+              0.2611
+            ],
+            "wall_s": 0.8452
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w8",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a8h8_m4",
+            "a8h8_mk16",
+            "a8h8_m8",
+            "a8h8_mk16",
+            "a8h8_mk16",
+            "a4h8_mk16",
+            "a8h8_m8"
+          ],
+          "storage_bytes": 6182684,
+          "ram_bytes": 1224192,
+          "latency_ms": 3.236699,
+          "calib_ppl": 3.7012988533277267,
+          "val_ppl": 3.6311531920832247,
+          "dppl": 0.06726270627003395,
+          "feasible": true,
+          "winner": "B"
+        },
+        "refined": {
+          "names": [
+            "w8",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a8h8_m4",
+            "a8h8_mk16",
+            "a8h8_m8",
+            "a8h8_mk16",
+            "a8h8_mk16",
+            "a4h8_mk16",
+            "a8h8_m8"
+          ],
+          "storage_bytes": 6182684,
+          "ram_bytes": 1224192,
+          "latency_ms": 3.236699,
+          "calib_ppl": 3.7012988564343474,
+          "val_ppl": 3.631153197578609,
+          "dppl": 0.06726271176541809,
+          "feasible": true,
+          "winner": "B"
+        }
+      },
+      "all-drop": {
+        "families": [
+          "cluster",
+          "heads",
+          "svd"
+        ],
+        "n_options": 5514,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/all-drop/F20",
+            "n_vars": 2238,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.1498
+            ],
+            "wall_s": 0.1837
+          },
+          {
+            "tag": "abl/all-drop/F20",
+            "n_vars": 2238,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.142,
+              0.2433,
+              0.223,
+              0.197
+            ],
+            "wall_s": 0.8918
+          },
+          {
+            "tag": "abl/all-drop/F20",
+            "n_vars": 1829,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0539
+            ],
+            "wall_s": 0.0852
+          },
+          {
+            "tag": "abl/all-drop/F20",
+            "n_vars": 1829,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.037,
+              0.0293,
+              0.0664,
+              0.0573
+            ],
+            "wall_s": 0.2308
+          },
+          {
+            "tag": "abl/all-drop/F20",
+            "n_vars": 2238,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1196,
+              0.0534,
+              0.1136,
+              0.3375
+            ],
+            "wall_s": 0.6815
+          },
+          {
+            "tag": "abl/all-drop/F20",
+            "n_vars": 2238,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 6,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1823,
+              0.1932,
+              0.4068,
+              0.2732
+            ],
+            "wall_s": 1.1116
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w8",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a8h8_m4",
+            "a8h8_mk16",
+            "a8h8_m8",
+            "a8h8_mk16",
+            "a8h8_mk16",
+            "a4h8_mk16",
+            "a8h8_m8"
+          ],
+          "storage_bytes": 6182684,
+          "ram_bytes": 1224192,
+          "latency_ms": 3.236699,
+          "calib_ppl": 3.701298840901242,
+          "val_ppl": 3.6311531857423964,
+          "dppl": 0.06726269992920564,
+          "feasible": true,
+          "winner": "B"
+        },
+        "refined": {
+          "names": [
+            "w8",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a8h8_m4",
+            "a8h8_mk16",
+            "a8h8_m8",
+            "a8h8_mk16",
+            "a8h8_mk16",
+            "a4h8_mk16",
+            "a8h8_m8"
+          ],
+          "storage_bytes": 6182684,
+          "ram_bytes": 1224192,
+          "latency_ms": 3.236699,
+          "calib_ppl": 3.701298868860833,
+          "val_ppl": 3.6311532013831056,
+          "dppl": 0.06726271556991481,
+          "feasible": true,
+          "winner": "B"
+        }
+      }
+    },
+    "F15": {
+      "bits": {
+        "families": [],
+        "n_options": 148,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/bits/F15",
+            "n_vars": 91,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0387
+            ],
+            "wall_s": 0.0463
+          },
+          {
+            "tag": "abl/bits/F15",
+            "n_vars": 91,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1365,
+              0.0331,
+              0.0465,
+              0.0394
+            ],
+            "wall_s": 0.265
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w4",
+            "a3h8_m3",
+            "a4h8_m3",
+            "a4h8_m3",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a4h8_m4"
+          ],
+          "storage_bytes": 4627484,
+          "ram_bytes": 1224192,
+          "latency_ms": 3.4234009999999997,
+          "calib_ppl": 3.8796577428393673,
+          "val_ppl": 3.808591883691843,
+          "dppl": 0.2447013978786523,
+          "feasible": true,
+          "winner": "A"
+        },
+        "refined": {
+          "names": [
+            "w4",
+            "a3h8_m3",
+            "a4h8_m3",
+            "a4h8_m3",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a4h8_m4"
+          ],
+          "storage_bytes": 4627484,
+          "ram_bytes": 1224192,
+          "latency_ms": 3.4234009999999997,
+          "calib_ppl": 3.8796577357839994,
+          "val_ppl": 3.808591885021978,
+          "dppl": 0.24470139920878742,
+          "feasible": true,
+          "winner": "A"
+        }
+      },
+      "bits+k": {
+        "families": [
+          "cluster"
+        ],
+        "n_options": 330,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/bits+k/F15",
+            "n_vars": 196,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0164
+            ],
+            "wall_s": 0.0249
+          },
+          {
+            "tag": "abl/bits+k/F15",
+            "n_vars": 196,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.021,
+              0.0255,
+              0.0652,
+              0.0874
+            ],
+            "wall_s": 0.2169
+          },
+          {
+            "tag": "abl/bits+k/F15",
+            "n_vars": 91,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0493
+            ],
+            "wall_s": 0.0593
+          },
+          {
+            "tag": "abl/bits+k/F15",
+            "n_vars": 91,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0947,
+              0.0239,
+              0.0311,
+              0.0431
+            ],
+            "wall_s": 0.2038
+          },
+          {
+            "tag": "abl/bits+k/F15",
+            "n_vars": 196,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0135,
+              0.03,
+              0.0737,
+              0.0465
+            ],
+            "wall_s": 0.179
+          },
+          {
+            "tag": "abl/bits+k/F15",
+            "n_vars": 196,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 9,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.016,
+              0.0336,
+              0.0515,
+              0.0636
+            ],
+            "wall_s": 0.1754
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w8",
+            "a4h8_mk16",
+            "a4h8_mk16",
+            "a4h8_m4",
+            "a8h8_mk16",
+            "a4h8_mk16",
+            "a4h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "a4h8_mk16"
+          ],
+          "storage_bytes": 4652060,
+          "ram_bytes": 1224192,
+          "latency_ms": 4.724690000000001,
+          "calib_ppl": 3.763681247520731,
+          "val_ppl": 3.6941945293812886,
+          "dppl": 0.13030404356809777,
+          "feasible": true,
+          "winner": "B"
+        },
+        "refined": {
+          "names": [
+            "w8",
+            "a4h8_m4",
+            "a4h8_mk16",
+            "a4h8_mk16",
+            "a8h8_mk16",
+            "a4h8_mk16",
+            "a4h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "a4h8_mk16"
+          ],
+          "storage_bytes": 4652060,
+          "ram_bytes": 1224192,
+          "latency_ms": 4.724690000000001,
+          "calib_ppl": 3.763412693715766,
+          "val_ppl": 3.692611257001335,
+          "dppl": 0.1287207711881444,
+          "feasible": true,
+          "winner": "B"
+        }
+      },
+      "bits+k+heads": {
+        "families": [
+          "cluster",
+          "heads"
+        ],
+        "n_options": 1842,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/bits+k+heads/F15",
+            "n_vars": 1103,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0331
+            ],
+            "wall_s": 0.0562
+          },
+          {
+            "tag": "abl/bits+k+heads/F15",
+            "n_vars": 1103,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0256,
+              0.0306,
+              0.0632,
+              0.0487
+            ],
+            "wall_s": 0.2058
+          },
+          {
+            "tag": "abl/bits+k+heads/F15",
+            "n_vars": 757,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0307
+            ],
+            "wall_s": 0.0463
+          },
+          {
+            "tag": "abl/bits+k+heads/F15",
+            "n_vars": 757,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.03,
+              0.0272,
+              0.1984,
+              0.1533
+            ],
+            "wall_s": 0.4316
+          },
+          {
+            "tag": "abl/bits+k+heads/F15",
+            "n_vars": 1105,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0433,
+              0.0544,
+              0.056,
+              0.1183
+            ],
+            "wall_s": 0.3197
+          },
+          {
+            "tag": "abl/bits+k+heads/F15",
+            "n_vars": 1105,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 8,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0268,
+              0.0299,
+              0.0647,
+              0.0508
+            ],
+            "wall_s": 0.201
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w8",
+            "a4h8_mk16",
+            "a4h8_mk16",
+            "a4h8_m4",
+            "a8h8_mk16",
+            "a4h8_mk16",
+            "a4h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "a4h8_mk16"
+          ],
+          "storage_bytes": 4652060,
+          "ram_bytes": 1224192,
+          "latency_ms": 4.724690000000001,
+          "calib_ppl": 3.7636812338318135,
+          "val_ppl": 3.694194527230984,
+          "dppl": 0.1303040414177934,
+          "feasible": true,
+          "winner": "B"
+        },
+        "refined": {
+          "names": [
+            "w8",
+            "a4h8_mk16",
+            "a4h8_mk16",
+            "a4h8_m4",
+            "a8h8_mk16",
+            "a4h8_mk16",
+            "a4h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "a4h8_mk16"
+          ],
+          "storage_bytes": 4652060,
+          "ram_bytes": 1224192,
+          "latency_ms": 4.724690000000001,
+          "calib_ppl": 3.7636812433087563,
+          "val_ppl": 3.694194525940802,
+          "dppl": 0.1303040401276112,
+          "feasible": true,
+          "winner": "B"
+        }
+      },
+      "bits+k+heads+svd": {
+        "families": [
+          "cluster",
+          "heads",
+          "svd"
+        ],
+        "n_options": 5514,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/bits+k+heads+svd/F15",
+            "n_vars": 2238,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.1129
+            ],
+            "wall_s": 0.1805
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/F15",
+            "n_vars": 2238,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0622,
+              0.0407,
+              0.0685,
+              0.0572
+            ],
+            "wall_s": 0.2821
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/F15",
+            "n_vars": 1829,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0514
+            ],
+            "wall_s": 0.0795
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/F15",
+            "n_vars": 1829,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0661,
+              0.0336,
+              0.1969,
+              0.2388
+            ],
+            "wall_s": 0.8264
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/F15",
+            "n_vars": 2240,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.045,
+              0.0379,
+              0.042,
+              0.0694
+            ],
+            "wall_s": 0.245
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/F15",
+            "n_vars": 2240,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 8,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0642,
+              0.0424,
+              0.0597,
+              0.0998
+            ],
+            "wall_s": 0.3304
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w8",
+            "a4h8_mk16",
+            "a4h8_mk16",
+            "a4h8_m4",
+            "a8h8_mk16",
+            "a4h8_mk16",
+            "a4h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "a4h8_mk16"
+          ],
+          "storage_bytes": 4652060,
+          "ram_bytes": 1224192,
+          "latency_ms": 4.724690000000001,
+          "calib_ppl": 3.7636812496267176,
+          "val_ppl": 3.694194522930376,
+          "dppl": 0.13030403711718508,
+          "feasible": true,
+          "winner": "B"
+        },
+        "refined": {
+          "names": [
+            "w8",
+            "a4h8_mk16",
+            "a4h8_mk16",
+            "a4h8_m4",
+            "a8h8_mk16",
+            "a4h8_mk16",
+            "a4h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "a4h8_mk16"
+          ],
+          "storage_bytes": 4652060,
+          "ram_bytes": 1224192,
+          "latency_ms": 4.724690000000001,
+          "calib_ppl": 3.7636812506797113,
+          "val_ppl": 3.694194517769646,
+          "dppl": 0.130304031956455,
+          "feasible": true,
+          "winner": "B"
+        }
+      },
+      "all": {
+        "families": [
+          "cluster",
+          "heads",
+          "svd",
+          "drop"
+        ],
+        "n_options": 5523,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/all/F15",
+            "n_vars": 2246,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0814
+            ],
+            "wall_s": 0.1442
+          },
+          {
+            "tag": "abl/all/F15",
+            "n_vars": 2246,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0439,
+              0.0665,
+              0.1272,
+              0.0703
+            ],
+            "wall_s": 0.3672
+          },
+          {
+            "tag": "abl/all/F15",
+            "n_vars": 1837,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0712
+            ],
+            "wall_s": 0.1031
+          },
+          {
+            "tag": "abl/all/F15",
+            "n_vars": 1837,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0615,
+              0.0324,
+              0.1426,
+              0.1479
+            ],
+            "wall_s": 0.4293
+          },
+          {
+            "tag": "abl/all/F15",
+            "n_vars": 2248,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0804,
+              0.0636,
+              0.0663,
+              0.0709
+            ],
+            "wall_s": 0.3759
+          },
+          {
+            "tag": "abl/all/F15",
+            "n_vars": 2248,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 8,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0444,
+              0.0379,
+              0.0751,
+              0.0586
+            ],
+            "wall_s": 0.2663
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w8",
+            "a4h8_mk16",
+            "a4h8_mk16",
+            "a4h8_m4",
+            "a8h8_mk16",
+            "a4h8_mk16",
+            "a4h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "a4h8_mk16"
+          ],
+          "storage_bytes": 4652060,
+          "ram_bytes": 1224192,
+          "latency_ms": 4.724690000000001,
+          "calib_ppl": 3.763681239623278,
+          "val_ppl": 3.694194522500315,
+          "dppl": 0.1303040366871242,
+          "feasible": true,
+          "winner": "B"
+        },
+        "refined": {
+          "names": [
+            "w8",
+            "a4h8_mk16",
+            "a4h8_mk16",
+            "a4h8_m4",
+            "a8h8_mk16",
+            "a4h8_mk16",
+            "a4h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "a4h8_mk16"
+          ],
+          "storage_bytes": 4652060,
+          "ram_bytes": 1224192,
+          "latency_ms": 4.724690000000001,
+          "calib_ppl": 3.7636812427822597,
+          "val_ppl": 3.694194527230984,
+          "dppl": 0.1303040414177934,
+          "feasible": true,
+          "winner": "B"
+        }
+      },
+      "all-k": {
+        "families": [
+          "heads",
+          "svd",
+          "drop"
+        ],
+        "n_options": 4621,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/all-k/F15",
+            "n_vars": 1837,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0507
+            ],
+            "wall_s": 0.0796
+          },
+          {
+            "tag": "abl/all-k/F15",
+            "n_vars": 1837,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0617,
+              0.05,
+              0.2121,
+              0.1719
+            ],
+            "wall_s": 0.5425
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w4",
+            "a3h7_m3",
+            "a3h8_m3",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a4h8_m4"
+          ],
+          "storage_bytes": 4645916,
+          "ram_bytes": 1207680,
+          "latency_ms": 3.2421089999999997,
+          "calib_ppl": 3.8771203001591945,
+          "val_ppl": 3.8005052363802205,
+          "dppl": 0.23661475056702974,
+          "feasible": true,
+          "winner": "A"
+        },
+        "refined": {
+          "names": [
+            "w4",
+            "a3h7_m3",
+            "a3h8_m3",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a4h8_m4",
+            "a4h8_m4"
+          ],
+          "storage_bytes": 4645916,
+          "ram_bytes": 1207680,
+          "latency_ms": 3.2421089999999997,
+          "calib_ppl": 3.8771203007015598,
+          "val_ppl": 3.800505233283161,
+          "dppl": 0.23661474746997024,
+          "feasible": true,
+          "winner": "A"
+        }
+      },
+      "all-heads": {
+        "families": [
+          "cluster",
+          "svd",
+          "drop"
+        ],
+        "n_options": 987,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/all-heads/F15",
+            "n_vars": 518,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0246
+            ],
+            "wall_s": 0.0373
+          },
+          {
+            "tag": "abl/all-heads/F15",
+            "n_vars": 518,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0206,
+              0.0268,
+              0.0598,
+              0.0665
+            ],
+            "wall_s": 0.192
+          },
+          {
+            "tag": "abl/all-heads/F15",
+            "n_vars": 289,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0445
+            ],
+            "wall_s": 0.0532
+          },
+          {
+            "tag": "abl/all-heads/F15",
+            "n_vars": 289,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0637,
+              0.083,
+              0.0743,
+              0.1324
+            ],
+            "wall_s": 0.3666
+          },
+          {
+            "tag": "abl/all-heads/F15",
+            "n_vars": 518,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0132,
+              0.0391,
+              0.0593,
+              0.06
+            ],
+            "wall_s": 0.1888
+          },
+          {
+            "tag": "abl/all-heads/F15",
+            "n_vars": 518,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 9,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.023,
+              0.0349,
+              0.0635,
+              0.0581
+            ],
+            "wall_s": 0.2018
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w8",
+            "a4h8_mk16",
+            "a4h8_mk16",
+            "a4h8_m4",
+            "a8h8_mk16",
+            "a4h8_mk16",
+            "a4h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "a4h8_mk16"
+          ],
+          "storage_bytes": 4652060,
+          "ram_bytes": 1224192,
+          "latency_ms": 4.724690000000001,
+          "calib_ppl": 3.7636812380437883,
+          "val_ppl": 3.694194517769646,
+          "dppl": 0.130304031956455,
+          "feasible": true,
+          "winner": "B"
+        },
+        "refined": {
+          "names": [
+            "w8",
+            "a4h8_m4",
+            "a4h8_mk16",
+            "a4h8_mk16",
+            "a8h8_mk16",
+            "a4h8_mk16",
+            "a4h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "a4h8_mk16"
+          ],
+          "storage_bytes": 4652060,
+          "ram_bytes": 1224192,
+          "latency_ms": 4.724690000000001,
+          "calib_ppl": 3.763412724776862,
+          "val_ppl": 3.69261125141294,
+          "dppl": 0.12872076559974932,
+          "feasible": true,
+          "winner": "B"
+        }
+      },
+      "all-svd": {
+        "families": [
+          "cluster",
+          "heads",
+          "drop"
+        ],
+        "n_options": 1851,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/all-svd/F15",
+            "n_vars": 1112,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0262
+            ],
+            "wall_s": 0.0466
+          },
+          {
+            "tag": "abl/all-svd/F15",
+            "n_vars": 1112,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0269,
+              0.0324,
+              0.0635,
+              0.0523
+            ],
+            "wall_s": 0.2039
+          },
+          {
+            "tag": "abl/all-svd/F15",
+            "n_vars": 766,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0268
+            ],
+            "wall_s": 0.044
+          },
+          {
+            "tag": "abl/all-svd/F15",
+            "n_vars": 766,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0283,
+              0.0282,
+              0.1115,
+              0.193
+            ],
+            "wall_s": 0.391
+          },
+          {
+            "tag": "abl/all-svd/F15",
+            "n_vars": 1114,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0265,
+              0.0313,
+              0.033,
+              0.057
+            ],
+            "wall_s": 0.1793
+          },
+          {
+            "tag": "abl/all-svd/F15",
+            "n_vars": 1114,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 8,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0257,
+              0.0353,
+              0.0638,
+              0.0493
+            ],
+            "wall_s": 0.202
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w8",
+            "a4h8_mk16",
+            "a4h8_mk16",
+            "a4h8_m4",
+            "a8h8_mk16",
+            "a4h8_mk16",
+            "a4h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "a4h8_mk16"
+          ],
+          "storage_bytes": 4652060,
+          "ram_bytes": 1224192,
+          "latency_ms": 4.724690000000001,
+          "calib_ppl": 3.7636812501532146,
+          "val_ppl": 3.6941945216401932,
+          "dppl": 0.13030403582700245,
+          "feasible": true,
+          "winner": "A"
+        },
+        "refined": {
+          "names": [
+            "w8",
+            "a4h8_mk16",
+            "a4h8_mk16",
+            "a4h8_m4",
+            "a8h8_mk16",
+            "a4h8_mk16",
+            "a4h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "a4h8_mk16"
+          ],
+          "storage_bytes": 4652060,
+          "ram_bytes": 1224192,
+          "latency_ms": 4.724690000000001,
+          "calib_ppl": 3.7636812501532146,
+          "val_ppl": 3.6941945216401932,
+          "dppl": 0.13030403582700245,
+          "feasible": true,
+          "winner": "A"
+        }
+      },
+      "all-drop": {
+        "families": [
+          "cluster",
+          "heads",
+          "svd"
+        ],
+        "n_options": 5514,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/all-drop/F15",
+            "n_vars": 2238,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0484
+            ],
+            "wall_s": 0.0853
+          },
+          {
+            "tag": "abl/all-drop/F15",
+            "n_vars": 2238,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0626,
+              0.0421,
+              0.06,
+              0.0599
+            ],
+            "wall_s": 0.2807
+          },
+          {
+            "tag": "abl/all-drop/F15",
+            "n_vars": 1829,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0517
+            ],
+            "wall_s": 0.0804
+          },
+          {
+            "tag": "abl/all-drop/F15",
+            "n_vars": 1829,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0669,
+              0.0334,
+              0.1506,
+              0.153
+            ],
+            "wall_s": 0.4525
+          },
+          {
+            "tag": "abl/all-drop/F15",
+            "n_vars": 2240,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0456,
+              0.048,
+              0.0419,
+              0.0688
+            ],
+            "wall_s": 0.2541
+          },
+          {
+            "tag": "abl/all-drop/F15",
+            "n_vars": 2240,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 8,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1046,
+              0.1003,
+              0.0954,
+              0.0939
+            ],
+            "wall_s": 0.4993
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w8",
+            "a4h8_mk16",
+            "a4h8_mk16",
+            "a4h8_m4",
+            "a8h8_mk16",
+            "a4h8_mk16",
+            "a4h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "a4h8_mk16"
+          ],
+          "storage_bytes": 4652060,
+          "ram_bytes": 1224192,
+          "latency_ms": 4.724690000000001,
+          "calib_ppl": 3.7636812412027694,
+          "val_ppl": 3.6941945293812886,
+          "dppl": 0.13030404356809777,
+          "feasible": true,
+          "winner": "B"
+        },
+        "refined": {
+          "names": [
+            "w8",
+            "a4h8_mk16",
+            "a4h8_mk16",
+            "a4h8_m4",
+            "a8h8_mk16",
+            "a4h8_mk16",
+            "a4h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "a4h8_mk16"
+          ],
+          "storage_bytes": 4652060,
+          "ram_bytes": 1224192,
+          "latency_ms": 4.724690000000001,
+          "calib_ppl": 3.7636812464677374,
+          "val_ppl": 3.6941945242205585,
+          "dppl": 0.1303040384073677,
+          "feasible": true,
+          "winner": "B"
+        }
+      }
+    },
+    "F12": {
+      "bits": {
+        "families": [],
+        "n_options": 148,
+        "status": "infeasible",
+        "solves": [
+          {
+            "tag": "abl/bits/F12",
+            "n_vars": 91,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "infeasible"
+            ],
+            "solve_s": [
+              0.0057
+            ],
+            "wall_s": 0.0123
+          }
+        ]
+      },
+      "bits+k": {
+        "families": [
+          "cluster"
+        ],
+        "n_options": 330,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/bits+k/F12",
+            "n_vars": 196,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0608
+            ],
+            "wall_s": 0.0694
+          },
+          {
+            "tag": "abl/bits+k/F12",
+            "n_vars": 196,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0606,
+              0.0245,
+              0.0372,
+              0.1794
+            ],
+            "wall_s": 0.3124
+          },
+          {
+            "tag": "abl/bits+k/F12",
+            "n_vars": 196,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 5,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1633,
+              0.1477,
+              0.1947,
+              0.1282
+            ],
+            "wall_s": 0.6528
+          },
+          {
+            "tag": "abl/bits+k/F12",
+            "n_vars": 196,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 9,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.2161,
+              0.0699,
+              0.1519,
+              0.5093
+            ],
+            "wall_s": 0.9601
+          },
+          {
+            "tag": "abl/bits+k/F12",
+            "n_vars": 91,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "infeasible"
+            ],
+            "solve_s": [
+              0.0059
+            ],
+            "wall_s": 0.0129
+          }
+        ],
+        "ilp": {
+          "names": [
+            "k16",
+            "ak16h8_mk16",
+            "ak16h8_mk8",
+            "ak16h8_mk8",
+            "ak16h8_mk8",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16"
+          ],
+          "storage_bytes": 3695356,
+          "ram_bytes": 1224192,
+          "latency_ms": 7.4957080000000005,
+          "calib_ppl": 3.9843320513265383,
+          "val_ppl": 3.912033713525403,
+          "dppl": 0.34814322771221207,
+          "feasible": true,
+          "winner": "A"
+        },
+        "refined": {
+          "names": [
+            "k16",
+            "ak16h8_mk16",
+            "a4h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk8",
+            "ak16h8_mk8",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk8",
+            "ak8h8_mk16"
+          ],
+          "storage_bytes": 3694972,
+          "ram_bytes": 1224192,
+          "latency_ms": 7.536883,
+          "calib_ppl": 3.9670079797340705,
+          "val_ppl": 3.904567620806761,
+          "dppl": 0.34067713499357,
+          "feasible": true,
+          "winner": "A"
+        }
+      },
+      "bits+k+heads": {
+        "families": [
+          "cluster",
+          "heads"
+        ],
+        "n_options": 1842,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/bits+k+heads/F12",
+            "n_vars": 1103,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0618
+            ],
+            "wall_s": 0.087
+          },
+          {
+            "tag": "abl/bits+k+heads/F12",
+            "n_vars": 1103,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.101,
+              0.0513,
+              0.3332,
+              0.0558
+            ],
+            "wall_s": 0.5683
+          },
+          {
+            "tag": "abl/bits+k+heads/F12",
+            "n_vars": 1103,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 5,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1206,
+              0.1258,
+              0.1397,
+              0.1473
+            ],
+            "wall_s": 0.5809
+          },
+          {
+            "tag": "abl/bits+k+heads/F12",
+            "n_vars": 1103,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 9,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.131,
+              0.1625,
+              0.238,
+              0.2765
+            ],
+            "wall_s": 0.8377
+          },
+          {
+            "tag": "abl/bits+k+heads/F12",
+            "n_vars": 757,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0222
+            ],
+            "wall_s": 0.0384
+          },
+          {
+            "tag": "abl/bits+k+heads/F12",
+            "n_vars": 757,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0225,
+              0.1046,
+              0.083,
+              0.0697
+            ],
+            "wall_s": 0.3053
+          },
+          {
+            "tag": "abl/bits+k+heads/F12",
+            "n_vars": 757,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 5,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1209,
+              0.1164,
+              0.1229,
+              0.1259
+            ],
+            "wall_s": 0.5262
+          },
+          {
+            "tag": "abl/bits+k+heads/F12",
+            "n_vars": 1108,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1199,
+              0.0769,
+              0.1323,
+              0.2503
+            ],
+            "wall_s": 0.6083
+          },
+          {
+            "tag": "abl/bits+k+heads/F12",
+            "n_vars": 1108,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 14,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0584,
+              0.1759,
+              0.1845,
+              0.1064
+            ],
+            "wall_s": 0.5547
+          },
+          {
+            "tag": "abl/bits+k+heads/F12",
+            "n_vars": 1108,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 18,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1644,
+              0.2732,
+              0.262,
+              0.2233
+            ],
+            "wall_s": 0.9525
+          }
+        ],
+        "ilp": {
+          "names": [
+            "k16",
+            "a4h6_mk16",
+            "a4h8_mk8",
+            "ak16h8_mk8",
+            "ak16h8_mk8",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16"
+          ],
+          "storage_bytes": 3719420,
+          "ram_bytes": 1191168,
+          "latency_ms": 7.195276,
+          "calib_ppl": 3.9646399501053873,
+          "val_ppl": 3.901380840522699,
+          "dppl": 0.3374903547095083,
+          "feasible": true,
+          "winner": "A"
+        },
+        "refined": {
+          "names": [
+            "k16",
+            "a4h6_mk16",
+            "a4h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk8",
+            "ak16h8_mk16",
+            "ak16h8_mk8",
+            "ak16h8_mk16",
+            "ak16h8_mk8",
+            "ak16h8_mk16"
+          ],
+          "storage_bytes": 3719420,
+          "ram_bytes": 1191168,
+          "latency_ms": 7.195276,
+          "calib_ppl": 3.954404288736603,
+          "val_ppl": 3.896287802395779,
+          "dppl": 0.3323973165825884,
+          "feasible": true,
+          "winner": "A"
+        }
+      },
+      "bits+k+heads+svd": {
+        "families": [
+          "cluster",
+          "heads",
+          "svd"
+        ],
+        "n_options": 5514,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/bits+k+heads+svd/F12",
+            "n_vars": 2238,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.1757
+            ],
+            "wall_s": 0.2107
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/F12",
+            "n_vars": 2238,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1707,
+              0.068,
+              0.062,
+              0.2252
+            ],
+            "wall_s": 0.5765
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/F12",
+            "n_vars": 2238,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 5,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0995,
+              0.1594,
+              0.1577,
+              0.1922
+            ],
+            "wall_s": 0.6676
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/F12",
+            "n_vars": 2238,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 9,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.2857,
+              0.2793,
+              0.2561,
+              0.3449
+            ],
+            "wall_s": 1.2182
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/F12",
+            "n_vars": 1829,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0483
+            ],
+            "wall_s": 0.0767
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/F12",
+            "n_vars": 1829,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.4062,
+              0.3964,
+              0.4955,
+              0.5976
+            ],
+            "wall_s": 1.9393
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/F12",
+            "n_vars": 1829,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 5,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.3842,
+              0.3815,
+              0.4773,
+              0.6013
+            ],
+            "wall_s": 1.8904
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/F12",
+            "n_vars": 2243,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.2416,
+              0.1287,
+              0.1508,
+              0.4204
+            ],
+            "wall_s": 0.9974
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/F12",
+            "n_vars": 2243,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 14,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0717,
+              0.1473,
+              0.3426,
+              0.1413
+            ],
+            "wall_s": 0.7548
+          },
+          {
+            "tag": "abl/bits+k+heads+svd/F12",
+            "n_vars": 2243,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 18,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.2169,
+              0.2295,
+              0.4076,
+              0.4296
+            ],
+            "wall_s": 1.335
+          }
+        ],
+        "ilp": {
+          "names": [
+            "k16",
+            "a4h6_mk16",
+            "a4h8_mk8",
+            "ak16h8_mk8",
+            "ak16h8_mk8",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16"
+          ],
+          "storage_bytes": 3719420,
+          "ram_bytes": 1191168,
+          "latency_ms": 7.195276,
+          "calib_ppl": 3.9646399539876476,
+          "val_ppl": 3.9013808318932695,
+          "dppl": 0.33749034608007866,
+          "feasible": true,
+          "winner": "A"
+        },
+        "refined": {
+          "names": [
+            "k16",
+            "a4h6_mk16",
+            "a4h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk8",
+            "ak16h8_mk16",
+            "ak16h8_mk8",
+            "ak16h8_mk16",
+            "ak16h8_mk8",
+            "ak16h8_mk16"
+          ],
+          "storage_bytes": 3719420,
+          "ram_bytes": 1191168,
+          "latency_ms": 7.195276,
+          "calib_ppl": 3.9544042809921276,
+          "val_ppl": 3.896287799220666,
+          "dppl": 0.33239731340747536,
+          "feasible": true,
+          "winner": "A"
+        }
+      },
+      "all": {
+        "families": [
+          "cluster",
+          "heads",
+          "svd",
+          "drop"
+        ],
+        "n_options": 5523,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/all/F12",
+            "n_vars": 2246,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.1282
+            ],
+            "wall_s": 0.1664
+          },
+          {
+            "tag": "abl/all/F12",
+            "n_vars": 2246,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0872,
+              0.3222,
+              0.0676,
+              0.0787
+            ],
+            "wall_s": 0.6063
+          },
+          {
+            "tag": "abl/all/F12",
+            "n_vars": 2246,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 5,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.5119,
+              0.1514,
+              0.1026,
+              0.1652
+            ],
+            "wall_s": 1.0096
+          },
+          {
+            "tag": "abl/all/F12",
+            "n_vars": 2246,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 9,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1661,
+              0.3627,
+              0.2677,
+              0.355
+            ],
+            "wall_s": 1.2039
+          },
+          {
+            "tag": "abl/all/F12",
+            "n_vars": 1837,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.1568
+            ],
+            "wall_s": 0.1849
+          },
+          {
+            "tag": "abl/all/F12",
+            "n_vars": 1837,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.2085,
+              0.4723,
+              0.838,
+              0.5431
+            ],
+            "wall_s": 2.1053
+          },
+          {
+            "tag": "abl/all/F12",
+            "n_vars": 1837,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 5,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.3817,
+              0.4521,
+              1.3013,
+              1.436
+            ],
+            "wall_s": 3.6208
+          },
+          {
+            "tag": "abl/all/F12",
+            "n_vars": 2251,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.2497,
+              0.1112,
+              0.1418,
+              0.2843
+            ],
+            "wall_s": 0.8382
+          },
+          {
+            "tag": "abl/all/F12",
+            "n_vars": 2251,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 14,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.2978,
+              0.3035,
+              0.253,
+              0.1451
+            ],
+            "wall_s": 1.0629
+          },
+          {
+            "tag": "abl/all/F12",
+            "n_vars": 2251,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 18,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.2845,
+              0.2437,
+              0.3018,
+              0.2923
+            ],
+            "wall_s": 1.174
+          }
+        ],
+        "ilp": {
+          "names": [
+            "k16",
+            "a4h6_mk16",
+            "a4h8_mk8",
+            "ak16h8_mk8",
+            "ak16h8_mk8",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16"
+          ],
+          "storage_bytes": 3719420,
+          "ram_bytes": 1191168,
+          "latency_ms": 7.195276,
+          "calib_ppl": 3.9646399451139094,
+          "val_ppl": 3.9013808318932695,
+          "dppl": 0.33749034608007866,
+          "feasible": true,
+          "winner": "A"
+        },
+        "refined": {
+          "names": [
+            "k16",
+            "a4h6_mk16",
+            "a4h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk8",
+            "ak16h8_mk16",
+            "ak16h8_mk8",
+            "ak16h8_mk16",
+            "ak16h8_mk8",
+            "ak16h8_mk16"
+          ],
+          "storage_bytes": 3719420,
+          "ram_bytes": 1191168,
+          "latency_ms": 7.195276,
+          "calib_ppl": 3.954404275460359,
+          "val_ppl": 3.896287813281882,
+          "dppl": 0.3323973274686911,
+          "feasible": true,
+          "winner": "A"
+        }
+      },
+      "all-k": {
+        "families": [
+          "heads",
+          "svd",
+          "drop"
+        ],
+        "n_options": 4621,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/all-k/F12",
+            "n_vars": 1837,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.2289
+            ],
+            "wall_s": 0.2621
+          },
+          {
+            "tag": "abl/all-k/F12",
+            "n_vars": 1837,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.232,
+              0.5118,
+              0.4966,
+              0.419
+            ],
+            "wall_s": 1.7028
+          },
+          {
+            "tag": "abl/all-k/F12",
+            "n_vars": 1837,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 5,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.3754,
+              0.6484,
+              0.4193,
+              0.611
+            ],
+            "wall_s": 2.1004
+          }
+        ],
+        "ilp": {
+          "names": [
+            "w4",
+            "a3h3_m3",
+            "a3h3_m3",
+            "a3h7_m3",
+            "a3h8_m3",
+            "a3h7_m3",
+            "a3h6_m3",
+            "a3h8_m3",
+            "a3h8_m3",
+            "a3h7_m3"
+          ],
+          "storage_bytes": 3714076,
+          "ram_bytes": 976512,
+          "latency_ms": 6.063985,
+          "calib_ppl": 5.033936944498764,
+          "val_ppl": 5.1565208335954535,
+          "dppl": 1.5926303477822628,
+          "feasible": true,
+          "winner": "A"
+        },
+        "refined": {
+          "names": [
+            "w4",
+            "a3h3_m3",
+            "a3h3_m3",
+            "a3h7_m3",
+            "a3h8_m3",
+            "a3h8_m3",
+            "a3h7_m3",
+            "a3h7_m3",
+            "a3h7_m3",
+            "a3h7_m3"
+          ],
+          "storage_bytes": 3714076,
+          "ram_bytes": 976512,
+          "latency_ms": 6.069604999999999,
+          "calib_ppl": 4.999959687160325,
+          "val_ppl": 5.096473152745358,
+          "dppl": 1.5325826669321674,
+          "feasible": true,
+          "winner": "A"
+        }
+      },
+      "all-heads": {
+        "families": [
+          "cluster",
+          "svd",
+          "drop"
+        ],
+        "n_options": 987,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/all-heads/F12",
+            "n_vars": 518,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.1889
+            ],
+            "wall_s": 0.2121
+          },
+          {
+            "tag": "abl/all-heads/F12",
+            "n_vars": 518,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0663,
+              0.0277,
+              0.0433,
+              0.2494
+            ],
+            "wall_s": 0.4045
+          },
+          {
+            "tag": "abl/all-heads/F12",
+            "n_vars": 518,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 5,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0847,
+              0.0909,
+              0.1191,
+              0.1701
+            ],
+            "wall_s": 0.4819
+          },
+          {
+            "tag": "abl/all-heads/F12",
+            "n_vars": 518,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 9,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.2936,
+              0.086,
+              0.1376,
+              0.2814
+            ],
+            "wall_s": 0.8169
+          },
+          {
+            "tag": "abl/all-heads/F12",
+            "n_vars": 289,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0241
+            ],
+            "wall_s": 0.0339
+          },
+          {
+            "tag": "abl/all-heads/F12",
+            "n_vars": 289,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.076,
+              0.0991,
+              0.3396,
+              0.3957
+            ],
+            "wall_s": 0.9289
+          },
+          {
+            "tag": "abl/all-heads/F12",
+            "n_vars": 289,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 5,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0143,
+              0.1205,
+              0.1333,
+              0.215
+            ],
+            "wall_s": 0.4969
+          },
+          {
+            "tag": "abl/all-heads/F12",
+            "n_vars": 518,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0676,
+              0.1551,
+              0.1868,
+              0.2462
+            ],
+            "wall_s": 0.6734
+          },
+          {
+            "tag": "abl/all-heads/F12",
+            "n_vars": 518,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 15,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1761,
+              0.0476,
+              0.2116,
+              0.1264
+            ],
+            "wall_s": 0.5846
+          },
+          {
+            "tag": "abl/all-heads/F12",
+            "n_vars": 518,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 19,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0477,
+              0.0605,
+              0.0623,
+              0.0651
+            ],
+            "wall_s": 0.2576
+          },
+          {
+            "tag": "abl/all-heads/F12",
+            "n_vars": 518,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 23,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1044,
+              0.0667,
+              0.1577,
+              0.1585
+            ],
+            "wall_s": 0.5065
+          }
+        ],
+        "ilp": {
+          "names": [
+            "k16",
+            "ak16h8_mk16",
+            "ak16h8_mk8",
+            "ak16h8_mk8",
+            "ak16h8_mk8",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16"
+          ],
+          "storage_bytes": 3695356,
+          "ram_bytes": 1224192,
+          "latency_ms": 7.4957080000000005,
+          "calib_ppl": 3.984332050211812,
+          "val_ppl": 3.9120337167133474,
+          "dppl": 0.34814323090015664,
+          "feasible": true,
+          "winner": "A"
+        },
+        "refined": {
+          "names": [
+            "k16",
+            "ak16h8_mk16",
+            "a4h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk8",
+            "ak16h8_mk8",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk8",
+            "ak8h8_mk16"
+          ],
+          "storage_bytes": 3694972,
+          "ram_bytes": 1224192,
+          "latency_ms": 7.536883,
+          "calib_ppl": 3.967007995272389,
+          "val_ppl": 3.904567600351944,
+          "dppl": 0.34067711453875305,
+          "feasible": true,
+          "winner": "A"
+        }
+      },
+      "all-svd": {
+        "families": [
+          "cluster",
+          "heads",
+          "drop"
+        ],
+        "n_options": 1851,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/all-svd/F12",
+            "n_vars": 1112,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0991
+            ],
+            "wall_s": 0.1197
+          },
+          {
+            "tag": "abl/all-svd/F12",
+            "n_vars": 1112,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1418,
+              0.3062,
+              0.0585,
+              0.2989
+            ],
+            "wall_s": 0.8363
+          },
+          {
+            "tag": "abl/all-svd/F12",
+            "n_vars": 1112,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 5,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1159,
+              0.1056,
+              0.1187,
+              0.1482
+            ],
+            "wall_s": 0.5239
+          },
+          {
+            "tag": "abl/all-svd/F12",
+            "n_vars": 1112,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 9,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.2371,
+              0.2937,
+              0.2344,
+              0.3875
+            ],
+            "wall_s": 1.1833
+          },
+          {
+            "tag": "abl/all-svd/F12",
+            "n_vars": 766,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0174
+            ],
+            "wall_s": 0.0332
+          },
+          {
+            "tag": "abl/all-svd/F12",
+            "n_vars": 766,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0261,
+              0.1555,
+              0.1087,
+              0.0879
+            ],
+            "wall_s": 0.4009
+          },
+          {
+            "tag": "abl/all-svd/F12",
+            "n_vars": 766,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 5,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1087,
+              0.097,
+              0.1086,
+              0.1018
+            ],
+            "wall_s": 0.4401
+          },
+          {
+            "tag": "abl/all-svd/F12",
+            "n_vars": 1117,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.3706,
+              0.0946,
+              0.1461,
+              0.3023
+            ],
+            "wall_s": 0.9613
+          },
+          {
+            "tag": "abl/all-svd/F12",
+            "n_vars": 1117,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 14,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1349,
+              0.194,
+              0.1192,
+              0.125
+            ],
+            "wall_s": 0.6047
+          },
+          {
+            "tag": "abl/all-svd/F12",
+            "n_vars": 1117,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 18,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1054,
+              0.2229,
+              0.2946,
+              0.3499
+            ],
+            "wall_s": 1.027
+          }
+        ],
+        "ilp": {
+          "names": [
+            "k16",
+            "a4h6_mk16",
+            "a4h8_mk8",
+            "ak16h8_mk8",
+            "ak16h8_mk8",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16"
+          ],
+          "storage_bytes": 3719420,
+          "ram_bytes": 1191168,
+          "latency_ms": 7.195276,
+          "calib_ppl": 3.964639951214605,
+          "val_ppl": 3.9013808373434355,
+          "dppl": 0.33749035153024476,
+          "feasible": true,
+          "winner": "A"
+        },
+        "refined": {
+          "names": [
+            "k16",
+            "a4h6_mk16",
+            "a4h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk8",
+            "ak16h8_mk16",
+            "ak16h8_mk8",
+            "ak16h8_mk16",
+            "ak16h8_mk8",
+            "ak16h8_mk16"
+          ],
+          "storage_bytes": 3719420,
+          "ram_bytes": 1191168,
+          "latency_ms": 7.195276,
+          "calib_ppl": 3.954404276566713,
+          "val_ppl": 3.896287805117305,
+          "dppl": 0.3323973193041141,
+          "feasible": true,
+          "winner": "A"
+        }
+      },
+      "all-drop": {
+        "families": [
+          "cluster",
+          "heads",
+          "svd"
+        ],
+        "n_options": 5514,
+        "status": "optimal",
+        "solves": [
+          {
+            "tag": "abl/all-drop/F12",
+            "n_vars": 2238,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.1747
+            ],
+            "wall_s": 0.2114
+          },
+          {
+            "tag": "abl/all-drop/F12",
+            "n_vars": 2238,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1721,
+              0.068,
+              0.0696,
+              0.2293
+            ],
+            "wall_s": 0.5995
+          },
+          {
+            "tag": "abl/all-drop/F12",
+            "n_vars": 2238,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 5,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.1024,
+              0.1573,
+              0.1333,
+              0.1825
+            ],
+            "wall_s": 0.6368
+          },
+          {
+            "tag": "abl/all-drop/F12",
+            "n_vars": 2238,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 9,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.2908,
+              0.2845,
+              0.2921,
+              0.3067
+            ],
+            "wall_s": 1.2271
+          },
+          {
+            "tag": "abl/all-drop/F12",
+            "n_vars": 1829,
+            "n_groups": 10,
+            "k": 1,
+            "n_excluded": 0,
+            "status": [
+              "optimal"
+            ],
+            "solve_s": [
+              0.0457
+            ],
+            "wall_s": 0.0728
+          },
+          {
+            "tag": "abl/all-drop/F12",
+            "n_vars": 1829,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.538,
+              0.4089,
+              0.5103,
+              0.4838
+            ],
+            "wall_s": 1.9908
+          },
+          {
+            "tag": "abl/all-drop/F12",
+            "n_vars": 1829,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 5,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.3974,
+              0.487,
+              0.3577,
+              0.4834
+            ],
+            "wall_s": 1.7692
+          },
+          {
+            "tag": "abl/all-drop/F12",
+            "n_vars": 2243,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 1,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.2113,
+              0.086,
+              0.1423,
+              0.5881
+            ],
+            "wall_s": 1.093
+          },
+          {
+            "tag": "abl/all-drop/F12",
+            "n_vars": 2243,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 14,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.0688,
+              0.1444,
+              0.3569,
+              0.1382
+            ],
+            "wall_s": 0.7631
+          },
+          {
+            "tag": "abl/all-drop/F12",
+            "n_vars": 2243,
+            "n_groups": 10,
+            "k": 4,
+            "n_excluded": 18,
+            "status": [
+              "optimal",
+              "optimal",
+              "optimal",
+              "optimal"
+            ],
+            "solve_s": [
+              0.2057,
+              0.2223,
+              0.5887,
+              0.3634
+            ],
+            "wall_s": 1.4379
+          }
+        ],
+        "ilp": {
+          "names": [
+            "k16",
+            "a4h6_mk16",
+            "a4h8_mk8",
+            "ak16h8_mk8",
+            "ak16h8_mk8",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk16"
+          ],
+          "storage_bytes": 3719420,
+          "ram_bytes": 1191168,
+          "latency_ms": 7.195276,
+          "calib_ppl": 3.9646399528784304,
+          "val_ppl": 3.9013808282598252,
+          "dppl": 0.33749034244663445,
+          "feasible": true,
+          "winner": "A"
+        },
+        "refined": {
+          "names": [
+            "k16",
+            "a4h6_mk16",
+            "a4h8_mk16",
+            "ak16h8_mk16",
+            "ak16h8_mk8",
+            "ak16h8_mk16",
+            "ak16h8_mk8",
+            "ak16h8_mk16",
+            "ak16h8_mk8",
+            "ak16h8_mk16"
+          ],
+          "storage_bytes": 3719420,
+          "ram_bytes": 1191168,
+          "latency_ms": 7.195276,
+          "calib_ppl": 3.954404269928591,
+          "val_ppl": 3.8962877937776152,
+          "dppl": 0.33239730796442446,
+          "feasible": true,
+          "winner": "A"
+        }
+      }
+    }
+  }
+}

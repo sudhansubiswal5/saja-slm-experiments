@@ -1,0 +1,60 @@
+run00 exit 0 569 s: --models tinystories-8m --assemble
+run01 exit 0 282 s: --models tinystories-8m --clustered
+run02 exit 0 476 s: --models tinystories-8m --kd esp32s3 --seed 0
+run03 exit 0 208 s: --models tinystories-8m --kd F30 --seed 0
+run04 exit 0 265 s: --models tinystories-8m --kd F20 --seed 0
+run05 exit 0 264 s: --models tinystories-8m --kd F15 --seed 0
+run06 exit 0 275 s: --models tinystories-8m --kd F12 --seed 0
+run07 exit 0 263 s: --models tinystories-8m --kd F20_T25_gcc --seed 0
+run08 exit 0 266 s: --models tinystories-8m --kd F20_T25_orig --seed 0
+run09 exit 0 356 s: --models tinystories-8m --kd F20 --seed 1
+run10 exit 0 258 s: --models tinystories-8m --kd F15 --seed 1
+run11 exit 0 249 s: --models tinystories-8m --kd F12 --seed 1
+run12 exit 0 253 s: --models tinystories-8m --kd F20_T25_gcc --seed 1
+run13 exit 0 250 s: --models tinystories-8m --kd F20_T25_orig --seed 1
+run14 exit 0 307 s: --models tinystories-8m --kd F20 --seed 2
+run15 exit 0 250 s: --models tinystories-8m --kd F15 --seed 2
+run16 exit 0 256 s: --models tinystories-8m --kd F12 --seed 2
+run17 exit 0 251 s: --models tinystories-8m --kd F20_T25_gcc --seed 2
+run18 exit 0 253 s: --models tinystories-8m --kd F20_T25_orig --seed 2
+run19 exit 0 280 s: --models tinystories-3m --assemble
+run20 exit 0 119 s: --models tinystories-3m --clustered
+run21 exit 0 111 s: --models tinystories-3m --kd esp32s3 --seed 0
+run22 exit 0 116 s: --models tinystories-3m --kd F30 --seed 0
+run23 exit 0 140 s: --models tinystories-3m --kd F20 --seed 0
+run24 exit 0 142 s: --models tinystories-3m --kd F15 --seed 0
+run25 exit 0 138 s: --models tinystories-3m --kd F12 --seed 0
+run26 exit 0 141 s: --models tinystories-3m --kd F20_T25_gcc --seed 0
+run27 exit 0 138 s: --models tinystories-3m --kd F20_T25_orig --seed 0
+run28 exit 0 138 s: --models tinystories-3m --kd F20 --seed 1
+run29 exit 0 134 s: --models tinystories-3m --kd F15 --seed 1
+run30 exit 0 136 s: --models tinystories-3m --kd F12 --seed 1
+run31 exit 0 134 s: --models tinystories-3m --kd F20_T25_gcc --seed 1
+run32 exit 0 135 s: --models tinystories-3m --kd F20_T25_orig --seed 1
+run33 exit 0 136 s: --models tinystories-3m --kd F20 --seed 2
+run34 exit 0 137 s: --models tinystories-3m --kd F15 --seed 2
+run35 exit 0 134 s: --models tinystories-3m --kd F12 --seed 2
+run36 exit 0 137 s: --models tinystories-3m --kd F20_T25_gcc --seed 2
+run37 exit 0 134 s: --models tinystories-3m --kd F20_T25_orig --seed 2
+run38 exit 0 146 s: --models tinystories-1m --assemble
+run39 exit 0 59 s: --models tinystories-1m --clustered
+run40 exit 0 53 s: --models tinystories-1m --kd esp32s3 --seed 0
+run41 exit 0 57 s: --models tinystories-1m --kd F30 --seed 0
+run42 exit 0 69 s: --models tinystories-1m --kd F20 --seed 0
+run43 exit 0 70 s: --models tinystories-1m --kd F15 --seed 0
+run44 exit 0 68 s: --models tinystories-1m --kd F12 --seed 0
+run45 exit 0 69 s: --models tinystories-1m --kd F20_T25 --seed 0
+run46 exit 0 69 s: --models tinystories-1m --kd F20_T25_gcc --seed 0
+run47 exit 0 63 s: --models tinystories-1m --kd F20_T25_orig --seed 0
+run48 exit 0 66 s: --models tinystories-1m --kd F15 --seed 1
+run49 exit 0 66 s: --models tinystories-1m --kd F12 --seed 1
+run50 exit 0 67 s: --models tinystories-1m --kd F20_T25 --seed 1
+run51 exit 0 66 s: --models tinystories-1m --kd F20_T25_gcc --seed 1
+run52 exit 0 60 s: --models tinystories-1m --kd F20_T25_orig --seed 1
+run53 exit 0 66 s: --models tinystories-1m --kd F15 --seed 2
+run54 exit 0 65 s: --models tinystories-1m --kd F12 --seed 2
+run55 exit 0 66 s: --models tinystories-1m --kd F20_T25 --seed 2
+run56 exit 0 66 s: --models tinystories-1m --kd F20_T25_gcc --seed 2
+run57 exit 0 60 s: --models tinystories-1m --kd F20_T25_orig --seed 2
+run58 exit 0 3 s: --kddata
+run59 exit 0 7 s: --published

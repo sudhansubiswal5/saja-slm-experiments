@@ -1,0 +1,7 @@
+### step3_v3.py --models tinystories-8m --ref
+[C] tinystories-8m ref_k4c_o16_v4_s4w60     640 tok max|dlogit| 3.32e-01 argmax 0.9984 PPL 5.8081 / 5.8096 bytes 206208 / 206208
+[C] tinystories-8m n3_k4v8_s4w124           640 tok max|dlogit| 2.26e-01 argmax 0.9984 PPL 5.3485 / 5.3481 bytes 519552 / 519552
+[C] tinystories-8m n6_k8v8_s4w252           640 tok max|dlogit| 3.96e-02 argmax 1.0000 PPL 5.1470 / 5.1467 bytes 1279872 / 1279872
+[C] tinystories-8m stream16_s4w28           256 tok max|dlogit| 2.45e-03 argmax 1.0000 PPL 5.9860 / 5.9860 bytes 294912 / 294912
+WARNING:tensorflow:5 out of the last 5 calls to <function KVSim.logits_fn.<locals>.<lambda>.<locals>.<lambda> at 0x7883cc164360> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+[C] tinystories-8m kivi4_R32                256 tok max|dlogit| 1.54e-01 argmax 0.9961 PPL 4.6445 / 4.6440 bytes 943200 / 943200

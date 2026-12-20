@@ -1,0 +1,13 @@
+diff --git a/examples/convert-llama2c-to-ggml/convert-llama2c-to-ggml.cpp b/examples/convert-llama2c-to-ggml/convert-llama2c-to-ggml.cpp
+index 3513c9d..33a1317 100644
+--- a/examples/convert-llama2c-to-ggml/convert-llama2c-to-ggml.cpp
++++ b/examples/convert-llama2c-to-ggml/convert-llama2c-to-ggml.cpp
+@@ -728,7 +728,7 @@ static void save_as_llama_model(
+     gguf_add_tensor(ctx, model->norm);
+ 
+     ggml_set_name(model->output, TN_OUTPUT);
+-    gguf_add_tensor(ctx, model->output);
++    // R7: the classifier is tied, so output.weight (a copy of token_embd) is not stored
+ 
+     for (uint32_t i = 0; i < model->hparams.n_layer; ++i) {
+         auto & layer = model->layers[i];

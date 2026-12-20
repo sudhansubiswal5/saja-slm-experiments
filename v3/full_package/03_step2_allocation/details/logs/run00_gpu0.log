@@ -1,0 +1,69 @@
+=== on tinystories-8m: base PPL calib 3.640513 held-out 3.563890
+    K3 {'k16/w1.0': {'weights': 180224, 'index_mismatches': 0, 'max_abs_codebook_diff': 0.0, 'kmeans_iters': 311, 'dequantized_max_abs_diff': 0.0}, 'k8/w1.0': {'weights': 180224, 'index_mismatches': 0, 'max_abs_codebook_diff': 0.0, 'kmeans_iters': 61, 'dequantized_max_abs_diff': 0.0}}
+--- on tinystories-8m rpi3bplus_kv8: F 32.000 MB, RAM 65536 KB, T 25.000 ms, options 5523 -> 2246
+    uniform                    S=0.0000e+00 st 29.581 MB ram 31487 KB lat 10.348 ms calib 3.6405 val 3.5639 (dPPL +0.0000) feas True
+    uniform_cluster            S=5.5890e-02 st 3.718 MB ram 5003 KB lat 6.232 ms calib 3.8866 val 3.8147 (dPPL +0.2508) feas True
+    ilp                        S=0.0000e+00 st 29.581 MB ram 31487 KB lat 10.348 ms calib 3.6405 val 3.5639 (dPPL +0.0000) feas True
+    ilp_refined                S=0.0000e+00 st 29.581 MB ram 31487 KB lat 10.348 ms calib 3.6405 val 3.5639 (dPPL +0.0000) feas True
+    ilp_refined_both           S=0.0000e+00 st 29.581 MB ram 31487 KB lat 10.348 ms calib 3.6405 val 3.5639 (dPPL +0.0000) feas True
+    hessian_ilp                S=0.0000e+00 st 29.581 MB ram 31487 KB lat 10.348 ms calib 3.6405 val 3.5639 (dPPL +0.0000) feas True
+    hessian_ilp_refined        S=0.0000e+00 st 29.581 MB ram 31487 KB lat 10.348 ms calib 3.6405 val 3.5639 (dPPL +0.0000) feas True
+    hessian_ilp_refined_both   S=0.0000e+00 st 29.581 MB ram 31487 KB lat 10.348 ms calib 3.6405 val 3.5639 (dPPL +0.0000) feas True
+--- on tinystories-8m esp32s3_kv8: F 6.000 MB, RAM 320 KB, T 200.000 ms, options 5523 -> 2246
+    ilp                        S=6.7748e-01 st 5.974 MB ram 309 KB lat 1.255 ms calib 12.8771 val 13.5776 (dPPL +10.0137) feas True
+    ilp_refined                S=6.7748e-01 st 5.974 MB ram 309 KB lat 1.255 ms calib 12.8771 val 13.5776 (dPPL +10.0137) feas True
+    ilp_refined_both           S=6.7748e-01 st 5.974 MB ram 309 KB lat 1.255 ms calib 12.8771 val 13.5776 (dPPL +10.0137) feas True
+    hessian_ilp                S=1.6502e+00 st 5.974 MB ram 309 KB lat 1.240 ms calib 15.4297 val 16.0643 (dPPL +12.5004) feas True
+    hessian_ilp_refined        S=1.6502e+00 st 5.974 MB ram 309 KB lat 1.240 ms calib 15.4297 val 16.0643 (dPPL +12.5004) feas True
+    hessian_ilp_refined_both   S=1.6502e+00 st 5.974 MB ram 309 KB lat 1.240 ms calib 15.4297 val 16.0643 (dPPL +12.5004) feas True
+--- on tinystories-8m esp32s3_kv4: F 6.000 MB, RAM 320 KB, T 200.000 ms, options 5523 -> 2305
+    ilp                        S=3.1666e-01 st 5.937 MB ram 319 KB lat 1.701 ms calib 6.4372 val 6.7982 (dPPL +3.2343) feas True
+    ilp_refined                S=3.3727e-01 st 5.937 MB ram 319 KB lat 1.700 ms calib 6.0423 val 6.2816 (dPPL +2.7177) feas True
+    ilp_refined_both           S=3.3727e-01 st 5.937 MB ram 319 KB lat 1.700 ms calib 6.0423 val 6.2816 (dPPL +2.7177) feas True
+    hessian_ilp                S=8.4708e-01 st 5.974 MB ram 319 KB lat 2.100 ms calib 6.5619 val 6.6035 (dPPL +3.0396) feas True
+    hessian_ilp_refined        S=8.4708e-01 st 5.974 MB ram 319 KB lat 2.100 ms calib 6.5619 val 6.6035 (dPPL +3.0396) feas True
+    hessian_ilp_refined_both   S=8.7364e-01 st 5.985 MB ram 319 KB lat 1.428 ms calib 6.2084 val 6.3886 (dPPL +2.8247) feas True
+--- on tinystories-8m F30: F 8.874 MB, RAM inf KB, T inf ms, options 5523 -> 2246
+    uniform                    S=1.2978e-04 st 8.333 MB ram 1196 KB lat 1.925 ms calib 3.6413 val 3.5644 (dPPL +0.0005) feas True
+    uniform_cluster            S=5.5890e-02 st 3.718 MB ram 1196 KB lat 6.232 ms calib 3.8866 val 3.8147 (dPPL +0.2508) feas True
+    ilp                        S=1.2978e-04 st 8.333 MB ram 1196 KB lat 1.925 ms calib 3.6413 val 3.5644 (dPPL +0.0005) feas True
+    ilp_refined                S=1.2978e-04 st 8.333 MB ram 1196 KB lat 1.925 ms calib 3.6413 val 3.5644 (dPPL +0.0005) feas True
+    ilp_refined_both           S=1.2978e-04 st 8.333 MB ram 1196 KB lat 1.925 ms calib 3.6413 val 3.5644 (dPPL +0.0005) feas True
+    hessian_ilp                S=2.7316e-04 st 8.333 MB ram 1196 KB lat 1.925 ms calib 3.6413 val 3.5644 (dPPL +0.0005) feas True
+    hessian_ilp_refined        S=2.7316e-04 st 8.333 MB ram 1196 KB lat 1.925 ms calib 3.6413 val 3.5644 (dPPL +0.0005) feas True
+    hessian_ilp_refined_both   S=2.7316e-04 st 8.333 MB ram 1196 KB lat 1.925 ms calib 3.6413 val 3.5644 (dPPL +0.0005) feas True
+--- on tinystories-8m F20: F 5.916 MB, RAM inf KB, T inf ms, options 5523 -> 2246
+    uniform                    S=4.1973e-02 st 4.638 MB ram 1196 KB lat 2.328 ms calib 3.8003 val 3.7239 (dPPL +0.1600) feas True
+    uniform_cluster            S=5.5890e-02 st 3.718 MB ram 1196 KB lat 6.232 ms calib 3.8866 val 3.8147 (dPPL +0.2508) feas True
+    ilp                        S=1.6114e-02 st 5.896 MB ram 1196 KB lat 3.237 ms calib 3.7013 val 3.6312 (dPPL +0.0673) feas True
+    ilp_refined                S=1.6114e-02 st 5.896 MB ram 1196 KB lat 3.237 ms calib 3.7013 val 3.6312 (dPPL +0.0673) feas True
+    ilp_refined_both           S=1.6114e-02 st 5.896 MB ram 1196 KB lat 3.237 ms calib 3.7013 val 3.6312 (dPPL +0.0673) feas True
+    hessian_ilp                S=2.9142e-02 st 5.903 MB ram 1196 KB lat 3.778 ms calib 3.7053 val 3.6316 (dPPL +0.0677) feas True
+    hessian_ilp_refined        S=2.9142e-02 st 5.903 MB ram 1196 KB lat 3.778 ms calib 3.7053 val 3.6316 (dPPL +0.0677) feas True
+    hessian_ilp_refined_both   S=2.9142e-02 st 5.903 MB ram 1196 KB lat 3.778 ms calib 3.7053 val 3.6316 (dPPL +0.0677) feas True
+--- on tinystories-8m F15: F 4.437 MB, RAM inf KB, T inf ms, options 5523 -> 2246
+    uniform                    S=2.3756e-01 st 3.714 MB ram 1196 KB lat 6.881 ms calib 4.9093 val 4.8365 (dPPL +1.2726) feas True
+    uniform_cluster            S=5.5890e-02 st 3.718 MB ram 1196 KB lat 6.232 ms calib 3.8866 val 3.8147 (dPPL +0.2508) feas True
+    ilp                        S=3.2095e-02 st 4.437 MB ram 1196 KB lat 4.725 ms calib 3.7637 val 3.6942 (dPPL +0.1303) feas True
+    ilp_refined                S=3.2095e-02 st 4.437 MB ram 1196 KB lat 4.725 ms calib 3.7637 val 3.6942 (dPPL +0.1303) feas True
+    ilp_refined_both           S=3.2095e-02 st 4.437 MB ram 1196 KB lat 4.725 ms calib 3.7637 val 3.6942 (dPPL +0.1303) feas True
+    hessian_ilp                S=5.5931e-02 st 4.435 MB ram 1196 KB lat 5.264 ms calib 3.7767 val 3.7011 (dPPL +0.1372) feas True
+    hessian_ilp_refined        S=5.5931e-02 st 4.435 MB ram 1196 KB lat 5.264 ms calib 3.7767 val 3.7011 (dPPL +0.1372) feas True
+    hessian_ilp_refined_both   S=5.6018e-02 st 4.435 MB ram 1196 KB lat 5.264 ms calib 3.7709 val 3.6994 (dPPL +0.1355) feas True
+--- on tinystories-8m F12: F 3.550 MB, RAM inf KB, T inf ms, options 5523 -> 2246
+    uniform_cluster            S=2.3852e-01 st 2.792 MB ram 1196 KB lat 12.144 ms calib 5.3254 val 5.2907 (dPPL +1.7268) feas True
+    ilp                        S=7.2062e-02 st 3.547 MB ram 1163 KB lat 7.195 ms calib 3.9646 val 3.9014 (dPPL +0.3375) feas True
+    ilp_refined                S=7.5049e-02 st 3.547 MB ram 1163 KB lat 7.195 ms calib 3.9544 val 3.8963 (dPPL +0.3324) feas True
+    ilp_refined_both           S=7.5049e-02 st 3.547 MB ram 1163 KB lat 7.195 ms calib 3.9544 val 3.8963 (dPPL +0.3324) feas True
+    hessian_ilp                S=1.1716e-01 st 3.526 MB ram 1196 KB lat 7.442 ms calib 4.1519 val 4.0949 (dPPL +0.5310) feas True
+    hessian_ilp_refined        S=1.3556e-01 st 3.526 MB ram 1196 KB lat 7.442 ms calib 3.9827 val 3.9090 (dPPL +0.3451) feas True
+    hessian_ilp_refined_both   S=1.3556e-01 st 3.526 MB ram 1196 KB lat 7.442 ms calib 3.9827 val 3.9090 (dPPL +0.3451) feas True
+--- on tinystories-8m F20_T25: F 5.916 MB, RAM inf KB, T 2.587 ms, options 5523 -> 2246
+    uniform                    S=4.1973e-02 st 4.638 MB ram 1196 KB lat 2.328 ms calib 3.8003 val 3.7239 (dPPL +0.1600) feas True
+    ilp                        S=1.7790e-02 st 5.914 MB ram 1179 KB lat 2.584 ms calib 3.7097 val 3.6367 (dPPL +0.0728) feas True
+    ilp_refined                S=1.7790e-02 st 5.914 MB ram 1179 KB lat 2.584 ms calib 3.7097 val 3.6367 (dPPL +0.0728) feas True
+    ilp_refined_both           S=1.8328e-02 st 5.896 MB ram 1196 KB lat 2.190 ms calib 3.7086 val 3.6362 (dPPL +0.0723) feas True
+    hessian_ilp                S=3.5583e-02 st 5.903 MB ram 1196 KB lat 2.191 ms calib 3.7100 val 3.6377 (dPPL +0.0738) feas True
+    hessian_ilp_refined        S=3.5583e-02 st 5.903 MB ram 1196 KB lat 2.191 ms calib 3.7100 val 3.6377 (dPPL +0.0738) feas True
+    hessian_ilp_refined_both   S=3.5583e-02 st 5.903 MB ram 1196 KB lat 2.191 ms calib 3.7100 val 3.6377 (dPPL +0.0738) feas True
+=== on tinystories-8m done

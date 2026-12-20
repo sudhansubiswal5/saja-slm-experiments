@@ -1,0 +1,32 @@
+{
+ "H1": {
+  "shapes": 12,
+  "k16_not_slower": 11,
+  "k8_not_slower": 12,
+  "verdict": "supported"
+ },
+ "H2": {
+  "agrees_zig": false,
+  "agrees_gcc": false,
+  "verdict": "corrected"
+ },
+ "H3": {
+  "cases": 6,
+  "ci_below_0": 6,
+  "within_0_005": 6,
+  "verdict": "supported"
+ },
+ "H3b": {
+  "cases": 3,
+  "ci_below_0": 3,
+  "verdict": "supported"
+ },
+ "H4": {
+  "pairs": 12,
+  "max_cost": 0.013543688814649402,
+  "verdict": "supported"
+ },
+ "H5": {
+  "verdict": "corrected"
+ }
+}

@@ -1,0 +1,1215 @@
+{
+ "model": "tinystories-8m",
+ "run": {
+  "cluster": true,
+  "both": true,
+  "storage": "rt",
+  "lut": "kaggle_cpu_zig",
+  "extra": true,
+  "schemes": [
+   "n3_k4v4_s4w60",
+   "n3_k4v8_s4w60",
+   "n3_k4v4_s4w124",
+   "n3_k4v8_s4w124",
+   "n3_k4v4_s4w252",
+   "n6_k8v8_full",
+   "n6_k8v8_s4w124",
+   "n6_k8v8_s4w252",
+   "n6_k4v8_s4w252",
+   "stream16_s4w12",
+   "stream16_s4w28",
+   "stream16_s4w60",
+   "stream16_s4w124",
+   "stream16_s4w252",
+   "kivi4_R128",
+   "kivi4_R32",
+   "kivi2_R128",
+   "kivi2_R32"
+  ],
+  "name": "rt_on"
+ },
+ "scheme": {
+  "name": "kivi2_R32",
+  "k_bits": 2,
+  "v_bits": 2,
+  "k_mode": "kivi",
+  "k_out_frac": 0.0,
+  "sinks": 0,
+  "window": null,
+  "fp": 32,
+  "clip": true,
+  "kivi": [
+   32,
+   32
+  ]
+ },
+ "status": "optimal",
+ "act_bytes": 26112,
+ "fixed_bytes": 35296,
+ "F": 6291456,
+ "ram": 327680,
+ "T": 200.0,
+ "n_options": 5523,
+ "ilp": {
+  "names": [
+   "w8",
+   "a4h2_m4",
+   "a8h2_mk16",
+   "a8h1_m8",
+   "a8h7_mk16",
+   "a8h6_m8",
+   "a8h4_m8",
+   "a8h3_m8",
+   "a8h3_m8",
+   "a8h3_m8"
+  ],
+  "storage_bytes": 6287328,
+  "file_bytes": 6287296,
+  "file_within_budget": true,
+  "ram_bytes": 321356,
+  "kv_bytes": 295244,
+  "latency_ms": 1.898435,
+  "S_pred": 0.37657056305047937,
+  "feasible": true,
+  "ppl": {
+   "calib": 7.195488071401957,
+   "eval": 7.627518838323311,
+   "rest": 8.386998852678456,
+   "cstream": 8.224696027093362
+  },
+  "clustered": [
+   "L1 mlp k16",
+   "L3 mlp k16"
+  ],
+  "layers": [
+   {
+    "layer": -1,
+    "name": "w8",
+    "attn_bits": "",
+    "heads": "",
+    "mlp_bits": "",
+    "svd": "",
+    "head_bits": 8,
+    "attn_k": 0,
+    "mlp_k": 0,
+    "head_k": 0,
+    "n_cluster": 0,
+    "drop": false,
+    "S": 3.300654713021261e-05,
+    "storage_bytes": 589888,
+    "latency_ms": 0.080626,
+    "kv_bytes": 0
+   },
+   {
+    "layer": 0,
+    "name": "a4h2_m4",
+    "attn_bits": 4,
+    "heads": 2,
+    "mlp_bits": 4,
+    "svd": 0,
+    "head_bits": "",
+    "attn_k": 0,
+    "mlp_k": 0,
+    "head_k": 0,
+    "n_cluster": 0,
+    "drop": false,
+    "heads_removed": [
+     1,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "S": 0.02590186819345784,
+    "storage_bytes": 381504,
+    "latency_ms": 0.143239,
+    "kv_bytes": 19048
+   },
+   {
+    "layer": 1,
+    "name": "a8h2_mk16",
+    "attn_bits": 8,
+    "heads": 2,
+    "mlp_bits": null,
+    "svd": 0,
+    "head_bits": "",
+    "attn_k": 0,
+    "mlp_k": 16,
+    "head_k": 0,
+    "n_cluster": 1,
+    "drop": false,
+    "heads_removed": [
+     0,
+     1,
+     2,
+     3,
+     6,
+     7
+    ],
+    "S": 0.04061797034831277,
+    "storage_bytes": 346880,
+    "latency_ms": 0.407632,
+    "kv_bytes": 19048
+   },
+   {
+    "layer": 2,
+    "name": "a8h1_m8",
+    "attn_bits": 8,
+    "heads": 1,
+    "mlp_bits": 8,
+    "svd": 0,
+    "head_bits": "",
+    "attn_k": 0,
+    "mlp_k": 0,
+    "head_k": 0,
+    "n_cluster": 0,
+    "drop": false,
+    "heads_removed": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     7
+    ],
+    "S": 0.08178263615940226,
+    "storage_bytes": 647744,
+    "latency_ms": 0.10026000000000002,
+    "kv_bytes": 9524
+   },
+   {
+    "layer": 3,
+    "name": "a8h7_mk16",
+    "attn_bits": 8,
+    "heads": 7,
+    "mlp_bits": null,
+    "svd": 0,
+    "head_bits": "",
+    "attn_k": 0,
+    "mlp_k": 16,
+    "head_k": 0,
+    "n_cluster": 1,
+    "drop": false,
+    "heads_removed": [
+     7
+    ],
+    "S": 0.014510840072021811,
+    "storage_bytes": 531200,
+    "latency_ms": 0.470064,
+    "kv_bytes": 66668
+   },
+   {
+    "layer": 4,
+    "name": "a8h6_m8",
+    "attn_bits": 8,
+    "heads": 6,
+    "mlp_bits": 8,
+    "svd": 0,
+    "head_bits": "",
+    "attn_k": 0,
+    "mlp_k": 0,
+    "head_k": 0,
+    "n_cluster": 0,
+    "drop": false,
+    "heads_removed": [
+     4,
+     5
+    ],
+    "S": 0.017415428623925575,
+    "storage_bytes": 832064,
+    "latency_ms": 0.166364,
+    "kv_bytes": 57144
+   },
+   {
+    "layer": 5,
+    "name": "a8h4_m8",
+    "attn_bits": 8,
+    "heads": 4,
+    "mlp_bits": 8,
+    "svd": 0,
+    "head_bits": "",
+    "attn_k": 0,
+    "mlp_k": 0,
+    "head_k": 0,
+    "n_cluster": 0,
+    "drop": false,
+    "heads_removed": [
+     0,
+     2,
+     3,
+     6
+    ],
+    "S": 0.032323859188678826,
+    "storage_bytes": 758336,
+    "latency_ms": 0.14039100000000002,
+    "kv_bytes": 38096
+   },
+   {
+    "layer": 6,
+    "name": "a8h3_m8",
+    "attn_bits": 8,
+    "heads": 3,
+    "mlp_bits": 8,
+    "svd": 0,
+    "head_bits": "",
+    "attn_k": 0,
+    "mlp_k": 0,
+    "head_k": 0,
+    "n_cluster": 0,
+    "drop": false,
+    "heads_removed": [
+     2,
+     3,
+     4,
+     5,
+     7
+    ],
+    "S": 0.06414311995391744,
+    "storage_bytes": 721472,
+    "latency_ms": 0.129953,
+    "kv_bytes": 28572
+   },
+   {
+    "layer": 7,
+    "name": "a8h3_m8",
+    "attn_bits": 8,
+    "heads": 3,
+    "mlp_bits": 8,
+    "svd": 0,
+    "head_bits": "",
+    "attn_k": 0,
+    "mlp_k": 0,
+    "head_k": 0,
+    "n_cluster": 0,
+    "drop": false,
+    "heads_removed": [
+     1,
+     4,
+     5,
+     6,
+     7
+    ],
+    "S": 0.05196712430447914,
+    "storage_bytes": 721472,
+    "latency_ms": 0.129953,
+    "kv_bytes": 28572
+   },
+   {
+    "layer": 8,
+    "name": "a8h3_m8",
+    "attn_bits": 8,
+    "heads": 3,
+    "mlp_bits": 8,
+    "svd": 0,
+    "head_bits": "",
+    "attn_k": 0,
+    "mlp_k": 0,
+    "head_k": 0,
+    "n_cluster": 0,
+    "drop": false,
+    "heads_removed": [
+     0,
+     1,
+     4,
+     5,
+     6
+    ],
+    "S": 0.04787470965915346,
+    "storage_bytes": 721472,
+    "latency_ms": 0.129953,
+    "kv_bytes": 28572
+   }
+  ],
+  "kv_bytes_packed": 295244
+ },
+ "refined_A": {
+  "names": [
+   "w8",
+   "a8h2_m8",
+   "a8h3_m8",
+   "a8h1_m8",
+   "a8h7_mk16",
+   "a8h8_m8",
+   "a8h5_m8",
+   "a8h2_m8",
+   "a8h2_mk16",
+   "a8h1_mk16"
+  ],
+  "storage_bytes": 6252704,
+  "file_bytes": 6252672,
+  "file_within_budget": true,
+  "ram_bytes": 321356,
+  "kv_bytes": 295244,
+  "latency_ms": 2.154552,
+  "S_pred": 0.411844389706521,
+  "feasible": true,
+  "ppl": {
+   "calib": 6.774275637575098,
+   "eval": 6.9988060685181,
+   "rest": 7.792551030807085,
+   "cstream": 7.668267803447265
+  },
+  "clustered": [
+   "L3 mlp k16",
+   "L7 mlp k16",
+   "L8 mlp k16"
+  ],
+  "layers": [
+   {
+    "layer": -1,
+    "name": "w8",
+    "attn_bits": "",
+    "heads": "",
+    "mlp_bits": "",
+    "svd": "",
+    "head_bits": 8,
+    "attn_k": 0,
+    "mlp_k": 0,
+    "head_k": 0,
+    "n_cluster": 0,
+    "drop": false,
+    "S": 3.300654713021261e-05,
+    "storage_bytes": 589888,
+    "latency_ms": 0.080626,
+    "kv_bytes": 0
+   },
+   {
+    "layer": 0,
+    "name": "a8h2_m8",
+    "attn_bits": 8,
+    "heads": 2,
+    "mlp_bits": 8,
+    "svd": 0,
+    "head_bits": "",
+    "attn_k": 0,
+    "mlp_k": 0,
+    "head_k": 0,
+    "n_cluster": 0,
+    "drop": false,
+    "heads_removed": [
+     1,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "S": 0.024156100746610974,
+    "storage_bytes": 684608,
+    "latency_ms": 0.11133300000000002,
+    "kv_bytes": 19048
+   },
+   {
+    "layer": 1,
+    "name": "a8h3_m8",
+    "attn_bits": 8,
+    "heads": 3,
+    "mlp_bits": 8,
+    "svd": 0,
+    "head_bits": "",
+    "attn_k": 0,
+    "mlp_k": 0,
+    "head_k": 0,
+    "n_cluster": 0,
+    "drop": false,
+    "heads_removed": [
+     0,
+     1,
+     2,
+     3,
+     6
+    ],
+    "S": 0.028772265384863823,
+    "storage_bytes": 721472,
+    "latency_ms": 0.129953,
+    "kv_bytes": 28572
+   },
+   {
+    "layer": 2,
+    "name": "a8h1_m8",
+    "attn_bits": 8,
+    "heads": 1,
+    "mlp_bits": 8,
+    "svd": 0,
+    "head_bits": "",
+    "attn_k": 0,
+    "mlp_k": 0,
+    "head_k": 0,
+    "n_cluster": 0,
+    "drop": false,
+    "heads_removed": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     7
+    ],
+    "S": 0.08178263615940226,
+    "storage_bytes": 647744,
+    "latency_ms": 0.10026000000000002,
+    "kv_bytes": 9524
+   },
+   {
+    "layer": 3,
+    "name": "a8h7_mk16",
+    "attn_bits": 8,
+    "heads": 7,
+    "mlp_bits": null,
+    "svd": 0,
+    "head_bits": "",
+    "attn_k": 0,
+    "mlp_k": 16,
+    "head_k": 0,
+    "n_cluster": 1,
+    "drop": false,
+    "heads_removed": [
+     7
+    ],
+    "S": 0.014510840072021811,
+    "storage_bytes": 531200,
+    "latency_ms": 0.470064,
+    "kv_bytes": 66668
+   },
+   {
+    "layer": 4,
+    "name": "a8h8_m8",
+    "attn_bits": 8,
+    "heads": 8,
+    "mlp_bits": 8,
+    "svd": 0,
+    "head_bits": "",
+    "attn_k": 0,
+    "mlp_k": 0,
+    "head_k": 0,
+    "n_cluster": 0,
+    "drop": false,
+    "heads_removed": [],
+    "S": 1.3997310247176733e-05,
+    "storage_bytes": 905792,
+    "latency_ms": 0.19128,
+    "kv_bytes": 76192
+   },
+   {
+    "layer": 5,
+    "name": "a8h5_m8",
+    "attn_bits": 8,
+    "heads": 5,
+    "mlp_bits": 8,
+    "svd": 0,
+    "head_bits": "",
+    "attn_k": 0,
+    "mlp_k": 0,
+    "head_k": 0,
+    "n_cluster": 0,
+    "drop": false,
+    "heads_removed": [
+     0,
+     3,
+     6
+    ],
+    "S": 0.01995962634941002,
+    "storage_bytes": 795200,
+    "latency_ms": 0.15551199999999998,
+    "kv_bytes": 47620
+   },
+   {
+    "layer": 6,
+    "name": "a8h2_m8",
+    "attn_bits": 8,
+    "heads": 2,
+    "mlp_bits": 8,
+    "svd": 0,
+    "head_bits": "",
+    "attn_k": 0,
+    "mlp_k": 0,
+    "head_k": 0,
+    "n_cluster": 0,
+    "drop": false,
+    "heads_removed": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7
+    ],
+    "S": 0.08055596747614517,
+    "storage_bytes": 684608,
+    "latency_ms": 0.11133300000000002,
+    "kv_bytes": 19048
+   },
+   {
+    "layer": 7,
+    "name": "a8h2_mk16",
+    "attn_bits": 8,
+    "heads": 2,
+    "mlp_bits": null,
+    "svd": 0,
+    "head_bits": "",
+    "attn_k": 0,
+    "mlp_k": 16,
+    "head_k": 0,
+    "n_cluster": 1,
+    "drop": false,
+    "heads_removed": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     7
+    ],
+    "S": 0.07034897959750927,
+    "storage_bytes": 346880,
+    "latency_ms": 0.407632,
+    "kv_bytes": 19048
+   },
+   {
+    "layer": 8,
+    "name": "a8h1_mk16",
+    "attn_bits": 8,
+    "heads": 1,
+    "mlp_bits": null,
+    "svd": 0,
+    "head_bits": "",
+    "attn_k": 0,
+    "mlp_k": 16,
+    "head_k": 0,
+    "n_cluster": 1,
+    "drop": false,
+    "heads_removed": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "S": 0.09171097006318027,
+    "storage_bytes": 310016,
+    "latency_ms": 0.396559,
+    "kv_bytes": 9524
+   }
+  ],
+  "kv_bytes_packed": 295244
+ },
+ "final": {
+  "names": [
+   "w8",
+   "a8h1_m4",
+   "a8h3_m8",
+   "a8h1_m8",
+   "a8h7_m8",
+   "a8h8_m8",
+   "a8h5_m8",
+   "a8h2_mk16",
+   "a8h2_mk16",
+   "a4h2_m8"
+  ],
+  "storage_bytes": 6287328,
+  "file_bytes": 6287296,
+  "file_within_budget": true,
+  "ram_bytes": 321356,
+  "kv_bytes": 295244,
+  "latency_ms": 1.8901590000000001,
+  "S_pred": 0.4028791539492029,
+  "feasible": true,
+  "ppl": {
+   "calib": 6.658809584079122,
+   "eval": 6.9360576237439595,
+   "rest": 7.6915444245645395,
+   "cstream": 7.542824980691438
+  },
+  "clustered": [
+   "L6 mlp k16",
+   "L7 mlp k16"
+  ],
+  "layers": [
+   {
+    "layer": -1,
+    "name": "w8",
+    "attn_bits": "",
+    "heads": "",
+    "mlp_bits": "",
+    "svd": "",
+    "head_bits": 8,
+    "attn_k": 0,
+    "mlp_k": 0,
+    "head_k": 0,
+    "n_cluster": 0,
+    "drop": false,
+    "S": 3.300654713021261e-05,
+    "storage_bytes": 589888,
+    "latency_ms": 0.080626,
+    "kv_bytes": 0
+   },
+   {
+    "layer": 0,
+    "name": "a8h1_m4",
+    "attn_bits": 8,
+    "heads": 1,
+    "mlp_bits": 4,
+    "svd": 0,
+    "head_bits": "",
+    "attn_k": 0,
+    "mlp_k": 0,
+    "head_k": 0,
+    "n_cluster": 0,
+    "drop": false,
+    "heads_removed": [
+     0,
+     1,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "S": 0.04037491193085226,
+    "storage_bytes": 377408,
+    "latency_ms": 0.127864,
+    "kv_bytes": 9524
+   },
+   {
+    "layer": 1,
+    "name": "a8h3_m8",
+    "attn_bits": 8,
+    "heads": 3,
+    "mlp_bits": 8,
+    "svd": 0,
+    "head_bits": "",
+    "attn_k": 0,
+    "mlp_k": 0,
+    "head_k": 0,
+    "n_cluster": 0,
+    "drop": false,
+    "heads_removed": [
+     0,
+     1,
+     2,
+     3,
+     6
+    ],
+    "S": 0.028772265384863823,
+    "storage_bytes": 721472,
+    "latency_ms": 0.129953,
+    "kv_bytes": 28572
+   },
+   {
+    "layer": 2,
+    "name": "a8h1_m8",
+    "attn_bits": 8,
+    "heads": 1,
+    "mlp_bits": 8,
+    "svd": 0,
+    "head_bits": "",
+    "attn_k": 0,
+    "mlp_k": 0,
+    "head_k": 0,
+    "n_cluster": 0,
+    "drop": false,
+    "heads_removed": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     7
+    ],
+    "S": 0.08178263615940226,
+    "storage_bytes": 647744,
+    "latency_ms": 0.10026000000000002,
+    "kv_bytes": 9524
+   },
+   {
+    "layer": 3,
+    "name": "a8h7_m8",
+    "attn_bits": 8,
+    "heads": 7,
+    "mlp_bits": 8,
+    "svd": 0,
+    "head_bits": "",
+    "attn_k": 0,
+    "mlp_k": 0,
+    "head_k": 0,
+    "n_cluster": 0,
+    "drop": false,
+    "heads_removed": [
+     7
+    ],
+    "S": 0.012275591093167431,
+    "storage_bytes": 868928,
+    "latency_ms": 0.173765,
+    "kv_bytes": 66668
+   },
+   {
+    "layer": 4,
+    "name": "a8h8_m8",
+    "attn_bits": 8,
+    "heads": 8,
+    "mlp_bits": 8,
+    "svd": 0,
+    "head_bits": "",
+    "attn_k": 0,
+    "mlp_k": 0,
+    "head_k": 0,
+    "n_cluster": 0,
+    "drop": false,
+    "heads_removed": [],
+    "S": 1.3997310247176733e-05,
+    "storage_bytes": 905792,
+    "latency_ms": 0.19128,
+    "kv_bytes": 76192
+   },
+   {
+    "layer": 5,
+    "name": "a8h5_m8",
+    "attn_bits": 8,
+    "heads": 5,
+    "mlp_bits": 8,
+    "svd": 0,
+    "head_bits": "",
+    "attn_k": 0,
+    "mlp_k": 0,
+    "head_k": 0,
+    "n_cluster": 0,
+    "drop": false,
+    "heads_removed": [
+     0,
+     3,
+     6
+    ],
+    "S": 0.01995962634941002,
+    "storage_bytes": 795200,
+    "latency_ms": 0.15551199999999998,
+    "kv_bytes": 47620
+   },
+   {
+    "layer": 6,
+    "name": "a8h2_mk16",
+    "attn_bits": 8,
+    "heads": 2,
+    "mlp_bits": null,
+    "svd": 0,
+    "head_bits": "",
+    "attn_k": 0,
+    "mlp_k": 16,
+    "head_k": 0,
+    "n_cluster": 1,
+    "drop": false,
+    "heads_removed": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7
+    ],
+    "S": 0.0830526864890885,
+    "storage_bytes": 346880,
+    "latency_ms": 0.407632,
+    "kv_bytes": 19048
+   },
+   {
+    "layer": 7,
+    "name": "a8h2_mk16",
+    "attn_bits": 8,
+    "heads": 2,
+    "mlp_bits": null,
+    "svd": 0,
+    "head_bits": "",
+    "attn_k": 0,
+    "mlp_k": 16,
+    "head_k": 0,
+    "n_cluster": 1,
+    "drop": false,
+    "heads_removed": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     7
+    ],
+    "S": 0.07034897959750927,
+    "storage_bytes": 346880,
+    "latency_ms": 0.407632,
+    "kv_bytes": 19048
+   },
+   {
+    "layer": 8,
+    "name": "a4h2_m8",
+    "attn_bits": 4,
+    "heads": 2,
+    "mlp_bits": 8,
+    "svd": 0,
+    "head_bits": "",
+    "attn_k": 0,
+    "mlp_k": 0,
+    "head_k": 0,
+    "n_cluster": 0,
+    "drop": false,
+    "heads_removed": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     6
+    ],
+    "S": 0.06626545308753189,
+    "storage_bytes": 651840,
+    "latency_ms": 0.11563500000000002,
+    "kv_bytes": 19048
+   }
+  ],
+  "kv_bytes_packed": 295244
+ },
+ "k_scales": null,
+ "winner": "B",
+ "refine_log": [
+  {
+   "round": 0,
+   "move": "ilp",
+   "calib_ppl": 7.19548805932314,
+   "alloc": [
+    "w8",
+    "a4h2_m4",
+    "a8h2_mk16",
+    "a8h1_m8",
+    "a8h7_mk16",
+    "a8h6_m8",
+    "a8h4_m8",
+    "a8h3_m8",
+    "a8h3_m8",
+    "a8h3_m8"
+   ]
+  },
+  {
+   "round": 1,
+   "alpha": [
+    1.125,
+    1.284,
+    1.53,
+    1.017,
+    0.825,
+    2.05,
+    1.125,
+    0.818,
+    0.643,
+    0.587
+   ],
+   "layer_damage": {
+    "-1": 0.00064,
+    "0": 0.56912,
+    "1": 1.0636,
+    "2": 1.42332,
+    "3": 0.20501,
+    "4": 0.61095,
+    "5": 0.62221,
+    "6": 0.8977,
+    "7": 0.57206,
+    "8": 0.48059
+   },
+   "candidates": 4,
+   "move": "ilp_corrected",
+   "calib_ppl": 6.774275677376195,
+   "alloc": [
+    "w8",
+    "a8h2_m8",
+    "a8h3_m8",
+    "a8h1_m8",
+    "a8h7_mk16",
+    "a8h8_m8",
+    "a8h5_m8",
+    "a8h2_m8",
+    "a8h2_mk16",
+    "a8h1_mk16"
+   ]
+  },
+  {
+   "round": 2,
+   "alpha": [
+    6.194,
+    1.189,
+    1.838,
+    1.073,
+    1.1,
+    8.0,
+    1.327,
+    0.895,
+    0.836,
+    0.748
+   ],
+   "layer_damage": {
+    "-1": 0.00257,
+    "0": 0.36145,
+    "1": 0.66533,
+    "2": 1.10411,
+    "3": 0.20089,
+    "4": 0.00337,
+    "5": 0.33326,
+    "6": 0.90746,
+    "7": 0.74006,
+    "8": 0.8625
+   },
+   "candidates": 4,
+   "move": "none (no candidate improves calibration PPL)",
+   "calib_ppl": 6.774275677376195
+  }
+ ],
+ "pA": 6.774275677376195,
+ "pB": 6.658809632516747,
+ "p_off": 6.672285338383931,
+ "reinserted": [],
+ "refine_log_B": [
+  {
+   "round": 0,
+   "move": "ilp",
+   "calib_ppl": 6.6722853365171755,
+   "alloc": [
+    "w8",
+    "a32h1_m4",
+    "a8h3_m4",
+    "a8h1_m4",
+    "a8h7_m8",
+    "a8h8_m8",
+    "a8h5_m8",
+    "a8h2_m8",
+    "a8h2_m4",
+    "a8h2_m8"
+   ]
+  },
+  {
+   "round": 1,
+   "alpha": [
+    0.25,
+    0.972,
+    1.746,
+    1.085,
+    1.175,
+    4.086,
+    1.305,
+    0.884,
+    0.82,
+    0.779
+   ],
+   "layer_damage": {
+    "-1": -0.00155,
+    "0": 0.48047,
+    "1": 0.63663,
+    "2": 1.10707,
+    "3": 0.17651,
+    "4": 0.0007,
+    "5": 0.31878,
+    "6": 0.87182,
+    "7": 0.70535,
+    "8": 0.62189
+   },
+   "candidates": 4,
+   "move": "ilp_corrected",
+   "calib_ppl": 6.658809632516747,
+   "alloc": [
+    "w8",
+    "a8h1_m4",
+    "a8h3_m8",
+    "a8h1_m8",
+    "a8h7_m8",
+    "a8h8_m8",
+    "a8h5_m8",
+    "a8h2_mk16",
+    "a8h2_mk16",
+    "a4h2_m8"
+   ]
+  },
+  {
+   "round": 2,
+   "alpha": [
+    0.25,
+    0.975,
+    1.783,
+    1.089,
+    1.203,
+    1.252,
+    1.319,
+    0.873,
+    0.821,
+    0.782
+   ],
+   "layer_damage": {
+    "-1": -0.00081,
+    "0": 0.4766,
+    "1": 0.62072,
+    "2": 1.07733,
+    "3": 0.17874,
+    "4": 0.00021,
+    "5": 0.31851,
+    "6": 0.87743,
+    "7": 0.69915,
+    "8": 0.62691
+   },
+   "candidates": 4,
+   "move": "none (no candidate improves calibration PPL)",
+   "calib_ppl": 6.658809632516747
+  }
+ ],
+ "solves": [
+  {
+   "n_vars": 2303,
+   "k": 1,
+   "n_excluded": 0,
+   "status": [
+    "optimal"
+   ],
+   "solve_s": [
+    0.7101
+   ],
+   "wall_s": 0.7609
+  },
+  {
+   "n_vars": 2303,
+   "k": 4,
+   "n_excluded": 1,
+   "status": [
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal"
+   ],
+   "solve_s": [
+    0.4122,
+    0.4925,
+    0.4352,
+    0.5844
+   ],
+   "wall_s": 1.9979
+  },
+  {
+   "n_vars": 2303,
+   "k": 4,
+   "n_excluded": 5,
+   "status": [
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal"
+   ],
+   "solve_s": [
+    0.3872,
+    0.3942,
+    0.4632,
+    0.4295
+   ],
+   "wall_s": 1.7522
+  },
+  {
+   "n_vars": 1892,
+   "k": 1,
+   "n_excluded": 0,
+   "status": [
+    "optimal"
+   ],
+   "solve_s": [
+    0.5017
+   ],
+   "wall_s": 0.5485
+  },
+  {
+   "n_vars": 1892,
+   "k": 4,
+   "n_excluded": 1,
+   "status": [
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal"
+   ],
+   "solve_s": [
+    0.8744,
+    0.3208,
+    0.3565,
+    0.3456
+   ],
+   "wall_s": 1.9576
+  },
+  {
+   "n_vars": 1892,
+   "k": 4,
+   "n_excluded": 5,
+   "status": [
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal"
+   ],
+   "solve_s": [
+    0.4113,
+    0.343,
+    0.4237,
+    0.3367
+   ],
+   "wall_s": 1.5739
+  },
+  {
+   "n_vars": 1892,
+   "k": 4,
+   "n_excluded": 9,
+   "status": [
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal"
+   ],
+   "solve_s": [
+    0.4729,
+    0.4486,
+    0.4614,
+    0.3663
+   ],
+   "wall_s": 1.8051
+  },
+  {
+   "n_vars": 2303,
+   "k": 4,
+   "n_excluded": 1,
+   "status": [
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal"
+   ],
+   "solve_s": [
+    0.5614,
+    0.5913,
+    0.5724,
+    0.6495
+   ],
+   "wall_s": 2.4494
+  },
+  {
+   "n_vars": 2303,
+   "k": 4,
+   "n_excluded": 5,
+   "status": [
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal"
+   ],
+   "solve_s": [
+    0.6651,
+    0.5501,
+    0.4596,
+    0.6255
+   ],
+   "wall_s": 2.3724
+  }
+ ],
+ "seconds": 252.27631998062134
+}

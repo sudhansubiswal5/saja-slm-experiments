@@ -1,0 +1,8 @@
+### step3_v3.py --models tinystories-8m --mcu wt_off --schemes n3_k4v4_s4w60 n3_k4v8_s4w60 n3_k4v4_s4w124 n3_k4v8_s4w124 n3_k4v4_s4w252
+    eval set step0_rest: {'set': 'step0_rest', 'windows': 5888, 'tokens': 1507328, 'step0_windows': [512, 6399], 'target_tokens_set1': [1, 131072], 'target_tokens_set2': [131073, 1638400], 'identical_windows': 0, 'first512_equal_step0_windows': True, 'shared_boundary_token': 'token 131072 = last target of window 511 and first input of window 512'}
+=== wt_off tinystories-8m: base calib 3.640513 eval 3.563890 rest 4.160886 cstream 4.127789
+[D] wt_off tinystories-8m n3_k4v4_s4w60      file 6,319,424 (OVER) RAM 220.9 KB calib 4.1012 eval 3.8671 rest 4.5301 cstream 4.4628 win A clust 0 [w8 a3h8_m4 a8h8_m4 a4h8_m4 a8h8_m8 a8h8_m4 a8h8_m4 a8h8_m4 a4h8_m8 a4h8_m4] 205 s
+[D] wt_off tinystories-8m n3_k4v8_s4w60      file 6,319,424 (OVER) RAM 288.4 KB calib 4.0890 eval 3.8500 rest 4.5139 cstream 4.4488 win A clust 0 [w8 a3h8_m4 a4h8_m4 a4h8_m4 a8h8_m8 a8h8_m4 a8h8_m4 a8h8_m4 a4h8_m4 a8h8_m8] 200 s
+[D] wt_off tinystories-8m n3_k4v4_s4w124     file 6,316,736 (OVER) RAM 317.8 KB calib 4.0762 eval 4.0646 rest 4.6915 cstream 4.6950 win A clust 0 [w8 a4h3_m4 a8h3_m4 a8h7_m4 a8h8_m4 a8h8_m4 a8h7_m8 a8h8_m8 a8h7_m4 a8h7_m4] 201 s
+[D] wt_off tinystories-8m n3_k4v8_s4w124     file 6,313,664 (OVER) RAM 317.5 KB calib 5.1737 eval 5.1972 rest 5.9574 cstream 5.9098 win A clust 0 [w8 a8h3_m4 a8h3_m4 a8h7_m8 a8h6_m4 a8h7_m8 a8h5_m8 a8h7_m8 a8h2_m4 a8h2_m4] 197 s
+[D] wt_off tinystories-8m n3_k4v4_s4w252     file 6,249,920 (ok) RAM 317.5 KB calib 6.9220 eval 7.3018 rest 8.0603 cstream 7.8956 win A clust 0 [w8 a32h1_m4 a8h3_m4 a8h1_m4 a8h7_m8 a8h8_m8 a8h4_m8 a8h2_m8 a8h2_m4 a8h2_m8] 240 s

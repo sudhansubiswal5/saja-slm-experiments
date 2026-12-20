@@ -1,0 +1,140 @@
+{
+ "model": "tinystories-8m",
+ "config": {
+  "name": "tinystories-8m",
+  "dim": 256,
+  "n_layers": 9,
+  "n_heads": 8,
+  "vocab_size": 2048,
+  "max_seq_len": 256,
+  "n_kv_heads": 8,
+  "multiple_of": 32,
+  "hidden_dim": 704,
+  "norm_eps": 1e-05,
+  "rope_theta": 10000.0,
+  "head_dim": 32,
+  "n_params": 7754496
+ },
+ "base_ppl": NaN,
+ "eval_windows": 0,
+ "eval_tokens": 0,
+ "calibration_stories": 64,
+ "calibration_tokens": 13542,
+ "n_options": 266,
+ "head_order_least_sensitive_first": {
+  "0": [
+   7,
+   3,
+   4,
+   1,
+   6,
+   5,
+   0,
+   2
+  ],
+  "1": [
+   0,
+   3,
+   2,
+   1,
+   6,
+   7,
+   4,
+   5
+  ],
+  "2": [
+   5,
+   4,
+   7,
+   3,
+   1,
+   0,
+   2,
+   6
+  ],
+  "3": [
+   7,
+   4,
+   1,
+   2,
+   3,
+   0,
+   6,
+   5
+  ],
+  "4": [
+   5,
+   4,
+   1,
+   6,
+   3,
+   0,
+   7,
+   2
+  ],
+  "5": [
+   0,
+   6,
+   3,
+   2,
+   4,
+   5,
+   1,
+   7
+  ],
+  "6": [
+   2,
+   3,
+   5,
+   7,
+   4,
+   1,
+   6,
+   0
+  ],
+  "7": [
+   1,
+   5,
+   6,
+   7,
+   4,
+   2,
+   0,
+   3
+  ],
+  "8": [
+   0,
+   1,
+   6,
+   5,
+   4,
+   3,
+   2,
+   7
+  ]
+ },
+ "instrumented_forward_max_abs_diff": 0.0,
+ "hutchinson_samples": 64,
+ "timing_s": {
+  "profile_s": 65.06,
+  "hessian_s": 0.0,
+  "dppl_s": 0.0
+ },
+ "passes": {
+  "profile_forward_batches": 266,
+  "dppl_forward_batches": 0,
+  "hvp_batches": 0
+ },
+ "total_s": 69.4,
+ "gpu": [
+  "/physical_device:GPU:0"
+ ],
+ "score": "S = out_err = KL(p_FP32 || p_option), mean over calibration tokens; out_err_s = relative logit error ||Y - Y_o||^2 / ||Y||^2 (the published Step 1 S)",
+ "n_options_by_family": {
+  "quant": 57,
+  "cluster": 38,
+  "svd": 27,
+  "heads": 135,
+  "drop": 9
+ }
+}

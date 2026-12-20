@@ -1,0 +1,52 @@
+{
+ "model": "tinystories-3m",
+ "run": {
+  "cluster": false,
+  "both": false,
+  "storage": "wt",
+  "lut": "kaggle_cpu_zig",
+  "extra": true,
+  "schemes": [
+   "n3_k4v4_s4w60",
+   "n3_k4v8_s4w60",
+   "n3_k4v4_s4w124",
+   "n3_k4v8_s4w124",
+   "n3_k4v4_s4w252"
+  ],
+  "name": "wt_off"
+ },
+ "base": {
+  "calib": 4.2843198646456395,
+  "eval": 4.197333878960052,
+  "rest": 4.867566292070104,
+  "cstream": 4.822070896465632
+ },
+ "tokens": {
+  "calib": 54539,
+  "eval": 131072,
+  "rest": 1507328,
+  "cstream": 54784
+ },
+ "rest": {
+  "set": "step0_rest",
+  "windows": 5888,
+  "tokens": 1507328,
+  "step0_windows": [
+   512,
+   6399
+  ],
+  "target_tokens_set1": [
+   1,
+   131072
+  ],
+  "target_tokens_set2": [
+   131073,
+   1638400
+  ],
+  "identical_windows": 0,
+  "first512_equal_step0_windows": true,
+  "shared_boundary_token": "token 131072 = last target of window 511 and first input of window 512"
+ },
+ "K3": null,
+ "lut_file": "/kaggle/working/step_3_v3_code/lut/lut_kaggle_cpu_zig_per_layer.csv"
+}

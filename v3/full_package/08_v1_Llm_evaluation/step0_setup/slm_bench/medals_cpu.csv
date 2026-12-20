@@ -1,0 +1,37 @@
+workload,compiler,model,metric,medal,points,entity,value
+C1 decode one token,gcc,tinystories-1m,runtime_s_mean,gold,3,w8,0.0003438842
+C1 decode one token,gcc,tinystories-1m,runtime_s_mean,silver,2,wk16,0.0008281886
+C1 decode one token,gcc,tinystories-1m,runtime_s_mean,bronze,1,w32,0.0011085714
+C1 decode one token,gcc,tinystories-1m,flops,gold,3,w3,2392064
+C1 decode one token,gcc,tinystories-1m,flops,silver,2,w32,2392064
+C1 decode one token,gcc,tinystories-1m,flops,bronze,1,w4,2392064
+C1 decode one token,gcc,tinystories-3m,runtime_s_mean,gold,3,w8,0.000880019
+C1 decode one token,gcc,tinystories-3m,runtime_s_mean,silver,2,wk16,0.002525066
+C1 decode one token,gcc,tinystories-3m,runtime_s_mean,bronze,1,w32,0.0035271297999999998
+C1 decode one token,gcc,tinystories-3m,flops,gold,3,w3,6684672
+C1 decode one token,gcc,tinystories-3m,flops,silver,2,w32,6684672
+C1 decode one token,gcc,tinystories-3m,flops,bronze,1,w4,6684672
+C1 decode one token,gcc,tinystories-8m,runtime_s_mean,gold,3,w8,0.0020470608
+C1 decode one token,gcc,tinystories-8m,runtime_s_mean,silver,2,wk16,0.0063616528
+C1 decode one token,gcc,tinystories-8m,runtime_s_mean,bronze,1,w3,0.0093547492
+C1 decode one token,gcc,tinystories-8m,flops,gold,3,w3,16678912
+C1 decode one token,gcc,tinystories-8m,flops,silver,2,w32,16678912
+C1 decode one token,gcc,tinystories-8m,flops,bronze,1,w4,16678912
+C1 decode one token,zig cc,tinystories-1m,runtime_s_mean,gold,3,w8,0.0002436324
+C1 decode one token,zig cc,tinystories-1m,runtime_s_mean,silver,2,w4,0.0003114914
+C1 decode one token,zig cc,tinystories-1m,runtime_s_mean,bronze,1,wk16,0.0008415586
+C1 decode one token,zig cc,tinystories-1m,flops,gold,3,w3,2392064
+C1 decode one token,zig cc,tinystories-1m,flops,silver,2,w32,2392064
+C1 decode one token,zig cc,tinystories-1m,flops,bronze,1,w4,2392064
+C1 decode one token,zig cc,tinystories-3m,runtime_s_mean,gold,3,w8,0.0006311594
+C1 decode one token,zig cc,tinystories-3m,runtime_s_mean,silver,2,w4,0.0008272664
+C1 decode one token,zig cc,tinystories-3m,runtime_s_mean,bronze,1,wk16,0.0024192154
+C1 decode one token,zig cc,tinystories-3m,flops,gold,3,w3,6684672
+C1 decode one token,zig cc,tinystories-3m,flops,silver,2,w32,6684672
+C1 decode one token,zig cc,tinystories-3m,flops,bronze,1,w4,6684672
+C1 decode one token,zig cc,tinystories-8m,runtime_s_mean,gold,3,w8,0.00146155
+C1 decode one token,zig cc,tinystories-8m,runtime_s_mean,silver,2,w4,0.0019568456
+C1 decode one token,zig cc,tinystories-8m,runtime_s_mean,bronze,1,wk16,0.005944626
+C1 decode one token,zig cc,tinystories-8m,flops,gold,3,w3,16678912
+C1 decode one token,zig cc,tinystories-8m,flops,silver,2,w32,16678912
+C1 decode one token,zig cc,tinystories-8m,flops,bronze,1,w4,16678912

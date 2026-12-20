@@ -1,0 +1,461 @@
+{
+ "data_checks": {
+  "C1": true,
+  "C2": true,
+  "C3": true
+ },
+ "unigram_ppl": 303.3898726744649,
+ "windows": 2226,
+ "articles": 62,
+ "byte_token_share": 0.018758342937029573,
+ "C4": {
+  "tinystories-1m": {
+   "compared": 42,
+   "max_abs_diff": 6.229130278256889e-07,
+   "ok": true,
+   "no_record": [
+    "file/F12_kd|fp32cache",
+    "file/F15_kd|fp32cache",
+    "file/F20_T25_gcc_kd|fp32cache",
+    "file/F20_T25_kd|fp32cache",
+    "file/F20_T25_orig_kd|fp32cache",
+    "file/F20_kd|fp32cache"
+   ]
+  },
+  "tinystories-3m": {
+   "compared": 39,
+   "max_abs_diff": 5.234493727357403e-08,
+   "ok": true,
+   "no_record": [
+    "file/F12_kd|fp32cache",
+    "file/F15_kd|fp32cache",
+    "file/F20_T25_gcc_kd|fp32cache",
+    "file/F20_T25_orig_kd|fp32cache",
+    "file/F20_kd|fp32cache"
+   ]
+  },
+  "tinystories-8m": {
+   "compared": 42,
+   "max_abs_diff": 7.15383494664934e-08,
+   "ok": true,
+   "no_record": [
+    "file/F12_kd|fp32cache",
+    "file/F15_kd|fp32cache",
+    "file/F20_T25_gcc_kd|fp32cache",
+    "file/F20_T25_orig_kd|fp32cache",
+    "file/F20_kd|fp32cache",
+    "file/esp32s3_kd|fp32cache"
+   ]
+  }
+ },
+ "informative": {
+  "tinystories-1m": false,
+  "tinystories-3m": true,
+  "tinystories-8m": true
+ },
+ "files": 52,
+ "claims": {
+  "W1": {
+   "verdict": "corrected",
+   "hold": 11,
+   "above": 0,
+   "cases": 12,
+   "informative_models": [
+    "tinystories-3m",
+    "tinystories-8m"
+   ]
+  },
+  "W2": {
+   "verdict": "supported",
+   "hold": 12,
+   "above": 0,
+   "cases": 12
+  },
+  "W3": {
+   "verdict": "supported",
+   "hold": 6,
+   "above": 0,
+   "cases": 6,
+   "informative_models": [
+    "tinystories-3m",
+    "tinystories-8m"
+   ]
+  },
+  "W4": {
+   "verdict": "supported",
+   "hold": 6,
+   "above": 0,
+   "cases": 6,
+   "informative_models": [
+    "tinystories-3m",
+    "tinystories-8m"
+   ]
+  },
+  "W6": {
+   "verdict": "supported",
+   "models": {
+    "tinystories-1m": {
+     "all": {
+      "n": 85,
+      "rho_scores": 0.9620465916197624,
+      "rho_wiki_dppl": 0.959711344448679,
+      "rho_stories_dppl": 0.9978648869290903
+     },
+     "same_heads_removed": {
+      "n": 80,
+      "rho_scores": 0.9621650765371903,
+      "rho_wiki_dppl": 0.9598912304554725,
+      "rho_stories_dppl": 0.997538620220821
+     }
+    },
+    "tinystories-3m": {
+     "all": {
+      "n": 155,
+      "rho_scores": 0.9237948225467038,
+      "rho_wiki_dppl": 0.9199615864601701,
+      "rho_stories_dppl": 0.9975790124146323
+     },
+     "same_heads_removed": {
+      "n": 134,
+      "rho_scores": 0.9182579247019276,
+      "rho_wiki_dppl": 0.9131406283900219,
+      "rho_stories_dppl": 0.9972069337868743
+     }
+    },
+    "tinystories-8m": {
+     "all": {
+      "n": 266,
+      "rho_scores": 0.9119953927510748,
+      "rho_wiki_dppl": 0.9134198313058675,
+      "rho_stories_dppl": 0.9970683480417407
+     },
+     "same_heads_removed": {
+      "n": 215,
+      "rho_scores": 0.908395517882586,
+      "rho_wiki_dppl": 0.908901446545437,
+      "rho_stories_dppl": 0.9963619020019803
+     }
+    }
+   }
+  },
+  "W7": {
+   "verdict": "rejected",
+   "hold": 5,
+   "above": 1,
+   "cases": 6,
+   "rows": [
+    {
+     "model": "tinystories-1m",
+     "scenario": "F20",
+     "side": "above",
+     "stories_ppl": 6.501759989465407,
+     "wiki_ppl": 435.715440273813,
+     "stories_ppl_story_cal": 5.98958998430337,
+     "wiki_ppl_story_cal": 446.90784282557854,
+     "vs_uniform_on_stories": [
+      0.20226598292946374,
+      0.1793628643872937,
+      0.2251883982720684
+     ],
+     "vs_story_calibration_on_stories": [
+      0.5121700051620364,
+      0.48773650140842884,
+      0.537019798577645
+     ],
+     "vs_uniform_on_wiki": {
+      "window": [
+       -37.45975186053823,
+       -38.905733696165086,
+       -36.06374055414162
+      ],
+      "article": [
+       -37.45975186053744,
+       -42.13751508439069,
+       -33.2935944283
+      ],
+      "side": "below"
+     },
+     "vs_story_calibration_on_wiki": {
+      "window": [
+       -11.192402551765554,
+       -12.702692334199593,
+       -9.647302744153098
+      ],
+      "article": [
+       -11.192402551764758,
+       -16.950901804778294,
+       -5.797056116778469
+      ],
+      "side": "below"
+     },
+     "same_allocation": false
+    },
+    {
+     "model": "tinystories-1m",
+     "scenario": "F15",
+     "side": "below",
+     "stories_ppl": 7.343521046998939,
+     "wiki_ppl": 474.9940328109961,
+     "stories_ppl_story_cal": 7.2269572304403,
+     "wiki_ppl_story_cal": 473.10283594806924,
+     "vs_uniform_on_stories": [
+      -5.541532935481442,
+      -5.72256921245467,
+      -5.37485658041293
+     ],
+     "vs_story_calibration_on_stories": [
+      0.1165638165586369,
+      0.08726534793059296,
+      0.14664180100310276
+     ],
+     "vs_uniform_on_wiki": {
+      "window": [
+       -329.9326052546924,
+       -336.3228752757589,
+       -323.9669870542538
+      ],
+      "article": [
+       -329.9326052546928,
+       -345.1553614584375,
+       -315.6584625899367
+      ],
+      "side": "below"
+     },
+     "vs_story_calibration_on_wiki": {
+      "window": [
+       1.8911968629268472,
+       0.31395066834691077,
+       3.531634811876159
+      ],
+      "article": [
+       1.891196862927302,
+       -1.7728161940010423,
+       5.807156532212218
+      ],
+      "side": "above"
+     },
+     "same_allocation": false
+    },
+    {
+     "model": "tinystories-3m",
+     "scenario": "F20",
+     "side": "below",
+     "stories_ppl": 4.425248645494996,
+     "wiki_ppl": 272.4517802556023,
+     "stories_ppl_story_cal": 4.359113751420052,
+     "wiki_ppl_story_cal": 276.2563446740407,
+     "vs_uniform_on_stories": [
+      -0.08679414609811875,
+      -0.09242262156920647,
+      -0.08138981796532319
+     ],
+     "vs_story_calibration_on_stories": [
+      0.06613489407494377,
+      0.05725812652884501,
+      0.07451906044844288
+     ],
+     "vs_uniform_on_wiki": {
+      "window": [
+       -19.39856260046514,
+       -19.97780426044742,
+       -18.778303605266846
+      ],
+      "article": [
+       -19.398562600465084,
+       -21.19293513811337,
+       -17.895835454168427
+      ],
+      "side": "below"
+     },
+     "vs_story_calibration_on_wiki": {
+      "window": [
+       -3.8045644184384173,
+       -4.377616805752213,
+       -3.2581247099158688
+      ],
+      "article": [
+       -3.804564418438133,
+       -5.447454871601103,
+       -2.1775033239381574
+      ],
+      "side": "below"
+     },
+     "same_allocation": false
+    },
+    {
+     "model": "tinystories-3m",
+     "scenario": "F15",
+     "side": "below",
+     "stories_ppl": 4.885182287097256,
+     "wiki_ppl": 302.8354952155869,
+     "stories_ppl_story_cal": 4.757767991967189,
+     "wiki_ppl_story_cal": 301.62984668449576,
+     "vs_uniform_on_stories": [
+      -2.19238888117445,
+      -2.269147456470876,
+      -2.120692299172565
+     ],
+     "vs_story_calibration_on_stories": [
+      0.12741429513006697,
+      0.11008958748691633,
+      0.14666740728758326
+     ],
+     "vs_uniform_on_wiki": {
+      "window": [
+       -231.51640839721853,
+       -236.08093053573796,
+       -226.85783853276487
+      ],
+      "article": [
+       -231.51640839721824,
+       -246.5780471900864,
+       -218.659992388332
+      ],
+      "side": "below"
+     },
+     "vs_story_calibration_on_wiki": {
+      "window": [
+       1.2056485310914127,
+       0.46842180395500893,
+       1.9336660720553664
+      ],
+      "article": [
+       1.205648531091697,
+       -0.38181724895428315,
+       2.78520613720169
+      ],
+      "side": "above"
+     },
+     "same_allocation": false
+    },
+    {
+     "model": "tinystories-8m",
+     "scenario": "F20",
+     "side": "below",
+     "stories_ppl": 3.6385097950317946,
+     "wiki_ppl": 192.4377016931801,
+     "stories_ppl_story_cal": 3.6361887214575597,
+     "wiki_ppl_story_cal": 193.93532882630512,
+     "vs_uniform_on_stories": [
+      -0.08541944203476426,
+      -0.09085879129460797,
+      -0.08009964866698109
+     ],
+     "vs_story_calibration_on_stories": [
+      0.002321073574234944,
+      -0.0005688238894723474,
+      0.005347856737977496
+     ],
+     "vs_uniform_on_wiki": {
+      "window": [
+       -8.479632358407827,
+       -8.80364324115594,
+       -8.15015348620541
+      ],
+      "article": [
+       -8.479632358407315,
+       -9.384037175649228,
+       -7.674126707158493
+      ],
+      "side": "below"
+     },
+     "vs_story_calibration_on_wiki": {
+      "window": [
+       -1.4976271331252065,
+       -1.6873293423652052,
+       -1.3048849902211557
+      ],
+      "article": [
+       -1.4976271331250643,
+       -1.9600845260088675,
+       -0.9338281672336955
+      ],
+      "side": "below"
+     },
+     "same_allocation": false
+    },
+    {
+     "model": "tinystories-8m",
+     "scenario": "F15",
+     "side": "below",
+     "stories_ppl": 3.8445729861025817,
+     "wiki_ppl": 203.6748330370798,
+     "stories_ppl_story_cal": 3.8005052329169176,
+     "wiki_ppl_story_cal": 209.2632820707703,
+     "vs_uniform_on_stories": [
+      -0.9919664379710587,
+      -1.0251928613691397,
+      -0.9570663711685283
+     ],
+     "vs_story_calibration_on_stories": [
+      0.04406775318566414,
+      0.037778307716078555,
+      0.05028420754140692
+     ],
+     "vs_uniform_on_wiki": {
+      "window": [
+       -95.58708158494949,
+       -97.34599227257858,
+       -93.77713381258677
+      ],
+      "article": [
+       -95.58708158495014,
+       -100.68125830146043,
+       -90.64947764760454
+      ],
+      "side": "below"
+     },
+     "vs_story_calibration_on_wiki": {
+      "window": [
+       -5.588449033690495,
+       -5.925081791068541,
+       -5.2472296326541175
+      ],
+      "article": [
+       -5.588449033690665,
+       -6.3905126891365205,
+       -4.895802659884351
+      ],
+      "side": "below"
+     },
+     "same_allocation": false
+    }
+   ]
+  }
+ },
+ "partB_checks": {
+  "tinystories-1m": {
+   "C5_score": true,
+   "C5_allocations": true,
+   "C6": true,
+   "score": {
+    "options": 85,
+    "rows_recorded": 85,
+    "max_rel_diff": 0.0,
+    "ok": true
+   }
+  },
+  "tinystories-3m": {
+   "C5_score": true,
+   "C5_allocations": true,
+   "C6": true,
+   "score": {
+    "options": 155,
+    "rows_recorded": 155,
+    "max_rel_diff": 0.0,
+    "ok": true
+   }
+  },
+  "tinystories-8m": {
+   "C5_score": true,
+   "C5_allocations": true,
+   "C6": true,
+   "score": {
+    "options": 266,
+    "rows_recorded": 266,
+    "max_rel_diff": 2.368397056251581e-08,
+    "ok": true
+   }
+  }
+ }
+}

@@ -1,0 +1,76 @@
+[
+ {
+  "model": "tinystories-3m",
+  "config": "esp32s3_v6",
+  "windows": 512,
+  "len": 256,
+  "tokens": 131072,
+  "nll_sum": 190312.2667059194,
+  "ppl": 4.27151,
+  "seconds": 683.98,
+  "impl": "neon",
+  "act": "f32"
+ },
+ {
+  "model": "tinystories-3m",
+  "config": "esp32s3_v6",
+  "windows": 512,
+  "len": 256,
+  "tokens": 131072,
+  "nll_sum": 190333.765079652,
+  "ppl": 4.272211,
+  "seconds": 498.39,
+  "impl": "neon",
+  "act": "a8"
+ },
+ {
+  "model": "tinystories-1m",
+  "config": "esp32s3_v6",
+  "windows": 512,
+  "len": 256,
+  "tokens": 131072,
+  "nll_sum": 225228.142811264,
+  "ppl": 5.575346,
+  "seconds": 397.88,
+  "impl": "neon",
+  "act": "f32"
+ },
+ {
+  "model": "tinystories-1m",
+  "config": "esp32s3_v6_bounded",
+  "windows": 512,
+  "len": 256,
+  "tokens": 131072,
+  "nll_sum": 225379.4273659879,
+  "ppl": 5.581785,
+  "seconds": 328.22,
+  "impl": "neon",
+  "act": "f32"
+ },
+ {
+  "model": "tinystories-1m",
+  "config": "esp32s3_v6",
+  "windows": 512,
+  "len": 256,
+  "tokens": 131072,
+  "nll_sum": 225228.142811264,
+  "ppl": 5.575346,
+  "seconds": 397.88,
+  "impl": "neon",
+  "act": "a8",
+  "note": "all matrices FP32: A8 path identical to W-only, not re-run"
+ },
+ {
+  "model": "tinystories-1m",
+  "config": "esp32s3_v6_bounded",
+  "windows": 512,
+  "len": 256,
+  "tokens": 131072,
+  "nll_sum": 225379.4273659879,
+  "ppl": 5.581785,
+  "seconds": 328.22,
+  "impl": "neon",
+  "act": "a8",
+  "note": "all matrices FP32: A8 path identical to W-only, not re-run"
+ }
+]

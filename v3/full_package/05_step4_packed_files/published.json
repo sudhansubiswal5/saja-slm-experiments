@@ -1,0 +1,820 @@
+{
+ "rows": [
+  {
+   "group": "step4",
+   "model": "tinystories-1m",
+   "file": "F12.saja",
+   "sha256": "b3a2ffc9262353d9e39430b1ff3634e3f709c4e127e569a3b7e9d9fff21a04ff",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "b3a2ffc9262353d9e39430b1ff3634e3f709c4e127e569a3b7e9d9fff21a04ff"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-1m",
+   "file": "F12_kd.saja",
+   "sha256": "bd3607b2ec93b65941c930b22966dbe2fcb6eb5a2e5845afdae97380b5d00f7b",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "bd3607b2ec93b65941c930b22966dbe2fcb6eb5a2e5845afdae97380b5d00f7b"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-1m",
+   "file": "F15.saja",
+   "sha256": "6e0b3b544f6dd33b2e380701b48c7845e5e4d2ecdfdca25980ff01fc0a82f278",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "6e0b3b544f6dd33b2e380701b48c7845e5e4d2ecdfdca25980ff01fc0a82f278"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-1m",
+   "file": "F15_kd.saja",
+   "sha256": "d26a46f48d271df6003c484091d95098aba1768b6cdf90d2ba14ce637c7d1836",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "d26a46f48d271df6003c484091d95098aba1768b6cdf90d2ba14ce637c7d1836"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-1m",
+   "file": "F20.saja",
+   "sha256": "805c0ac7fd3c15b5a339365c2041f3c3d1517b7e77c890bd4e94c688e3dc3859",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "805c0ac7fd3c15b5a339365c2041f3c3d1517b7e77c890bd4e94c688e3dc3859"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-1m",
+   "file": "F20_T25.saja",
+   "sha256": "738dabe8ab787b00ea614ca148add229ee645ea4745b43be768dc7f7d83fcaf1",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "738dabe8ab787b00ea614ca148add229ee645ea4745b43be768dc7f7d83fcaf1"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-1m",
+   "file": "F20_T25_kd.saja",
+   "sha256": "9678949f16cca15411a57c1b92da3047cae4dac3f19bdf69b60f6e6e62650af2",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "9678949f16cca15411a57c1b92da3047cae4dac3f19bdf69b60f6e6e62650af2"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-1m",
+   "file": "F20_kd.saja",
+   "sha256": "9d0920f6ecc4372628abae1228928dec0e5be2aa516b0b60dfbf8c7647684516",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "9d0920f6ecc4372628abae1228928dec0e5be2aa516b0b60dfbf8c7647684516"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-1m",
+   "file": "F30.saja",
+   "sha256": "2dd3f0798696fb6d6e2fc958e1235eec7875bda6169aaa496c35dd80e82e2596",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "2dd3f0798696fb6d6e2fc958e1235eec7875bda6169aaa496c35dd80e82e2596"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-1m",
+   "file": "esp32s3.saja",
+   "sha256": "ad0051fcfeac0c521323acc8029d5e1b5650309d476a70b0cc9d32f7d84f14d1",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "ad0051fcfeac0c521323acc8029d5e1b5650309d476a70b0cc9d32f7d84f14d1"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-1m",
+   "file": "rpi3bplus_kv8.saja",
+   "sha256": "fc35c3de3091ae5f599092f5b1ce12be9e24cc37c87cea6038e8f5bfdeb98067",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "fc35c3de3091ae5f599092f5b1ce12be9e24cc37c87cea6038e8f5bfdeb98067"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-3m",
+   "file": "F12.saja",
+   "sha256": "dce3f7a5506b914bc37855b16d5ae0943a157ce3cbde874ea36c8b0dce61aba4",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "dce3f7a5506b914bc37855b16d5ae0943a157ce3cbde874ea36c8b0dce61aba4"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-3m",
+   "file": "F12_kd.saja",
+   "sha256": "8aedd04efb16933a0075f9bbdca9ed684b77160b9f450bd4eeb20fcad8f57bdc",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "8aedd04efb16933a0075f9bbdca9ed684b77160b9f450bd4eeb20fcad8f57bdc"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-3m",
+   "file": "F15.saja",
+   "sha256": "cbbf5c7c9c07ab5da0af91b05beab028f5f899c771d493c5e76a4e06f81f921d",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "cbbf5c7c9c07ab5da0af91b05beab028f5f899c771d493c5e76a4e06f81f921d"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-3m",
+   "file": "F15_kd.saja",
+   "sha256": "672a1bee0ddfd633d29a707dac1c6b9d66713be6d584f237224514574685a8cc",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "672a1bee0ddfd633d29a707dac1c6b9d66713be6d584f237224514574685a8cc"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-3m",
+   "file": "F20.saja",
+   "sha256": "14bb1fd473b8ca9a7585ff0413850f5f4c26272028a28a603955e9604d904a30",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "14bb1fd473b8ca9a7585ff0413850f5f4c26272028a28a603955e9604d904a30"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-3m",
+   "file": "F20_T25.saja",
+   "sha256": "6eedd2c157f5b8ddb2ad95320dc08066ba5ca759a92877dbd77dac37edeb4c57",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "6eedd2c157f5b8ddb2ad95320dc08066ba5ca759a92877dbd77dac37edeb4c57"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-3m",
+   "file": "F20_T25_kd.saja",
+   "sha256": "f5a245aae3e04b18df31dc3e65229550538ab13fc1ed26a2cf7984b70a6ee98e",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "f5a245aae3e04b18df31dc3e65229550538ab13fc1ed26a2cf7984b70a6ee98e"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-3m",
+   "file": "F20_kd.saja",
+   "sha256": "ac3ef5432470b568a12cd491280bea96385e019b501a245c1d17fd97f02c723e",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "ac3ef5432470b568a12cd491280bea96385e019b501a245c1d17fd97f02c723e"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-3m",
+   "file": "F30.saja",
+   "sha256": "01f09aab2168d391d2588fe63ccce3e195fe831a1b82466abfb28bfff81a53cf",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "01f09aab2168d391d2588fe63ccce3e195fe831a1b82466abfb28bfff81a53cf"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-3m",
+   "file": "esp32s3.saja",
+   "sha256": "734f5d565f1be2a965bb2c27b5bb9cde3ead9122e2ad28ae9186606286420174",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "734f5d565f1be2a965bb2c27b5bb9cde3ead9122e2ad28ae9186606286420174"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-3m",
+   "file": "rpi3bplus_kv8.saja",
+   "sha256": "d1de2036929c897efd602c6e6d6485e40a1a45ea0ea94b5283273589ce4376b5",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "d1de2036929c897efd602c6e6d6485e40a1a45ea0ea94b5283273589ce4376b5"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-8m",
+   "file": "F12.saja",
+   "sha256": "7cffa7c8a48ae91130b8a505fa2b2542f51ad7afa64e3ce8c3565ef93c5b05f9",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "7cffa7c8a48ae91130b8a505fa2b2542f51ad7afa64e3ce8c3565ef93c5b05f9"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-8m",
+   "file": "F12_kd.saja",
+   "sha256": "853a3ab7b84aad89db7e02c419ee21a97bc9dec7ea67d0ba1f24c58ef2d01a70",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "853a3ab7b84aad89db7e02c419ee21a97bc9dec7ea67d0ba1f24c58ef2d01a70"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-8m",
+   "file": "F15.saja",
+   "sha256": "373f964991bfec33e5ffbb92ef308ac2d75cd3d077ec4613f305417c0da67e76",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "373f964991bfec33e5ffbb92ef308ac2d75cd3d077ec4613f305417c0da67e76"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-8m",
+   "file": "F15_kd.saja",
+   "sha256": "3018fad943b579590e6d6c2918c074d9278308d373e08d199a039f76758bcdfc",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "3018fad943b579590e6d6c2918c074d9278308d373e08d199a039f76758bcdfc"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-8m",
+   "file": "F20.saja",
+   "sha256": "3453b188b81310a57530b55a37b7332c2405184215e73a8d023ea7ef76eb76a5",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "3453b188b81310a57530b55a37b7332c2405184215e73a8d023ea7ef76eb76a5"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-8m",
+   "file": "F20_T25.saja",
+   "sha256": "acb51111b9c6e4573dafe66e6abed30a28e642aedcbbb27f4c4ee071129c6542",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "acb51111b9c6e4573dafe66e6abed30a28e642aedcbbb27f4c4ee071129c6542"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-8m",
+   "file": "F20_T25_kd.saja",
+   "sha256": "2267951defe501104124266aa6ebb0998fcd59f38514d8e93fe0d37e05e22de7",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "2267951defe501104124266aa6ebb0998fcd59f38514d8e93fe0d37e05e22de7"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-8m",
+   "file": "F20_kd.saja",
+   "sha256": "83be92ad955d7508d05bec50702b5538f216a8ffb8558e20932888972b1522f1",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "83be92ad955d7508d05bec50702b5538f216a8ffb8558e20932888972b1522f1"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-8m",
+   "file": "F30.saja",
+   "sha256": "c671824eb96fccdd2affac899e9edbd5bfd9ea3df6e52a6a777ab04941f7cba2",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "c671824eb96fccdd2affac899e9edbd5bfd9ea3df6e52a6a777ab04941f7cba2"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-8m",
+   "file": "F30_kd.saja",
+   "sha256": "ca021fc925b27c0804c9d79ed54fc9c581df281d848ba31bb41a0a4ce4d5c8d6",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "ca021fc925b27c0804c9d79ed54fc9c581df281d848ba31bb41a0a4ce4d5c8d6"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-8m",
+   "file": "esp32s3.saja",
+   "sha256": "1c45e7a4fa538f3bcc4a2ca6bf4c349bdd5330fa7e916113058d39f304bef939",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "1c45e7a4fa538f3bcc4a2ca6bf4c349bdd5330fa7e916113058d39f304bef939"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-8m",
+   "file": "esp32s3_kd.saja",
+   "sha256": "fe99d41a4b443fdc9950c8f0b847f91f8ed3eedbdb5948ef6517a4b86e41fe0a",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "fe99d41a4b443fdc9950c8f0b847f91f8ed3eedbdb5948ef6517a4b86e41fe0a"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step4",
+   "model": "tinystories-8m",
+   "file": "rpi3bplus_kv8.saja",
+   "sha256": "8d630efe4a97ebdd8a9d11dd1a990d6f203943f6be355e3f113f6069430b80d6",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "8d630efe4a97ebdd8a9d11dd1a990d6f203943f6be355e3f113f6069430b80d6"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6",
+   "model": "tinystories-1m",
+   "file": "esp32s3_v6.saja",
+   "sha256": "2c6ae00dc5cb3204e74daa29c4bb6660eaaa22a6d1b571b3f25bfa186d25082e",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "2c6ae00dc5cb3204e74daa29c4bb6660eaaa22a6d1b571b3f25bfa186d25082e"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6",
+   "model": "tinystories-1m",
+   "file": "esp32s3_v6_bounded.saja",
+   "sha256": "0602d2aab9d8e4cfc054df9260f8684be9d293ff75fe1ffbb1ee5f281361dcfe",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "0602d2aab9d8e4cfc054df9260f8684be9d293ff75fe1ffbb1ee5f281361dcfe"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6",
+   "model": "tinystories-3m",
+   "file": "esp32s3_v6.saja",
+   "sha256": "580734583833d71e62a363d284c4fcf57c18f81836a6af417310704f3d8009ae",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "580734583833d71e62a363d284c4fcf57c18f81836a6af417310704f3d8009ae"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6",
+   "model": "tinystories-8m",
+   "file": "esp32s3_v6.saja",
+   "sha256": "e7f2174acd08dd5f8e5545ba5527fa395d6ad90bbf3bf795c4f6f9ed46c2bc8a",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "e7f2174acd08dd5f8e5545ba5527fa395d6ad90bbf3bf795c4f6f9ed46c2bc8a"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-1m",
+   "file": "F12.saja",
+   "sha256": "6344b073e45dd4e199b308593df9e64a23ca645817ae7b9cc07034ed80812429",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "6344b073e45dd4e199b308593df9e64a23ca645817ae7b9cc07034ed80812429"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-1m",
+   "file": "F12_kd.saja",
+   "sha256": "7bada5244cde8880148470581f799d53c74657ff5e5b0190eab03cb7dd429d68",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "7bada5244cde8880148470581f799d53c74657ff5e5b0190eab03cb7dd429d68"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-1m",
+   "file": "F15.saja",
+   "sha256": "dbe124783d196f2eb825b8ce730030546119b14bdd13a57e104ba192af1fc468",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "dbe124783d196f2eb825b8ce730030546119b14bdd13a57e104ba192af1fc468"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-1m",
+   "file": "F15_kd.saja",
+   "sha256": "12e631df80ff0a8263dcffd11c372659f2a45551b37650d89aff990d376cfd50",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "12e631df80ff0a8263dcffd11c372659f2a45551b37650d89aff990d376cfd50"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-1m",
+   "file": "F20.saja",
+   "sha256": "5e5ef1dd6789a460821c5c91e97e0c269184c3cbb7516e575da4a5efe30a1dba",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "5e5ef1dd6789a460821c5c91e97e0c269184c3cbb7516e575da4a5efe30a1dba"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-1m",
+   "file": "F20_T25.saja",
+   "sha256": "cd3aa06378d32e846a37c0c17ab1fcd3ee3b2c29b1934904650ce6d2bc2cb115",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "cd3aa06378d32e846a37c0c17ab1fcd3ee3b2c29b1934904650ce6d2bc2cb115"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-1m",
+   "file": "F20_T25_kd.saja",
+   "sha256": "4f7cdf6ccaae94b70951d824ed78031341498fcbf8587a0eaef58b2e999e0481",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "4f7cdf6ccaae94b70951d824ed78031341498fcbf8587a0eaef58b2e999e0481"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-1m",
+   "file": "F20_kd.saja",
+   "sha256": "bb79dc42add99f50ec97644a6b210b1ccb85651f0e37f36cdeae1fbacbc86f4f",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "bb79dc42add99f50ec97644a6b210b1ccb85651f0e37f36cdeae1fbacbc86f4f"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-1m",
+   "file": "F30.saja",
+   "sha256": "c54cb62a094836a8d50a7f0c4fc5cb3d348f78fbc0705140b9269646a7677b6e",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "c54cb62a094836a8d50a7f0c4fc5cb3d348f78fbc0705140b9269646a7677b6e"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-1m",
+   "file": "esp32s3.saja",
+   "sha256": "dfc6ad6552699a4e42f3cea9462745fb12303e81df1ade9fbfa0c0841a490f4e",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "dfc6ad6552699a4e42f3cea9462745fb12303e81df1ade9fbfa0c0841a490f4e"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-1m",
+   "file": "rpi3bplus_kv8.saja",
+   "sha256": "fc35c3de3091ae5f599092f5b1ce12be9e24cc37c87cea6038e8f5bfdeb98067",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "fc35c3de3091ae5f599092f5b1ce12be9e24cc37c87cea6038e8f5bfdeb98067"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-3m",
+   "file": "F12.saja",
+   "sha256": "aef44a65deab64e4869f9c0f7fad2c077c424aaef9cdbbf44e41d6e82be29602",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "aef44a65deab64e4869f9c0f7fad2c077c424aaef9cdbbf44e41d6e82be29602"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-3m",
+   "file": "F12_kd.saja",
+   "sha256": "fe6cb5f88ea2c3dc24c80b6be19ce1589ba517d4130ade30b6786d650bb4a447",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "fe6cb5f88ea2c3dc24c80b6be19ce1589ba517d4130ade30b6786d650bb4a447"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-3m",
+   "file": "F15.saja",
+   "sha256": "884fcb8a24c783411ad3a4ba26cc25be8ca406a0fb40b592336b8815399a535a",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "884fcb8a24c783411ad3a4ba26cc25be8ca406a0fb40b592336b8815399a535a"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-3m",
+   "file": "F15_kd.saja",
+   "sha256": "64e1eb0027a45ea29f28c88c563d297ef5933f783b15ab1d5d65f5c68b9406c0",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "64e1eb0027a45ea29f28c88c563d297ef5933f783b15ab1d5d65f5c68b9406c0"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-3m",
+   "file": "F20.saja",
+   "sha256": "14bb1fd473b8ca9a7585ff0413850f5f4c26272028a28a603955e9604d904a30",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "14bb1fd473b8ca9a7585ff0413850f5f4c26272028a28a603955e9604d904a30"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-3m",
+   "file": "F20_T25.saja",
+   "sha256": "4e9b14648fc0054cc57ca36b07082edc9af56c00318c5bb29b92fa30161ff9b5",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "4e9b14648fc0054cc57ca36b07082edc9af56c00318c5bb29b92fa30161ff9b5"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-3m",
+   "file": "F20_T25_kd.saja",
+   "sha256": "9657d50ca9b0db39521060d28d332cbcc60d578752b5f834b4c17dae3d584976",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "9657d50ca9b0db39521060d28d332cbcc60d578752b5f834b4c17dae3d584976"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-3m",
+   "file": "F20_kd.saja",
+   "sha256": "c2bab36e21402ecb15d77e5d0daab75f48ceb130ca3f0d911e044245368bd96e",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "c2bab36e21402ecb15d77e5d0daab75f48ceb130ca3f0d911e044245368bd96e"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-3m",
+   "file": "F30.saja",
+   "sha256": "01f09aab2168d391d2588fe63ccce3e195fe831a1b82466abfb28bfff81a53cf",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "01f09aab2168d391d2588fe63ccce3e195fe831a1b82466abfb28bfff81a53cf"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-3m",
+   "file": "esp32s3.saja",
+   "sha256": "bdf2dbda0a897f43ff72eabbfe5f0fa03cceb9a9195ad25bb42f12890fe76b7d",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "bdf2dbda0a897f43ff72eabbfe5f0fa03cceb9a9195ad25bb42f12890fe76b7d"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-3m",
+   "file": "rpi3bplus_kv8.saja",
+   "sha256": "d1de2036929c897efd602c6e6d6485e40a1a45ea0ea94b5283273589ce4376b5",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "d1de2036929c897efd602c6e6d6485e40a1a45ea0ea94b5283273589ce4376b5"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-8m",
+   "file": "F12.saja",
+   "sha256": "12a5fe3edb0c09d403e22833d52cb87c8d73475756e7fdaaf650dcc53066993a",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "12a5fe3edb0c09d403e22833d52cb87c8d73475756e7fdaaf650dcc53066993a"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-8m",
+   "file": "F12_kd.saja",
+   "sha256": "7d33a611964867d9382c13d79103d8ccf49af0b274f3fd3426e707f5a2777f9e",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "7d33a611964867d9382c13d79103d8ccf49af0b274f3fd3426e707f5a2777f9e"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-8m",
+   "file": "F15.saja",
+   "sha256": "1e57b901729ab585aa04cdebae4f4fb48de081ef82eae02916ee5afea3cd0193",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "1e57b901729ab585aa04cdebae4f4fb48de081ef82eae02916ee5afea3cd0193"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-8m",
+   "file": "F15_kd.saja",
+   "sha256": "66bbd94fcfef8c359071c67ec8deb9947c0ef26926e50358ed17187d84d89b1d",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "66bbd94fcfef8c359071c67ec8deb9947c0ef26926e50358ed17187d84d89b1d"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-8m",
+   "file": "F20.saja",
+   "sha256": "e6bb822d711549e95d931709e943df4af36f67add725d8b46c35dccc2df50076",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "e6bb822d711549e95d931709e943df4af36f67add725d8b46c35dccc2df50076"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-8m",
+   "file": "F20_T25.saja",
+   "sha256": "7404f826822764d31d2d4ff16c7b94611fe7ad1dde67039fdd59b33e75af37b9",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "7404f826822764d31d2d4ff16c7b94611fe7ad1dde67039fdd59b33e75af37b9"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-8m",
+   "file": "F20_T25_kd.saja",
+   "sha256": "eaf053cb823bf56ac2239b07fedf2737c7e00ef14c448fb97382ff925788cd4d",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "eaf053cb823bf56ac2239b07fedf2737c7e00ef14c448fb97382ff925788cd4d"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-8m",
+   "file": "F20_kd.saja",
+   "sha256": "15423156ea09019f151f4df1959bf927b11eaf910665a08ccffadb74fa7e1c94",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "15423156ea09019f151f4df1959bf927b11eaf910665a08ccffadb74fa7e1c94"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-8m",
+   "file": "F30.saja",
+   "sha256": "4353c8efb907cc89077ebecbc275c8dc9c04f7bfa9e3385a3a9eaad710894acb",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "4353c8efb907cc89077ebecbc275c8dc9c04f7bfa9e3385a3a9eaad710894acb"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-8m",
+   "file": "F30_kd.saja",
+   "sha256": "b69ac5b6d88c23ca5be0795fb9d275ff31e44fa6e2acc72d9cd283568700c616",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "b69ac5b6d88c23ca5be0795fb9d275ff31e44fa6e2acc72d9cd283568700c616"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-8m",
+   "file": "esp32s3.saja",
+   "sha256": "ac0dbe6350d20c82e14eda03fbd633339b79127b5dd1b15952e62100e42f3c5b",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "ac0dbe6350d20c82e14eda03fbd633339b79127b5dd1b15952e62100e42f3c5b"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-8m",
+   "file": "esp32s3_kd.saja",
+   "sha256": "4ba76e73ff324d30b14630531fe164d1bb8f6206be77f6a8f50be78f640831cb",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "4ba76e73ff324d30b14630531fe164d1bb8f6206be77f6a8f50be78f640831cb"
+   ],
+   "equal": true
+  },
+  {
+   "group": "step6kl",
+   "model": "tinystories-8m",
+   "file": "rpi3bplus_kv8.saja",
+   "sha256": "8d630efe4a97ebdd8a9d11dd1a990d6f203943f6be355e3f113f6069430b80d6",
+   "kaggle_hits": 1,
+   "kaggle_sha256": [
+    "8d630efe4a97ebdd8a9d11dd1a990d6f203943f6be355e3f113f6069430b80d6"
+   ],
+   "equal": true
+  }
+ ],
+ "equal": 74,
+ "files": 74
+}

@@ -1,0 +1,2169 @@
+{
+ "tests": [
+  {
+   "K": 832,
+   "N": 34,
+   "kind": "c",
+   "k": 8,
+   "kernel": "gather",
+   "rel_err": 3.644e-07,
+   "pass": 1
+  },
+  {
+   "K": 832,
+   "N": 34,
+   "kind": "c",
+   "k": 8,
+   "kernel": "tbl",
+   "rel_err": 1.926e-07,
+   "pass": 1
+  },
+  {
+   "K": 832,
+   "N": 34,
+   "kind": "c",
+   "k": 8,
+   "kernel": "bucket",
+   "rel_err": 1.169e-07,
+   "pass": 1
+  },
+  {
+   "K": 832,
+   "N": 34,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_scalar",
+   "rel_err": 8.499e-08,
+   "pass": 1
+  },
+  {
+   "K": 832,
+   "N": 34,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_neon",
+   "rel_err": 9.007e-08,
+   "pass": 1
+  },
+  {
+   "K": 832,
+   "N": 34,
+   "kind": "c",
+   "k": 16,
+   "kernel": "gather",
+   "rel_err": 5.618e-07,
+   "pass": 1
+  },
+  {
+   "K": 832,
+   "N": 34,
+   "kind": "c",
+   "k": 16,
+   "kernel": "tbl",
+   "rel_err": 3.921e-07,
+   "pass": 1
+  },
+  {
+   "K": 832,
+   "N": 34,
+   "kind": "c",
+   "k": 16,
+   "kernel": "bucket",
+   "rel_err": 1.604e-07,
+   "pass": 1
+  },
+  {
+   "K": 832,
+   "N": 34,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_scalar",
+   "rel_err": 1.831e-07,
+   "pass": 1
+  },
+  {
+   "K": 832,
+   "N": 34,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_neon",
+   "rel_err": 1.628e-07,
+   "pass": 1
+  },
+  {
+   "K": 832,
+   "N": 34,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_scalar",
+   "rel_err": 9.945e-08,
+   "pass": 1
+  },
+  {
+   "K": 832,
+   "N": 34,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_neon",
+   "rel_err": 1.109e-07,
+   "pass": 1
+  },
+  {
+   "K": 544,
+   "N": 256,
+   "kind": "c",
+   "k": 8,
+   "kernel": "gather",
+   "rel_err": 7.249e-07,
+   "pass": 1
+  },
+  {
+   "K": 544,
+   "N": 256,
+   "kind": "c",
+   "k": 8,
+   "kernel": "tbl",
+   "rel_err": 2.955e-07,
+   "pass": 1
+  },
+  {
+   "K": 544,
+   "N": 256,
+   "kind": "c",
+   "k": 8,
+   "kernel": "bucket",
+   "rel_err": 2.764e-07,
+   "pass": 1
+  },
+  {
+   "K": 544,
+   "N": 256,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_scalar",
+   "rel_err": 1.362e-07,
+   "pass": 1
+  },
+  {
+   "K": 544,
+   "N": 256,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_neon",
+   "rel_err": 1.184e-07,
+   "pass": 1
+  },
+  {
+   "K": 544,
+   "N": 256,
+   "kind": "c",
+   "k": 16,
+   "kernel": "gather",
+   "rel_err": 5.416e-07,
+   "pass": 1
+  },
+  {
+   "K": 544,
+   "N": 256,
+   "kind": "c",
+   "k": 16,
+   "kernel": "tbl",
+   "rel_err": 2.388e-07,
+   "pass": 1
+  },
+  {
+   "K": 544,
+   "N": 256,
+   "kind": "c",
+   "k": 16,
+   "kernel": "bucket",
+   "rel_err": 2.308e-07,
+   "pass": 1
+  },
+  {
+   "K": 544,
+   "N": 256,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_scalar",
+   "rel_err": 1.37e-07,
+   "pass": 1
+  },
+  {
+   "K": 544,
+   "N": 256,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_neon",
+   "rel_err": 8.545e-08,
+   "pass": 1
+  },
+  {
+   "K": 544,
+   "N": 256,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_scalar",
+   "rel_err": 1.154e-07,
+   "pass": 1
+  },
+  {
+   "K": 544,
+   "N": 256,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_neon",
+   "rel_err": 9.002e-08,
+   "pass": 1
+  },
+  {
+   "K": 608,
+   "N": 282,
+   "kind": "c",
+   "k": 8,
+   "kernel": "gather",
+   "rel_err": 5.852e-07,
+   "pass": 1
+  },
+  {
+   "K": 608,
+   "N": 282,
+   "kind": "c",
+   "k": 8,
+   "kernel": "tbl",
+   "rel_err": 1.914e-07,
+   "pass": 1
+  },
+  {
+   "K": 608,
+   "N": 282,
+   "kind": "c",
+   "k": 8,
+   "kernel": "bucket",
+   "rel_err": 2.47e-07,
+   "pass": 1
+  },
+  {
+   "K": 608,
+   "N": 282,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_scalar",
+   "rel_err": 1.171e-07,
+   "pass": 1
+  },
+  {
+   "K": 608,
+   "N": 282,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_neon",
+   "rel_err": 1.297e-07,
+   "pass": 1
+  },
+  {
+   "K": 608,
+   "N": 282,
+   "kind": "c",
+   "k": 16,
+   "kernel": "gather",
+   "rel_err": 5.986e-07,
+   "pass": 1
+  },
+  {
+   "K": 608,
+   "N": 282,
+   "kind": "c",
+   "k": 16,
+   "kernel": "tbl",
+   "rel_err": 3.023e-07,
+   "pass": 1
+  },
+  {
+   "K": 608,
+   "N": 282,
+   "kind": "c",
+   "k": 16,
+   "kernel": "bucket",
+   "rel_err": 1.77e-07,
+   "pass": 1
+  },
+  {
+   "K": 608,
+   "N": 282,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_scalar",
+   "rel_err": 1.342e-07,
+   "pass": 1
+  },
+  {
+   "K": 608,
+   "N": 282,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_neon",
+   "rel_err": 9.451e-08,
+   "pass": 1
+  },
+  {
+   "K": 608,
+   "N": 282,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_scalar",
+   "rel_err": 1.24e-07,
+   "pass": 1
+  },
+  {
+   "K": 608,
+   "N": 282,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_neon",
+   "rel_err": 9.886e-08,
+   "pass": 1
+  },
+  {
+   "K": 416,
+   "N": 176,
+   "kind": "c",
+   "k": 8,
+   "kernel": "gather",
+   "rel_err": 4.873e-07,
+   "pass": 1
+  },
+  {
+   "K": 416,
+   "N": 176,
+   "kind": "c",
+   "k": 8,
+   "kernel": "tbl",
+   "rel_err": 2.123e-07,
+   "pass": 1
+  },
+  {
+   "K": 416,
+   "N": 176,
+   "kind": "c",
+   "k": 8,
+   "kernel": "bucket",
+   "rel_err": 2.189e-07,
+   "pass": 1
+  },
+  {
+   "K": 416,
+   "N": 176,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_scalar",
+   "rel_err": 1.602e-07,
+   "pass": 1
+  },
+  {
+   "K": 416,
+   "N": 176,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_neon",
+   "rel_err": 1.526e-07,
+   "pass": 1
+  },
+  {
+   "K": 416,
+   "N": 176,
+   "kind": "c",
+   "k": 16,
+   "kernel": "gather",
+   "rel_err": 4.644e-07,
+   "pass": 1
+  },
+  {
+   "K": 416,
+   "N": 176,
+   "kind": "c",
+   "k": 16,
+   "kernel": "tbl",
+   "rel_err": 2.408e-07,
+   "pass": 1
+  },
+  {
+   "K": 416,
+   "N": 176,
+   "kind": "c",
+   "k": 16,
+   "kernel": "bucket",
+   "rel_err": 1.757e-07,
+   "pass": 1
+  },
+  {
+   "K": 416,
+   "N": 176,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_scalar",
+   "rel_err": 1.221e-07,
+   "pass": 1
+  },
+  {
+   "K": 416,
+   "N": 176,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_neon",
+   "rel_err": 9.129e-08,
+   "pass": 1
+  },
+  {
+   "K": 416,
+   "N": 176,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_scalar",
+   "rel_err": 1.098e-07,
+   "pass": 1
+  },
+  {
+   "K": 416,
+   "N": 176,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_neon",
+   "rel_err": 8.377e-08,
+   "pass": 1
+  },
+  {
+   "K": 1440,
+   "N": 210,
+   "kind": "c",
+   "k": 8,
+   "kernel": "gather",
+   "rel_err": 1.144e-06,
+   "pass": 1
+  },
+  {
+   "K": 1440,
+   "N": 210,
+   "kind": "c",
+   "k": 8,
+   "kernel": "tbl",
+   "rel_err": 3.773e-07,
+   "pass": 1
+  },
+  {
+   "K": 1440,
+   "N": 210,
+   "kind": "c",
+   "k": 8,
+   "kernel": "bucket",
+   "rel_err": 2.816e-07,
+   "pass": 1
+  },
+  {
+   "K": 1440,
+   "N": 210,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_scalar",
+   "rel_err": 1.707e-07,
+   "pass": 1
+  },
+  {
+   "K": 1440,
+   "N": 210,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_neon",
+   "rel_err": 1.657e-07,
+   "pass": 1
+  },
+  {
+   "K": 1440,
+   "N": 210,
+   "kind": "c",
+   "k": 16,
+   "kernel": "gather",
+   "rel_err": 9.784e-07,
+   "pass": 1
+  },
+  {
+   "K": 1440,
+   "N": 210,
+   "kind": "c",
+   "k": 16,
+   "kernel": "tbl",
+   "rel_err": 4.008e-07,
+   "pass": 1
+  },
+  {
+   "K": 1440,
+   "N": 210,
+   "kind": "c",
+   "k": 16,
+   "kernel": "bucket",
+   "rel_err": 2.741e-07,
+   "pass": 1
+  },
+  {
+   "K": 1440,
+   "N": 210,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_scalar",
+   "rel_err": 2.262e-07,
+   "pass": 1
+  },
+  {
+   "K": 1440,
+   "N": 210,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_neon",
+   "rel_err": 1.976e-07,
+   "pass": 1
+  },
+  {
+   "K": 1440,
+   "N": 210,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_scalar",
+   "rel_err": 2.367e-07,
+   "pass": 1
+  },
+  {
+   "K": 1440,
+   "N": 210,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_neon",
+   "rel_err": 1.748e-07,
+   "pass": 1
+  },
+  {
+   "K": 640,
+   "N": 142,
+   "kind": "c",
+   "k": 8,
+   "kernel": "gather",
+   "rel_err": 4.704e-07,
+   "pass": 1
+  },
+  {
+   "K": 640,
+   "N": 142,
+   "kind": "c",
+   "k": 8,
+   "kernel": "tbl",
+   "rel_err": 2.603e-07,
+   "pass": 1
+  },
+  {
+   "K": 640,
+   "N": 142,
+   "kind": "c",
+   "k": 8,
+   "kernel": "bucket",
+   "rel_err": 2.327e-07,
+   "pass": 1
+  },
+  {
+   "K": 640,
+   "N": 142,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_scalar",
+   "rel_err": 1.248e-07,
+   "pass": 1
+  },
+  {
+   "K": 640,
+   "N": 142,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_neon",
+   "rel_err": 1.289e-07,
+   "pass": 1
+  },
+  {
+   "K": 640,
+   "N": 142,
+   "kind": "c",
+   "k": 16,
+   "kernel": "gather",
+   "rel_err": 6.817e-07,
+   "pass": 1
+  },
+  {
+   "K": 640,
+   "N": 142,
+   "kind": "c",
+   "k": 16,
+   "kernel": "tbl",
+   "rel_err": 3.619e-07,
+   "pass": 1
+  },
+  {
+   "K": 640,
+   "N": 142,
+   "kind": "c",
+   "k": 16,
+   "kernel": "bucket",
+   "rel_err": 1.745e-07,
+   "pass": 1
+  },
+  {
+   "K": 640,
+   "N": 142,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_scalar",
+   "rel_err": 1.047e-07,
+   "pass": 1
+  },
+  {
+   "K": 640,
+   "N": 142,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_neon",
+   "rel_err": 1.218e-07,
+   "pass": 1
+  },
+  {
+   "K": 640,
+   "N": 142,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_scalar",
+   "rel_err": 1.364e-07,
+   "pass": 1
+  },
+  {
+   "K": 640,
+   "N": 142,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_neon",
+   "rel_err": 1.194e-07,
+   "pass": 1
+  },
+  {
+   "K": 608,
+   "N": 174,
+   "kind": "c",
+   "k": 8,
+   "kernel": "gather",
+   "rel_err": 6.167e-07,
+   "pass": 1
+  },
+  {
+   "K": 608,
+   "N": 174,
+   "kind": "c",
+   "k": 8,
+   "kernel": "tbl",
+   "rel_err": 2.335e-07,
+   "pass": 1
+  },
+  {
+   "K": 608,
+   "N": 174,
+   "kind": "c",
+   "k": 8,
+   "kernel": "bucket",
+   "rel_err": 1.95e-07,
+   "pass": 1
+  },
+  {
+   "K": 608,
+   "N": 174,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_scalar",
+   "rel_err": 1.751e-07,
+   "pass": 1
+  },
+  {
+   "K": 608,
+   "N": 174,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_neon",
+   "rel_err": 1.226e-07,
+   "pass": 1
+  },
+  {
+   "K": 608,
+   "N": 174,
+   "kind": "c",
+   "k": 16,
+   "kernel": "gather",
+   "rel_err": 7.119e-07,
+   "pass": 1
+  },
+  {
+   "K": 608,
+   "N": 174,
+   "kind": "c",
+   "k": 16,
+   "kernel": "tbl",
+   "rel_err": 3.288e-07,
+   "pass": 1
+  },
+  {
+   "K": 608,
+   "N": 174,
+   "kind": "c",
+   "k": 16,
+   "kernel": "bucket",
+   "rel_err": 1.254e-07,
+   "pass": 1
+  },
+  {
+   "K": 608,
+   "N": 174,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_scalar",
+   "rel_err": 1.132e-07,
+   "pass": 1
+  },
+  {
+   "K": 608,
+   "N": 174,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_neon",
+   "rel_err": 1.063e-07,
+   "pass": 1
+  },
+  {
+   "K": 608,
+   "N": 174,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_scalar",
+   "rel_err": 1.463e-07,
+   "pass": 1
+  },
+  {
+   "K": 608,
+   "N": 174,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_neon",
+   "rel_err": 1.467e-07,
+   "pass": 1
+  },
+  {
+   "K": 896,
+   "N": 107,
+   "kind": "c",
+   "k": 8,
+   "kernel": "gather",
+   "rel_err": 1.006e-06,
+   "pass": 1
+  },
+  {
+   "K": 896,
+   "N": 107,
+   "kind": "c",
+   "k": 8,
+   "kernel": "tbl",
+   "rel_err": 3.253e-07,
+   "pass": 1
+  },
+  {
+   "K": 896,
+   "N": 107,
+   "kind": "c",
+   "k": 8,
+   "kernel": "bucket",
+   "rel_err": 3.268e-07,
+   "pass": 1
+  },
+  {
+   "K": 896,
+   "N": 107,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_scalar",
+   "rel_err": 1.524e-07,
+   "pass": 1
+  },
+  {
+   "K": 896,
+   "N": 107,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_neon",
+   "rel_err": 1.425e-07,
+   "pass": 1
+  },
+  {
+   "K": 896,
+   "N": 107,
+   "kind": "c",
+   "k": 16,
+   "kernel": "gather",
+   "rel_err": 7.754e-07,
+   "pass": 1
+  },
+  {
+   "K": 896,
+   "N": 107,
+   "kind": "c",
+   "k": 16,
+   "kernel": "tbl",
+   "rel_err": 2.48e-07,
+   "pass": 1
+  },
+  {
+   "K": 896,
+   "N": 107,
+   "kind": "c",
+   "k": 16,
+   "kernel": "bucket",
+   "rel_err": 1.883e-07,
+   "pass": 1
+  },
+  {
+   "K": 896,
+   "N": 107,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_scalar",
+   "rel_err": 2.298e-07,
+   "pass": 1
+  },
+  {
+   "K": 896,
+   "N": 107,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_neon",
+   "rel_err": 9.311e-08,
+   "pass": 1
+  },
+  {
+   "K": 896,
+   "N": 107,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_scalar",
+   "rel_err": 1.845e-07,
+   "pass": 1
+  },
+  {
+   "K": 896,
+   "N": 107,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_neon",
+   "rel_err": 1.1e-07,
+   "pass": 1
+  },
+  {
+   "K": 1280,
+   "N": 164,
+   "kind": "c",
+   "k": 8,
+   "kernel": "gather",
+   "rel_err": 9.243e-07,
+   "pass": 1
+  },
+  {
+   "K": 1280,
+   "N": 164,
+   "kind": "c",
+   "k": 8,
+   "kernel": "tbl",
+   "rel_err": 6.412e-07,
+   "pass": 1
+  },
+  {
+   "K": 1280,
+   "N": 164,
+   "kind": "c",
+   "k": 8,
+   "kernel": "bucket",
+   "rel_err": 3.534e-07,
+   "pass": 1
+  },
+  {
+   "K": 1280,
+   "N": 164,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_scalar",
+   "rel_err": 1.567e-07,
+   "pass": 1
+  },
+  {
+   "K": 1280,
+   "N": 164,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_neon",
+   "rel_err": 1.744e-07,
+   "pass": 1
+  },
+  {
+   "K": 1280,
+   "N": 164,
+   "kind": "c",
+   "k": 16,
+   "kernel": "gather",
+   "rel_err": 9.616e-07,
+   "pass": 1
+  },
+  {
+   "K": 1280,
+   "N": 164,
+   "kind": "c",
+   "k": 16,
+   "kernel": "tbl",
+   "rel_err": 3.758e-07,
+   "pass": 1
+  },
+  {
+   "K": 1280,
+   "N": 164,
+   "kind": "c",
+   "k": 16,
+   "kernel": "bucket",
+   "rel_err": 2.573e-07,
+   "pass": 1
+  },
+  {
+   "K": 1280,
+   "N": 164,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_scalar",
+   "rel_err": 1.396e-07,
+   "pass": 1
+  },
+  {
+   "K": 1280,
+   "N": 164,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_neon",
+   "rel_err": 1.156e-07,
+   "pass": 1
+  },
+  {
+   "K": 1280,
+   "N": 164,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_scalar",
+   "rel_err": 1.966e-07,
+   "pass": 1
+  },
+  {
+   "K": 1280,
+   "N": 164,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_neon",
+   "rel_err": 1.158e-07,
+   "pass": 1
+  },
+  {
+   "K": 1536,
+   "N": 294,
+   "kind": "c",
+   "k": 8,
+   "kernel": "gather",
+   "rel_err": 1.001e-06,
+   "pass": 1
+  },
+  {
+   "K": 1536,
+   "N": 294,
+   "kind": "c",
+   "k": 8,
+   "kernel": "tbl",
+   "rel_err": 4.464e-07,
+   "pass": 1
+  },
+  {
+   "K": 1536,
+   "N": 294,
+   "kind": "c",
+   "k": 8,
+   "kernel": "bucket",
+   "rel_err": 3.147e-07,
+   "pass": 1
+  },
+  {
+   "K": 1536,
+   "N": 294,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_scalar",
+   "rel_err": 1.984e-07,
+   "pass": 1
+  },
+  {
+   "K": 1536,
+   "N": 294,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_neon",
+   "rel_err": 1.92e-07,
+   "pass": 1
+  },
+  {
+   "K": 1536,
+   "N": 294,
+   "kind": "c",
+   "k": 16,
+   "kernel": "gather",
+   "rel_err": 1.38e-06,
+   "pass": 1
+  },
+  {
+   "K": 1536,
+   "N": 294,
+   "kind": "c",
+   "k": 16,
+   "kernel": "tbl",
+   "rel_err": 4.861e-07,
+   "pass": 1
+  },
+  {
+   "K": 1536,
+   "N": 294,
+   "kind": "c",
+   "k": 16,
+   "kernel": "bucket",
+   "rel_err": 2.142e-07,
+   "pass": 1
+  },
+  {
+   "K": 1536,
+   "N": 294,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_scalar",
+   "rel_err": 1.87e-07,
+   "pass": 1
+  },
+  {
+   "K": 1536,
+   "N": 294,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_neon",
+   "rel_err": 2.292e-07,
+   "pass": 1
+  },
+  {
+   "K": 1536,
+   "N": 294,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_scalar",
+   "rel_err": 1.362e-07,
+   "pass": 1
+  },
+  {
+   "K": 1536,
+   "N": 294,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_neon",
+   "rel_err": 1.576e-07,
+   "pass": 1
+  },
+  {
+   "K": 1696,
+   "N": 64,
+   "kind": "c",
+   "k": 8,
+   "kernel": "gather",
+   "rel_err": 8.184e-07,
+   "pass": 1
+  },
+  {
+   "K": 1696,
+   "N": 64,
+   "kind": "c",
+   "k": 8,
+   "kernel": "tbl",
+   "rel_err": 4.204e-07,
+   "pass": 1
+  },
+  {
+   "K": 1696,
+   "N": 64,
+   "kind": "c",
+   "k": 8,
+   "kernel": "bucket",
+   "rel_err": 4.264e-07,
+   "pass": 1
+  },
+  {
+   "K": 1696,
+   "N": 64,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_scalar",
+   "rel_err": 1.737e-07,
+   "pass": 1
+  },
+  {
+   "K": 1696,
+   "N": 64,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_neon",
+   "rel_err": 1.735e-07,
+   "pass": 1
+  },
+  {
+   "K": 1696,
+   "N": 64,
+   "kind": "c",
+   "k": 16,
+   "kernel": "gather",
+   "rel_err": 9.192e-07,
+   "pass": 1
+  },
+  {
+   "K": 1696,
+   "N": 64,
+   "kind": "c",
+   "k": 16,
+   "kernel": "tbl",
+   "rel_err": 4.884e-07,
+   "pass": 1
+  },
+  {
+   "K": 1696,
+   "N": 64,
+   "kind": "c",
+   "k": 16,
+   "kernel": "bucket",
+   "rel_err": 3.567e-07,
+   "pass": 1
+  },
+  {
+   "K": 1696,
+   "N": 64,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_scalar",
+   "rel_err": 2.242e-07,
+   "pass": 1
+  },
+  {
+   "K": 1696,
+   "N": 64,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_neon",
+   "rel_err": 1.394e-07,
+   "pass": 1
+  },
+  {
+   "K": 1696,
+   "N": 64,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_scalar",
+   "rel_err": 1.475e-07,
+   "pass": 1
+  },
+  {
+   "K": 1696,
+   "N": 64,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_neon",
+   "rel_err": 1.207e-07,
+   "pass": 1
+  },
+  {
+   "K": 960,
+   "N": 151,
+   "kind": "c",
+   "k": 8,
+   "kernel": "gather",
+   "rel_err": 6.814e-07,
+   "pass": 1
+  },
+  {
+   "K": 960,
+   "N": 151,
+   "kind": "c",
+   "k": 8,
+   "kernel": "tbl",
+   "rel_err": 3.34e-07,
+   "pass": 1
+  },
+  {
+   "K": 960,
+   "N": 151,
+   "kind": "c",
+   "k": 8,
+   "kernel": "bucket",
+   "rel_err": 3.057e-07,
+   "pass": 1
+  },
+  {
+   "K": 960,
+   "N": 151,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_scalar",
+   "rel_err": 1.054e-07,
+   "pass": 1
+  },
+  {
+   "K": 960,
+   "N": 151,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_neon",
+   "rel_err": 8.601e-08,
+   "pass": 1
+  },
+  {
+   "K": 960,
+   "N": 151,
+   "kind": "c",
+   "k": 16,
+   "kernel": "gather",
+   "rel_err": 6.625e-07,
+   "pass": 1
+  },
+  {
+   "K": 960,
+   "N": 151,
+   "kind": "c",
+   "k": 16,
+   "kernel": "tbl",
+   "rel_err": 4.761e-07,
+   "pass": 1
+  },
+  {
+   "K": 960,
+   "N": 151,
+   "kind": "c",
+   "k": 16,
+   "kernel": "bucket",
+   "rel_err": 1.864e-07,
+   "pass": 1
+  },
+  {
+   "K": 960,
+   "N": 151,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_scalar",
+   "rel_err": 1.475e-07,
+   "pass": 1
+  },
+  {
+   "K": 960,
+   "N": 151,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_neon",
+   "rel_err": 9.922e-08,
+   "pass": 1
+  },
+  {
+   "K": 960,
+   "N": 151,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_scalar",
+   "rel_err": 1.436e-07,
+   "pass": 1
+  },
+  {
+   "K": 960,
+   "N": 151,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_neon",
+   "rel_err": 1.277e-07,
+   "pass": 1
+  },
+  {
+   "K": 480,
+   "N": 26,
+   "kind": "c",
+   "k": 8,
+   "kernel": "gather",
+   "rel_err": 5.434e-07,
+   "pass": 1
+  },
+  {
+   "K": 480,
+   "N": 26,
+   "kind": "c",
+   "k": 8,
+   "kernel": "tbl",
+   "rel_err": 2.228e-07,
+   "pass": 1
+  },
+  {
+   "K": 480,
+   "N": 26,
+   "kind": "c",
+   "k": 8,
+   "kernel": "bucket",
+   "rel_err": 1.479e-07,
+   "pass": 1
+  },
+  {
+   "K": 480,
+   "N": 26,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_scalar",
+   "rel_err": 1.249e-07,
+   "pass": 1
+  },
+  {
+   "K": 480,
+   "N": 26,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_neon",
+   "rel_err": 1.026e-07,
+   "pass": 1
+  },
+  {
+   "K": 480,
+   "N": 26,
+   "kind": "c",
+   "k": 16,
+   "kernel": "gather",
+   "rel_err": 4.188e-07,
+   "pass": 1
+  },
+  {
+   "K": 480,
+   "N": 26,
+   "kind": "c",
+   "k": 16,
+   "kernel": "tbl",
+   "rel_err": 1.908e-07,
+   "pass": 1
+  },
+  {
+   "K": 480,
+   "N": 26,
+   "kind": "c",
+   "k": 16,
+   "kernel": "bucket",
+   "rel_err": 1.699e-07,
+   "pass": 1
+  },
+  {
+   "K": 480,
+   "N": 26,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_scalar",
+   "rel_err": 3.258e-07,
+   "pass": 1
+  },
+  {
+   "K": 480,
+   "N": 26,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_neon",
+   "rel_err": 2.101e-07,
+   "pass": 1
+  },
+  {
+   "K": 480,
+   "N": 26,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_scalar",
+   "rel_err": 8.352e-08,
+   "pass": 1
+  },
+  {
+   "K": 480,
+   "N": 26,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_neon",
+   "rel_err": 5.296e-08,
+   "pass": 1
+  },
+  {
+   "K": 1344,
+   "N": 168,
+   "kind": "c",
+   "k": 8,
+   "kernel": "gather",
+   "rel_err": 1.182e-06,
+   "pass": 1
+  },
+  {
+   "K": 1344,
+   "N": 168,
+   "kind": "c",
+   "k": 8,
+   "kernel": "tbl",
+   "rel_err": 4.692e-07,
+   "pass": 1
+  },
+  {
+   "K": 1344,
+   "N": 168,
+   "kind": "c",
+   "k": 8,
+   "kernel": "bucket",
+   "rel_err": 3.532e-07,
+   "pass": 1
+  },
+  {
+   "K": 1344,
+   "N": 168,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_scalar",
+   "rel_err": 2.24e-07,
+   "pass": 1
+  },
+  {
+   "K": 1344,
+   "N": 168,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_neon",
+   "rel_err": 1.726e-07,
+   "pass": 1
+  },
+  {
+   "K": 1344,
+   "N": 168,
+   "kind": "c",
+   "k": 16,
+   "kernel": "gather",
+   "rel_err": 8.259e-07,
+   "pass": 1
+  },
+  {
+   "K": 1344,
+   "N": 168,
+   "kind": "c",
+   "k": 16,
+   "kernel": "tbl",
+   "rel_err": 3.352e-07,
+   "pass": 1
+  },
+  {
+   "K": 1344,
+   "N": 168,
+   "kind": "c",
+   "k": 16,
+   "kernel": "bucket",
+   "rel_err": 2.048e-07,
+   "pass": 1
+  },
+  {
+   "K": 1344,
+   "N": 168,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_scalar",
+   "rel_err": 1.973e-07,
+   "pass": 1
+  },
+  {
+   "K": 1344,
+   "N": 168,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_neon",
+   "rel_err": 1.76e-07,
+   "pass": 1
+  },
+  {
+   "K": 1344,
+   "N": 168,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_scalar",
+   "rel_err": 1.322e-07,
+   "pass": 1
+  },
+  {
+   "K": 1344,
+   "N": 168,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_neon",
+   "rel_err": 1e-07,
+   "pass": 1
+  },
+  {
+   "K": 1856,
+   "N": 61,
+   "kind": "c",
+   "k": 8,
+   "kernel": "gather",
+   "rel_err": 1.195e-06,
+   "pass": 1
+  },
+  {
+   "K": 1856,
+   "N": 61,
+   "kind": "c",
+   "k": 8,
+   "kernel": "tbl",
+   "rel_err": 3.098e-07,
+   "pass": 1
+  },
+  {
+   "K": 1856,
+   "N": 61,
+   "kind": "c",
+   "k": 8,
+   "kernel": "bucket",
+   "rel_err": 2.889e-07,
+   "pass": 1
+  },
+  {
+   "K": 1856,
+   "N": 61,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_scalar",
+   "rel_err": 1.764e-07,
+   "pass": 1
+  },
+  {
+   "K": 1856,
+   "N": 61,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_neon",
+   "rel_err": 1.085e-07,
+   "pass": 1
+  },
+  {
+   "K": 1856,
+   "N": 61,
+   "kind": "c",
+   "k": 16,
+   "kernel": "gather",
+   "rel_err": 9.445e-07,
+   "pass": 1
+  },
+  {
+   "K": 1856,
+   "N": 61,
+   "kind": "c",
+   "k": 16,
+   "kernel": "tbl",
+   "rel_err": 6.518e-07,
+   "pass": 1
+  },
+  {
+   "K": 1856,
+   "N": 61,
+   "kind": "c",
+   "k": 16,
+   "kernel": "bucket",
+   "rel_err": 2.814e-07,
+   "pass": 1
+  },
+  {
+   "K": 1856,
+   "N": 61,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_scalar",
+   "rel_err": 2.627e-07,
+   "pass": 1
+  },
+  {
+   "K": 1856,
+   "N": 61,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_neon",
+   "rel_err": 1.567e-07,
+   "pass": 1
+  },
+  {
+   "K": 1856,
+   "N": 61,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_scalar",
+   "rel_err": 3.838e-07,
+   "pass": 1
+  },
+  {
+   "K": 1856,
+   "N": 61,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_neon",
+   "rel_err": 1.739e-07,
+   "pass": 1
+  },
+  {
+   "K": 1824,
+   "N": 21,
+   "kind": "c",
+   "k": 8,
+   "kernel": "gather",
+   "rel_err": 1.434e-06,
+   "pass": 1
+  },
+  {
+   "K": 1824,
+   "N": 21,
+   "kind": "c",
+   "k": 8,
+   "kernel": "tbl",
+   "rel_err": 3.077e-07,
+   "pass": 1
+  },
+  {
+   "K": 1824,
+   "N": 21,
+   "kind": "c",
+   "k": 8,
+   "kernel": "bucket",
+   "rel_err": 2.476e-07,
+   "pass": 1
+  },
+  {
+   "K": 1824,
+   "N": 21,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_scalar",
+   "rel_err": 2.234e-07,
+   "pass": 1
+  },
+  {
+   "K": 1824,
+   "N": 21,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_neon",
+   "rel_err": 1.745e-07,
+   "pass": 1
+  },
+  {
+   "K": 1824,
+   "N": 21,
+   "kind": "c",
+   "k": 16,
+   "kernel": "gather",
+   "rel_err": 6.401e-07,
+   "pass": 1
+  },
+  {
+   "K": 1824,
+   "N": 21,
+   "kind": "c",
+   "k": 16,
+   "kernel": "tbl",
+   "rel_err": 3.481e-07,
+   "pass": 1
+  },
+  {
+   "K": 1824,
+   "N": 21,
+   "kind": "c",
+   "k": 16,
+   "kernel": "bucket",
+   "rel_err": 2.245e-07,
+   "pass": 1
+  },
+  {
+   "K": 1824,
+   "N": 21,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_scalar",
+   "rel_err": 2.586e-07,
+   "pass": 1
+  },
+  {
+   "K": 1824,
+   "N": 21,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_neon",
+   "rel_err": 1.767e-07,
+   "pass": 1
+  },
+  {
+   "K": 1824,
+   "N": 21,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_scalar",
+   "rel_err": 2.393e-07,
+   "pass": 1
+  },
+  {
+   "K": 1824,
+   "N": 21,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_neon",
+   "rel_err": 1.62e-07,
+   "pass": 1
+  },
+  {
+   "K": 1504,
+   "N": 232,
+   "kind": "c",
+   "k": 8,
+   "kernel": "gather",
+   "rel_err": 8.028e-07,
+   "pass": 1
+  },
+  {
+   "K": 1504,
+   "N": 232,
+   "kind": "c",
+   "k": 8,
+   "kernel": "tbl",
+   "rel_err": 4.227e-07,
+   "pass": 1
+  },
+  {
+   "K": 1504,
+   "N": 232,
+   "kind": "c",
+   "k": 8,
+   "kernel": "bucket",
+   "rel_err": 4.53e-07,
+   "pass": 1
+  },
+  {
+   "K": 1504,
+   "N": 232,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_scalar",
+   "rel_err": 1.667e-07,
+   "pass": 1
+  },
+  {
+   "K": 1504,
+   "N": 232,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_neon",
+   "rel_err": 1.331e-07,
+   "pass": 1
+  },
+  {
+   "K": 1504,
+   "N": 232,
+   "kind": "c",
+   "k": 16,
+   "kernel": "gather",
+   "rel_err": 7.604e-07,
+   "pass": 1
+  },
+  {
+   "K": 1504,
+   "N": 232,
+   "kind": "c",
+   "k": 16,
+   "kernel": "tbl",
+   "rel_err": 4.334e-07,
+   "pass": 1
+  },
+  {
+   "K": 1504,
+   "N": 232,
+   "kind": "c",
+   "k": 16,
+   "kernel": "bucket",
+   "rel_err": 1.931e-07,
+   "pass": 1
+  },
+  {
+   "K": 1504,
+   "N": 232,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_scalar",
+   "rel_err": 2.212e-07,
+   "pass": 1
+  },
+  {
+   "K": 1504,
+   "N": 232,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_neon",
+   "rel_err": 1.229e-07,
+   "pass": 1
+  },
+  {
+   "K": 1504,
+   "N": 232,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_scalar",
+   "rel_err": 1.894e-07,
+   "pass": 1
+  },
+  {
+   "K": 1504,
+   "N": 232,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_neon",
+   "rel_err": 1.949e-07,
+   "pass": 1
+  },
+  {
+   "K": 224,
+   "N": 138,
+   "kind": "c",
+   "k": 8,
+   "kernel": "gather",
+   "rel_err": 3.266e-07,
+   "pass": 1
+  },
+  {
+   "K": 224,
+   "N": 138,
+   "kind": "c",
+   "k": 8,
+   "kernel": "tbl",
+   "rel_err": 1.532e-07,
+   "pass": 1
+  },
+  {
+   "K": 224,
+   "N": 138,
+   "kind": "c",
+   "k": 8,
+   "kernel": "bucket",
+   "rel_err": 2.342e-07,
+   "pass": 1
+  },
+  {
+   "K": 224,
+   "N": 138,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_scalar",
+   "rel_err": 1.542e-07,
+   "pass": 1
+  },
+  {
+   "K": 224,
+   "N": 138,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_neon",
+   "rel_err": 8.565e-08,
+   "pass": 1
+  },
+  {
+   "K": 224,
+   "N": 138,
+   "kind": "c",
+   "k": 16,
+   "kernel": "gather",
+   "rel_err": 5.484e-07,
+   "pass": 1
+  },
+  {
+   "K": 224,
+   "N": 138,
+   "kind": "c",
+   "k": 16,
+   "kernel": "tbl",
+   "rel_err": 1.746e-07,
+   "pass": 1
+  },
+  {
+   "K": 224,
+   "N": 138,
+   "kind": "c",
+   "k": 16,
+   "kernel": "bucket",
+   "rel_err": 1.426e-07,
+   "pass": 1
+  },
+  {
+   "K": 224,
+   "N": 138,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_scalar",
+   "rel_err": 1.027e-07,
+   "pass": 1
+  },
+  {
+   "K": 224,
+   "N": 138,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_neon",
+   "rel_err": 1.068e-07,
+   "pass": 1
+  },
+  {
+   "K": 224,
+   "N": 138,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_scalar",
+   "rel_err": 2.01e-07,
+   "pass": 1
+  },
+  {
+   "K": 224,
+   "N": 138,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_neon",
+   "rel_err": 6.532e-08,
+   "pass": 1
+  },
+  {
+   "K": 1632,
+   "N": 153,
+   "kind": "c",
+   "k": 8,
+   "kernel": "gather",
+   "rel_err": 7.86e-07,
+   "pass": 1
+  },
+  {
+   "K": 1632,
+   "N": 153,
+   "kind": "c",
+   "k": 8,
+   "kernel": "tbl",
+   "rel_err": 6.568e-07,
+   "pass": 1
+  },
+  {
+   "K": 1632,
+   "N": 153,
+   "kind": "c",
+   "k": 8,
+   "kernel": "bucket",
+   "rel_err": 4.524e-07,
+   "pass": 1
+  },
+  {
+   "K": 1632,
+   "N": 153,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_scalar",
+   "rel_err": 1.66e-07,
+   "pass": 1
+  },
+  {
+   "K": 1632,
+   "N": 153,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_neon",
+   "rel_err": 1.349e-07,
+   "pass": 1
+  },
+  {
+   "K": 1632,
+   "N": 153,
+   "kind": "c",
+   "k": 16,
+   "kernel": "gather",
+   "rel_err": 1.005e-06,
+   "pass": 1
+  },
+  {
+   "K": 1632,
+   "N": 153,
+   "kind": "c",
+   "k": 16,
+   "kernel": "tbl",
+   "rel_err": 4.771e-07,
+   "pass": 1
+  },
+  {
+   "K": 1632,
+   "N": 153,
+   "kind": "c",
+   "k": 16,
+   "kernel": "bucket",
+   "rel_err": 2.416e-07,
+   "pass": 1
+  },
+  {
+   "K": 1632,
+   "N": 153,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_scalar",
+   "rel_err": 3.223e-07,
+   "pass": 1
+  },
+  {
+   "K": 1632,
+   "N": 153,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_neon",
+   "rel_err": 1.921e-07,
+   "pass": 1
+  },
+  {
+   "K": 1632,
+   "N": 153,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_scalar",
+   "rel_err": 2.004e-07,
+   "pass": 1
+  },
+  {
+   "K": 1632,
+   "N": 153,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_neon",
+   "rel_err": 1.905e-07,
+   "pass": 1
+  },
+  {
+   "K": 1056,
+   "N": 170,
+   "kind": "c",
+   "k": 8,
+   "kernel": "gather",
+   "rel_err": 1.086e-06,
+   "pass": 1
+  },
+  {
+   "K": 1056,
+   "N": 170,
+   "kind": "c",
+   "k": 8,
+   "kernel": "tbl",
+   "rel_err": 4.345e-07,
+   "pass": 1
+  },
+  {
+   "K": 1056,
+   "N": 170,
+   "kind": "c",
+   "k": 8,
+   "kernel": "bucket",
+   "rel_err": 3.921e-07,
+   "pass": 1
+  },
+  {
+   "K": 1056,
+   "N": 170,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_scalar",
+   "rel_err": 1.279e-07,
+   "pass": 1
+  },
+  {
+   "K": 1056,
+   "N": 170,
+   "kind": "qh",
+   "bits": 3,
+   "kernel": "qh_neon",
+   "rel_err": 9.975e-08,
+   "pass": 1
+  },
+  {
+   "K": 1056,
+   "N": 170,
+   "kind": "c",
+   "k": 16,
+   "kernel": "gather",
+   "rel_err": 6.69e-07,
+   "pass": 1
+  },
+  {
+   "K": 1056,
+   "N": 170,
+   "kind": "c",
+   "k": 16,
+   "kernel": "tbl",
+   "rel_err": 2.286e-07,
+   "pass": 1
+  },
+  {
+   "K": 1056,
+   "N": 170,
+   "kind": "c",
+   "k": 16,
+   "kernel": "bucket",
+   "rel_err": 1.211e-07,
+   "pass": 1
+  },
+  {
+   "K": 1056,
+   "N": 170,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_scalar",
+   "rel_err": 1.836e-07,
+   "pass": 1
+  },
+  {
+   "K": 1056,
+   "N": 170,
+   "kind": "qh",
+   "bits": 4,
+   "kernel": "qh_neon",
+   "rel_err": 1.125e-07,
+   "pass": 1
+  },
+  {
+   "K": 1056,
+   "N": 170,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_scalar",
+   "rel_err": 1.704e-07,
+   "pass": 1
+  },
+  {
+   "K": 1056,
+   "N": 170,
+   "kind": "qh",
+   "bits": 8,
+   "kernel": "qh_neon",
+   "rel_err": 1.045e-07,
+   "pass": 1
+  }
+ ],
+ "shapes": 20,
+ "worst_rel_err": 1.434e-06,
+ "fails": 0,
+ "pass": 1,
+ "exit": 0
+}

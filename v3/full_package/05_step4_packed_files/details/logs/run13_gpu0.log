@@ -1,0 +1,7 @@
+### step4_v3.py --models tinystories-8m --kd F20_T25_orig --seed 1
+    eval set step0_rest: {'set': 'step0_rest', 'windows': 5888, 'tokens': 1507328, 'step0_windows': [512, 6399], 'target_tokens_set1': [1, 131072], 'target_tokens_set2': [131073, 1638400], 'identical_windows': 0, 'first512_equal_step0_windows': True, 'shared_boundary_token': 'token 131072 = last target of window 511 and first input of window 512'}
+    [kd] step  100  KL 0.2479  calib PPL 4.6833  val PPL 4.5802
+    [kd] step  200  KL 0.2009  calib PPL 4.4771  val PPL 4.3723
+    [kd] step  300  KL 0.1834  calib PPL 4.4271  val PPL 4.3297
+    [kd] tinystories-8m F20_T25_orig n3_k4v4_s4w124: saja 6,223,482 B (model 6,203,420), sajb 0 B (model 6,237,440), arena 0; PPL from file 4.3297 / unseen 5.0116; dW 0e+00; decoder argmax -1.0000 PPL 0.0000/0.0000; plan None; 42 s
+[kd] tinystories-8m F20_T25_orig seed 1: best step 300

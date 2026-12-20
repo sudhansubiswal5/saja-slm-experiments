@@ -1,0 +1,977 @@
+{
+  "scenario": "F20_T25",
+  "kind": "sweep",
+  "kv": "kv8",
+  "lut_device": "kaggle_cpu",
+  "F": 2439941.6,
+  "ram": Infinity,
+  "T": 0.957301,
+  "weights_in_ram": false,
+  "run": {
+    "cluster": true,
+    "scale": 4,
+    "lut": "kaggle_cpu",
+    "extra": true,
+    "both": true,
+    "hessian": false,
+    "scen": [
+      "rpi3bplus_kv8",
+      "esp32s3_kv8",
+      "esp32s3_kv4",
+      "F20_T25"
+    ],
+    "name": "on_gcc"
+  },
+  "methods": {
+    "uniform": null,
+    "uniform_cluster": null,
+    "ilp": {
+      "storage_bytes": 2420956,
+      "ram_bytes": 324864,
+      "latency_ms": 0.9432100000000001,
+      "S_pred": 0.8491770795730629,
+      "calib_ppl": 14.535444586028023,
+      "val_ppl": 14.88222961021273,
+      "dppl": 10.68489573027541,
+      "feasible": true,
+      "layers": [
+        {
+          "layer": -1,
+          "name": "w8",
+          "attn_bits": "",
+          "heads": "",
+          "mlp_bits": "",
+          "svd": "",
+          "head_bits": 8,
+          "attn_k": 0,
+          "mlp_k": 0,
+          "head_k": 0,
+          "n_cluster": 0,
+          "drop": false,
+          "S": 5.117745520870815e-05,
+          "storage_bytes": 443136,
+          "latency_ms": 0.082148,
+          "kv_bytes": 0
+        },
+        {
+          "layer": 0,
+          "name": "a8h3_m8",
+          "attn_bits": 8,
+          "heads": 3,
+          "mlp_bits": 8,
+          "svd": 0,
+          "head_bits": "",
+          "attn_k": 0,
+          "mlp_k": 0,
+          "head_k": 0,
+          "n_cluster": 0,
+          "drop": false,
+          "heads_removed": [
+            1,
+            2,
+            5
+          ],
+          "S": 0.06707444835948144,
+          "storage_bytes": 416256,
+          "latency_ms": 0.11663600000000002,
+          "kv_bytes": 50560
+        },
+        {
+          "layer": 1,
+          "name": "a8h3_mk16",
+          "attn_bits": 8,
+          "heads": 3,
+          "mlp_bits": null,
+          "svd": 0,
+          "head_bits": "",
+          "attn_k": 0,
+          "mlp_k": 16,
+          "head_k": 0,
+          "n_cluster": 1,
+          "drop": false,
+          "heads_removed": [
+            0,
+            3,
+            5
+          ],
+          "S": 0.07632409075101869,
+          "storage_bytes": 232128,
+          "latency_ms": 0.264735,
+          "kv_bytes": 50560
+        },
+        {
+          "layer": 2,
+          "name": "a8h3_m8r96",
+          "attn_bits": 8,
+          "heads": 3,
+          "mlp_bits": 8,
+          "svd": 96,
+          "head_bits": "",
+          "attn_k": 0,
+          "mlp_k": 0,
+          "head_k": 0,
+          "n_cluster": 0,
+          "drop": false,
+          "heads_removed": [
+            1,
+            2,
+            5
+          ],
+          "S": 0.21152285029417364,
+          "storage_bytes": 312576,
+          "latency_ms": 0.09926700000000001,
+          "kv_bytes": 50560
+        },
+        {
+          "layer": 3,
+          "name": "a8h2_m8r96",
+          "attn_bits": 8,
+          "heads": 2,
+          "mlp_bits": 8,
+          "svd": 96,
+          "head_bits": "",
+          "attn_k": 0,
+          "mlp_k": 0,
+          "head_k": 0,
+          "n_cluster": 0,
+          "drop": false,
+          "heads_removed": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "S": 0.21883328553438405,
+          "storage_bytes": 284928,
+          "latency_ms": 0.088381,
+          "kv_bytes": 34048
+        },
+        {
+          "layer": 4,
+          "name": "a4h2_m8r96",
+          "attn_bits": 4,
+          "heads": 2,
+          "mlp_bits": 8,
+          "svd": 96,
+          "head_bits": "",
+          "attn_k": 0,
+          "mlp_k": 0,
+          "head_k": 0,
+          "n_cluster": 0,
+          "drop": false,
+          "heads_removed": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "S": 0.23638603134234246,
+          "storage_bytes": 260352,
+          "latency_ms": 0.133985,
+          "kv_bytes": 34048
+        },
+        {
+          "layer": 5,
+          "name": "a8h5_m8",
+          "attn_bits": 8,
+          "heads": 5,
+          "mlp_bits": 8,
+          "svd": 0,
+          "head_bits": "",
+          "attn_k": 0,
+          "mlp_k": 0,
+          "head_k": 0,
+          "n_cluster": 0,
+          "drop": false,
+          "heads_removed": [
+            4
+          ],
+          "S": 0.03898519583645393,
+          "storage_bytes": 471552,
+          "latency_ms": 0.15805800000000003,
+          "kv_bytes": 83584
+        }
+      ],
+      "status": "optimal",
+      "solve_s": 5.496211051940918
+    },
+    "ilp_refined": {
+      "storage_bytes": 2427100,
+      "ram_bytes": 324864,
+      "latency_ms": 0.9566530000000001,
+      "S_pred": 0.8605687784749135,
+      "calib_ppl": 13.699489543140016,
+      "val_ppl": 13.8998206263782,
+      "dppl": 9.70248674644088,
+      "feasible": true,
+      "layers": [
+        {
+          "layer": -1,
+          "name": "w8",
+          "attn_bits": "",
+          "heads": "",
+          "mlp_bits": "",
+          "svd": "",
+          "head_bits": 8,
+          "attn_k": 0,
+          "mlp_k": 0,
+          "head_k": 0,
+          "n_cluster": 0,
+          "drop": false,
+          "S": 5.117745520870815e-05,
+          "storage_bytes": 443136,
+          "latency_ms": 0.082148,
+          "kv_bytes": 0
+        },
+        {
+          "layer": 0,
+          "name": "a8h3_m8",
+          "attn_bits": 8,
+          "heads": 3,
+          "mlp_bits": 8,
+          "svd": 0,
+          "head_bits": "",
+          "attn_k": 0,
+          "mlp_k": 0,
+          "head_k": 0,
+          "n_cluster": 0,
+          "drop": false,
+          "heads_removed": [
+            1,
+            2,
+            5
+          ],
+          "S": 0.06707444835948144,
+          "storage_bytes": 416256,
+          "latency_ms": 0.11663600000000002,
+          "kv_bytes": 50560
+        },
+        {
+          "layer": 1,
+          "name": "a8h3_mk16",
+          "attn_bits": 8,
+          "heads": 3,
+          "mlp_bits": null,
+          "svd": 0,
+          "head_bits": "",
+          "attn_k": 0,
+          "mlp_k": 16,
+          "head_k": 0,
+          "n_cluster": 1,
+          "drop": false,
+          "heads_removed": [
+            0,
+            3,
+            5
+          ],
+          "S": 0.07632409075101869,
+          "storage_bytes": 232128,
+          "latency_ms": 0.264735,
+          "kv_bytes": 50560
+        },
+        {
+          "layer": 2,
+          "name": "a8h3_m8r96",
+          "attn_bits": 8,
+          "heads": 3,
+          "mlp_bits": 8,
+          "svd": 96,
+          "head_bits": "",
+          "attn_k": 0,
+          "mlp_k": 0,
+          "head_k": 0,
+          "n_cluster": 0,
+          "drop": false,
+          "heads_removed": [
+            1,
+            2,
+            5
+          ],
+          "S": 0.21152285029417364,
+          "storage_bytes": 312576,
+          "latency_ms": 0.09926700000000001,
+          "kv_bytes": 50560
+        },
+        {
+          "layer": 3,
+          "name": "a8h2_m8",
+          "attn_bits": 8,
+          "heads": 2,
+          "mlp_bits": 8,
+          "svd": 0,
+          "head_bits": "",
+          "attn_k": 0,
+          "mlp_k": 0,
+          "head_k": 0,
+          "n_cluster": 0,
+          "drop": false,
+          "heads_removed": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "S": 0.097618657075469,
+          "storage_bytes": 388608,
+          "latency_ms": 0.10575000000000001,
+          "kv_bytes": 34048
+        },
+        {
+          "layer": 4,
+          "name": "a3h3_m8r64",
+          "attn_bits": 3,
+          "heads": 3,
+          "mlp_bits": 8,
+          "svd": 64,
+          "head_bits": "",
+          "attn_k": 0,
+          "mlp_k": 0,
+          "head_k": 0,
+          "n_cluster": 0,
+          "drop": false,
+          "heads_removed": [
+            0,
+            1,
+            3
+          ],
+          "S": 0.3140975129374275,
+          "storage_bytes": 190464,
+          "latency_ms": 0.151071,
+          "kv_bytes": 50560
+        },
+        {
+          "layer": 5,
+          "name": "a8h4_m8",
+          "attn_bits": 8,
+          "heads": 4,
+          "mlp_bits": 8,
+          "svd": 0,
+          "head_bits": "",
+          "attn_k": 0,
+          "mlp_k": 0,
+          "head_k": 0,
+          "n_cluster": 0,
+          "drop": false,
+          "heads_removed": [
+            0,
+            4
+          ],
+          "S": 0.09388004160213453,
+          "storage_bytes": 443904,
+          "latency_ms": 0.137046,
+          "kv_bytes": 67072
+        }
+      ]
+    },
+    "ilp_refined_both": {
+      "storage_bytes": 2427100,
+      "ram_bytes": 324864,
+      "latency_ms": 0.9566530000000001,
+      "S_pred": 0.8605687784749135,
+      "calib_ppl": 13.699489581468116,
+      "val_ppl": 13.899820684631674,
+      "dppl": 9.702486804694354,
+      "feasible": true,
+      "layers": [
+        {
+          "layer": -1,
+          "name": "w8",
+          "attn_bits": "",
+          "heads": "",
+          "mlp_bits": "",
+          "svd": "",
+          "head_bits": 8,
+          "attn_k": 0,
+          "mlp_k": 0,
+          "head_k": 0,
+          "n_cluster": 0,
+          "drop": false,
+          "S": 5.117745520870815e-05,
+          "storage_bytes": 443136,
+          "latency_ms": 0.082148,
+          "kv_bytes": 0
+        },
+        {
+          "layer": 0,
+          "name": "a8h3_m8",
+          "attn_bits": 8,
+          "heads": 3,
+          "mlp_bits": 8,
+          "svd": 0,
+          "head_bits": "",
+          "attn_k": 0,
+          "mlp_k": 0,
+          "head_k": 0,
+          "n_cluster": 0,
+          "drop": false,
+          "heads_removed": [
+            1,
+            2,
+            5
+          ],
+          "S": 0.06707444835948144,
+          "storage_bytes": 416256,
+          "latency_ms": 0.11663600000000002,
+          "kv_bytes": 50560
+        },
+        {
+          "layer": 1,
+          "name": "a8h3_mk16",
+          "attn_bits": 8,
+          "heads": 3,
+          "mlp_bits": null,
+          "svd": 0,
+          "head_bits": "",
+          "attn_k": 0,
+          "mlp_k": 16,
+          "head_k": 0,
+          "n_cluster": 1,
+          "drop": false,
+          "heads_removed": [
+            0,
+            3,
+            5
+          ],
+          "S": 0.07632409075101869,
+          "storage_bytes": 232128,
+          "latency_ms": 0.264735,
+          "kv_bytes": 50560
+        },
+        {
+          "layer": 2,
+          "name": "a8h3_m8r96",
+          "attn_bits": 8,
+          "heads": 3,
+          "mlp_bits": 8,
+          "svd": 96,
+          "head_bits": "",
+          "attn_k": 0,
+          "mlp_k": 0,
+          "head_k": 0,
+          "n_cluster": 0,
+          "drop": false,
+          "heads_removed": [
+            1,
+            2,
+            5
+          ],
+          "S": 0.21152285029417364,
+          "storage_bytes": 312576,
+          "latency_ms": 0.09926700000000001,
+          "kv_bytes": 50560
+        },
+        {
+          "layer": 3,
+          "name": "a8h2_m8",
+          "attn_bits": 8,
+          "heads": 2,
+          "mlp_bits": 8,
+          "svd": 0,
+          "head_bits": "",
+          "attn_k": 0,
+          "mlp_k": 0,
+          "head_k": 0,
+          "n_cluster": 0,
+          "drop": false,
+          "heads_removed": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "S": 0.097618657075469,
+          "storage_bytes": 388608,
+          "latency_ms": 0.10575000000000001,
+          "kv_bytes": 34048
+        },
+        {
+          "layer": 4,
+          "name": "a3h3_m8r64",
+          "attn_bits": 3,
+          "heads": 3,
+          "mlp_bits": 8,
+          "svd": 64,
+          "head_bits": "",
+          "attn_k": 0,
+          "mlp_k": 0,
+          "head_k": 0,
+          "n_cluster": 0,
+          "drop": false,
+          "heads_removed": [
+            0,
+            1,
+            3
+          ],
+          "S": 0.3140975129374275,
+          "storage_bytes": 190464,
+          "latency_ms": 0.151071,
+          "kv_bytes": 50560
+        },
+        {
+          "layer": 5,
+          "name": "a8h4_m8",
+          "attn_bits": 8,
+          "heads": 4,
+          "mlp_bits": 8,
+          "svd": 0,
+          "head_bits": "",
+          "attn_k": 0,
+          "mlp_k": 0,
+          "head_k": 0,
+          "n_cluster": 0,
+          "drop": false,
+          "heads_removed": [
+            0,
+            4
+          ],
+          "S": 0.09388004160213453,
+          "storage_bytes": 443904,
+          "latency_ms": 0.137046,
+          "kv_bytes": 67072
+        }
+      ]
+    }
+  },
+  "n_options": 2820,
+  "n_options_after_pruning": 1225,
+  "act_bytes": 21504,
+  "ilp": {
+    "status": "optimal",
+    "objective": 0.8491770795730641,
+    "solve_s": 5.496211051940918,
+    "solver": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]"
+  },
+  "refine_log": [
+    {
+      "round": 0,
+      "move": "ilp",
+      "calib_ppl": 14.535444659228471,
+      "alloc": [
+        "w8",
+        "a8h3_m8",
+        "a8h3_mk16",
+        "a8h3_m8r96",
+        "a8h2_m8r96",
+        "a4h2_m8r96",
+        "a8h5_m8"
+      ]
+    },
+    {
+      "round": 1,
+      "alpha": [
+        0.25,
+        1.252,
+        1.204,
+        0.993,
+        1.07,
+        0.824,
+        0.875
+      ],
+      "layer_damage": {
+        "-1": -0.00733,
+        "0": 1.8123,
+        "1": 1.98306,
+        "2": 4.53149,
+        "3": 5.05233,
+        "4": 4.20447,
+        "5": 0.73565
+      },
+      "candidates": 4,
+      "move": "ilp_corrected",
+      "calib_ppl": 13.69948959296655,
+      "alloc": [
+        "w8",
+        "a8h3_m8",
+        "a8h3_mk16",
+        "a8h3_m8r96",
+        "a8h2_m8",
+        "a3h3_m8r64",
+        "a8h4_m8"
+      ]
+    },
+    {
+      "round": 2,
+      "alpha": [
+        0.25,
+        1.31,
+        1.323,
+        1.029,
+        1.507,
+        0.77,
+        0.692
+      ],
+      "layer_damage": {
+        "-1": -0.00546,
+        "0": 1.66399,
+        "1": 1.91241,
+        "2": 4.12195,
+        "3": 2.78565,
+        "4": 4.58088,
+        "5": 1.22937
+      },
+      "candidates": 4,
+      "move": "none (no candidate improves calibration PPL)",
+      "calib_ppl": 13.69948959296655
+    }
+  ],
+  "both_info": {
+    "winner": "A",
+    "pA": 13.69948959296655,
+    "pB": 14.16873622406543,
+    "p_off": 15.94243365120543,
+    "reinserted": [],
+    "B_note": null
+  },
+  "refine_log_B": [
+    {
+      "round": 0,
+      "move": "ilp",
+      "calib_ppl": 15.942433588760736,
+      "alloc": [
+        "w8",
+        "a8h3_m8",
+        "a8h3_m8r96",
+        "a8h4_m8",
+        "a8h2_m8r96",
+        "a8h2_m4r64",
+        "a4h4_m8"
+      ]
+    },
+    {
+      "round": 1,
+      "alpha": [
+        0.25,
+        1.222,
+        1.045,
+        1.102,
+        1.18,
+        0.856,
+        0.811
+      ],
+      "layer_damage": {
+        "-1": -0.00283,
+        "0": 1.67918,
+        "1": 4.51257,
+        "2": 0.98249,
+        "3": 5.29078,
+        "4": 6.03757,
+        "5": 1.63258
+      },
+      "candidates": 4,
+      "move": "ilp_corrected",
+      "calib_ppl": 14.372263016116138,
+      "alloc": [
+        "w8",
+        "a8h3_m8",
+        "a8h3_mk16",
+        "a8h3_m8",
+        "a8h2_m8",
+        "a3h3_m8r96",
+        "a8h4_m8r64"
+      ]
+    },
+    {
+      "round": 2,
+      "alpha": [
+        5.244,
+        1.175,
+        1.329,
+        1.47,
+        1.551,
+        0.906,
+        0.692
+      ],
+      "layer_damage": {
+        "-1": 0.00532,
+        "0": 1.56305,
+        "1": 2.0106,
+        "2": 2.55876,
+        "3": 3.00135,
+        "4": 3.76125,
+        "5": 5.01383
+      },
+      "candidates": 4,
+      "move": "ilp_corrected",
+      "calib_ppl": 14.16873622406543,
+      "alloc": [
+        "w8",
+        "a8h3_mk16",
+        "a8h4_m8",
+        "a8h5_m8",
+        "a8h4_m8",
+        "a8h2_m8r64",
+        "a8h4_m8r32"
+      ]
+    },
+    {
+      "round": 3,
+      "alpha": [
+        3.618,
+        0.922,
+        0.941,
+        1.099,
+        1.729,
+        1.109,
+        0.883
+      ],
+      "layer_damage": {
+        "-1": 0.00275,
+        "0": 0.99135,
+        "1": 0.51356,
+        "2": 0.23441,
+        "3": 0.96528,
+        "4": 5.57779,
+        "5": 6.48942
+      },
+      "candidates": 4,
+      "move": "none (no candidate improves calibration PPL)",
+      "calib_ppl": 14.16873622406543
+    }
+  ],
+  "refine_log_off": [
+    {
+      "round": 0,
+      "move": "ilp",
+      "calib_ppl": 17.906237565221126,
+      "alloc": [
+        "w8",
+        "a3h3_m8",
+        "a8h3_m8r96",
+        "a4h4_m8r96",
+        "a8h2_m8r96",
+        "a4h2_m8r96",
+        "a8h5_m8"
+      ]
+    },
+    {
+      "round": 1,
+      "alpha": [
+        0.25,
+        1.038,
+        1.045,
+        1.162,
+        1.023,
+        0.819,
+        0.942
+      ],
+      "layer_damage": {
+        "-1": -0.01176,
+        "0": 2.29175,
+        "1": 6.04908,
+        "2": 5.46815,
+        "3": 6.14889,
+        "4": 5.31428,
+        "5": 1.00905
+      },
+      "candidates": 4,
+      "move": "ilp_corrected",
+      "calib_ppl": 15.94243365120543,
+      "alloc": [
+        "w8",
+        "a8h3_m8",
+        "a8h3_m8r96",
+        "a8h4_m8",
+        "a8h2_m8r96",
+        "a8h2_m4r64",
+        "a4h4_m8"
+      ]
+    },
+    {
+      "round": 2,
+      "alpha": [
+        0.25,
+        1.222,
+        1.045,
+        1.102,
+        1.18,
+        0.856,
+        0.811
+      ],
+      "layer_damage": {
+        "-1": -0.00283,
+        "0": 1.67918,
+        "1": 4.51257,
+        "2": 0.98249,
+        "3": 5.29078,
+        "4": 6.03757,
+        "5": 1.63258
+      },
+      "candidates": 4,
+      "move": "none (no candidate improves calibration PPL)",
+      "calib_ppl": 15.94243365120543
+    }
+  ],
+  "base_val_ppl": 4.19733387993732,
+  "base_calib_ppl": 4.284319871837579,
+  "scenario_s": 145.06239581108093,
+  "solves": [
+    {
+      "tag": "on_gcc/F20_T25",
+      "n_vars": 1225,
+      "n_groups": 7,
+      "k": 1,
+      "n_excluded": 0,
+      "status": [
+        "optimal"
+      ],
+      "solve_s": [
+        5.4962
+      ],
+      "wall_s": 5.531
+    },
+    {
+      "tag": "on_gcc/F20_T25",
+      "n_vars": 1225,
+      "n_groups": 7,
+      "k": 4,
+      "n_excluded": 1,
+      "status": [
+        "optimal",
+        "optimal",
+        "optimal",
+        "optimal"
+      ],
+      "solve_s": [
+        2.597,
+        2.0713,
+        4.1085,
+        3.02
+      ],
+      "wall_s": 11.8442
+    },
+    {
+      "tag": "on_gcc/F20_T25",
+      "n_vars": 1225,
+      "n_groups": 7,
+      "k": 4,
+      "n_excluded": 5,
+      "status": [
+        "optimal",
+        "optimal",
+        "optimal",
+        "optimal"
+      ],
+      "solve_s": [
+        0.8657,
+        1.2713,
+        0.7124,
+        1.8647
+      ],
+      "wall_s": 4.77
+    },
+    {
+      "tag": "on_gcc/F20_T25",
+      "n_vars": 1215,
+      "n_groups": 7,
+      "k": 1,
+      "n_excluded": 0,
+      "status": [
+        "optimal"
+      ],
+      "solve_s": [
+        5.9895
+      ],
+      "wall_s": 6.0241
+    },
+    {
+      "tag": "on_gcc/F20_T25",
+      "n_vars": 1215,
+      "n_groups": 7,
+      "k": 4,
+      "n_excluded": 1,
+      "status": [
+        "optimal",
+        "optimal",
+        "optimal",
+        "optimal"
+      ],
+      "solve_s": [
+        5.8764,
+        2.8809,
+        4.0886,
+        3.7765
+      ],
+      "wall_s": 16.6618
+    },
+    {
+      "tag": "on_gcc/F20_T25",
+      "n_vars": 1215,
+      "n_groups": 7,
+      "k": 4,
+      "n_excluded": 5,
+      "status": [
+        "optimal",
+        "optimal",
+        "optimal",
+        "optimal"
+      ],
+      "solve_s": [
+        3.3471,
+        3.6573,
+        3.5596,
+        3.2623
+      ],
+      "wall_s": 13.8915
+    },
+    {
+      "tag": "on_gcc/F20_T25",
+      "n_vars": 1225,
+      "n_groups": 7,
+      "k": 4,
+      "n_excluded": 1,
+      "status": [
+        "optimal",
+        "optimal",
+        "optimal",
+        "optimal"
+      ],
+      "solve_s": [
+        6.2252,
+        4.6959,
+        4.5003,
+        5.7203
+      ],
+      "wall_s": 21.1814
+    },
+    {
+      "tag": "on_gcc/F20_T25",
+      "n_vars": 1225,
+      "n_groups": 7,
+      "k": 4,
+      "n_excluded": 5,
+      "status": [
+        "optimal",
+        "optimal",
+        "optimal",
+        "optimal"
+      ],
+      "solve_s": [
+        0.995,
+        0.6724,
+        0.7805,
+        0.7443
+      ],
+      "wall_s": 3.2475
+    },
+    {
+      "tag": "on_gcc/F20_T25",
+      "n_vars": 1225,
+      "n_groups": 7,
+      "k": 4,
+      "n_excluded": 9,
+      "status": [
+        "optimal",
+        "optimal",
+        "optimal",
+        "optimal"
+      ],
+      "solve_s": [
+        5.6508,
+        4.9806,
+        4.7272,
+        7.7038
+      ],
+      "wall_s": 23.1176
+    }
+  ]
+}

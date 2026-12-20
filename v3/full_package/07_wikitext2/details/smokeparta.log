@@ -1,0 +1,13 @@
+  tinystories-1m fp32                             stories 5.57533 (recorded diff 1.6e-08)  wiki PPL 481.9749 KL 0.0000 agree 1.0000
+  tinystories-1m uniform_w4                       stories 6.29949 (recorded diff 3.1e-09)  wiki PPL 564.7056 KL 0.2648 agree 0.6447
+  tinystories-1m uniform_k16                      stories 6.40519 (recorded diff 2.5e-08)  wiki PPL 524.5294 KL 0.2904 agree 0.6329
+  tinystories-1m off/F15/saja                     stories 7.22696 (recorded diff -2.0e-08)  wiki PPL 582.5716 KL 0.5448 agree 0.5161
+  tinystories-1m on/F15/saja                      stories 6.24498 (recorded diff -8.1e-09)  wiki PPL 500.0377 KL 0.2557 agree 0.6602
+  tinystories-1m file/F15_tf                      stories 7.22003 (recorded diff 4.7e-09)  wiki PPL 582.3744 KL 0.5446 agree 0.5160
+  tinystories-1m file/F15_tf|fp32cache            stories 7.22696 (recorded diff 9.0e-09)  wiki PPL 582.5716 KL 0.5448 agree 0.5161
+  tinystories-1m file/F15_kd                      stories 5.95410 (recorded diff 1.2e-08)  wiki PPL 515.9912 KL 0.2355 agree 0.6837
+  tinystories-1m file/F15_kd|fp32cache            stories 5.97642 (recorded diff None)  wiki PPL 516.2444 KL 0.2357 agree 0.6842
+  tinystories-1m file/on_F15                      stories 6.25422 (recorded diff 3.7e-08)  wiki PPL 500.0802 KL 0.2557 agree 0.6600
+  tinystories-1m file/on_F15|fp32cache            stories 6.24498 (recorded diff -8.5e-09)  wiki PPL 500.0377 KL 0.2557 agree 0.6602
+=== part A tinystories-1m: 3 files, C4 {'compared': 10, 'max_abs_diff': 3.7186991264093194e-08, 'ok': True, 'no_record': ['file/F15_kd|fp32cache']}, 26.7 s
+DONE

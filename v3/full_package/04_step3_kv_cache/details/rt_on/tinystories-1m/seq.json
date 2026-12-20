@@ -1,0 +1,293 @@
+{
+ "model": "tinystories-1m",
+ "run": "rt_on",
+ "weights_then_cache": {
+  "names": [
+   "w32",
+   "a32h4_m32",
+   "a32h4_m32",
+   "a32h4_m32",
+   "a32h4_m32"
+  ],
+  "clustered": [],
+  "winner": "A",
+  "candidates": [
+   {
+    "scheme": "n3_k4v4_s4w60",
+    "kv_bytes": 45824,
+    "ram_bytes": 59904,
+    "file_bytes": 4280256,
+    "fits": true,
+    "ppl": {
+     "calib": 6.274896757559989,
+     "eval": 5.865977156612148,
+     "rest": 6.781993144207926,
+     "cstream": 6.661744914939001
+    }
+   },
+   {
+    "scheme": "n3_k4v8_s4w60",
+    "kv_bytes": 61184,
+    "ram_bytes": 75264,
+    "file_bytes": 4280256,
+    "fits": true,
+    "ppl": {
+     "calib": 6.227359365605457,
+     "eval": 5.828570050099743,
+     "rest": 6.735920131597371,
+     "cstream": 6.6172846137574055
+    }
+   },
+   {
+    "scheme": "n3_k4v4_s4w124",
+    "kv_bytes": 83712,
+    "ram_bytes": 98816,
+    "file_bytes": 4288448,
+    "fits": true,
+    "ppl": {
+     "calib": 5.878726923370591,
+     "eval": 5.701758884364246,
+     "rest": 6.569812766961765,
+     "cstream": 6.479538450637422
+    }
+   },
+   {
+    "scheme": "n3_k4v8_s4w124",
+    "kv_bytes": 115456,
+    "ram_bytes": 130560,
+    "file_bytes": 4288448,
+    "fits": true,
+    "ppl": {
+     "calib": 5.835279338053066,
+     "eval": 5.66711519295523,
+     "rest": 6.526677255049322,
+     "cstream": 6.4411585116748515
+    }
+   },
+   {
+    "scheme": "n3_k4v4_s4w252",
+    "kv_bytes": 159488,
+    "ram_bytes": 176640,
+    "file_bytes": 4304832,
+    "fits": true,
+    "ppl": {
+     "calib": 5.81174535525173,
+     "eval": 5.689178025012504,
+     "rest": 6.552160230550039,
+     "cstream": 6.462979199906979
+    }
+   },
+   {
+    "scheme": "n6_k8v8_s4w124",
+    "kv_bytes": 145152,
+    "ram_bytes": 160256,
+    "file_bytes": 4288192,
+    "fits": true,
+    "ppl": {
+     "calib": 5.766017863490345,
+     "eval": 5.5990596304384574,
+     "rest": 6.447736753221388,
+     "cstream": 6.352569724651568
+    }
+   },
+   {
+    "scheme": "n6_k8v8_s4w252",
+    "kv_bytes": 284416,
+    "ram_bytes": 301568,
+    "file_bytes": 4304576,
+    "fits": true,
+    "ppl": {
+     "calib": 5.702509875081562,
+     "eval": 5.581796739054732,
+     "rest": 6.426943096609576,
+     "cstream": 6.330938037141083
+    }
+   },
+   {
+    "scheme": "n6_k4v8_s4w252",
+    "kv_bytes": 224000,
+    "ram_bytes": 241152,
+    "file_bytes": 4304832,
+    "fits": true,
+    "ppl": {
+     "calib": 5.768938404199201,
+     "eval": 5.652813655648716,
+     "rest": 6.5088492583515185,
+     "cstream": 6.422198431359542
+    }
+   }
+  ],
+  "selected": "n6_k8v8_s4w252",
+  "ppl": {
+   "calib": 5.702509875081562,
+   "eval": 5.581796739054732,
+   "rest": 6.426943096609576,
+   "cstream": 6.330938037141083
+  },
+  "file_bytes": 4304576,
+  "ram_bytes": 301568
+ },
+ "cache_then_weights": {
+  "schemes": [
+   {
+    "scheme": "n3_k4v4_s4w60",
+    "ram_all_heads": 59904,
+    "fits": true,
+    "fp32_with_kv": 6.274896748782112
+   },
+   {
+    "scheme": "n3_k4v8_s4w60",
+    "ram_all_heads": 75264,
+    "fits": true,
+    "fp32_with_kv": 6.227359323790846
+   },
+   {
+    "scheme": "n3_k4v4_s4w124",
+    "ram_all_heads": 98816,
+    "fits": true,
+    "fp32_with_kv": 5.8787269003442875
+   },
+   {
+    "scheme": "n3_k4v8_s4w124",
+    "ram_all_heads": 130560,
+    "fits": true,
+    "fp32_with_kv": 5.835279313564363
+   },
+   {
+    "scheme": "n3_k4v4_s4w252",
+    "ram_all_heads": 176640,
+    "fits": true,
+    "fp32_with_kv": 5.811745340617765
+   },
+   {
+    "scheme": "n6_k8v8_s4w124",
+    "ram_all_heads": 160256,
+    "fits": true,
+    "fp32_with_kv": 5.766017874782762
+   },
+   {
+    "scheme": "n6_k8v8_s4w252",
+    "ram_all_heads": 301568,
+    "fits": true,
+    "fp32_with_kv": 5.702509868699824
+   },
+   {
+    "scheme": "n6_k4v8_s4w252",
+    "ram_all_heads": 241152,
+    "fits": true,
+    "fp32_with_kv": 5.768938386444985
+   }
+  ],
+  "selected": "n6_k8v8_s4w252",
+  "names": [
+   "w32",
+   "a32h4_m32",
+   "a32h4_m32",
+   "a32h4_m32",
+   "a32h4_m32"
+  ],
+  "ppl": {
+   "calib": 5.702509883058734,
+   "eval": 5.581796739054732,
+   "rest": 6.42694309244571,
+   "cstream": 6.330938051247748
+  }
+ },
+ "joint": {
+  "selected": "n6_k8v8_s4w252",
+  "names": [
+   "w32",
+   "a32h4_m32",
+   "a32h4_m32",
+   "a32h4_m32",
+   "a32h4_m32"
+  ],
+  "ppl": {
+   "calib": 5.702509883058734,
+   "eval": 5.581796739054732,
+   "rest": 6.42694309244571,
+   "cstream": 6.330938051247748
+  }
+ },
+ "solves": [
+  {
+   "n_vars": 469,
+   "k": 1,
+   "n_excluded": 0,
+   "status": [
+    "optimal"
+   ],
+   "solve_s": [
+    0.0143
+   ],
+   "wall_s": 0.1439
+  },
+  {
+   "n_vars": 469,
+   "k": 4,
+   "n_excluded": 1,
+   "status": [
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal"
+   ],
+   "solve_s": [
+    0.0076,
+    0.0028,
+    0.0087,
+    0.0036
+   ],
+   "wall_s": 0.0428
+  },
+  {
+   "n_vars": 342,
+   "k": 1,
+   "n_excluded": 0,
+   "status": [
+    "optimal"
+   ],
+   "solve_s": [
+    0.0065
+   ],
+   "wall_s": 0.0166
+  },
+  {
+   "n_vars": 342,
+   "k": 4,
+   "n_excluded": 1,
+   "status": [
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal"
+   ],
+   "solve_s": [
+    0.0069,
+    0.0023,
+    0.0083,
+    0.0031
+   ],
+   "wall_s": 0.0338
+  },
+  {
+   "n_vars": 469,
+   "k": 4,
+   "n_excluded": 1,
+   "status": [
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal"
+   ],
+   "solve_s": [
+    0.007,
+    0.0027,
+    0.0101,
+    0.0035
+   ],
+   "wall_s": 0.0391
+  }
+ ],
+ "seconds": 88.98921728134155
+}

@@ -1,0 +1,272 @@
+{
+ "A1": {
+  "verdict": "corrected",
+  "files": 25,
+  "files_with_feature": {
+   "dropped_blocks": 1,
+   "pruned_heads": 13,
+   "svd": 5,
+   "int8": 15,
+   "int4": 16,
+   "int3": 10,
+   "fp32": 5,
+   "k4_outliers": 14,
+   "k8": 11,
+   "full_cache": 3
+  }
+ },
+ "A2": {
+  "verdict": "corrected",
+  "files": 42,
+  "saja_equals_its_model": 0,
+  "saja_equals_weights_only": 0,
+  "saja_equals_runtime_file": 0,
+  "blobs_plus_28_equal_weights_only": 42,
+  "sajb_equals_runtime_file": 42,
+  "saja_minus_weights_only": [
+   5318,
+   22489
+  ]
+ },
+ "A3": {
+  "verdict": "supported",
+  "files": 52,
+  "sizes_equal": true,
+  "decoded": 52,
+  "max_abs_dppl": 0.0007003018563707109,
+  "min_greedy": 0.9959259033203125,
+  "over_0_001": [],
+  "errors": [],
+  "mcu_files_fit": [
+   [
+    "training_free",
+    "tinystories-1m",
+    "esp32s3",
+    4304576,
+    291984,
+    true
+   ],
+   [
+    "training_free",
+    "tinystories-3m",
+    "esp32s3",
+    5870272,
+    265376,
+    true
+   ],
+   [
+    "training_free",
+    "tinystories-8m",
+    "esp32s3",
+    6234816,
+    306896,
+    true
+   ],
+   [
+    "kd",
+    "tinystories-8m",
+    "esp32s3",
+    6234816,
+    306896,
+    true
+   ],
+   [
+    "clustered",
+    "tinystories-8m",
+    "on_esp32s3",
+    6277376,
+    276864,
+    true
+   ]
+  ],
+  "build": {
+   "compiler": "clang version 22.1.8",
+   "command": "-m ziglang cc -O3 -std=gnu11 -ffp-contract=off -fno-sanitize=undefined main.c saja.c kernels_scalar.c neon_stub_x86.c -o /kaggle/working/saja_x86 -lm"
+  }
+ },
+ "A4": {
+  "verdict": "supported for .saja; .sajb bytes not checked (only on the Pi)",
+  "recorded": 74,
+  "kinds": "f32 / q (INT8, 4, 3) / u8 only",
+  "git": {
+   "step_4/results": {
+    "last_commit": "940c3c1 2026-11-11 23:31:32 +0530 SAJA experiments: steps 0-6 results, Pi runtime and scripts, README",
+    "uncommitted_changes": "none"
+   },
+   "step_6/results": {
+    "last_commit": "ce10412 2026-11-11 23:51:37 +0530 Step 6: add completed Raspberry Pi re-validation results",
+    "uncommitted_changes": "none"
+   },
+   "step_6/results_kl": {
+    "last_commit": "not committed",
+    "uncommitted_changes": "?? step_6/results_kl/"
+   }
+  },
+  "sajb_pi": {
+   "exports": 38,
+   "matched": 38,
+   "size_equals_runtime_file_model": 38,
+   "saja_files_never_exported": {
+    "step4": 0,
+    "step6": 1,
+    "step6kl": 35
+   }
+  }
+ },
+ "A5": {
+  "verdict": "descriptive",
+  "recorded_sajb_clustering": {
+   "files": 26,
+   "with_clustered_tensors": 13,
+   "with_fp16_scales": 11,
+   "versions": {
+    "2": 25,
+    "1": 1
+   },
+   "size_ok": 26,
+   "other_sajb_files_in_results": 0
+  },
+  "v3_8m_mcu_bytes": 6277376,
+  "step3_computed": 6277376,
+  "equal": true,
+  "arena": 276864
+ },
+ "A6": {
+  "verdict": "corrected",
+  "range_v3": [
+   31.453950720009196,
+   85.86475552641089
+  ],
+  "recorded_step6kl": [
+   76.6,
+   92.5
+  ],
+  "rows": [
+   {
+    "scenario": "F12",
+    "model": "tinystories-1m",
+    "config": "F12",
+    "eval_set": "step1_512",
+    "gap_closed_percent": 85.86475552641089,
+    "diff": -9.189704422530038,
+    "ci_lo": -9.468335319099495,
+    "ci_hi": -8.932167524831677
+   },
+   {
+    "scenario": "F12",
+    "model": "tinystories-1m",
+    "config": "F12",
+    "eval_set": "step0_rest",
+    "gap_closed_percent": 85.78969202037715,
+    "diff": -10.479439085578424,
+    "ci_lo": -10.572802515832612,
+    "ci_hi": -10.388487330182397
+   },
+   {
+    "scenario": "F20_T25",
+    "model": "tinystories-1m",
+    "config": "F20_T25",
+    "eval_set": "step1_512",
+    "gap_closed_percent": 75.47433528759461,
+    "diff": -0.5345973387342315,
+    "ci_lo": -0.5587881936870478,
+    "ci_hi": -0.5122040690929083
+   },
+   {
+    "scenario": "F20_T25",
+    "model": "tinystories-1m",
+    "config": "F20_T25",
+    "eval_set": "step0_rest",
+    "gap_closed_percent": 76.59418525552739,
+    "diff": -0.6143889334059782,
+    "ci_lo": -0.6227040340533313,
+    "ci_hi": -0.6066797162620701
+   },
+   {
+    "scenario": "F12",
+    "model": "tinystories-3m",
+    "config": "F12",
+    "eval_set": "step1_512",
+    "gap_closed_percent": 81.82360426137326,
+    "diff": -3.323017632676912,
+    "ci_lo": -3.4243685366520817,
+    "ci_hi": -3.2302479220251072
+   },
+   {
+    "scenario": "F12",
+    "model": "tinystories-3m",
+    "config": "F12",
+    "eval_set": "step0_rest",
+    "gap_closed_percent": 82.18111732233326,
+    "diff": -3.8565418468897352,
+    "ci_lo": -3.8919821913474095,
+    "ci_hi": -3.8230122527189687
+   },
+   {
+    "scenario": "F20_T25",
+    "model": "tinystories-3m",
+    "config": "F20",
+    "eval_set": "step1_512",
+    "gap_closed_percent": 52.50025800648724,
+    "diff": -0.1275877230729332,
+    "ci_lo": -0.13698613309951665,
+    "ci_hi": -0.11844149551989079
+   },
+   {
+    "scenario": "F20_T25",
+    "model": "tinystories-3m",
+    "config": "F20",
+    "eval_set": "step0_rest",
+    "gap_closed_percent": 52.33877314425524,
+    "diff": -0.14543325605489876,
+    "ci_lo": -0.1489648546738645,
+    "ci_hi": -0.14208070005911244
+   },
+   {
+    "scenario": "F12",
+    "model": "tinystories-8m",
+    "config": "F12",
+    "eval_set": "step1_512",
+    "gap_closed_percent": 76.53681163414532,
+    "diff": -1.288097906494023,
+    "ci_lo": -1.3269791176583923,
+    "ci_hi": -1.2491868302557518
+   },
+   {
+    "scenario": "F12",
+    "model": "tinystories-8m",
+    "config": "F12",
+    "eval_set": "step0_rest",
+    "gap_closed_percent": 76.00010269994686,
+    "diff": -1.420738828324141,
+    "ci_lo": -1.4333897807419298,
+    "ci_hi": -1.407408983396405
+   },
+   {
+    "scenario": "F20_T25",
+    "model": "tinystories-8m",
+    "config": "F20",
+    "eval_set": "step1_512",
+    "gap_closed_percent": 31.453950720009196,
+    "diff": -0.046790563413643405,
+    "ci_lo": -0.053532968235637544,
+    "ci_hi": -0.03962422318935836
+   },
+   {
+    "scenario": "F20_T25",
+    "model": "tinystories-8m",
+    "config": "F20",
+    "eval_set": "step0_rest",
+    "gap_closed_percent": 31.442720880425917,
+    "diff": -0.05315843269866605,
+    "ci_lo": -0.055606284285246034,
+    "ci_hi": -0.05077263991452798
+   }
+  ]
+ },
+ "A7": {
+  "verdict": "descriptive",
+  "kd_files": 17,
+  "kd_file_equal_to_a_training_free_file": 0
+ }
+}

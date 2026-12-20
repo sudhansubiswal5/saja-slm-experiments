@@ -1,0 +1,5 @@
+### step3_v3.py --models tinystories-8m --mcu rt_on --schemes n3_k4v4_s4w252 n6_k8v8_full
+    eval set step0_rest: {'set': 'step0_rest', 'windows': 5888, 'tokens': 1507328, 'step0_windows': [512, 6399], 'target_tokens_set1': [1, 131072], 'target_tokens_set2': [131073, 1638400], 'identical_windows': 0, 'first512_equal_step0_windows': True, 'shared_boundary_token': 'token 131072 = last target of window 511 and first input of window 512'}
+=== rt_on tinystories-8m: base calib 3.640513 eval 3.563890 rest 4.160886 cstream 4.127789
+[D] rt_on tinystories-8m n3_k4v4_s4w252     file 6,291,264 (ok) RAM 317.5 KB calib 6.8248 eval 7.2138 rest 7.9471 cstream 7.7976 win A clust 2 [w8 a8h1_m4 a8h3_m8 a8h1_m8 a8h7_mk16 a8h7_m8 a8h5_m8 a8h2_mk16 a8h2_m8 a8h2_m8] 476 s
+[D] rt_on tinystories-8m n6_k8v8_full       file 6,214,080 (ok) RAM 316.6 KB calib 12.8796 eval 13.5918 rest 14.7295 cstream 14.4005 win A clust 0 [w8 a8h1_m4 a8h1_m4 a8h1_m8 a8h3_m8 a8h4_m8 a8h3_m8 a8h2_m8 a8h1_m8 a8h1_m8] 215 s

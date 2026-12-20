@@ -1,0 +1,38 @@
+run00 exit 0 718 s: step3_v3.py --models tinystories-8m --mcu rt_on --schemes n3_k4v4_s4w60 n3_k4v8_s4w60
+run01 exit 0 924 s: step3_v3.py --models tinystories-8m --mcu rt_on --schemes n3_k4v4_s4w124 n3_k4v8_s4w124
+run02 exit 0 731 s: step3_v3.py --models tinystories-8m --mcu rt_on --schemes n3_k4v4_s4w252 n6_k8v8_full
+run03 exit 0 1643 s: step3_v3.py --models tinystories-8m --mcu rt_on --schemes n6_k8v8_s4w124 n6_k8v8_s4w252 n6_k4v8_s4w252
+run04 exit 0 641 s: step3_v3.py --models tinystories-8m --mcu rt_on --schemes stream16_s4w12 stream16_s4w28 stream16_s4w60 stream16_s4w124 stream16_s4w252
+run05 exit 0 843 s: step3_v3.py --models tinystories-8m --mcu rt_on --schemes kivi4_R128 kivi4_R32 kivi2_R128 kivi2_R32
+run06 exit 0 2241 s: step3_v3.py --models tinystories-8m --mcu wt_on --schemes n3_k4v4_s4w60 n3_k4v8_s4w60 n3_k4v4_s4w124 n3_k4v8_s4w124 n3_k4v4_s4w252
+run07 exit 0 1627 s: step3_v3.py --models tinystories-8m --mcu rt_off --schemes n3_k4v4_s4w60 n3_k4v8_s4w60 n3_k4v4_s4w124 n3_k4v8_s4w124 n3_k4v4_s4w252 n6_k8v8_full n6_k8v8_s4w124 n6_k8v8_s4w252 n6_k4v8_s4w252
+run08 exit 0 1639 s: step3_v3.py --models tinystories-8m --mcu repro --schemes n3_k4v4_s4w60 n3_k4v8_s4w60 n3_k4v4_s4w124 n3_k4v8_s4w124 n3_k4v4_s4w252 n6_k8v8_full n6_k8v8_s4w124 n6_k8v8_s4w252 n6_k4v8_s4w252
+run09 exit 0 687 s: step3_kv.py --models tinystories-8m --step2-only --step2-cluster on --per-window
+run10 exit 0 755 s: step3_kv.py --models tinystories-8m --step2-only --step2-cluster off --per-window
+run11 exit 0 1081 s: step3_v3.py --models tinystories-8m --mcu wt_off --schemes n3_k4v4_s4w60 n3_k4v8_s4w60 n3_k4v4_s4w124 n3_k4v8_s4w124 n3_k4v4_s4w252
+run12 exit 0 801 s: step3_v3.py --models tinystories-8m --mcu rt_off --schemes stream16_s4w12 stream16_s4w28 stream16_s4w60 stream16_s4w124 stream16_s4w252 kivi4_R128 kivi4_R32 kivi2_R128 kivi2_R32
+run13 exit 0 1855 s: step3_v3.py --models tinystories-8m --quality
+run14 exit 0 392 s: step3_v3.py --models tinystories-8m --long
+run15 exit 0 85 s: step3_v3.py --models tinystories-8m --ref
+run16 exit 0 939 s: step3_v3.py --models tinystories-3m --mcu rt_on --schemes n3_k4v4_s4w60 n3_k4v8_s4w60 n3_k4v4_s4w124 n3_k4v8_s4w124 n3_k4v4_s4w252 n6_k8v8_full n6_k8v8_s4w124 n6_k8v8_s4w252 n6_k4v8_s4w252
+run17 exit 0 458 s: step3_v3.py --models tinystories-3m --mcu rt_on --schemes stream16_s4w12 stream16_s4w28 stream16_s4w60 stream16_s4w124 stream16_s4w252 kivi4_R128 kivi4_R32 kivi2_R128 kivi2_R32
+run18 exit 0 795 s: step3_v3.py --models tinystories-3m --mcu rt_off --schemes n3_k4v4_s4w60 n3_k4v8_s4w60 n3_k4v4_s4w124 n3_k4v8_s4w124 n3_k4v4_s4w252 n6_k8v8_full n6_k8v8_s4w124 n6_k8v8_s4w252 n6_k4v8_s4w252 stream16_s4w12 stream16_s4w28 stream16_s4w60 stream16_s4w124 stream16_s4w252 kivi4_R128 kivi4_R32 kivi2_R128 kivi2_R32
+run19 exit 0 657 s: step3_v3.py --models tinystories-3m --mcu wt_on wt_off --schemes n3_k4v4_s4w60 n3_k4v8_s4w60 n3_k4v4_s4w124 n3_k4v8_s4w124 n3_k4v4_s4w252
+run20 exit 0 504 s: step3_v3.py --models tinystories-3m --mcu repro --schemes n3_k4v4_s4w60 n3_k4v8_s4w60 n3_k4v4_s4w124 n3_k4v8_s4w124 n3_k4v4_s4w252 n6_k8v8_full n6_k8v8_s4w124 n6_k8v8_s4w252 n6_k4v8_s4w252
+run21 exit 0 166 s: step3_kv.py --models tinystories-3m --step2-only --step2-cluster on --per-window
+run22 exit 0 164 s: step3_kv.py --models tinystories-3m --step2-only --step2-cluster off --per-window
+run23 exit 0 1191 s: step3_v3.py --models tinystories-3m --quality --long --ref
+run24 exit 0 600 s: step3_v3.py --models tinystories-1m --mcu rt_on rt_off --schemes n3_k4v4_s4w60 n3_k4v8_s4w60 n3_k4v4_s4w124 n3_k4v8_s4w124 n3_k4v4_s4w252 n6_k8v8_full n6_k8v8_s4w124 n6_k8v8_s4w252 n6_k4v8_s4w252 stream16_s4w12 stream16_s4w28 stream16_s4w60 stream16_s4w124 stream16_s4w252 kivi4_R128 kivi4_R32 kivi2_R128 kivi2_R32
+run25 exit 0 355 s: step3_v3.py --models tinystories-1m --mcu wt_on wt_off repro --schemes n3_k4v4_s4w60 n3_k4v8_s4w60 n3_k4v4_s4w124 n3_k4v8_s4w124 n3_k4v4_s4w252 n6_k8v8_full n6_k8v8_s4w124 n6_k8v8_s4w252 n6_k4v8_s4w252
+run26 exit 0 62 s: step3_kv.py --models tinystories-1m --step2-only --step2-cluster on --per-window
+run27 exit 0 61 s: step3_kv.py --models tinystories-1m --step2-only --step2-cluster off --per-window
+run28 exit 0 642 s: step3_v3.py --models tinystories-1m --quality --long --ref
+seq00 exit 0 176 s: step3_v3.py --models tinystories-8m --seq rt_on
+seq01 exit 0 142 s: step3_v3.py --models tinystories-8m --seq rt_off
+seq02 exit 0 145 s: step3_v3.py --models tinystories-8m --seq repro
+seq03 exit 0 124 s: step3_v3.py --models tinystories-3m --seq rt_on
+seq04 exit 0 118 s: step3_v3.py --models tinystories-3m --seq rt_off
+seq05 exit 0 115 s: step3_v3.py --models tinystories-3m --seq repro
+seq06 exit 0 100 s: step3_v3.py --models tinystories-1m --seq rt_on
+seq07 exit 0 96 s: step3_v3.py --models tinystories-1m --seq rt_off
+seq08 exit 0 95 s: step3_v3.py --models tinystories-1m --seq repro

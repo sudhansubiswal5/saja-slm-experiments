@@ -1,0 +1,15 @@
+### step3_v3.py --models tinystories-3m --mcu wt_on wt_off --schemes n3_k4v4_s4w60 n3_k4v8_s4w60 n3_k4v4_s4w124 n3_k4v8_s4w124 n3_k4v4_s4w252
+    eval set step0_rest: {'set': 'step0_rest', 'windows': 5888, 'tokens': 1507328, 'step0_windows': [512, 6399], 'target_tokens_set1': [1, 131072], 'target_tokens_set2': [131073, 1638400], 'identical_windows': 0, 'first512_equal_step0_windows': True, 'shared_boundary_token': 'token 131072 = last target of window 511 and first input of window 512'}
+=== wt_on tinystories-3m: base calib 4.284320 eval 4.197334 rest 4.867566 cstream 4.822071
+[D] wt_on tinystories-3m n3_k4v4_s4w60      file 6,286,016 (ok) RAM 117.2 KB calib 4.6954 eval 4.4408 rest 5.1686 cstream 5.1252 win A clust 0 [w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32] 86 s
+[D] wt_on tinystories-3m n3_k4v8_s4w60      file 6,286,016 (ok) RAM 150.9 KB calib 4.6706 eval 4.4183 rest 5.1435 cstream 5.0972 win B clust 0 [w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32] 80 s
+[D] wt_on tinystories-3m n3_k4v4_s4w124     file 6,294,208 (OVER) RAM 201.9 KB calib 4.4084 eval 4.2916 rest 4.9767 cstream 4.9643 win B clust 0 [w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32] 80 s
+[D] wt_on tinystories-3m n3_k4v8_s4w124     file 6,294,208 (OVER) RAM 271.7 KB calib 4.3838 eval 4.2709 rest 4.9535 cstream 4.9388 win A clust 0 [w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32] 81 s
+[D] wt_on tinystories-3m n3_k4v4_s4w252     file 6,214,208 (ok) RAM 313.0 KB calib 4.8051 eval 4.7608 rest 5.4923 cstream 5.4903 win A clust 0 [w32 a8h5_m8 a32h5_m8 a32h5_m8 a32h4_m8 a32h5_m8 a32h6_m8] 84 s
+    eval set step0_rest: {'set': 'step0_rest', 'windows': 5888, 'tokens': 1507328, 'step0_windows': [512, 6399], 'target_tokens_set1': [1, 131072], 'target_tokens_set2': [131073, 1638400], 'identical_windows': 0, 'first512_equal_step0_windows': True, 'shared_boundary_token': 'token 131072 = last target of window 511 and first input of window 512'}
+=== wt_off tinystories-3m: base calib 4.284320 eval 4.197334 rest 4.867566 cstream 4.822071
+[D] wt_off tinystories-3m n3_k4v4_s4w60      file 6,286,016 (ok) RAM 117.2 KB calib 4.6954 eval 4.4408 rest 5.1686 cstream 5.1252 win A clust 0 [w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32] 44 s
+[D] wt_off tinystories-3m n3_k4v8_s4w60      file 6,286,016 (ok) RAM 150.9 KB calib 4.6706 eval 4.4183 rest 5.1435 cstream 5.0972 win A clust 0 [w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32] 40 s
+[D] wt_off tinystories-3m n3_k4v4_s4w124     file 6,294,208 (OVER) RAM 201.9 KB calib 4.4084 eval 4.2916 rest 4.9767 cstream 4.9643 win A clust 0 [w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32] 41 s
+[D] wt_off tinystories-3m n3_k4v8_s4w124     file 6,294,208 (OVER) RAM 271.7 KB calib 4.3838 eval 4.2709 rest 4.9535 cstream 4.9388 win A clust 0 [w32 a8h6_m8 a8h6_m8 a32h6_m8 a8h6_m8 a8h6_m8 a32h6_m32] 41 s
+[D] wt_off tinystories-3m n3_k4v4_s4w252     file 6,214,208 (ok) RAM 313.0 KB calib 4.8051 eval 4.7608 rest 5.4923 cstream 5.4903 win A clust 0 [w32 a8h5_m8 a32h5_m8 a32h5_m8 a32h4_m8 a32h5_m8 a32h6_m8] 40 s

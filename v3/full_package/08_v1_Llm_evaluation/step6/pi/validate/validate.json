@@ -1,0 +1,149 @@
+[
+ {
+  "model": "tinystories-1m",
+  "config": "esp32s3_v6",
+  "tokens": 256,
+  "ref_ppl": 6.905487171890152,
+  "ref_numpy_ms_per_token": 10.160835459828377,
+  "neon_f32": {
+   "max_abs_dlogit": 0.017333030700683594,
+   "mean_abs_dlogit": 0.0003882264718413353,
+   "argmax_agree": 1.0,
+   "ppl": 6.905588647807576
+  },
+  "model_info": {
+   "dim": 128,
+   "n_layers": 4,
+   "n_live": 4,
+   "hidden": 352,
+   "vocab": 2048,
+   "head_bits": 32,
+   "k_bits": 8,
+   "v_bits": 8,
+   "sinks": 0,
+   "window": 256,
+   "full_cache": 1,
+   "file_bytes": 4304576,
+   "weights_bytes": 4300288,
+   "arena_bytes": 288144,
+   "persist_bytes": 279040,
+   "kv_bytes": 278528
+  },
+  "scalar_f32": {
+   "max_abs_dlogit": 0.018663406372070312,
+   "mean_abs_dlogit": 0.0006427834159694612,
+   "argmax_agree": 1.0,
+   "ppl": 6.905577530738355
+  },
+  "neon_a8": {
+   "max_abs_dlogit": 0.017333030700683594,
+   "mean_abs_dlogit": 0.0003882264718413353,
+   "argmax_agree": 1.0,
+   "ppl": 6.905588647807576
+  },
+  "scalar_a8": {
+   "max_abs_dlogit": 0.018663406372070312,
+   "mean_abs_dlogit": 0.0006427834159694612,
+   "argmax_agree": 1.0,
+   "ppl": 6.905577530738355
+  }
+ },
+ {
+  "model": "tinystories-1m",
+  "config": "esp32s3_v6_bounded",
+  "tokens": 512,
+  "ref_ppl": 8.76336351202734,
+  "ref_numpy_ms_per_token": 12.039000634104013,
+  "neon_f32": {
+   "max_abs_dlogit": 0.020484447479248047,
+   "mean_abs_dlogit": 0.00033391936449334025,
+   "argmax_agree": 1.0,
+   "ppl": 8.76321725356111
+  },
+  "model_info": {
+   "dim": 128,
+   "n_layers": 4,
+   "n_live": 4,
+   "hidden": 352,
+   "vocab": 2048,
+   "head_bits": 32,
+   "k_bits": 8,
+   "v_bits": 8,
+   "sinks": 4,
+   "window": 252,
+   "full_cache": 0,
+   "file_bytes": 4304576,
+   "weights_bytes": 4300288,
+   "arena_bytes": 291984,
+   "persist_bytes": 282880,
+   "kv_bytes": 282368
+  },
+  "scalar_f32": {
+   "max_abs_dlogit": 0.020484447479248047,
+   "mean_abs_dlogit": 0.000315399665851146,
+   "argmax_agree": 1.0,
+   "ppl": 8.763345947931212
+  },
+  "neon_a8": {
+   "max_abs_dlogit": 0.020484447479248047,
+   "mean_abs_dlogit": 0.00033391936449334025,
+   "argmax_agree": 1.0,
+   "ppl": 8.76321725356111
+  },
+  "scalar_a8": {
+   "max_abs_dlogit": 0.020484447479248047,
+   "mean_abs_dlogit": 0.000315399665851146,
+   "argmax_agree": 1.0,
+   "ppl": 8.763345947931212
+  }
+ },
+ {
+  "model": "tinystories-3m",
+  "config": "esp32s3_v6",
+  "tokens": 512,
+  "ref_ppl": 6.589731438973707,
+  "ref_numpy_ms_per_token": 20.408228039741516,
+  "neon_f32": {
+   "max_abs_dlogit": 0.20923805236816406,
+   "mean_abs_dlogit": 0.0028358171693980694,
+   "argmax_agree": 1.0,
+   "ppl": 6.590306444441571
+  },
+  "model_info": {
+   "dim": 192,
+   "n_layers": 6,
+   "n_live": 6,
+   "hidden": 512,
+   "vocab": 2048,
+   "head_bits": 32,
+   "k_bits": 4,
+   "v_bits": 8,
+   "sinks": 4,
+   "window": 124,
+   "full_cache": 0,
+   "file_bytes": 5870272,
+   "weights_bytes": 5864320,
+   "arena_bytes": 265376,
+   "persist_bytes": 255840,
+   "kv_bytes": 255024
+  },
+  "scalar_f32": {
+   "max_abs_dlogit": 0.20945167541503906,
+   "mean_abs_dlogit": 0.005053416825830936,
+   "argmax_agree": 0.998046875,
+   "ppl": 6.591987570092756
+  },
+  "neon_a8": {
+   "max_abs_dlogit": 0.6180742979049683,
+   "mean_abs_dlogit": 0.05114739015698433,
+   "argmax_agree": 0.990234375,
+   "ppl": 6.603532415560908
+  },
+  "scalar_a8": {
+   "max_abs_dlogit": 0.6958842277526855,
+   "mean_abs_dlogit": 0.05082804709672928,
+   "argmax_agree": 0.98828125,
+   "ppl": 6.61611201760319
+  }
+ }
+]

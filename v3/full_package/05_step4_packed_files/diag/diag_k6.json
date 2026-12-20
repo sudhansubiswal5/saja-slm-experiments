@@ -1,0 +1,78 @@
+{
+ "0": {
+  "kd_windows": 9600,
+  "eval_windows": [],
+  "rest_windows": [
+   769,
+   1028,
+   1029,
+   1244,
+   1245,
+   2104,
+   2253,
+   2254,
+   4914,
+   4915,
+   5598
+  ],
+  "kd_windows_hitting_eval": 0,
+  "kd_windows_hitting_rest": 7,
+  "longest_run_tokens": {
+   "eval": 0,
+   "rest": 246
+  }
+ },
+ "1": {
+  "kd_windows": 9600,
+  "eval_windows": [
+   83,
+   84
+  ],
+  "rest_windows": [
+   1116,
+   1117,
+   2251,
+   3962,
+   4049,
+   4139,
+   4794,
+   4795,
+   4860
+  ],
+  "kd_windows_hitting_eval": 1,
+  "kd_windows_hitting_rest": 7,
+  "longest_run_tokens": {
+   "eval": 166,
+   "rest": 252
+  }
+ },
+ "2": {
+  "kd_windows": 9600,
+  "eval_windows": [],
+  "rest_windows": [
+   663,
+   1099,
+   1100,
+   1161,
+   1162,
+   1494,
+   1892,
+   1929,
+   1930,
+   1956,
+   1957,
+   2224,
+   3845,
+   5023,
+   5391,
+   5392,
+   5420
+  ],
+  "kd_windows_hitting_eval": 0,
+  "kd_windows_hitting_rest": 12,
+  "longest_run_tokens": {
+   "eval": 0,
+   "rest": 243
+  }
+ }
+}

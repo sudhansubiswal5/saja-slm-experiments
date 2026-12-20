@@ -1,0 +1,7 @@
+### step3_kv.py --models tinystories-8m --step2-only --step2-cluster off --per-window
+    esp32s3 n3_k4v4_s4w60: KV 201.4 KB, RAM 220.9 KB, storage 5.903 MB; val PPL weights-only 3.6378, with KV 3.8606  [w8 a4h8_m4 a4h8_m4 a4h8_m4 a8h8_m8 a8h8_m4 a8h8_m4 a4h8_m4 a4h8_m4 a8h8_m8]
+    esp32s3 n3_k4v8_s4w60: KV 268.9 KB, RAM 288.4 KB, storage 5.903 MB; val PPL weights-only 3.6387, with KV 3.8476  [w8 a4h8_m4 a4h8_m4 a4h8_m4 a8h8_m4 a8h8_m4 a8h8_m4 a4h8_m4 a4h8_m8 a8h8_m8]
+    esp32s3 n3_k4v4_s4w124: KV 296.3 KB, RAM 317.8 KB, storage 5.997 MB; val PPL weights-only 4.0401, with KV 4.1287  [w8 a4h4_m4 a8h4_m4 a4h7_m4 a4h8_m4 a8h6_m4 a8h6_m4 a8h8_m8 a8h7_m8 a8h8_m8]
+    esp32s3 n3_k4v8_s4w124: KV 296.0 KB, RAM 317.5 KB, storage 5.989 MB; val PPL weights-only 5.1022, with KV 5.2190  [w8 a8h1_m4 a8h3_m4 a8h6_m4 a8h6_m4 a8h7_m4 a8h5_m8 a8h5_m8 a8h4_m8 a8h5_m8]
+    esp32s3 n3_k4v4_s4w252: KV 292.0 KB, RAM 317.5 KB, storage 5.989 MB; val PPL weights-only 7.1329, with KV 7.3293  [w8 a8h1_m4 a8h3_m4 a8h2_m8 a4h6_m4 a8h7_m8 a8h4_m8 a8h4_m8 a8h1_m8 a8h2_m8]
+=== tinystories-8m step2-only (cluster=False, per_window=True) done in 12.4 min

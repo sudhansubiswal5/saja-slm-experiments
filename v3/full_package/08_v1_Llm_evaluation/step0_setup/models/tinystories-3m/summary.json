@@ -1,0 +1,42 @@
+{
+  "model": "tinystories-3m",
+  "config": {
+    "name": "tinystories-3m",
+    "dim": 192,
+    "n_layers": 6,
+    "n_heads": 6,
+    "vocab_size": 2048,
+    "max_seq_len": 256,
+    "n_kv_heads": 6,
+    "multiple_of": 32,
+    "hidden_dim": 512,
+    "norm_eps": 1e-05,
+    "rope_theta": 10000.0,
+    "head_dim": 32,
+    "n_params": 3049920
+  },
+  "train": {
+    "lr": 0.0008,
+    "steps": 15000,
+    "batch": 128,
+    "seq_len": 256,
+    "tokens_seen": 491520000,
+    "replicas": 1,
+    "mixed_precision": true,
+    "seconds": 2777.6,
+    "tokens_per_s": 176961
+  },
+  "heldout_loss_before": 7.6366,
+  "heldout_ppl_before": 2072.649,
+  "heldout_loss_after": 1.5707,
+  "heldout_ppl_after": 4.81,
+  "final_train_loss": 1.5443,
+  "llama2c_bin": "tinystories-3m.bin",
+  "llama2c_bin_bytes": 12232476,
+  "export_check": {
+    "max_abs_logit_diff": 1.2874603271484375e-05,
+    "argmax_agreement": 1.0,
+    "passed": true
+  },
+  "sample": "Once upon a time, there was a little girl named Lily. She loved to play outside in the sunshine. One day, she saw a big, scary dog. The dog was barking and running around. Lily was scared and didn't know what to do.\n\nSuddenly, a man came and took Lily's hand. He said, \"Don't worry, I'll protect you.\" He took Lily's hand and they walked together. They walked and walked until they reached the park. Lily was happy to be safe and warm.\n\nAfter a while, the man said, \"I'm glad you're safe. I'm glad you're safe.\" Lily smiled and said, \"I"
+}

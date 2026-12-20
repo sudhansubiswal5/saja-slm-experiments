@@ -1,0 +1,181 @@
+device,compiler,run,model,format,ms_per_token,clustered_kernels
+kaggle_cpu,gcc,1,tinystories-1m,w32,1.0999,
+kaggle_cpu,gcc,1,tinystories-1m,w8,0.3233,
+kaggle_cpu,gcc,1,tinystories-1m,w4,1.2899,
+kaggle_cpu,gcc,1,tinystories-1m,w3,1.2559,
+kaggle_cpu,gcc,1,tinystories-1m,wk16,0.7957,lmatvec2:8
+kaggle_cpu,gcc,1,tinystories-1m,wk8,1.6319,cmatvec:8
+kaggle_cpu,gcc,1,tinystories-3m,w32,3.3924,
+kaggle_cpu,gcc,1,tinystories-3m,w8,0.8424,
+kaggle_cpu,gcc,1,tinystories-3m,w4,3.5799,
+kaggle_cpu,gcc,1,tinystories-3m,w3,3.5305,
+kaggle_cpu,gcc,1,tinystories-3m,wk16,2.2915,lmatvec2:8
+kaggle_cpu,gcc,1,tinystories-3m,wk8,4.5326,cmatvec:8
+kaggle_cpu,gcc,1,tinystories-8m,w32,9.0237,
+kaggle_cpu,gcc,1,tinystories-8m,w8,1.9946,
+kaggle_cpu,gcc,1,tinystories-8m,w4,8.9691,
+kaggle_cpu,gcc,1,tinystories-8m,w3,8.7159,
+kaggle_cpu,gcc,1,tinystories-8m,wk16,5.7752,lmatvec2:8
+kaggle_cpu,gcc,1,tinystories-8m,wk8,11.4305,cmatvec:8
+kaggle_cpu,gcc,2,tinystories-1m,w32,1.0704,
+kaggle_cpu,gcc,2,tinystories-1m,w8,0.3226,
+kaggle_cpu,gcc,2,tinystories-1m,w4,1.2952,
+kaggle_cpu,gcc,2,tinystories-1m,w3,1.3269,
+kaggle_cpu,gcc,2,tinystories-1m,wk16,0.7432,lmatvec2:8
+kaggle_cpu,gcc,2,tinystories-1m,wk8,1.6665,cmatvec:8
+kaggle_cpu,gcc,2,tinystories-3m,w32,3.3257,
+kaggle_cpu,gcc,2,tinystories-3m,w8,0.8727,
+kaggle_cpu,gcc,2,tinystories-3m,w4,3.5706,
+kaggle_cpu,gcc,2,tinystories-3m,w3,3.5175,
+kaggle_cpu,gcc,2,tinystories-3m,wk16,2.2458,lmatvec2:8
+kaggle_cpu,gcc,2,tinystories-3m,wk8,4.5169,cmatvec:8
+kaggle_cpu,gcc,2,tinystories-8m,w32,9.0316,
+kaggle_cpu,gcc,2,tinystories-8m,w8,2.0834,
+kaggle_cpu,gcc,2,tinystories-8m,w4,9.0194,
+kaggle_cpu,gcc,2,tinystories-8m,w3,8.7507,
+kaggle_cpu,gcc,2,tinystories-8m,wk16,5.6761,lmatvec2:8
+kaggle_cpu,gcc,2,tinystories-8m,wk8,11.3329,cmatvec:8
+kaggle_cpu,gcc,3,tinystories-1m,w32,1.0999,
+kaggle_cpu,gcc,3,tinystories-1m,w8,0.3338,
+kaggle_cpu,gcc,3,tinystories-1m,w4,1.3026,
+kaggle_cpu,gcc,3,tinystories-1m,w3,1.2609,
+kaggle_cpu,gcc,3,tinystories-1m,wk16,0.765,lmatvec2:8
+kaggle_cpu,gcc,3,tinystories-1m,wk8,1.6377,cmatvec:8
+kaggle_cpu,gcc,3,tinystories-3m,w32,3.4573,
+kaggle_cpu,gcc,3,tinystories-3m,w8,0.8612,
+kaggle_cpu,gcc,3,tinystories-3m,w4,3.6375,
+kaggle_cpu,gcc,3,tinystories-3m,w3,3.5606,
+kaggle_cpu,gcc,3,tinystories-3m,wk16,2.3559,lmatvec2:8
+kaggle_cpu,gcc,3,tinystories-3m,wk8,4.5873,cmatvec:8
+kaggle_cpu,gcc,3,tinystories-8m,w32,9.045,
+kaggle_cpu,gcc,3,tinystories-8m,w8,1.99,
+kaggle_cpu,gcc,3,tinystories-8m,w4,8.9474,
+kaggle_cpu,gcc,3,tinystories-8m,w3,8.727,
+kaggle_cpu,gcc,3,tinystories-8m,wk16,5.6971,lmatvec2:8
+kaggle_cpu,gcc,3,tinystories-8m,wk8,11.487,cmatvec:8
+kaggle_cpu,gcc,4,tinystories-1m,w32,1.1065,
+kaggle_cpu,gcc,4,tinystories-1m,w8,0.328,
+kaggle_cpu,gcc,4,tinystories-1m,w4,1.2855,
+kaggle_cpu,gcc,4,tinystories-1m,w3,1.2619,
+kaggle_cpu,gcc,4,tinystories-1m,wk16,0.7364,lmatvec2:8
+kaggle_cpu,gcc,4,tinystories-1m,wk8,1.6189,cmatvec:8
+kaggle_cpu,gcc,4,tinystories-3m,w32,3.3611,
+kaggle_cpu,gcc,4,tinystories-3m,w8,0.845,
+kaggle_cpu,gcc,4,tinystories-3m,w4,3.585,
+kaggle_cpu,gcc,4,tinystories-3m,w3,3.4928,
+kaggle_cpu,gcc,4,tinystories-3m,wk16,2.2351,lmatvec2:8
+kaggle_cpu,gcc,4,tinystories-3m,wk8,4.5646,cmatvec:8
+kaggle_cpu,gcc,4,tinystories-8m,w32,9.013,
+kaggle_cpu,gcc,4,tinystories-8m,w8,2.1316,
+kaggle_cpu,gcc,4,tinystories-8m,w4,8.9593,
+kaggle_cpu,gcc,4,tinystories-8m,w3,8.7164,
+kaggle_cpu,gcc,4,tinystories-8m,wk16,5.6668,lmatvec2:8
+kaggle_cpu,gcc,4,tinystories-8m,wk8,11.466,cmatvec:8
+kaggle_cpu,gcc,5,tinystories-1m,w32,1.0868,
+kaggle_cpu,gcc,5,tinystories-1m,w8,0.3164,
+kaggle_cpu,gcc,5,tinystories-1m,w4,1.2967,
+kaggle_cpu,gcc,5,tinystories-1m,w3,1.2516,
+kaggle_cpu,gcc,5,tinystories-1m,wk16,0.7416,lmatvec2:8
+kaggle_cpu,gcc,5,tinystories-1m,wk8,1.6213,cmatvec:8
+kaggle_cpu,gcc,5,tinystories-3m,w32,3.456,
+kaggle_cpu,gcc,5,tinystories-3m,w8,0.8184,
+kaggle_cpu,gcc,5,tinystories-3m,w4,3.5881,
+kaggle_cpu,gcc,5,tinystories-3m,w3,3.5082,
+kaggle_cpu,gcc,5,tinystories-3m,wk16,2.2473,lmatvec2:8
+kaggle_cpu,gcc,5,tinystories-3m,wk8,4.5147,cmatvec:8
+kaggle_cpu,gcc,5,tinystories-8m,w32,8.9561,
+kaggle_cpu,gcc,5,tinystories-8m,w8,2.0042,
+kaggle_cpu,gcc,5,tinystories-8m,w4,8.964,
+kaggle_cpu,gcc,5,tinystories-8m,w3,8.8075,
+kaggle_cpu,gcc,5,tinystories-8m,wk16,5.5786,lmatvec2:8
+kaggle_cpu,gcc,5,tinystories-8m,wk8,11.3217,cmatvec:8
+kaggle_cpu,zig cc,1,tinystories-1m,w32,1.3091,
+kaggle_cpu,zig cc,1,tinystories-1m,w8,0.2458,
+kaggle_cpu,zig cc,1,tinystories-1m,w4,0.2912,
+kaggle_cpu,zig cc,1,tinystories-1m,w3,0.902,
+kaggle_cpu,zig cc,1,tinystories-1m,wk16,0.8247,lmatvec2:8
+kaggle_cpu,zig cc,1,tinystories-1m,wk8,1.519,cmatvec:8
+kaggle_cpu,zig cc,1,tinystories-3m,w32,3.7011,
+kaggle_cpu,zig cc,1,tinystories-3m,w8,0.68,
+kaggle_cpu,zig cc,1,tinystories-3m,w4,0.7921,
+kaggle_cpu,zig cc,1,tinystories-3m,w3,2.7838,
+kaggle_cpu,zig cc,1,tinystories-3m,wk16,2.3101,lmatvec2:8
+kaggle_cpu,zig cc,1,tinystories-3m,wk8,4.3016,cmatvec:8
+kaggle_cpu,zig cc,1,tinystories-8m,w32,9.4843,
+kaggle_cpu,zig cc,1,tinystories-8m,w8,1.4688,
+kaggle_cpu,zig cc,1,tinystories-8m,w4,1.9146,
+kaggle_cpu,zig cc,1,tinystories-8m,w3,6.5865,
+kaggle_cpu,zig cc,1,tinystories-8m,wk16,5.6152,lmatvec2:8
+kaggle_cpu,zig cc,1,tinystories-8m,wk8,10.7764,cmatvec:8
+kaggle_cpu,zig cc,2,tinystories-1m,w32,1.2188,
+kaggle_cpu,zig cc,2,tinystories-1m,w8,0.2348,
+kaggle_cpu,zig cc,2,tinystories-1m,w4,0.2986,
+kaggle_cpu,zig cc,2,tinystories-1m,w3,0.8772,
+kaggle_cpu,zig cc,2,tinystories-1m,wk16,0.8305,lmatvec2:8
+kaggle_cpu,zig cc,2,tinystories-1m,wk8,1.5374,cmatvec:7;lmatvec:1
+kaggle_cpu,zig cc,2,tinystories-3m,w32,3.656,
+kaggle_cpu,zig cc,2,tinystories-3m,w8,0.6211,
+kaggle_cpu,zig cc,2,tinystories-3m,w4,0.7834,
+kaggle_cpu,zig cc,2,tinystories-3m,w3,2.4632,
+kaggle_cpu,zig cc,2,tinystories-3m,wk16,2.2618,lmatvec2:8
+kaggle_cpu,zig cc,2,tinystories-3m,wk8,4.3576,cmatvec:7;lmatvec:1
+kaggle_cpu,zig cc,2,tinystories-8m,w32,9.4328,
+kaggle_cpu,zig cc,2,tinystories-8m,w8,1.3578,
+kaggle_cpu,zig cc,2,tinystories-8m,w4,1.8356,
+kaggle_cpu,zig cc,2,tinystories-8m,w3,6.0822,
+kaggle_cpu,zig cc,2,tinystories-8m,wk16,5.6833,lmatvec2:8
+kaggle_cpu,zig cc,2,tinystories-8m,wk8,10.8122,cmatvec:8
+kaggle_cpu,zig cc,3,tinystories-1m,w32,1.2196,
+kaggle_cpu,zig cc,3,tinystories-1m,w8,0.2414,
+kaggle_cpu,zig cc,3,tinystories-1m,w4,0.3087,
+kaggle_cpu,zig cc,3,tinystories-1m,w3,0.8775,
+kaggle_cpu,zig cc,3,tinystories-1m,wk16,0.8134,lmatvec2:8
+kaggle_cpu,zig cc,3,tinystories-1m,wk8,1.5408,cmatvec:8
+kaggle_cpu,zig cc,3,tinystories-3m,w32,3.6461,
+kaggle_cpu,zig cc,3,tinystories-3m,w8,0.6235,
+kaggle_cpu,zig cc,3,tinystories-3m,w4,0.7677,
+kaggle_cpu,zig cc,3,tinystories-3m,w3,2.5116,
+kaggle_cpu,zig cc,3,tinystories-3m,wk16,2.2275,lmatvec2:8
+kaggle_cpu,zig cc,3,tinystories-3m,wk8,4.3152,cmatvec:8
+kaggle_cpu,zig cc,3,tinystories-8m,w32,9.5475,
+kaggle_cpu,zig cc,3,tinystories-8m,w8,1.3474,
+kaggle_cpu,zig cc,3,tinystories-8m,w4,1.8143,
+kaggle_cpu,zig cc,3,tinystories-8m,w3,6.4287,
+kaggle_cpu,zig cc,3,tinystories-8m,wk16,5.4949,lmatvec2:8
+kaggle_cpu,zig cc,3,tinystories-8m,wk8,10.8025,cmatvec:8
+kaggle_cpu,zig cc,4,tinystories-1m,w32,1.2733,
+kaggle_cpu,zig cc,4,tinystories-1m,w8,0.2401,
+kaggle_cpu,zig cc,4,tinystories-1m,w4,0.2983,
+kaggle_cpu,zig cc,4,tinystories-1m,w3,0.8703,
+kaggle_cpu,zig cc,4,tinystories-1m,wk16,0.8046,lmatvec2:8
+kaggle_cpu,zig cc,4,tinystories-1m,wk8,1.5389,cmatvec:8
+kaggle_cpu,zig cc,4,tinystories-3m,w32,3.7621,
+kaggle_cpu,zig cc,4,tinystories-3m,w8,0.6489,
+kaggle_cpu,zig cc,4,tinystories-3m,w4,0.7714,
+kaggle_cpu,zig cc,4,tinystories-3m,w3,2.4276,
+kaggle_cpu,zig cc,4,tinystories-3m,wk16,2.232,lmatvec2:8
+kaggle_cpu,zig cc,4,tinystories-3m,wk8,4.3071,cmatvec:8
+kaggle_cpu,zig cc,4,tinystories-8m,w32,10.1469,
+kaggle_cpu,zig cc,4,tinystories-8m,w8,1.4207,
+kaggle_cpu,zig cc,4,tinystories-8m,w4,1.9036,
+kaggle_cpu,zig cc,4,tinystories-8m,w3,6.0975,
+kaggle_cpu,zig cc,4,tinystories-8m,wk16,5.5619,lmatvec2:8
+kaggle_cpu,zig cc,4,tinystories-8m,wk8,10.8738,cmatvec:8
+kaggle_cpu,zig cc,5,tinystories-1m,w32,1.2193,
+kaggle_cpu,zig cc,5,tinystories-1m,w8,0.2356,
+kaggle_cpu,zig cc,5,tinystories-1m,w4,0.3047,
+kaggle_cpu,zig cc,5,tinystories-1m,w3,0.8715,
+kaggle_cpu,zig cc,5,tinystories-1m,wk16,0.8131,lmatvec2:8
+kaggle_cpu,zig cc,5,tinystories-1m,wk8,1.5246,cmatvec:8
+kaggle_cpu,zig cc,5,tinystories-3m,w32,3.8832,
+kaggle_cpu,zig cc,5,tinystories-3m,w8,0.6243,
+kaggle_cpu,zig cc,5,tinystories-3m,w4,0.7874,
+kaggle_cpu,zig cc,5,tinystories-3m,w3,2.4418,
+kaggle_cpu,zig cc,5,tinystories-3m,wk16,2.2339,lmatvec2:8
+kaggle_cpu,zig cc,5,tinystories-3m,wk8,4.3414,cmatvec:8
+kaggle_cpu,zig cc,5,tinystories-8m,w32,10.4037,
+kaggle_cpu,zig cc,5,tinystories-8m,w8,1.4232,
+kaggle_cpu,zig cc,5,tinystories-8m,w4,1.8945,
+kaggle_cpu,zig cc,5,tinystories-8m,w3,6.0829,
+kaggle_cpu,zig cc,5,tinystories-8m,wk16,5.582,lmatvec2:8
+kaggle_cpu,zig cc,5,tinystories-8m,wk8,10.8379,cmatvec:8

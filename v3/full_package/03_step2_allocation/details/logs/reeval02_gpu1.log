@@ -1,0 +1,163 @@
+    eval set step0_rest: {'set': 'step0_rest', 'windows': 5888, 'tokens': 1507328, 'step0_windows': [512, 6399], 'target_tokens_set1': [1, 131072], 'target_tokens_set2': [131073, 1638400], 'identical_windows': 0, 'first512_equal_step0_windows': True, 'shared_boundary_token': 'token 131072 = last target of window 511 and first input of window 512'}
+=== reeval tinystories-1m on step0_rest: base PPL 6.4165 (1,507,328 tokens)
+    off        F12            ilp              val PPL step0_rest 19.2620 (512 windows 16.7616)
+    off        F12            ilp_refined      val PPL step0_rest 18.6004 (512 windows 16.2420)
+    off        F12            hessian_ilp      val PPL step0_rest 27.8214 (512 windows 24.2453)
+    off        F12            hessian_ilp_refined val PPL step0_rest 23.1332 (512 windows 20.0466)
+    off        F15            uniform          val PPL step0_rest 14.8486 (512 windows 12.8851)
+    off        F15            ilp              val PPL step0_rest 8.3481 (512 windows 7.2270)
+    off        F15            ilp_refined      val PPL step0_rest 8.3481 (512 windows 7.2270) [cached]
+    off        F15            hessian_ilp      val PPL step0_rest 8.4797 (512 windows 7.3370)
+    off        F15            hessian_ilp_refined val PPL step0_rest 8.3411 (512 windows 7.2125)
+    off        F20            uniform          val PPL step0_rest 7.2847 (512 windows 6.2995)
+    off        F20            ilp              val PPL step0_rest 6.9214 (512 windows 5.9978)
+    off        F20            ilp_refined      val PPL step0_rest 6.9160 (512 windows 5.9896)
+    off        F20            hessian_ilp      val PPL step0_rest 6.9214 (512 windows 5.9978) [cached]
+    off        F20            hessian_ilp_refined val PPL step0_rest 6.9160 (512 windows 5.9896) [cached]
+    off        F20_T25        ilp              val PPL step0_rest 7.1883 (512 windows 6.2595)
+    off        F20_T25        ilp_refined      val PPL step0_rest 7.1883 (512 windows 6.2595) [cached]
+    off        F20_T25        hessian_ilp      val PPL step0_rest 7.1883 (512 windows 6.2595) [cached]
+    off        F20_T25        hessian_ilp_refined val PPL step0_rest 7.1883 (512 windows 6.2595) [cached]
+    off        F30            uniform          val PPL step0_rest 6.4189 (512 windows 5.5780)
+    off        F30            ilp              val PPL step0_rest 6.4189 (512 windows 5.5780) [cached]
+    off        F30            ilp_refined      val PPL step0_rest 6.4189 (512 windows 5.5780) [cached]
+    off        F30            hessian_ilp      val PPL step0_rest 6.4189 (512 windows 5.5780) [cached]
+    off        F30            hessian_ilp_refined val PPL step0_rest 6.4189 (512 windows 5.5780) [cached]
+    off        esp32s3_kv4    uniform          val PPL step0_rest 6.4165 (512 windows 5.5753)
+    off        esp32s3_kv4    ilp              val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    off        esp32s3_kv4    ilp_refined      val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    off        esp32s3_kv4    hessian_ilp      val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    off        esp32s3_kv4    hessian_ilp_refined val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    off        esp32s3_kv8    uniform          val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    off        esp32s3_kv8    ilp              val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    off        esp32s3_kv8    ilp_refined      val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    off        esp32s3_kv8    hessian_ilp      val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    off        esp32s3_kv8    hessian_ilp_refined val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    off        rpi3bplus_kv8  uniform          val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    off        rpi3bplus_kv8  ilp              val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    off        rpi3bplus_kv8  ilp_refined      val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    off        rpi3bplus_kv8  hessian_ilp      val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    off        rpi3bplus_kv8  hessian_ilp_refined val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on         F12            uniform_cluster  val PPL step0_rest 12.4047 (512 windows 10.7940)
+    on         F12            ilp              val PPL step0_rest 7.9766 (512 windows 6.9485)
+    on         F12            ilp_refined      val PPL step0_rest 7.9766 (512 windows 6.9485) [cached]
+    on         F12            ilp_refined_both val PPL step0_rest 7.9766 (512 windows 6.9485) [cached]
+    on         F12            hessian_ilp      val PPL step0_rest 8.0418 (512 windows 7.0163)
+    on         F12            hessian_ilp_refined val PPL step0_rest 7.9766 (512 windows 6.9485) [cached]
+    on         F12            hessian_ilp_refined_both val PPL step0_rest 7.9766 (512 windows 6.9485) [cached]
+    on         F15            uniform          val PPL step0_rest 14.8486 (512 windows 12.8851) [cached]
+    on         F15            uniform_cluster  val PPL step0_rest 7.3502 (512 windows 6.4052)
+    on         F15            ilp              val PPL step0_rest 7.1972 (512 windows 6.2495)
+    on         F15            ilp_refined      val PPL step0_rest 7.1737 (512 windows 6.2422)
+    on         F15            ilp_refined_both val PPL step0_rest 7.1773 (512 windows 6.2450)
+    on         F15            hessian_ilp      val PPL step0_rest 7.1737 (512 windows 6.2422) [cached]
+    on         F15            hessian_ilp_refined val PPL step0_rest 7.1737 (512 windows 6.2422) [cached]
+    on         F15            hessian_ilp_refined_both val PPL step0_rest 7.1773 (512 windows 6.2450) [cached]
+    on         F20            uniform          val PPL step0_rest 7.2847 (512 windows 6.2995) [cached]
+    on         F20            uniform_cluster  val PPL step0_rest 7.3502 (512 windows 6.4052) [cached]
+    on         F20            ilp              val PPL step0_rest 6.8009 (512 windows 5.9061)
+    on         F20            ilp_refined      val PPL step0_rest 6.8009 (512 windows 5.9061) [cached]
+    on         F20            ilp_refined_both val PPL step0_rest 6.8048 (512 windows 5.9073)
+    on         F20            hessian_ilp      val PPL step0_rest 6.8034 (512 windows 5.9162)
+    on         F20            hessian_ilp_refined val PPL step0_rest 6.8009 (512 windows 5.9061) [cached]
+    on         F20            hessian_ilp_refined_both val PPL step0_rest 6.8009 (512 windows 5.9061) [cached]
+    on         F20_T25        ilp              val PPL step0_rest 7.1883 (512 windows 6.2595) [cached]
+    on         F20_T25        ilp_refined      val PPL step0_rest 7.1883 (512 windows 6.2595) [cached]
+    on         F20_T25        ilp_refined_both val PPL step0_rest 7.1883 (512 windows 6.2595) [cached]
+    on         F20_T25        hessian_ilp      val PPL step0_rest 7.1883 (512 windows 6.2595) [cached]
+    on         F20_T25        hessian_ilp_refined val PPL step0_rest 7.1883 (512 windows 6.2595) [cached]
+    on         F20_T25        hessian_ilp_refined_both val PPL step0_rest 7.1883 (512 windows 6.2595) [cached]
+    on         F30            uniform          val PPL step0_rest 6.4189 (512 windows 5.5780) [cached]
+    on         F30            uniform_cluster  val PPL step0_rest 7.3502 (512 windows 6.4052) [cached]
+    on         F30            ilp              val PPL step0_rest 6.4189 (512 windows 5.5780) [cached]
+    on         F30            ilp_refined      val PPL step0_rest 6.4189 (512 windows 5.5780) [cached]
+    on         F30            ilp_refined_both val PPL step0_rest 6.4189 (512 windows 5.5780) [cached]
+    on         F30            hessian_ilp      val PPL step0_rest 6.4189 (512 windows 5.5780) [cached]
+    on         F30            hessian_ilp_refined val PPL step0_rest 6.4189 (512 windows 5.5780) [cached]
+    on         F30            hessian_ilp_refined_both val PPL step0_rest 6.4189 (512 windows 5.5780) [cached]
+    on         esp32s3_kv4    uniform          val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on         esp32s3_kv4    uniform_cluster  val PPL step0_rest 7.3502 (512 windows 6.4052) [cached]
+    on         esp32s3_kv4    ilp              val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on         esp32s3_kv4    ilp_refined      val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on         esp32s3_kv4    ilp_refined_both val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on         esp32s3_kv4    hessian_ilp      val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on         esp32s3_kv4    hessian_ilp_refined val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on         esp32s3_kv4    hessian_ilp_refined_both val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on         esp32s3_kv8    uniform          val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on         esp32s3_kv8    uniform_cluster  val PPL step0_rest 7.3502 (512 windows 6.4052) [cached]
+    on         esp32s3_kv8    ilp              val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on         esp32s3_kv8    ilp_refined      val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on         esp32s3_kv8    ilp_refined_both val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on         esp32s3_kv8    hessian_ilp      val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on         esp32s3_kv8    hessian_ilp_refined val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on         esp32s3_kv8    hessian_ilp_refined_both val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on         rpi3bplus_kv8  uniform          val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on         rpi3bplus_kv8  uniform_cluster  val PPL step0_rest 7.3502 (512 windows 6.4052) [cached]
+    on         rpi3bplus_kv8  ilp              val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on         rpi3bplus_kv8  ilp_refined      val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on         rpi3bplus_kv8  ilp_refined_both val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on         rpi3bplus_kv8  hessian_ilp      val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on         rpi3bplus_kv8  hessian_ilp_refined val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on         rpi3bplus_kv8  hessian_ilp_refined_both val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    off16      F12            uniform          val PPL step0_rest 14.8486 (512 windows 12.8851) [cached]
+    off16      F12            ilp              val PPL step0_rest 11.3568 (512 windows 9.8368)
+    off16      F12            ilp_refined      val PPL step0_rest 11.2226 (512 windows 9.7542)
+    off16      F15            uniform          val PPL step0_rest 7.2847 (512 windows 6.2995) [cached]
+    off16      F15            ilp              val PPL step0_rest 7.2133 (512 windows 6.2435)
+    off16      F15            ilp_refined      val PPL step0_rest 7.2040 (512 windows 6.2327)
+    off16      F20            uniform          val PPL step0_rest 7.2847 (512 windows 6.2995) [cached]
+    off16      F20            ilp              val PPL step0_rest 6.8046 (512 windows 5.8988)
+    off16      F20            ilp_refined      val PPL step0_rest 6.8046 (512 windows 5.8988) [cached]
+    off16      F20_T25        ilp              val PPL step0_rest 7.0662 (512 windows 6.1552)
+    off16      F20_T25        ilp_refined      val PPL step0_rest 7.0672 (512 windows 6.1549)
+    off16      F30            uniform          val PPL step0_rest 6.4189 (512 windows 5.5780) [cached]
+    off16      F30            ilp              val PPL step0_rest 6.4189 (512 windows 5.5780) [cached]
+    off16      F30            ilp_refined      val PPL step0_rest 6.4189 (512 windows 5.5780) [cached]
+    off16      esp32s3_kv4    uniform          val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    off16      esp32s3_kv4    ilp              val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    off16      esp32s3_kv4    ilp_refined      val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    off16      esp32s3_kv8    uniform          val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    off16      esp32s3_kv8    ilp              val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    off16      esp32s3_kv8    ilp_refined      val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    off16      rpi3bplus_kv8  uniform          val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    off16      rpi3bplus_kv8  ilp              val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    off16      rpi3bplus_kv8  ilp_refined      val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on16       F12            uniform          val PPL step0_rest 14.8486 (512 windows 12.8851) [cached]
+    on16       F12            uniform_cluster  val PPL step0_rest 12.4047 (512 windows 10.7940) [cached]
+    on16       F12            ilp              val PPL step0_rest 7.9598 (512 windows 6.9205)
+    on16       F12            ilp_refined      val PPL step0_rest 7.9598 (512 windows 6.9205) [cached]
+    on16       F12            ilp_refined_both val PPL step0_rest 7.9598 (512 windows 6.9205) [cached]
+    on16       F15            uniform          val PPL step0_rest 7.2847 (512 windows 6.2995) [cached]
+    on16       F15            uniform_cluster  val PPL step0_rest 7.3502 (512 windows 6.4052) [cached]
+    on16       F15            ilp              val PPL step0_rest 7.1172 (512 windows 6.1840)
+    on16       F15            ilp_refined      val PPL step0_rest 7.1172 (512 windows 6.1840) [cached]
+    on16       F15            ilp_refined_both val PPL step0_rest 7.1236 (512 windows 6.1887)
+    on16       F20            uniform          val PPL step0_rest 7.2847 (512 windows 6.2995) [cached]
+    on16       F20            uniform_cluster  val PPL step0_rest 7.3502 (512 windows 6.4052) [cached]
+    on16       F20            ilp              val PPL step0_rest 6.7546 (512 windows 5.8751)
+    on16       F20            ilp_refined      val PPL step0_rest 6.7546 (512 windows 5.8751) [cached]
+    on16       F20            ilp_refined_both val PPL step0_rest 6.7536 (512 windows 5.8644)
+    on16       F20_T25        ilp              val PPL step0_rest 7.0662 (512 windows 6.1552) [cached]
+    on16       F20_T25        ilp_refined      val PPL step0_rest 7.0672 (512 windows 6.1549) [cached]
+    on16       F20_T25        ilp_refined_both val PPL step0_rest 7.0672 (512 windows 6.1549) [cached]
+    on16       F30            uniform          val PPL step0_rest 6.4189 (512 windows 5.5780) [cached]
+    on16       F30            uniform_cluster  val PPL step0_rest 7.3502 (512 windows 6.4052) [cached]
+    on16       F30            ilp              val PPL step0_rest 6.4189 (512 windows 5.5780) [cached]
+    on16       F30            ilp_refined      val PPL step0_rest 6.4189 (512 windows 5.5780) [cached]
+    on16       F30            ilp_refined_both val PPL step0_rest 6.4189 (512 windows 5.5780) [cached]
+    on16       esp32s3_kv4    uniform          val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on16       esp32s3_kv4    uniform_cluster  val PPL step0_rest 7.3502 (512 windows 6.4052) [cached]
+    on16       esp32s3_kv4    ilp              val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on16       esp32s3_kv4    ilp_refined      val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on16       esp32s3_kv4    ilp_refined_both val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on16       esp32s3_kv8    uniform          val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on16       esp32s3_kv8    uniform_cluster  val PPL step0_rest 7.3502 (512 windows 6.4052) [cached]
+    on16       esp32s3_kv8    ilp              val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on16       esp32s3_kv8    ilp_refined      val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on16       esp32s3_kv8    ilp_refined_both val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on16       rpi3bplus_kv8  uniform          val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on16       rpi3bplus_kv8  uniform_cluster  val PPL step0_rest 7.3502 (512 windows 6.4052) [cached]
+    on16       rpi3bplus_kv8  ilp              val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on16       rpi3bplus_kv8  ilp_refined      val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+    on16       rpi3bplus_kv8  ilp_refined_both val PPL step0_rest 6.4165 (512 windows 5.5753) [cached]
+=== reeval tinystories-1m done: 36 distinct allocations, 159 s

@@ -1,0 +1,11 @@
+=== tinystories-1m: dim 128, layers 4, heads 4, hidden 352
+base PPL nan on 0 held-out windows; 3192 calibration tokens; instrumented forward max |dlogit| 0.00e+00
+=== tinystories-1m done: 85 options, timing {'profile_s': 5.0, 'hessian_s': 0.0, 'dppl_s': 0.0, 'kmeans_s': 8.62}
+  tinystories-1m C5 score: {'options': 85, 'rows_recorded': 85, 'max_rel_diff': np.float64(0.12461366158757414), 'ok': np.False_}
+  tinystories-1m stories/F20: ['w8', 'a4h4_m4', 'a8h4_m4', 'a4h4_m4', 'a4h4_m4'] same as recorded True; stories 5.9896 wiki 523.8551 KL 0.1638; 834,076 of 852,895 B
+=== tinystories-1m: dim 128, layers 4, heads 4, hidden 352
+base PPL nan on 0 held-out windows; 3192 calibration tokens; instrumented forward max |dlogit| 0.00e+00
+=== tinystories-1m done: 85 options, timing {'profile_s': 2.71, 'hessian_s': 0.0, 'dppl_s': 0.0}
+  tinystories-1m wiki/F20: ['w4', 'a4h4_m4', 'a4h4_m4', 'a8h4_m8', 'a4h4_m8'] same as recorded False; stories 6.0886 wiki 520.6164 KL 0.1998; 838,172 of 852,895 B
+=== part B tinystories-1m: checks {'C5_score': np.False_, 'C5_allocations': True, 'C6': True}, 45.5 s
+DONE
