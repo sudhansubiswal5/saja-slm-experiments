@@ -1,0 +1,356 @@
+{
+ "K1_step6kl_files": {
+  "passed": true,
+  "files": 21,
+  "max_abs_dppl": 3.1246622711478267e-07,
+  "max_rel_k_scale": 0.0,
+  "rows": [
+   {
+    "model": "tinystories-1m",
+    "config": "esp32s3",
+    "recorded_config": "esp32s3",
+    "blobs": 38,
+    "tensors_equal": true,
+    "different": [],
+    "max_rel_k_scale_diff": 0.0,
+    "d_ppl_with_kv_eval": -7.017911940465638e-08,
+    "d_ppl_with_kv_calib": 2.0421560620320633e-07,
+    "ok": true
+   },
+   {
+    "model": "tinystories-1m",
+    "config": "rpi3bplus_kv8",
+    "recorded_config": "rpi3bplus_kv8",
+    "blobs": 38,
+    "tensors_equal": true,
+    "different": [],
+    "max_rel_k_scale_diff": 0.0,
+    "d_ppl_with_kv_eval": 1.9211995994083964e-07,
+    "d_ppl_with_kv_calib": 0.0,
+    "ok": true
+   },
+   {
+    "model": "tinystories-1m",
+    "config": "F30",
+    "recorded_config": "F30",
+    "blobs": 38,
+    "tensors_equal": true,
+    "different": [],
+    "max_rel_k_scale_diff": 0.0,
+    "d_ppl_with_kv_eval": -1.1052309023540374e-07,
+    "d_ppl_with_kv_calib": 0.0,
+    "ok": true
+   },
+   {
+    "model": "tinystories-1m",
+    "config": "F20",
+    "recorded_config": "F20",
+    "blobs": 38,
+    "tensors_equal": true,
+    "different": [],
+    "max_rel_k_scale_diff": 0.0,
+    "d_ppl_with_kv_eval": 1.3549249811006803e-07,
+    "d_ppl_with_kv_calib": 0.0,
+    "ok": true
+   },
+   {
+    "model": "tinystories-1m",
+    "config": "F15",
+    "recorded_config": "F15",
+    "blobs": 38,
+    "tensors_equal": true,
+    "different": [],
+    "max_rel_k_scale_diff": 0.0,
+    "d_ppl_with_kv_eval": 1.512938929693064e-08,
+    "d_ppl_with_kv_calib": -2.6850452350402065e-07,
+    "ok": true
+   },
+   {
+    "model": "tinystories-1m",
+    "config": "F12",
+    "recorded_config": "F12",
+    "blobs": 38,
+    "tensors_equal": true,
+    "different": [],
+    "max_rel_k_scale_diff": 0.0,
+    "d_ppl_with_kv_eval": 4.547982968006181e-08,
+    "d_ppl_with_kv_calib": 0.0,
+    "ok": true
+   },
+   {
+    "model": "tinystories-1m",
+    "config": "F20_T25_orig",
+    "recorded_config": "F20_T25",
+    "blobs": 29,
+    "tensors_equal": true,
+    "different": [],
+    "max_rel_k_scale_diff": 0.0,
+    "d_ppl_with_kv_eval": -3.1246622711478267e-07,
+    "d_ppl_with_kv_calib": 0.0,
+    "ok": true
+   },
+   {
+    "model": "tinystories-3m",
+    "config": "esp32s3",
+    "recorded_config": "esp32s3",
+    "blobs": 56,
+    "tensors_equal": true,
+    "different": [],
+    "max_rel_k_scale_diff": 0.0,
+    "d_ppl_with_kv_eval": -4.474405734811171e-09,
+    "d_ppl_with_kv_calib": 1.5700970212861876e-07,
+    "ok": true
+   },
+   {
+    "model": "tinystories-3m",
+    "config": "rpi3bplus_kv8",
+    "recorded_config": "rpi3bplus_kv8",
+    "blobs": 56,
+    "tensors_equal": true,
+    "different": [],
+    "max_rel_k_scale_diff": 0.0,
+    "d_ppl_with_kv_eval": -3.8113892486535406e-08,
+    "d_ppl_with_kv_calib": 0.0,
+    "ok": true
+   },
+   {
+    "model": "tinystories-3m",
+    "config": "F30",
+    "recorded_config": "F30",
+    "blobs": 56,
+    "tensors_equal": true,
+    "different": [],
+    "max_rel_k_scale_diff": 0.0,
+    "d_ppl_with_kv_eval": 5.470218944481076e-09,
+    "d_ppl_with_kv_calib": 0.0,
+    "ok": true
+   },
+   {
+    "model": "tinystories-3m",
+    "config": "F20",
+    "recorded_config": "F20",
+    "blobs": 56,
+    "tensors_equal": true,
+    "different": [],
+    "max_rel_k_scale_diff": 0.0,
+    "d_ppl_with_kv_eval": -4.807407893991922e-08,
+    "d_ppl_with_kv_calib": 0.0,
+    "ok": true
+   },
+   {
+    "model": "tinystories-3m",
+    "config": "F15",
+    "recorded_config": "F15",
+    "blobs": 56,
+    "tensors_equal": true,
+    "different": [],
+    "max_rel_k_scale_diff": 0.0,
+    "d_ppl_with_kv_eval": -2.035420454404857e-08,
+    "d_ppl_with_kv_calib": 1.7971921195680807e-07,
+    "ok": true
+   },
+   {
+    "model": "tinystories-3m",
+    "config": "F12",
+    "recorded_config": "F12",
+    "blobs": 56,
+    "tensors_equal": true,
+    "different": [],
+    "max_rel_k_scale_diff": 0.0,
+    "d_ppl_with_kv_eval": -1.8651538802316736e-07,
+    "d_ppl_with_kv_calib": 0.0,
+    "ok": true
+   },
+   {
+    "model": "tinystories-3m",
+    "config": "F20_T25_orig",
+    "recorded_config": "F20_T25",
+    "blobs": 62,
+    "tensors_equal": true,
+    "different": [],
+    "max_rel_k_scale_diff": 0.0,
+    "d_ppl_with_kv_eval": -3.552713678800501e-15,
+    "d_ppl_with_kv_calib": 0.0,
+    "ok": true
+   },
+   {
+    "model": "tinystories-8m",
+    "config": "esp32s3",
+    "recorded_config": "esp32s3",
+    "blobs": 83,
+    "tensors_equal": true,
+    "different": [],
+    "max_rel_k_scale_diff": 0.0,
+    "d_ppl_with_kv_eval": -3.043763996402049e-08,
+    "d_ppl_with_kv_calib": 0.0,
+    "ok": true
+   },
+   {
+    "model": "tinystories-8m",
+    "config": "rpi3bplus_kv8",
+    "recorded_config": "rpi3bplus_kv8",
+    "blobs": 83,
+    "tensors_equal": true,
+    "different": [],
+    "max_rel_k_scale_diff": 0.0,
+    "d_ppl_with_kv_eval": -3.527173308981446e-08,
+    "d_ppl_with_kv_calib": 0.0,
+    "ok": true
+   },
+   {
+    "model": "tinystories-8m",
+    "config": "F30",
+    "recorded_config": "F30",
+    "blobs": 83,
+    "tensors_equal": true,
+    "different": [],
+    "max_rel_k_scale_diff": 0.0,
+    "d_ppl_with_kv_eval": -3.554246807979666e-08,
+    "d_ppl_with_kv_calib": 0.0,
+    "ok": true
+   },
+   {
+    "model": "tinystories-8m",
+    "config": "F20",
+    "recorded_config": "F20",
+    "blobs": 83,
+    "tensors_equal": true,
+    "different": [],
+    "max_rel_k_scale_diff": 0.0,
+    "d_ppl_with_kv_eval": 1.8152789493797172e-08,
+    "d_ppl_with_kv_calib": 0.0,
+    "ok": true
+   },
+   {
+    "model": "tinystories-8m",
+    "config": "F15",
+    "recorded_config": "F15",
+    "blobs": 83,
+    "tensors_equal": true,
+    "different": [],
+    "max_rel_k_scale_diff": 0.0,
+    "d_ppl_with_kv_eval": -8.666402750989732e-08,
+    "d_ppl_with_kv_calib": 0.0,
+    "ok": true
+   },
+   {
+    "model": "tinystories-8m",
+    "config": "F12",
+    "recorded_config": "F12",
+    "blobs": 83,
+    "tensors_equal": true,
+    "different": [],
+    "max_rel_k_scale_diff": 0.0,
+    "d_ppl_with_kv_eval": 7.329790907562028e-08,
+    "d_ppl_with_kv_calib": 1.8491751152538427e-07,
+    "ok": true
+   },
+   {
+    "model": "tinystories-8m",
+    "config": "F20_T25_orig",
+    "recorded_config": "F20_T25",
+    "blobs": 98,
+    "tensors_equal": true,
+    "different": [],
+    "max_rel_k_scale_diff": 0.0,
+    "d_ppl_with_kv_eval": 3.841636342372112e-09,
+    "d_ppl_with_kv_calib": 0.0,
+    "ok": true
+   }
+  ]
+ },
+ "K2_byte_models": {
+  "passed": true,
+  "measured_files": 50,
+  "mismatches": [],
+  "weights_only_checked": 36,
+  "weights_only_mismatches": []
+ },
+ "K3_round_trips": {
+  "passed": true,
+  "files": 52,
+  "rows": []
+ },
+ "K4_fp32_ppl": {
+  "passed": true,
+  "max_abs": 2.696977476901452e-07,
+  "rows": []
+ },
+ "K5_ppl_from_file": {
+  "passed": true,
+  "values": 82,
+  "max_abs": 3.5933951494371286e-06,
+  "rows": []
+ },
+ "K6_data": {
+  "passed": false,
+  "kddata": {
+   "source": "train.bin (TinyStories train split)",
+   "train_tokens": 544131846,
+   "kd_windows": 28800,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "ngram": 64,
+   "kd_windows_sharing_a_run": {
+    "calibration": 0,
+    "step1_512": 1,
+    "step0_rest": 26
+   },
+   "planted_overlap_found": true
+  }
+ },
+ "K7_numpy_decoder": {
+  "passed": false,
+  "files": 52,
+  "min_argmax": 0.986328125,
+  "max_dppl": 0.024128878841652934,
+  "rows": [
+   {
+    "file": "training_free/tinystories-3m/F20_T25_orig",
+    "kv": "n3_k4v8_s4w124",
+    "tokens": 512,
+    "max_abs_logit_diff": 0.33527636528015137,
+    "mean_abs_logit_diff": 0.012027851305902004,
+    "argmax_agreement": 0.994140625,
+    "ppl_decoder": 21.01390423474821,
+    "ppl_simulation": 21.00305732286227,
+    "kv_cache_bytes_measured": 144320,
+    "kv_cache_bytes_formula": 144320,
+    "seconds": 1.752547264099121,
+    "ok": false
+   },
+   {
+    "file": "kd/tinystories-8m/F15",
+    "kv": "n3_k4v4_s4w124",
+    "tokens": 512,
+    "max_abs_logit_diff": 0.5671825408935547,
+    "mean_abs_logit_diff": 0.033886320888996124,
+    "argmax_agreement": 0.986328125,
+    "ppl_decoder": 5.598647068961263,
+    "ppl_simulation": 5.57451819011961,
+    "kv_cache_bytes_measured": 371472,
+    "kv_cache_bytes_formula": 371472,
+    "seconds": 7.73783802986145,
+    "ok": false
+   }
+  ]
+ },
+ "K8_export_deterministic": {
+  "passed": true,
+  "files": 52
+ },
+ "K9_memory_plan": {
+  "passed": true,
+  "files": 52,
+  "rows": []
+ },
+ "K10_recorded_files": {
+  "passed": true,
+  "files": 74,
+  "equal": 74,
+  "rows": []
+ }
+}

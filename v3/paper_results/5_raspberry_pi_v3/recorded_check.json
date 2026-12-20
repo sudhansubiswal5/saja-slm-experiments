@@ -1,0 +1,118 @@
+{
+ "1_device_vs_simulation": {
+  "step5_files": 35,
+  "max_abs_dppl": 0.00026026157861513965,
+  "worst": "tinystories-8m/esp32s3_kd",
+  "over_0_001": 0,
+  "a8_cost_percent_max": 0.13154907107371105,
+  "step6_files_on_device": 3
+ },
+ "2_mcu_file": {
+  "published": {
+   "kv": "4+60",
+   "bytes": 6221120,
+   "arena_kib": 270.375,
+   "ms": {
+    "scalar/f32": 21.42616,
+    "neon/f32": 6.93195,
+    "neon/a8": 3.36508
+   }
+  },
+  "v3": {
+   "training_free/tinystories-1m/esp32s3": {
+    "kv": "n6_k8v8_s4w252",
+    "bytes": 4304576,
+    "fits_6mib": true,
+    "over": -1986880,
+    "arena": 291984,
+    "arena_kib": 285.140625,
+    "fits_320kib": true
+   },
+   "training_free/tinystories-3m/esp32s3": {
+    "kv": "n3_k4v8_s4w124",
+    "bytes": 5870272,
+    "fits_6mib": true,
+    "over": -421184,
+    "arena": 265376,
+    "arena_kib": 259.15625,
+    "fits_320kib": true
+   },
+   "training_free/tinystories-8m/esp32s3": {
+    "kv": "n3_k4v4_s4w124",
+    "bytes": 6234816,
+    "fits_6mib": true,
+    "over": -56640,
+    "arena": 306896,
+    "arena_kib": 299.703125,
+    "fits_320kib": true
+   },
+   "kd/tinystories-8m/esp32s3": {
+    "kv": "n3_k4v4_s4w124",
+    "bytes": 6234816,
+    "fits_6mib": true,
+    "over": -56640,
+    "arena": 306896,
+    "arena_kib": 299.703125,
+    "fits_320kib": true
+   },
+   "clustered/tinystories-8m/on_esp32s3": {
+    "kv": "n3_k4v8_s4w60",
+    "bytes": 6277376,
+    "fits_6mib": true,
+    "over": -14080,
+    "arena": 276864,
+    "arena_kib": 270.375,
+    "fits_320kib": true
+   }
+  }
+ },
+ "3_clustering": {
+  "k16_int4": [
+   0.9541108986615678,
+   1.0019701198489575
+  ],
+  "k8_int3": [
+   0.8924088109900521,
+   0.9146370161195435
+  ],
+  "ms_cost_percent": [
+   -13.075147269543063,
+   1.3543688814649402
+  ],
+  "f12_percent": [
+   -13.075147269543063,
+   -8.151068266040873
+  ],
+  "pairs": 12,
+  "activations": [
+   "f32"
+  ],
+  "hk4": {
+   "pass_": true
+  },
+  "over_6mib": {
+   "P3_esp32s3_off": "-70336",
+   "P3_esp32s3_on": "28992"
+  }
+ },
+ "4_a8_speedup_unclustered": {
+  "1m F15": 1.5522388059701495,
+  "1m F12": 1.6222478372745583,
+  "1m esp32s3": 1.0103559214422528,
+  "3m F15": 1.8090513904603107,
+  "3m F12": 1.7378344127709238,
+  "3m esp32s3": 1.3368365963161428,
+  "8m F15": 1.9658531124048366,
+  "8m F12": 1.8846478347841544,
+  "8m esp32s3": 2.059965884912097
+ },
+ "4_no_a8_kernel_for_clusters": true,
+ "5_v3_files": {
+  "files": 52,
+  "by_variant": {
+   "clustered": 10,
+   "kd": 17,
+   "training_free": 25
+  }
+ }
+}

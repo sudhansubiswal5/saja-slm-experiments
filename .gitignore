@@ -11,6 +11,7 @@
 !/step_4/
 !/step_5/
 !/step_6/
+!/v3/
 
 # Regenerable / duplicate data
 __pycache__/
