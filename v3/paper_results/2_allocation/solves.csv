@@ -1,0 +1,778 @@
+model,run,scenario,tag,n_vars,n_groups,k,n_excluded,solve_s,status
+tinystories-1m,repro,F20_T25,repro/F20_T25,446,5,1,0,0.8479,optimal
+tinystories-1m,repro,F20_T25,repro/F20_T25,446,5,4,1,0.275,optimal optimal optimal optimal
+tinystories-1m,repro,F20_T25,repro/F20_T25,446,5,4,5,0.8226,optimal optimal optimal optimal
+tinystories-1m,repro,esp32s3_kv4,repro/esp32s3_kv4,449,5,1,0,0.0123,optimal
+tinystories-1m,repro,esp32s3_kv4,repro/esp32s3_kv4,449,5,4,1,0.0152,optimal optimal optimal optimal
+tinystories-1m,repro,F15,repro/F15,446,5,1,0,0.0581,optimal
+tinystories-1m,repro,F15,repro/F15,446,5,4,1,0.1483,optimal optimal optimal optimal
+tinystories-1m,repro,F20,repro/F20,446,5,1,0,0.0118,optimal
+tinystories-1m,repro,F20,repro/F20,446,5,4,1,0.0288,optimal optimal optimal optimal
+tinystories-1m,repro,F20,repro/F20,446,5,4,5,0.0541,optimal optimal optimal optimal
+tinystories-1m,repro,esp32s3_kv8,repro/esp32s3_kv8,446,5,1,0,0.0122,optimal
+tinystories-1m,repro,esp32s3_kv8,repro/esp32s3_kv8,446,5,4,1,0.0169,optimal optimal optimal optimal
+tinystories-1m,repro,rpi3bplus_kv8,repro/rpi3bplus_kv8,446,5,1,0,0.0182,optimal
+tinystories-1m,repro,rpi3bplus_kv8,repro/rpi3bplus_kv8,446,5,4,1,0.0192,optimal optimal optimal optimal
+tinystories-1m,repro,F12,repro/F12,446,5,1,0,0.0139,optimal
+tinystories-1m,repro,F12,repro/F12,446,5,4,1,0.1037,optimal optimal optimal optimal
+tinystories-1m,repro,F12,repro/F12,446,5,4,5,0.1031,optimal optimal optimal optimal
+tinystories-1m,repro,F30,repro/F30,446,5,1,0,0.0106,optimal
+tinystories-1m,repro,F30,repro/F30,446,5,4,1,0.0109,optimal optimal optimal optimal
+tinystories-1m,off,F20_T25,off/F20_T25,329,5,1,0,0.0229,optimal
+tinystories-1m,off,F20_T25,off/F20_T25,329,5,4,1,0.1575,optimal optimal optimal optimal
+tinystories-1m,off,F20_T25,off/F20_T25,353,5,1,0,0.025,optimal
+tinystories-1m,off,F20_T25,off/F20_T25,353,5,4,1,0.0989,optimal optimal optimal optimal
+tinystories-1m,off,esp32s3_kv4,off/esp32s3_kv4,343,5,1,0,0.0115,optimal
+tinystories-1m,off,esp32s3_kv4,off/esp32s3_kv4,343,5,4,1,0.0223,optimal optimal optimal optimal
+tinystories-1m,off,esp32s3_kv4,off/esp32s3_kv4,370,5,1,0,0.0117,optimal
+tinystories-1m,off,esp32s3_kv4,off/esp32s3_kv4,370,5,4,1,0.0141,optimal optimal optimal optimal
+tinystories-1m,off,F15,off/F15,329,5,1,0,0.0586,optimal
+tinystories-1m,off,F15,off/F15,329,5,4,1,0.103,optimal optimal optimal optimal
+tinystories-1m,off,F15,off/F15,353,5,1,0,0.0211,optimal
+tinystories-1m,off,F15,off/F15,353,5,4,1,0.0302,optimal optimal optimal optimal
+tinystories-1m,off,F15,off/F15,353,5,4,5,0.0772,optimal optimal optimal optimal
+tinystories-1m,off,F15,off/F15,353,5,4,9,0.1425,optimal optimal optimal optimal
+tinystories-1m,off,F20,off/F20,329,5,1,0,0.0112,optimal
+tinystories-1m,off,F20,off/F20,329,5,4,1,0.0237,optimal optimal optimal optimal
+tinystories-1m,off,F20,off/F20,329,5,4,5,0.0691,optimal optimal optimal optimal
+tinystories-1m,off,F20,off/F20,353,5,1,0,0.011,optimal
+tinystories-1m,off,F20,off/F20,353,5,4,1,0.0252,optimal optimal optimal optimal
+tinystories-1m,off,F20,off/F20,353,5,4,5,0.0541,optimal optimal optimal optimal
+tinystories-1m,off,esp32s3_kv8,off/esp32s3_kv8,329,5,1,0,0.0151,optimal
+tinystories-1m,off,esp32s3_kv8,off/esp32s3_kv8,329,5,4,1,0.0139,optimal optimal optimal optimal
+tinystories-1m,off,esp32s3_kv8,off/esp32s3_kv8,353,5,1,0,0.0121,optimal
+tinystories-1m,off,esp32s3_kv8,off/esp32s3_kv8,353,5,4,1,0.0273,optimal optimal optimal optimal
+tinystories-1m,off,rpi3bplus_kv8,off/rpi3bplus_kv8,329,5,1,0,0.0039,optimal
+tinystories-1m,off,rpi3bplus_kv8,off/rpi3bplus_kv8,329,5,4,1,0.0058,optimal optimal optimal optimal
+tinystories-1m,off,rpi3bplus_kv8,off/rpi3bplus_kv8,353,5,1,0,0.0048,optimal
+tinystories-1m,off,rpi3bplus_kv8,off/rpi3bplus_kv8,353,5,4,1,0.0065,optimal optimal optimal optimal
+tinystories-1m,off,F12,off/F12,329,5,1,0,0.0204,optimal
+tinystories-1m,off,F12,off/F12,329,5,4,1,0.0887,optimal optimal optimal optimal
+tinystories-1m,off,F12,off/F12,329,5,4,5,0.1245,optimal optimal optimal optimal
+tinystories-1m,off,F12,off/F12,353,5,1,0,0.023,optimal
+tinystories-1m,off,F12,off/F12,353,5,4,1,0.1599,optimal optimal optimal optimal
+tinystories-1m,off,F12,off/F12,353,5,4,5,0.2607,optimal optimal optimal optimal
+tinystories-1m,off,F30,off/F30,329,5,1,0,0.0097,optimal
+tinystories-1m,off,F30,off/F30,329,5,4,1,0.0126,optimal optimal optimal optimal
+tinystories-1m,off,F30,off/F30,353,5,1,0,0.0089,optimal
+tinystories-1m,off,F30,off/F30,353,5,4,1,0.0087,optimal optimal optimal optimal
+tinystories-1m,on,F20_T25,on/F20_T25,451,5,1,0,0.0293,optimal
+tinystories-1m,on,F20_T25,on/F20_T25,451,5,4,1,0.149,optimal optimal optimal optimal
+tinystories-1m,on,F20_T25,on/F20_T25,329,5,1,0,0.0259,optimal
+tinystories-1m,on,F20_T25,on/F20_T25,329,5,4,1,0.161,optimal optimal optimal optimal
+tinystories-1m,on,F20_T25,on/F20_T25,451,5,4,1,0.0882,optimal optimal optimal optimal
+tinystories-1m,on,F20_T25,on/F20_T25,497,5,1,0,0.0363,optimal
+tinystories-1m,on,F20_T25,on/F20_T25,497,5,4,1,0.2007,optimal optimal optimal optimal
+tinystories-1m,on,F20_T25,on/F20_T25,353,5,1,0,0.0256,optimal
+tinystories-1m,on,F20_T25,on/F20_T25,353,5,4,1,0.0945,optimal optimal optimal optimal
+tinystories-1m,on,F20_T25,on/F20_T25,497,5,4,1,0.081,optimal optimal optimal optimal
+tinystories-1m,on,esp32s3_kv4,on/esp32s3_kv4,471,5,1,0,0.0116,optimal
+tinystories-1m,on,esp32s3_kv4,on/esp32s3_kv4,471,5,4,1,0.0146,optimal optimal optimal optimal
+tinystories-1m,on,esp32s3_kv4,on/esp32s3_kv4,343,5,1,0,0.0107,optimal
+tinystories-1m,on,esp32s3_kv4,on/esp32s3_kv4,343,5,4,1,0.0129,optimal optimal optimal optimal
+tinystories-1m,on,esp32s3_kv4,on/esp32s3_kv4,471,5,4,1,0.0169,optimal optimal optimal optimal
+tinystories-1m,on,esp32s3_kv4,on/esp32s3_kv4,515,5,1,0,0.0133,optimal
+tinystories-1m,on,esp32s3_kv4,on/esp32s3_kv4,515,5,4,1,0.023,optimal optimal optimal optimal
+tinystories-1m,on,esp32s3_kv4,on/esp32s3_kv4,370,5,1,0,0.012,optimal
+tinystories-1m,on,esp32s3_kv4,on/esp32s3_kv4,370,5,4,1,0.0145,optimal optimal optimal optimal
+tinystories-1m,on,esp32s3_kv4,on/esp32s3_kv4,515,5,4,1,0.0152,optimal optimal optimal optimal
+tinystories-1m,on,F15,on/F15,451,5,1,0,0.0317,optimal
+tinystories-1m,on,F15,on/F15,451,5,4,1,0.0872,optimal optimal optimal optimal
+tinystories-1m,on,F15,on/F15,451,5,4,5,0.1076,optimal optimal optimal optimal
+tinystories-1m,on,F15,on/F15,329,5,1,0,0.0554,optimal
+tinystories-1m,on,F15,on/F15,329,5,4,1,0.1058,optimal optimal optimal optimal
+tinystories-1m,on,F15,on/F15,452,5,4,1,0.0522,optimal optimal optimal optimal
+tinystories-1m,on,F15,on/F15,452,5,4,8,0.4085,optimal optimal optimal optimal
+tinystories-1m,on,F15,on/F15,452,5,4,12,0.1993,optimal optimal optimal optimal
+tinystories-1m,on,F15,on/F15,497,5,1,0,0.0233,optimal
+tinystories-1m,on,F15,on/F15,497,5,4,1,0.0586,optimal optimal optimal optimal
+tinystories-1m,on,F15,on/F15,353,5,1,0,0.0197,optimal
+tinystories-1m,on,F15,on/F15,353,5,4,1,0.03,optimal optimal optimal optimal
+tinystories-1m,on,F15,on/F15,353,5,4,5,0.0668,optimal optimal optimal optimal
+tinystories-1m,on,F15,on/F15,353,5,4,9,0.1106,optimal optimal optimal optimal
+tinystories-1m,on,F15,on/F15,497,5,4,1,0.0834,optimal optimal optimal optimal
+tinystories-1m,on,F15,on/F15,497,5,4,8,0.0634,optimal optimal optimal optimal
+tinystories-1m,on,F20,on/F20,451,5,1,0,0.0323,optimal
+tinystories-1m,on,F20,on/F20,451,5,4,1,0.0711,optimal optimal optimal optimal
+tinystories-1m,on,F20,on/F20,329,5,1,0,0.011,optimal
+tinystories-1m,on,F20,on/F20,329,5,4,1,0.0234,optimal optimal optimal optimal
+tinystories-1m,on,F20,on/F20,329,5,4,5,0.0563,optimal optimal optimal optimal
+tinystories-1m,on,F20,on/F20,451,5,4,1,0.0674,optimal optimal optimal optimal
+tinystories-1m,on,F20,on/F20,451,5,4,9,0.1113,optimal optimal optimal optimal
+tinystories-1m,on,F20,on/F20,497,5,1,0,0.0897,optimal
+tinystories-1m,on,F20,on/F20,497,5,4,1,0.1514,optimal optimal optimal optimal
+tinystories-1m,on,F20,on/F20,497,5,4,5,0.2453,optimal optimal optimal optimal
+tinystories-1m,on,F20,on/F20,353,5,1,0,0.0107,optimal
+tinystories-1m,on,F20,on/F20,353,5,4,1,0.0295,optimal optimal optimal optimal
+tinystories-1m,on,F20,on/F20,353,5,4,5,0.0434,optimal optimal optimal optimal
+tinystories-1m,on,F20,on/F20,497,5,4,1,0.2513,optimal optimal optimal optimal
+tinystories-1m,on,F20,on/F20,497,5,4,8,0.2649,optimal optimal optimal optimal
+tinystories-1m,on,esp32s3_kv8,on/esp32s3_kv8,451,5,1,0,0.0114,optimal
+tinystories-1m,on,esp32s3_kv8,on/esp32s3_kv8,451,5,4,1,0.024,optimal optimal optimal optimal
+tinystories-1m,on,esp32s3_kv8,on/esp32s3_kv8,329,5,1,0,0.0172,optimal
+tinystories-1m,on,esp32s3_kv8,on/esp32s3_kv8,329,5,4,1,0.0136,optimal optimal optimal optimal
+tinystories-1m,on,esp32s3_kv8,on/esp32s3_kv8,451,5,4,1,0.0322,optimal optimal optimal optimal
+tinystories-1m,on,esp32s3_kv8,on/esp32s3_kv8,497,5,1,0,0.0128,optimal
+tinystories-1m,on,esp32s3_kv8,on/esp32s3_kv8,497,5,4,1,0.0154,optimal optimal optimal optimal
+tinystories-1m,on,esp32s3_kv8,on/esp32s3_kv8,353,5,1,0,0.0117,optimal
+tinystories-1m,on,esp32s3_kv8,on/esp32s3_kv8,353,5,4,1,0.0152,optimal optimal optimal optimal
+tinystories-1m,on,esp32s3_kv8,on/esp32s3_kv8,497,5,4,1,0.0149,optimal optimal optimal optimal
+tinystories-1m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,451,5,1,0,0.0165,optimal
+tinystories-1m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,451,5,4,1,0.0189,optimal optimal optimal optimal
+tinystories-1m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,329,5,1,0,0.0038,optimal
+tinystories-1m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,329,5,4,1,0.0051,optimal optimal optimal optimal
+tinystories-1m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,451,5,4,1,0.0202,optimal optimal optimal optimal
+tinystories-1m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,497,5,1,0,0.0188,optimal
+tinystories-1m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,497,5,4,1,0.0215,optimal optimal optimal optimal
+tinystories-1m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,353,5,1,0,0.0054,optimal
+tinystories-1m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,353,5,4,1,0.0067,optimal optimal optimal optimal
+tinystories-1m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,497,5,4,1,0.0228,optimal optimal optimal optimal
+tinystories-1m,on,F12,on/F12,451,5,1,0,0.0198,optimal
+tinystories-1m,on,F12,on/F12,451,5,4,1,0.1003,optimal optimal optimal optimal
+tinystories-1m,on,F12,on/F12,329,5,1,0,0.0126,optimal
+tinystories-1m,on,F12,on/F12,329,5,4,1,0.0899,optimal optimal optimal optimal
+tinystories-1m,on,F12,on/F12,329,5,4,5,0.0987,optimal optimal optimal optimal
+tinystories-1m,on,F12,on/F12,452,5,4,1,0.1355,optimal optimal optimal optimal
+tinystories-1m,on,F12,on/F12,452,5,4,10,0.076,optimal optimal optimal optimal
+tinystories-1m,on,F12,on/F12,497,5,1,0,0.0218,optimal
+tinystories-1m,on,F12,on/F12,497,5,4,1,0.0739,optimal optimal optimal optimal
+tinystories-1m,on,F12,on/F12,497,5,4,5,0.0849,optimal optimal optimal optimal
+tinystories-1m,on,F12,on/F12,353,5,1,0,0.0221,optimal
+tinystories-1m,on,F12,on/F12,353,5,4,1,0.1008,optimal optimal optimal optimal
+tinystories-1m,on,F12,on/F12,353,5,4,5,0.1943,optimal optimal optimal optimal
+tinystories-1m,on,F12,on/F12,497,5,4,1,0.3305,optimal optimal optimal optimal
+tinystories-1m,on,F12,on/F12,497,5,4,10,0.2377,optimal optimal optimal optimal
+tinystories-1m,on,F12,on/F12,497,5,4,14,0.1898,optimal optimal optimal optimal
+tinystories-1m,on,F30,on/F30,451,5,1,0,0.0108,optimal
+tinystories-1m,on,F30,on/F30,451,5,4,1,0.0196,optimal optimal optimal optimal
+tinystories-1m,on,F30,on/F30,329,5,1,0,0.0093,optimal
+tinystories-1m,on,F30,on/F30,329,5,4,1,0.0126,optimal optimal optimal optimal
+tinystories-1m,on,F30,on/F30,451,5,4,1,0.0118,optimal optimal optimal optimal
+tinystories-1m,on,F30,on/F30,497,5,1,0,0.0101,optimal
+tinystories-1m,on,F30,on/F30,497,5,4,1,0.0105,optimal optimal optimal optimal
+tinystories-1m,on,F30,on/F30,353,5,1,0,0.0103,optimal
+tinystories-1m,on,F30,on/F30,353,5,4,1,0.0085,optimal optimal optimal optimal
+tinystories-1m,on,F30,on/F30,497,5,4,1,0.012,optimal optimal optimal optimal
+tinystories-1m,off16,F20_T25,off16/F20_T25,325,5,1,0,0.0254,optimal
+tinystories-1m,off16,F20_T25,off16/F20_T25,325,5,4,1,0.1212,optimal optimal optimal optimal
+tinystories-1m,off16,F20_T25,off16/F20_T25,325,5,4,5,0.1652,optimal optimal optimal optimal
+tinystories-1m,off16,F20_T25,off16/F20_T25,325,5,4,9,0.1811,optimal optimal optimal optimal
+tinystories-1m,off16,esp32s3_kv4,off16/esp32s3_kv4,339,5,1,0,0.0115,optimal
+tinystories-1m,off16,esp32s3_kv4,off16/esp32s3_kv4,339,5,4,1,0.014,optimal optimal optimal optimal
+tinystories-1m,off16,F15,off16/F15,325,5,1,0,0.0101,optimal
+tinystories-1m,off16,F15,off16/F15,325,5,4,1,0.0187,optimal optimal optimal optimal
+tinystories-1m,off16,F15,off16/F15,325,5,4,5,0.0291,optimal optimal optimal optimal
+tinystories-1m,off16,F20,off16/F20,325,5,1,0,0.0409,optimal
+tinystories-1m,off16,F20,off16/F20,325,5,4,1,0.0205,optimal optimal optimal optimal
+tinystories-1m,off16,esp32s3_kv8,off16/esp32s3_kv8,325,5,1,0,0.0103,optimal
+tinystories-1m,off16,esp32s3_kv8,off16/esp32s3_kv8,325,5,4,1,0.0355,optimal optimal optimal optimal
+tinystories-1m,off16,rpi3bplus_kv8,off16/rpi3bplus_kv8,325,5,1,0,0.0033,optimal
+tinystories-1m,off16,rpi3bplus_kv8,off16/rpi3bplus_kv8,325,5,4,1,0.0046,optimal optimal optimal optimal
+tinystories-1m,off16,F12,off16/F12,325,5,1,0,0.0106,optimal
+tinystories-1m,off16,F12,off16/F12,325,5,4,1,0.019,optimal optimal optimal optimal
+tinystories-1m,off16,F12,off16/F12,325,5,4,5,0.1208,optimal optimal optimal optimal
+tinystories-1m,off16,F30,off16/F30,325,5,1,0,0.0106,optimal
+tinystories-1m,off16,F30,off16/F30,325,5,4,1,0.0167,optimal optimal optimal optimal
+tinystories-1m,on16,F20_T25,on16/F20_T25,460,5,1,0,0.0489,optimal
+tinystories-1m,on16,F20_T25,on16/F20_T25,460,5,4,1,0.2071,optimal optimal optimal optimal
+tinystories-1m,on16,F20_T25,on16/F20_T25,460,5,4,5,0.249,optimal optimal optimal optimal
+tinystories-1m,on16,F20_T25,on16/F20_T25,460,5,4,9,0.1886,optimal optimal optimal optimal
+tinystories-1m,on16,F20_T25,on16/F20_T25,325,5,1,0,0.0343,optimal
+tinystories-1m,on16,F20_T25,on16/F20_T25,325,5,4,1,0.1364,optimal optimal optimal optimal
+tinystories-1m,on16,F20_T25,on16/F20_T25,325,5,4,5,0.2038,optimal optimal optimal optimal
+tinystories-1m,on16,F20_T25,on16/F20_T25,325,5,4,9,0.1866,optimal optimal optimal optimal
+tinystories-1m,on16,F20_T25,on16/F20_T25,460,5,4,1,0.1566,optimal optimal optimal optimal
+tinystories-1m,on16,esp32s3_kv4,on16/esp32s3_kv4,480,5,1,0,0.0121,optimal
+tinystories-1m,on16,esp32s3_kv4,on16/esp32s3_kv4,480,5,4,1,0.0143,optimal optimal optimal optimal
+tinystories-1m,on16,esp32s3_kv4,on16/esp32s3_kv4,339,5,1,0,0.0105,optimal
+tinystories-1m,on16,esp32s3_kv4,on16/esp32s3_kv4,339,5,4,1,0.0135,optimal optimal optimal optimal
+tinystories-1m,on16,esp32s3_kv4,on16/esp32s3_kv4,480,5,4,1,0.0141,optimal optimal optimal optimal
+tinystories-1m,on16,F15,on16/F15,460,5,1,0,0.0168,optimal
+tinystories-1m,on16,F15,on16/F15,460,5,4,1,0.0461,optimal optimal optimal optimal
+tinystories-1m,on16,F15,on16/F15,325,5,1,0,0.0104,optimal
+tinystories-1m,on16,F15,on16/F15,325,5,4,1,0.0173,optimal optimal optimal optimal
+tinystories-1m,on16,F15,on16/F15,325,5,4,5,0.0294,optimal optimal optimal optimal
+tinystories-1m,on16,F15,on16/F15,460,5,4,1,0.0198,optimal optimal optimal optimal
+tinystories-1m,on16,F15,on16/F15,460,5,4,8,0.0598,optimal optimal optimal optimal
+tinystories-1m,on16,F20,on16/F20,460,5,1,0,0.0314,optimal
+tinystories-1m,on16,F20,on16/F20,460,5,4,1,0.0344,optimal optimal optimal optimal
+tinystories-1m,on16,F20,on16/F20,325,5,1,0,0.0423,optimal
+tinystories-1m,on16,F20,on16/F20,325,5,4,1,0.0202,optimal optimal optimal optimal
+tinystories-1m,on16,F20,on16/F20,460,5,4,1,0.0453,optimal optimal optimal optimal
+tinystories-1m,on16,F20,on16/F20,460,5,4,8,0.1138,optimal optimal optimal optimal
+tinystories-1m,on16,esp32s3_kv8,on16/esp32s3_kv8,460,5,1,0,0.012,optimal
+tinystories-1m,on16,esp32s3_kv8,on16/esp32s3_kv8,460,5,4,1,0.0155,optimal optimal optimal optimal
+tinystories-1m,on16,esp32s3_kv8,on16/esp32s3_kv8,325,5,1,0,0.0126,optimal
+tinystories-1m,on16,esp32s3_kv8,on16/esp32s3_kv8,325,5,4,1,0.014,optimal optimal optimal optimal
+tinystories-1m,on16,esp32s3_kv8,on16/esp32s3_kv8,460,5,4,1,0.0151,optimal optimal optimal optimal
+tinystories-1m,on16,rpi3bplus_kv8,on16/rpi3bplus_kv8,460,5,1,0,0.0166,optimal
+tinystories-1m,on16,rpi3bplus_kv8,on16/rpi3bplus_kv8,460,5,4,1,0.0197,optimal optimal optimal optimal
+tinystories-1m,on16,rpi3bplus_kv8,on16/rpi3bplus_kv8,325,5,1,0,0.0041,optimal
+tinystories-1m,on16,rpi3bplus_kv8,on16/rpi3bplus_kv8,325,5,4,1,0.0046,optimal optimal optimal optimal
+tinystories-1m,on16,rpi3bplus_kv8,on16/rpi3bplus_kv8,460,5,4,1,0.0189,optimal optimal optimal optimal
+tinystories-1m,on16,F12,on16/F12,460,5,1,0,0.0718,optimal
+tinystories-1m,on16,F12,on16/F12,460,5,4,1,0.1382,optimal optimal optimal optimal
+tinystories-1m,on16,F12,on16/F12,325,5,1,0,0.0103,optimal
+tinystories-1m,on16,F12,on16/F12,325,5,4,1,0.0191,optimal optimal optimal optimal
+tinystories-1m,on16,F12,on16/F12,325,5,4,5,0.1174,optimal optimal optimal optimal
+tinystories-1m,on16,F12,on16/F12,461,5,4,1,0.0363,optimal optimal optimal optimal
+tinystories-1m,on16,F12,on16/F12,461,5,4,9,0.1858,optimal optimal optimal optimal
+tinystories-1m,on16,F30,on16/F30,460,5,1,0,0.0193,optimal
+tinystories-1m,on16,F30,on16/F30,460,5,4,1,0.0222,optimal optimal optimal optimal
+tinystories-1m,on16,F30,on16/F30,325,5,1,0,0.0101,optimal
+tinystories-1m,on16,F30,on16/F30,325,5,4,1,0.0174,optimal optimal optimal optimal
+tinystories-1m,on16,F30,on16/F30,460,5,4,1,0.018,optimal optimal optimal optimal
+tinystories-1m,off_gcc,F20_T25,off_gcc/F20_T25,442,5,1,0,0.3705,optimal
+tinystories-1m,off_gcc,F20_T25,off_gcc/F20_T25,442,5,4,1,1.209,optimal optimal optimal optimal
+tinystories-1m,off_gcc,F20_T25,off_gcc/F20_T25,442,5,4,5,1.1257,optimal optimal optimal optimal
+tinystories-1m,off_gcc,F20_T25,off_gcc/F20_T25,442,5,4,9,0.9813,optimal optimal optimal optimal
+tinystories-1m,off_gcc,esp32s3_kv4,off_gcc/esp32s3_kv4,449,5,1,0,0.0113,optimal
+tinystories-1m,off_gcc,esp32s3_kv4,off_gcc/esp32s3_kv4,449,5,4,1,0.0169,optimal optimal optimal optimal
+tinystories-1m,off_gcc,esp32s3_kv8,off_gcc/esp32s3_kv8,442,5,1,0,0.0139,optimal
+tinystories-1m,off_gcc,esp32s3_kv8,off_gcc/esp32s3_kv8,442,5,4,1,0.0224,optimal optimal optimal optimal
+tinystories-1m,off_gcc,rpi3bplus_kv8,off_gcc/rpi3bplus_kv8,442,5,1,0,0.0183,optimal
+tinystories-1m,off_gcc,rpi3bplus_kv8,off_gcc/rpi3bplus_kv8,442,5,4,1,0.0197,optimal optimal optimal optimal
+tinystories-1m,on_gcc,F20_T25,on_gcc/F20_T25,454,5,1,0,0.9567,optimal
+tinystories-1m,on_gcc,F20_T25,on_gcc/F20_T25,454,5,4,1,1.4742,optimal optimal optimal optimal
+tinystories-1m,on_gcc,F20_T25,on_gcc/F20_T25,454,5,4,5,1.0614,optimal optimal optimal optimal
+tinystories-1m,on_gcc,F20_T25,on_gcc/F20_T25,454,5,4,9,1.669,optimal optimal optimal optimal
+tinystories-1m,on_gcc,F20_T25,on_gcc/F20_T25,442,5,1,0,0.3731,optimal
+tinystories-1m,on_gcc,F20_T25,on_gcc/F20_T25,442,5,4,1,1.347,optimal optimal optimal optimal
+tinystories-1m,on_gcc,F20_T25,on_gcc/F20_T25,442,5,4,5,0.8283,optimal optimal optimal optimal
+tinystories-1m,on_gcc,F20_T25,on_gcc/F20_T25,442,5,4,9,2.243,optimal optimal optimal optimal
+tinystories-1m,on_gcc,F20_T25,on_gcc/F20_T25,454,5,4,1,0.9861,optimal optimal optimal optimal
+tinystories-1m,on_gcc,esp32s3_kv4,on_gcc/esp32s3_kv4,460,5,1,0,0.0122,optimal
+tinystories-1m,on_gcc,esp32s3_kv4,on_gcc/esp32s3_kv4,460,5,4,1,0.0176,optimal optimal optimal optimal
+tinystories-1m,on_gcc,esp32s3_kv4,on_gcc/esp32s3_kv4,449,5,1,0,0.0188,optimal
+tinystories-1m,on_gcc,esp32s3_kv4,on_gcc/esp32s3_kv4,449,5,4,1,0.0136,optimal optimal optimal optimal
+tinystories-1m,on_gcc,esp32s3_kv4,on_gcc/esp32s3_kv4,460,5,4,1,0.0156,optimal optimal optimal optimal
+tinystories-1m,on_gcc,esp32s3_kv8,on_gcc/esp32s3_kv8,454,5,1,0,0.0116,optimal
+tinystories-1m,on_gcc,esp32s3_kv8,on_gcc/esp32s3_kv8,454,5,4,1,0.0157,optimal optimal optimal optimal
+tinystories-1m,on_gcc,esp32s3_kv8,on_gcc/esp32s3_kv8,442,5,1,0,0.0157,optimal
+tinystories-1m,on_gcc,esp32s3_kv8,on_gcc/esp32s3_kv8,442,5,4,1,0.0157,optimal optimal optimal optimal
+tinystories-1m,on_gcc,esp32s3_kv8,on_gcc/esp32s3_kv8,454,5,4,1,0.0148,optimal optimal optimal optimal
+tinystories-1m,on_gcc,rpi3bplus_kv8,on_gcc/rpi3bplus_kv8,454,5,1,0,0.0175,optimal
+tinystories-1m,on_gcc,rpi3bplus_kv8,on_gcc/rpi3bplus_kv8,454,5,4,1,0.0257,optimal optimal optimal optimal
+tinystories-1m,on_gcc,rpi3bplus_kv8,on_gcc/rpi3bplus_kv8,442,5,1,0,0.0173,optimal
+tinystories-1m,on_gcc,rpi3bplus_kv8,on_gcc/rpi3bplus_kv8,442,5,4,1,0.0202,optimal optimal optimal optimal
+tinystories-1m,on_gcc,rpi3bplus_kv8,on_gcc/rpi3bplus_kv8,454,5,4,1,0.0267,optimal optimal optimal optimal
+tinystories-3m,repro,F20_T25,repro/F20_T25,1193,7,1,0,1.4774,optimal
+tinystories-3m,repro,F20_T25,repro/F20_T25,1193,7,4,1,1.6488,optimal optimal optimal optimal
+tinystories-3m,repro,F20_T25,repro/F20_T25,1193,7,4,5,1.1153,optimal optimal optimal optimal
+tinystories-3m,repro,F20_T25,repro/F20_T25,1193,7,4,9,1.8898,optimal optimal optimal optimal
+tinystories-3m,repro,F20_T25,repro/F20_T25,1193,7,4,13,2.7384,optimal optimal optimal optimal
+tinystories-3m,repro,esp32s3_kv4,repro/esp32s3_kv4,1209,7,1,0,0.0694,optimal
+tinystories-3m,repro,esp32s3_kv4,repro/esp32s3_kv4,1209,7,4,1,0.0507,optimal optimal optimal optimal
+tinystories-3m,repro,F15,repro/F15,1193,7,1,0,0.0287,optimal
+tinystories-3m,repro,F15,repro/F15,1193,7,4,1,0.0667,optimal optimal optimal optimal
+tinystories-3m,repro,F20,repro/F20,1193,7,1,0,0.0215,optimal
+tinystories-3m,repro,F20,repro/F20,1193,7,4,1,0.0457,optimal optimal optimal optimal
+tinystories-3m,repro,esp32s3_kv8,repro/esp32s3_kv8,1193,7,1,0,0.1762,optimal
+tinystories-3m,repro,esp32s3_kv8,repro/esp32s3_kv8,1193,7,4,1,0.255,optimal optimal optimal optimal
+tinystories-3m,repro,esp32s3_kv8,repro/esp32s3_kv8,1193,7,4,5,0.3986,optimal optimal optimal optimal
+tinystories-3m,repro,rpi3bplus_kv8,repro/rpi3bplus_kv8,1193,7,1,0,0.0549,optimal
+tinystories-3m,repro,rpi3bplus_kv8,repro/rpi3bplus_kv8,1193,7,4,1,0.0481,optimal optimal optimal optimal
+tinystories-3m,repro,F12,repro/F12,1193,7,1,0,0.0698,optimal
+tinystories-3m,repro,F12,repro/F12,1193,7,4,1,0.08,optimal optimal optimal optimal
+tinystories-3m,repro,F12,repro/F12,1193,7,4,5,0.1075,optimal optimal optimal optimal
+tinystories-3m,repro,F12,repro/F12,1193,7,4,9,0.1111,optimal optimal optimal optimal
+tinystories-3m,repro,F30,repro/F30,1193,7,1,0,0.0185,optimal
+tinystories-3m,repro,F30,repro/F30,1193,7,4,1,0.0283,optimal optimal optimal optimal
+tinystories-3m,off,F20_T25,off/F20_T25,890,7,1,0,0.0382,optimal
+tinystories-3m,off,F20_T25,off/F20_T25,890,7,4,1,0.076,optimal optimal optimal optimal
+tinystories-3m,off,F20_T25,off/F20_T25,990,7,1,0,0.0373,optimal
+tinystories-3m,off,F20_T25,off/F20_T25,990,7,4,1,0.0659,optimal optimal optimal optimal
+tinystories-3m,off,esp32s3_kv4,off/esp32s3_kv4,921,7,1,0,0.0343,optimal
+tinystories-3m,off,esp32s3_kv4,off/esp32s3_kv4,921,7,4,1,0.0285,optimal optimal optimal optimal
+tinystories-3m,off,esp32s3_kv4,off/esp32s3_kv4,1035,7,1,0,0.0326,optimal
+tinystories-3m,off,esp32s3_kv4,off/esp32s3_kv4,1035,7,4,1,0.0403,optimal optimal optimal optimal
+tinystories-3m,off,F15,off/F15,890,7,1,0,0.0198,optimal
+tinystories-3m,off,F15,off/F15,890,7,4,1,0.0516,optimal optimal optimal optimal
+tinystories-3m,off,F15,off/F15,990,7,1,0,0.0215,optimal
+tinystories-3m,off,F15,off/F15,990,7,4,1,0.085,optimal optimal optimal optimal
+tinystories-3m,off,F20,off/F20,890,7,1,0,0.0165,optimal
+tinystories-3m,off,F20,off/F20,890,7,4,1,0.0469,optimal optimal optimal optimal
+tinystories-3m,off,F20,off/F20,990,7,1,0,0.0169,optimal
+tinystories-3m,off,F20,off/F20,990,7,4,1,0.0247,optimal optimal optimal optimal
+tinystories-3m,off,esp32s3_kv8,off/esp32s3_kv8,890,7,1,0,0.0507,optimal
+tinystories-3m,off,esp32s3_kv8,off/esp32s3_kv8,890,7,4,1,0.1321,optimal optimal optimal optimal
+tinystories-3m,off,esp32s3_kv8,off/esp32s3_kv8,890,7,4,5,0.305,optimal optimal optimal optimal
+tinystories-3m,off,esp32s3_kv8,off/esp32s3_kv8,990,7,1,0,0.0787,optimal
+tinystories-3m,off,esp32s3_kv8,off/esp32s3_kv8,990,7,4,1,0.6551,optimal optimal optimal optimal
+tinystories-3m,off,rpi3bplus_kv8,off/rpi3bplus_kv8,890,7,1,0,0.0365,optimal
+tinystories-3m,off,rpi3bplus_kv8,off/rpi3bplus_kv8,890,7,4,1,0.0549,optimal optimal optimal optimal
+tinystories-3m,off,rpi3bplus_kv8,off/rpi3bplus_kv8,990,7,1,0,0.0361,optimal
+tinystories-3m,off,rpi3bplus_kv8,off/rpi3bplus_kv8,990,7,4,1,0.0359,optimal optimal optimal optimal
+tinystories-3m,off,F12,off/F12,890,7,1,0,0.0639,optimal
+tinystories-3m,off,F12,off/F12,890,7,4,1,0.1352,optimal optimal optimal optimal
+tinystories-3m,off,F12,off/F12,890,7,4,5,0.0773,optimal optimal optimal optimal
+tinystories-3m,off,F12,off/F12,890,7,4,9,0.1382,optimal optimal optimal optimal
+tinystories-3m,off,F12,off/F12,990,7,1,0,0.0482,optimal
+tinystories-3m,off,F12,off/F12,990,7,4,1,0.1315,optimal optimal optimal optimal
+tinystories-3m,off,F30,off/F30,890,7,1,0,0.0149,optimal
+tinystories-3m,off,F30,off/F30,890,7,4,1,0.0457,optimal optimal optimal optimal
+tinystories-3m,off,F30,off/F30,990,7,1,0,0.0154,optimal
+tinystories-3m,off,F30,off/F30,990,7,4,1,0.0276,optimal optimal optimal optimal
+tinystories-3m,on,F20_T25,on/F20_T25,1115,7,1,0,0.0675,optimal
+tinystories-3m,on,F20_T25,on/F20_T25,1115,7,4,1,0.0924,optimal optimal optimal optimal
+tinystories-3m,on,F20_T25,on/F20_T25,890,7,1,0,0.0335,optimal
+tinystories-3m,on,F20_T25,on/F20_T25,890,7,4,1,0.0758,optimal optimal optimal optimal
+tinystories-3m,on,F20_T25,on/F20_T25,1115,7,4,1,0.0911,optimal optimal optimal optimal
+tinystories-3m,on,F20_T25,on/F20_T25,1283,7,1,0,0.0701,optimal
+tinystories-3m,on,F20_T25,on/F20_T25,1283,7,4,1,0.0731,optimal optimal optimal optimal
+tinystories-3m,on,F20_T25,on/F20_T25,990,7,1,0,0.0377,optimal
+tinystories-3m,on,F20_T25,on/F20_T25,990,7,4,1,0.0683,optimal optimal optimal optimal
+tinystories-3m,on,F20_T25,on/F20_T25,1283,7,4,1,0.0831,optimal optimal optimal optimal
+tinystories-3m,on,esp32s3_kv4,on/esp32s3_kv4,1149,7,1,0,0.0481,optimal
+tinystories-3m,on,esp32s3_kv4,on/esp32s3_kv4,1149,7,4,1,0.0452,optimal optimal optimal optimal
+tinystories-3m,on,esp32s3_kv4,on/esp32s3_kv4,921,7,1,0,0.0305,optimal
+tinystories-3m,on,esp32s3_kv4,on/esp32s3_kv4,921,7,4,1,0.0278,optimal optimal optimal optimal
+tinystories-3m,on,esp32s3_kv4,on/esp32s3_kv4,1149,7,4,1,0.0464,optimal optimal optimal optimal
+tinystories-3m,on,esp32s3_kv4,on/esp32s3_kv4,1328,7,1,0,0.0594,optimal
+tinystories-3m,on,esp32s3_kv4,on/esp32s3_kv4,1328,7,4,1,0.0544,optimal optimal optimal optimal
+tinystories-3m,on,esp32s3_kv4,on/esp32s3_kv4,1035,7,1,0,0.032,optimal
+tinystories-3m,on,esp32s3_kv4,on/esp32s3_kv4,1035,7,4,1,0.0312,optimal optimal optimal optimal
+tinystories-3m,on,esp32s3_kv4,on/esp32s3_kv4,1328,7,4,1,0.0534,optimal optimal optimal optimal
+tinystories-3m,on,F15,on/F15,1115,7,1,0,0.0224,optimal
+tinystories-3m,on,F15,on/F15,1115,7,4,1,0.0393,optimal optimal optimal optimal
+tinystories-3m,on,F15,on/F15,890,7,1,0,0.0209,optimal
+tinystories-3m,on,F15,on/F15,890,7,4,1,0.0523,optimal optimal optimal optimal
+tinystories-3m,on,F15,on/F15,1116,7,4,1,0.0398,optimal optimal optimal optimal
+tinystories-3m,on,F15,on/F15,1116,7,4,9,0.0748,optimal optimal optimal optimal
+tinystories-3m,on,F15,on/F15,1283,7,1,0,0.0354,optimal
+tinystories-3m,on,F15,on/F15,1283,7,4,1,0.0408,optimal optimal optimal optimal
+tinystories-3m,on,F15,on/F15,1283,7,4,5,0.0807,optimal optimal optimal optimal
+tinystories-3m,on,F15,on/F15,990,7,1,0,0.0213,optimal
+tinystories-3m,on,F15,on/F15,990,7,4,1,0.0506,optimal optimal optimal optimal
+tinystories-3m,on,F15,on/F15,1283,7,4,1,0.0385,optimal optimal optimal optimal
+tinystories-3m,on,F15,on/F15,1283,7,4,7,0.0817,optimal optimal optimal optimal
+tinystories-3m,on,F20,on/F20,1115,7,1,0,0.1149,optimal
+tinystories-3m,on,F20,on/F20,1115,7,4,1,0.3208,optimal optimal optimal optimal
+tinystories-3m,on,F20,on/F20,890,7,1,0,0.0173,optimal
+tinystories-3m,on,F20,on/F20,890,7,4,1,0.0615,optimal optimal optimal optimal
+tinystories-3m,on,F20,on/F20,1115,7,4,1,0.2469,optimal optimal optimal optimal
+tinystories-3m,on,F20,on/F20,1115,7,4,7,0.1808,optimal optimal optimal optimal
+tinystories-3m,on,F20,on/F20,1283,7,1,0,0.0189,optimal
+tinystories-3m,on,F20,on/F20,1283,7,4,1,0.2786,optimal optimal optimal optimal
+tinystories-3m,on,F20,on/F20,1283,7,4,5,0.3124,optimal optimal optimal optimal
+tinystories-3m,on,F20,on/F20,990,7,1,0,0.0173,optimal
+tinystories-3m,on,F20,on/F20,990,7,4,1,0.0242,optimal optimal optimal optimal
+tinystories-3m,on,F20,on/F20,1283,7,4,1,0.3087,optimal optimal optimal optimal
+tinystories-3m,on,F20,on/F20,1283,7,4,5,0.2085,optimal optimal optimal optimal
+tinystories-3m,on,F20,on/F20,1283,7,4,9,0.2368,optimal optimal optimal optimal
+tinystories-3m,on,esp32s3_kv8,on/esp32s3_kv8,1115,7,1,0,0.0643,optimal
+tinystories-3m,on,esp32s3_kv8,on/esp32s3_kv8,1115,7,4,1,0.2211,optimal optimal optimal optimal
+tinystories-3m,on,esp32s3_kv8,on/esp32s3_kv8,1115,7,4,5,0.3391,optimal optimal optimal optimal
+tinystories-3m,on,esp32s3_kv8,on/esp32s3_kv8,890,7,1,0,0.0402,optimal
+tinystories-3m,on,esp32s3_kv8,on/esp32s3_kv8,890,7,4,1,0.1797,optimal optimal optimal optimal
+tinystories-3m,on,esp32s3_kv8,on/esp32s3_kv8,890,7,4,5,0.3173,optimal optimal optimal optimal
+tinystories-3m,on,esp32s3_kv8,on/esp32s3_kv8,1115,7,4,1,0.2326,optimal optimal optimal optimal
+tinystories-3m,on,esp32s3_kv8,on/esp32s3_kv8,1283,7,1,0,0.5279,optimal
+tinystories-3m,on,esp32s3_kv8,on/esp32s3_kv8,1283,7,4,1,1.1757,optimal optimal optimal optimal
+tinystories-3m,on,esp32s3_kv8,on/esp32s3_kv8,990,7,1,0,0.0671,optimal
+tinystories-3m,on,esp32s3_kv8,on/esp32s3_kv8,990,7,4,1,0.6688,optimal optimal optimal optimal
+tinystories-3m,on,esp32s3_kv8,on/esp32s3_kv8,1283,7,4,1,1.5652,optimal optimal optimal optimal
+tinystories-3m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,1115,7,1,0,0.0445,optimal
+tinystories-3m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,1115,7,4,1,0.0458,optimal optimal optimal optimal
+tinystories-3m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,890,7,1,0,0.0308,optimal
+tinystories-3m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,890,7,4,1,0.0312,optimal optimal optimal optimal
+tinystories-3m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,1115,7,4,1,0.0417,optimal optimal optimal optimal
+tinystories-3m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,1283,7,1,0,0.0497,optimal
+tinystories-3m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,1283,7,4,1,0.0506,optimal optimal optimal optimal
+tinystories-3m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,990,7,1,0,0.0347,optimal
+tinystories-3m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,990,7,4,1,0.0358,optimal optimal optimal optimal
+tinystories-3m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,1283,7,4,1,0.049,optimal optimal optimal optimal
+tinystories-3m,on,F12,on/F12,1115,7,1,0,0.0267,optimal
+tinystories-3m,on,F12,on/F12,1115,7,4,1,0.0267,optimal optimal optimal optimal
+tinystories-3m,on,F12,on/F12,890,7,1,0,0.0678,optimal
+tinystories-3m,on,F12,on/F12,890,7,4,1,0.067,optimal optimal optimal optimal
+tinystories-3m,on,F12,on/F12,890,7,4,5,0.0764,optimal optimal optimal optimal
+tinystories-3m,on,F12,on/F12,890,7,4,9,0.1616,optimal optimal optimal optimal
+tinystories-3m,on,F12,on/F12,1117,7,4,1,0.0273,optimal optimal optimal optimal
+tinystories-3m,on,F12,on/F12,1117,7,4,12,0.0598,optimal optimal optimal optimal
+tinystories-3m,on,F12,on/F12,1283,7,1,0,0.0233,optimal
+tinystories-3m,on,F12,on/F12,1283,7,4,1,0.0509,optimal optimal optimal optimal
+tinystories-3m,on,F12,on/F12,1283,7,4,5,0.1269,optimal optimal optimal optimal
+tinystories-3m,on,F12,on/F12,990,7,1,0,0.0733,optimal
+tinystories-3m,on,F12,on/F12,990,7,4,1,0.0851,optimal optimal optimal optimal
+tinystories-3m,on,F12,on/F12,1283,7,4,1,0.033,optimal optimal optimal optimal
+tinystories-3m,on,F12,on/F12,1283,7,4,12,0.0327,optimal optimal optimal optimal
+tinystories-3m,on,F12,on/F12,1283,7,4,16,0.1093,optimal optimal optimal optimal
+tinystories-3m,on,F30,on/F30,1115,7,1,0,0.0163,optimal
+tinystories-3m,on,F30,on/F30,1115,7,4,1,0.0285,optimal optimal optimal optimal
+tinystories-3m,on,F30,on/F30,890,7,1,0,0.0168,optimal
+tinystories-3m,on,F30,on/F30,890,7,4,1,0.0255,optimal optimal optimal optimal
+tinystories-3m,on,F30,on/F30,1115,7,4,1,0.0281,optimal optimal optimal optimal
+tinystories-3m,on,F30,on/F30,1283,7,1,0,0.0174,optimal
+tinystories-3m,on,F30,on/F30,1283,7,4,1,0.0464,optimal optimal optimal optimal
+tinystories-3m,on,F30,on/F30,990,7,1,0,0.0155,optimal
+tinystories-3m,on,F30,on/F30,990,7,4,1,0.0293,optimal optimal optimal optimal
+tinystories-3m,on,F30,on/F30,1283,7,4,1,0.0437,optimal optimal optimal optimal
+tinystories-3m,off16,F20_T25,off16/F20_T25,891,7,1,0,0.0303,optimal
+tinystories-3m,off16,F20_T25,off16/F20_T25,891,7,4,1,0.0438,optimal optimal optimal optimal
+tinystories-3m,off16,esp32s3_kv4,off16/esp32s3_kv4,921,7,1,0,0.044,optimal
+tinystories-3m,off16,esp32s3_kv4,off16/esp32s3_kv4,921,7,4,1,0.0464,optimal optimal optimal optimal
+tinystories-3m,off16,F15,off16/F15,891,7,1,0,0.0229,optimal
+tinystories-3m,off16,F15,off16/F15,891,7,4,1,0.033,optimal optimal optimal optimal
+tinystories-3m,off16,F20,off16/F20,891,7,1,0,0.014,optimal
+tinystories-3m,off16,F20,off16/F20,891,7,4,1,0.0271,optimal optimal optimal optimal
+tinystories-3m,off16,esp32s3_kv8,off16/esp32s3_kv8,891,7,1,0,0.0459,optimal
+tinystories-3m,off16,esp32s3_kv8,off16/esp32s3_kv8,891,7,4,1,0.1934,optimal optimal optimal optimal
+tinystories-3m,off16,esp32s3_kv8,off16/esp32s3_kv8,891,7,4,5,0.2902,optimal optimal optimal optimal
+tinystories-3m,off16,rpi3bplus_kv8,off16/rpi3bplus_kv8,891,7,1,0,0.0323,optimal
+tinystories-3m,off16,rpi3bplus_kv8,off16/rpi3bplus_kv8,891,7,4,1,0.0318,optimal optimal optimal optimal
+tinystories-3m,off16,F12,off16/F12,891,7,1,0,0.0769,optimal
+tinystories-3m,off16,F12,off16/F12,891,7,4,1,0.403,optimal optimal optimal optimal
+tinystories-3m,off16,F12,off16/F12,891,7,4,5,0.4054,optimal optimal optimal optimal
+tinystories-3m,off16,F30,off16/F30,891,7,1,0,0.0161,optimal
+tinystories-3m,off16,F30,off16/F30,891,7,4,1,0.0292,optimal optimal optimal optimal
+tinystories-3m,on16,F20_T25,on16/F20_T25,1142,7,1,0,0.0627,optimal
+tinystories-3m,on16,F20_T25,on16/F20_T25,1142,7,4,1,0.1423,optimal optimal optimal optimal
+tinystories-3m,on16,F20_T25,on16/F20_T25,891,7,1,0,0.0299,optimal
+tinystories-3m,on16,F20_T25,on16/F20_T25,891,7,4,1,0.0427,optimal optimal optimal optimal
+tinystories-3m,on16,F20_T25,on16/F20_T25,1142,7,4,1,0.1406,optimal optimal optimal optimal
+tinystories-3m,on16,esp32s3_kv4,on16/esp32s3_kv4,1177,7,1,0,0.0793,optimal
+tinystories-3m,on16,esp32s3_kv4,on16/esp32s3_kv4,1177,7,4,1,0.0506,optimal optimal optimal optimal
+tinystories-3m,on16,esp32s3_kv4,on16/esp32s3_kv4,921,7,1,0,0.0796,optimal
+tinystories-3m,on16,esp32s3_kv4,on16/esp32s3_kv4,921,7,4,1,0.0298,optimal optimal optimal optimal
+tinystories-3m,on16,esp32s3_kv4,on16/esp32s3_kv4,1177,7,4,1,0.0529,optimal optimal optimal optimal
+tinystories-3m,on16,F15,on16/F15,1142,7,1,0,0.0261,optimal
+tinystories-3m,on16,F15,on16/F15,1142,7,4,1,0.0614,optimal optimal optimal optimal
+tinystories-3m,on16,F15,on16/F15,891,7,1,0,0.0237,optimal
+tinystories-3m,on16,F15,on16/F15,891,7,4,1,0.032,optimal optimal optimal optimal
+tinystories-3m,on16,F15,on16/F15,1142,7,4,1,0.0489,optimal optimal optimal optimal
+tinystories-3m,on16,F15,on16/F15,1142,7,4,7,0.0971,optimal optimal optimal optimal
+tinystories-3m,on16,F20,on16/F20,1142,7,1,0,0.0341,optimal
+tinystories-3m,on16,F20,on16/F20,1142,7,4,1,0.1584,optimal optimal optimal optimal
+tinystories-3m,on16,F20,on16/F20,891,7,1,0,0.0152,optimal
+tinystories-3m,on16,F20,on16/F20,891,7,4,1,0.0175,optimal optimal optimal optimal
+tinystories-3m,on16,F20,on16/F20,1142,7,4,1,0.0637,optimal optimal optimal optimal
+tinystories-3m,on16,F20,on16/F20,1142,7,4,6,0.2196,optimal optimal optimal optimal
+tinystories-3m,on16,esp32s3_kv8,on16/esp32s3_kv8,1142,7,1,0,0.2122,optimal
+tinystories-3m,on16,esp32s3_kv8,on16/esp32s3_kv8,1142,7,4,1,0.2458,optimal optimal optimal optimal
+tinystories-3m,on16,esp32s3_kv8,on16/esp32s3_kv8,1142,7,4,5,0.4295,optimal optimal optimal optimal
+tinystories-3m,on16,esp32s3_kv8,on16/esp32s3_kv8,891,7,1,0,0.0381,optimal
+tinystories-3m,on16,esp32s3_kv8,on16/esp32s3_kv8,891,7,4,1,0.1497,optimal optimal optimal optimal
+tinystories-3m,on16,esp32s3_kv8,on16/esp32s3_kv8,891,7,4,5,0.2601,optimal optimal optimal optimal
+tinystories-3m,on16,esp32s3_kv8,on16/esp32s3_kv8,1142,7,4,1,0.2506,optimal optimal optimal optimal
+tinystories-3m,on16,rpi3bplus_kv8,on16/rpi3bplus_kv8,1142,7,1,0,0.0492,optimal
+tinystories-3m,on16,rpi3bplus_kv8,on16/rpi3bplus_kv8,1142,7,4,1,0.0444,optimal optimal optimal optimal
+tinystories-3m,on16,rpi3bplus_kv8,on16/rpi3bplus_kv8,891,7,1,0,0.0309,optimal
+tinystories-3m,on16,rpi3bplus_kv8,on16/rpi3bplus_kv8,891,7,4,1,0.0362,optimal optimal optimal optimal
+tinystories-3m,on16,rpi3bplus_kv8,on16/rpi3bplus_kv8,1142,7,4,1,0.0441,optimal optimal optimal optimal
+tinystories-3m,on16,F12,on16/F12,1142,7,1,0,0.021,optimal
+tinystories-3m,on16,F12,on16/F12,1142,7,4,1,0.1039,optimal optimal optimal optimal
+tinystories-3m,on16,F12,on16/F12,891,7,1,0,0.0789,optimal
+tinystories-3m,on16,F12,on16/F12,891,7,4,1,0.2831,optimal optimal optimal optimal
+tinystories-3m,on16,F12,on16/F12,891,7,4,5,0.3421,optimal optimal optimal optimal
+tinystories-3m,on16,F12,on16/F12,1142,7,4,1,0.2897,optimal optimal optimal optimal
+tinystories-3m,on16,F12,on16/F12,1142,7,4,11,0.2205,optimal optimal optimal optimal
+tinystories-3m,on16,F30,on16/F30,1142,7,1,0,0.0199,optimal
+tinystories-3m,on16,F30,on16/F30,1142,7,4,1,0.0361,optimal optimal optimal optimal
+tinystories-3m,on16,F30,on16/F30,891,7,1,0,0.0233,optimal
+tinystories-3m,on16,F30,on16/F30,891,7,4,1,0.0316,optimal optimal optimal optimal
+tinystories-3m,on16,F30,on16/F30,1142,7,4,1,0.0362,optimal optimal optimal optimal
+tinystories-3m,off_gcc,F20_T25,off_gcc/F20_T25,1215,7,1,0,5.7031,optimal
+tinystories-3m,off_gcc,F20_T25,off_gcc/F20_T25,1215,7,4,1,5.4496,optimal optimal optimal optimal
+tinystories-3m,off_gcc,F20_T25,off_gcc/F20_T25,1215,7,4,5,3.6742,optimal optimal optimal optimal
+tinystories-3m,off_gcc,esp32s3_kv4,off_gcc/esp32s3_kv4,1232,7,1,0,0.0571,optimal
+tinystories-3m,off_gcc,esp32s3_kv4,off_gcc/esp32s3_kv4,1232,7,4,1,0.0704,optimal optimal optimal optimal
+tinystories-3m,off_gcc,esp32s3_kv8,off_gcc/esp32s3_kv8,1215,7,1,0,0.1804,optimal
+tinystories-3m,off_gcc,esp32s3_kv8,off_gcc/esp32s3_kv8,1215,7,4,1,0.2273,optimal optimal optimal optimal
+tinystories-3m,off_gcc,esp32s3_kv8,off_gcc/esp32s3_kv8,1215,7,4,5,0.3801,optimal optimal optimal optimal
+tinystories-3m,off_gcc,rpi3bplus_kv8,off_gcc/rpi3bplus_kv8,1215,7,1,0,0.0488,optimal
+tinystories-3m,off_gcc,rpi3bplus_kv8,off_gcc/rpi3bplus_kv8,1215,7,4,1,0.0501,optimal optimal optimal optimal
+tinystories-3m,on_gcc,F20_T25,on_gcc/F20_T25,1225,7,1,0,5.4962,optimal
+tinystories-3m,on_gcc,F20_T25,on_gcc/F20_T25,1225,7,4,1,4.1085,optimal optimal optimal optimal
+tinystories-3m,on_gcc,F20_T25,on_gcc/F20_T25,1225,7,4,5,1.8647,optimal optimal optimal optimal
+tinystories-3m,on_gcc,F20_T25,on_gcc/F20_T25,1215,7,1,0,5.9895,optimal
+tinystories-3m,on_gcc,F20_T25,on_gcc/F20_T25,1215,7,4,1,5.8764,optimal optimal optimal optimal
+tinystories-3m,on_gcc,F20_T25,on_gcc/F20_T25,1215,7,4,5,3.6573,optimal optimal optimal optimal
+tinystories-3m,on_gcc,F20_T25,on_gcc/F20_T25,1225,7,4,1,6.2252,optimal optimal optimal optimal
+tinystories-3m,on_gcc,F20_T25,on_gcc/F20_T25,1225,7,4,5,0.995,optimal optimal optimal optimal
+tinystories-3m,on_gcc,F20_T25,on_gcc/F20_T25,1225,7,4,9,7.7038,optimal optimal optimal optimal
+tinystories-3m,on_gcc,esp32s3_kv4,on_gcc/esp32s3_kv4,1256,7,1,0,0.0654,optimal
+tinystories-3m,on_gcc,esp32s3_kv4,on_gcc/esp32s3_kv4,1256,7,4,1,0.0535,optimal optimal optimal optimal
+tinystories-3m,on_gcc,esp32s3_kv4,on_gcc/esp32s3_kv4,1232,7,1,0,0.0532,optimal
+tinystories-3m,on_gcc,esp32s3_kv4,on_gcc/esp32s3_kv4,1232,7,4,1,0.054,optimal optimal optimal optimal
+tinystories-3m,on_gcc,esp32s3_kv4,on_gcc/esp32s3_kv4,1256,7,4,1,0.0634,optimal optimal optimal optimal
+tinystories-3m,on_gcc,esp32s3_kv8,on_gcc/esp32s3_kv8,1225,7,1,0,0.1886,optimal
+tinystories-3m,on_gcc,esp32s3_kv8,on_gcc/esp32s3_kv8,1225,7,4,1,0.3242,optimal optimal optimal optimal
+tinystories-3m,on_gcc,esp32s3_kv8,on_gcc/esp32s3_kv8,1225,7,4,5,0.3539,optimal optimal optimal optimal
+tinystories-3m,on_gcc,esp32s3_kv8,on_gcc/esp32s3_kv8,1215,7,1,0,0.1976,optimal
+tinystories-3m,on_gcc,esp32s3_kv8,on_gcc/esp32s3_kv8,1215,7,4,1,0.2511,optimal optimal optimal optimal
+tinystories-3m,on_gcc,esp32s3_kv8,on_gcc/esp32s3_kv8,1215,7,4,5,0.395,optimal optimal optimal optimal
+tinystories-3m,on_gcc,esp32s3_kv8,on_gcc/esp32s3_kv8,1225,7,4,1,0.2461,optimal optimal optimal optimal
+tinystories-3m,on_gcc,rpi3bplus_kv8,on_gcc/rpi3bplus_kv8,1225,7,1,0,0.05,optimal
+tinystories-3m,on_gcc,rpi3bplus_kv8,on_gcc/rpi3bplus_kv8,1225,7,4,1,0.0469,optimal optimal optimal optimal
+tinystories-3m,on_gcc,rpi3bplus_kv8,on_gcc/rpi3bplus_kv8,1215,7,1,0,0.0683,optimal
+tinystories-3m,on_gcc,rpi3bplus_kv8,on_gcc/rpi3bplus_kv8,1215,7,4,1,0.0548,optimal optimal optimal optimal
+tinystories-3m,on_gcc,rpi3bplus_kv8,on_gcc/rpi3bplus_kv8,1225,7,4,1,0.0521,optimal optimal optimal optimal
+tinystories-8m,repro,F20_T25,repro/F20_T25,2407,10,1,0,7.1361,optimal
+tinystories-8m,repro,F20_T25,repro/F20_T25,2407,10,4,1,0.7829,optimal optimal optimal optimal
+tinystories-8m,repro,esp32s3_kv4,repro/esp32s3_kv4,2431,10,1,0,1.0154,optimal
+tinystories-8m,repro,esp32s3_kv4,repro/esp32s3_kv4,2431,10,4,1,0.6457,optimal optimal optimal optimal
+tinystories-8m,repro,esp32s3_kv4,repro/esp32s3_kv4,2431,10,4,5,0.6002,optimal optimal optimal optimal
+tinystories-8m,repro,esp32s3_kv4,repro/esp32s3_kv4,2431,10,4,9,0.6025,optimal optimal optimal optimal
+tinystories-8m,repro,F15,repro/F15,2407,10,1,0,0.061,optimal
+tinystories-8m,repro,F15,repro/F15,2407,10,4,1,0.1673,optimal optimal optimal optimal
+tinystories-8m,repro,F20,repro/F20,2407,10,1,0,0.0569,optimal
+tinystories-8m,repro,F20,repro/F20,2407,10,4,1,0.0738,optimal optimal optimal optimal
+tinystories-8m,repro,esp32s3_kv8,repro/esp32s3_kv8,2407,10,1,0,0.5989,optimal
+tinystories-8m,repro,esp32s3_kv8,repro/esp32s3_kv8,2407,10,4,1,1.2319,optimal optimal optimal optimal
+tinystories-8m,repro,rpi3bplus_kv8,repro/rpi3bplus_kv8,2407,10,1,0,0.1078,optimal
+tinystories-8m,repro,rpi3bplus_kv8,repro/rpi3bplus_kv8,2407,10,4,1,0.1031,optimal optimal optimal optimal
+tinystories-8m,repro,F12,repro/F12,2407,10,1,0,0.1726,optimal
+tinystories-8m,repro,F12,repro/F12,2407,10,4,1,0.4946,optimal optimal optimal optimal
+tinystories-8m,repro,F12,repro/F12,2407,10,4,5,1.0645,optimal optimal optimal optimal
+tinystories-8m,repro,F30,repro/F30,2407,10,1,0,0.0334,optimal
+tinystories-8m,repro,F30,repro/F30,2407,10,4,1,0.0536,optimal optimal optimal optimal
+tinystories-8m,off,F20_T25,off/F20_T25,1837,10,1,0,0.2088,optimal
+tinystories-8m,off,F20_T25,off/F20_T25,1837,10,4,1,0.102,optimal optimal optimal optimal
+tinystories-8m,off,F20_T25,off/F20_T25,1970,10,1,0,0.1334,optimal
+tinystories-8m,off,F20_T25,off/F20_T25,1970,10,4,1,0.1494,optimal optimal optimal optimal
+tinystories-8m,off,esp32s3_kv4,off/esp32s3_kv4,1892,10,1,0,0.5917,optimal
+tinystories-8m,off,esp32s3_kv4,off/esp32s3_kv4,1892,10,4,1,0.5114,optimal optimal optimal optimal
+tinystories-8m,off,esp32s3_kv4,off/esp32s3_kv4,1892,10,4,5,0.4787,optimal optimal optimal optimal
+tinystories-8m,off,esp32s3_kv4,off/esp32s3_kv4,1892,10,4,9,0.4935,optimal optimal optimal optimal
+tinystories-8m,off,esp32s3_kv4,off/esp32s3_kv4,2036,10,1,0,0.7193,optimal
+tinystories-8m,off,esp32s3_kv4,off/esp32s3_kv4,2036,10,4,1,1.2724,optimal optimal optimal optimal
+tinystories-8m,off,esp32s3_kv4,off/esp32s3_kv4,2036,10,4,5,1.411,optimal optimal optimal optimal
+tinystories-8m,off,F15,off/F15,1837,10,1,0,0.0508,optimal
+tinystories-8m,off,F15,off/F15,1837,10,4,1,0.2657,optimal optimal optimal optimal
+tinystories-8m,off,F15,off/F15,1970,10,1,0,0.0576,optimal
+tinystories-8m,off,F15,off/F15,1970,10,4,1,0.1119,optimal optimal optimal optimal
+tinystories-8m,off,F20,off/F20,1837,10,1,0,0.0557,optimal
+tinystories-8m,off,F20,off/F20,1837,10,4,1,0.0699,optimal optimal optimal optimal
+tinystories-8m,off,F20,off/F20,1970,10,1,0,0.0454,optimal
+tinystories-8m,off,F20,off/F20,1970,10,4,1,0.0442,optimal optimal optimal optimal
+tinystories-8m,off,esp32s3_kv8,off/esp32s3_kv8,1837,10,1,0,0.4419,optimal
+tinystories-8m,off,esp32s3_kv8,off/esp32s3_kv8,1837,10,4,1,1.0762,optimal optimal optimal optimal
+tinystories-8m,off,esp32s3_kv8,off/esp32s3_kv8,1970,10,1,0,0.7117,optimal
+tinystories-8m,off,esp32s3_kv8,off/esp32s3_kv8,1970,10,4,1,0.8598,optimal optimal optimal optimal
+tinystories-8m,off,rpi3bplus_kv8,off/rpi3bplus_kv8,1837,10,1,0,0.0707,optimal
+tinystories-8m,off,rpi3bplus_kv8,off/rpi3bplus_kv8,1837,10,4,1,0.0685,optimal optimal optimal optimal
+tinystories-8m,off,rpi3bplus_kv8,off/rpi3bplus_kv8,1970,10,1,0,0.0686,optimal
+tinystories-8m,off,rpi3bplus_kv8,off/rpi3bplus_kv8,1970,10,4,1,0.0726,optimal optimal optimal optimal
+tinystories-8m,off,F12,off/F12,1837,10,1,0,0.1592,optimal
+tinystories-8m,off,F12,off/F12,1837,10,4,1,0.5473,optimal optimal optimal optimal
+tinystories-8m,off,F12,off/F12,1837,10,4,5,0.8564,optimal optimal optimal optimal
+tinystories-8m,off,F12,off/F12,1970,10,1,0,0.1253,optimal
+tinystories-8m,off,F12,off/F12,1970,10,4,1,0.0808,optimal optimal optimal optimal
+tinystories-8m,off,F30,off/F30,1837,10,1,0,0.0297,optimal
+tinystories-8m,off,F30,off/F30,1837,10,4,1,0.0493,optimal optimal optimal optimal
+tinystories-8m,off,F30,off/F30,1970,10,1,0,0.0285,optimal
+tinystories-8m,off,F30,off/F30,1970,10,4,1,0.0506,optimal optimal optimal optimal
+tinystories-8m,on,F20_T25,on/F20_T25,2246,10,1,0,0.4628,optimal
+tinystories-8m,on,F20_T25,on/F20_T25,2246,10,4,1,0.3864,optimal optimal optimal optimal
+tinystories-8m,on,F20_T25,on/F20_T25,1837,10,1,0,0.2071,optimal
+tinystories-8m,on,F20_T25,on/F20_T25,1837,10,4,1,0.0995,optimal optimal optimal optimal
+tinystories-8m,on,F20_T25,on/F20_T25,2246,10,4,1,0.5931,optimal optimal optimal optimal
+tinystories-8m,on,F20_T25,on/F20_T25,2436,10,1,0,1.7498,optimal
+tinystories-8m,on,F20_T25,on/F20_T25,2436,10,4,1,1.0598,optimal optimal optimal optimal
+tinystories-8m,on,F20_T25,on/F20_T25,1970,10,1,0,0.1375,optimal
+tinystories-8m,on,F20_T25,on/F20_T25,1970,10,4,1,0.1017,optimal optimal optimal optimal
+tinystories-8m,on,F20_T25,on/F20_T25,2436,10,4,1,1.2495,optimal optimal optimal optimal
+tinystories-8m,on,esp32s3_kv4,on/esp32s3_kv4,2305,10,1,0,1.764,optimal
+tinystories-8m,on,esp32s3_kv4,on/esp32s3_kv4,2305,10,4,1,0.8695,optimal optimal optimal optimal
+tinystories-8m,on,esp32s3_kv4,on/esp32s3_kv4,2305,10,4,5,0.8897,optimal optimal optimal optimal
+tinystories-8m,on,esp32s3_kv4,on/esp32s3_kv4,2305,10,4,9,1.4308,optimal optimal optimal optimal
+tinystories-8m,on,esp32s3_kv4,on/esp32s3_kv4,1892,10,1,0,0.6318,optimal
+tinystories-8m,on,esp32s3_kv4,on/esp32s3_kv4,1892,10,4,1,0.5594,optimal optimal optimal optimal
+tinystories-8m,on,esp32s3_kv4,on/esp32s3_kv4,1892,10,4,5,0.464,optimal optimal optimal optimal
+tinystories-8m,on,esp32s3_kv4,on/esp32s3_kv4,1892,10,4,9,0.5037,optimal optimal optimal optimal
+tinystories-8m,on,esp32s3_kv4,on/esp32s3_kv4,2305,10,4,1,0.7095,optimal optimal optimal optimal
+tinystories-8m,on,esp32s3_kv4,on/esp32s3_kv4,2305,10,4,6,0.7686,optimal optimal optimal optimal
+tinystories-8m,on,esp32s3_kv4,on/esp32s3_kv4,2500,10,1,0,1.0441,optimal
+tinystories-8m,on,esp32s3_kv4,on/esp32s3_kv4,2500,10,4,1,1.0239,optimal optimal optimal optimal
+tinystories-8m,on,esp32s3_kv4,on/esp32s3_kv4,2036,10,1,0,0.7263,optimal
+tinystories-8m,on,esp32s3_kv4,on/esp32s3_kv4,2036,10,4,1,1.3847,optimal optimal optimal optimal
+tinystories-8m,on,esp32s3_kv4,on/esp32s3_kv4,2036,10,4,5,0.8614,optimal optimal optimal optimal
+tinystories-8m,on,esp32s3_kv4,on/esp32s3_kv4,2500,10,4,1,2.065,optimal optimal optimal optimal
+tinystories-8m,on,F15,on/F15,2246,10,1,0,0.0474,optimal
+tinystories-8m,on,F15,on/F15,2246,10,4,1,0.0765,optimal optimal optimal optimal
+tinystories-8m,on,F15,on/F15,1837,10,1,0,0.0511,optimal
+tinystories-8m,on,F15,on/F15,1837,10,4,1,0.1781,optimal optimal optimal optimal
+tinystories-8m,on,F15,on/F15,2248,10,4,1,0.0858,optimal optimal optimal optimal
+tinystories-8m,on,F15,on/F15,2248,10,4,8,0.0779,optimal optimal optimal optimal
+tinystories-8m,on,F15,on/F15,2436,10,1,0,0.048,optimal
+tinystories-8m,on,F15,on/F15,2436,10,4,1,0.2109,optimal optimal optimal optimal
+tinystories-8m,on,F15,on/F15,1970,10,1,0,0.0599,optimal
+tinystories-8m,on,F15,on/F15,1970,10,4,1,0.1206,optimal optimal optimal optimal
+tinystories-8m,on,F15,on/F15,2437,10,4,1,0.0701,optimal optimal optimal optimal
+tinystories-8m,on,F15,on/F15,2437,10,4,7,0.2847,optimal optimal optimal optimal
+tinystories-8m,on,F20,on/F20,2246,10,1,0,0.0979,optimal
+tinystories-8m,on,F20,on/F20,2246,10,4,1,0.2428,optimal optimal optimal optimal
+tinystories-8m,on,F20,on/F20,1837,10,1,0,0.0486,optimal
+tinystories-8m,on,F20,on/F20,1837,10,4,1,0.0783,optimal optimal optimal optimal
+tinystories-8m,on,F20,on/F20,2246,10,4,1,0.3212,optimal optimal optimal optimal
+tinystories-8m,on,F20,on/F20,2246,10,4,6,0.3287,optimal optimal optimal optimal
+tinystories-8m,on,F20,on/F20,2436,10,1,0,0.2016,optimal
+tinystories-8m,on,F20,on/F20,2436,10,4,1,0.3419,optimal optimal optimal optimal
+tinystories-8m,on,F20,on/F20,1970,10,1,0,0.0464,optimal
+tinystories-8m,on,F20,on/F20,1970,10,4,1,0.0468,optimal optimal optimal optimal
+tinystories-8m,on,F20,on/F20,2436,10,4,1,0.4088,optimal optimal optimal optimal
+tinystories-8m,on,esp32s3_kv8,on/esp32s3_kv8,2246,10,1,0,0.6796,optimal
+tinystories-8m,on,esp32s3_kv8,on/esp32s3_kv8,2246,10,4,1,1.8774,optimal optimal optimal optimal
+tinystories-8m,on,esp32s3_kv8,on/esp32s3_kv8,1837,10,1,0,0.4609,optimal
+tinystories-8m,on,esp32s3_kv8,on/esp32s3_kv8,1837,10,4,1,1.4411,optimal optimal optimal optimal
+tinystories-8m,on,esp32s3_kv8,on/esp32s3_kv8,2246,10,4,1,1.5554,optimal optimal optimal optimal
+tinystories-8m,on,esp32s3_kv8,on/esp32s3_kv8,2436,10,1,0,0.9207,optimal
+tinystories-8m,on,esp32s3_kv8,on/esp32s3_kv8,2436,10,4,1,1.2453,optimal optimal optimal optimal
+tinystories-8m,on,esp32s3_kv8,on/esp32s3_kv8,1970,10,1,0,0.6909,optimal
+tinystories-8m,on,esp32s3_kv8,on/esp32s3_kv8,1970,10,4,1,0.8318,optimal optimal optimal optimal
+tinystories-8m,on,esp32s3_kv8,on/esp32s3_kv8,2436,10,4,1,1.2606,optimal optimal optimal optimal
+tinystories-8m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,2246,10,1,0,0.1002,optimal
+tinystories-8m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,2246,10,4,1,0.097,optimal optimal optimal optimal
+tinystories-8m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,1837,10,1,0,0.0676,optimal
+tinystories-8m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,1837,10,4,1,0.0691,optimal optimal optimal optimal
+tinystories-8m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,2246,10,4,1,0.0939,optimal optimal optimal optimal
+tinystories-8m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,2436,10,1,0,0.1041,optimal
+tinystories-8m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,2436,10,4,1,0.1068,optimal optimal optimal optimal
+tinystories-8m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,1970,10,1,0,0.0714,optimal
+tinystories-8m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,1970,10,4,1,0.0717,optimal optimal optimal optimal
+tinystories-8m,on,rpi3bplus_kv8,on/rpi3bplus_kv8,2436,10,4,1,0.1003,optimal optimal optimal optimal
+tinystories-8m,on,F12,on/F12,2246,10,1,0,0.1249,optimal
+tinystories-8m,on,F12,on/F12,2246,10,4,1,0.3319,optimal optimal optimal optimal
+tinystories-8m,on,F12,on/F12,2246,10,4,5,0.2621,optimal optimal optimal optimal
+tinystories-8m,on,F12,on/F12,2246,10,4,9,0.3757,optimal optimal optimal optimal
+tinystories-8m,on,F12,on/F12,1837,10,1,0,0.1635,optimal
+tinystories-8m,on,F12,on/F12,1837,10,4,1,0.4555,optimal optimal optimal optimal
+tinystories-8m,on,F12,on/F12,1837,10,4,5,0.7712,optimal optimal optimal optimal
+tinystories-8m,on,F12,on/F12,2251,10,4,1,0.3031,optimal optimal optimal optimal
+tinystories-8m,on,F12,on/F12,2251,10,4,14,0.3096,optimal optimal optimal optimal
+tinystories-8m,on,F12,on/F12,2251,10,4,18,0.4402,optimal optimal optimal optimal
+tinystories-8m,on,F12,on/F12,2436,10,1,0,0.1406,optimal
+tinystories-8m,on,F12,on/F12,2436,10,4,1,0.1335,optimal optimal optimal optimal
+tinystories-8m,on,F12,on/F12,2436,10,4,5,0.2232,optimal optimal optimal optimal
+tinystories-8m,on,F12,on/F12,1970,10,1,0,0.1238,optimal
+tinystories-8m,on,F12,on/F12,1970,10,4,1,0.1253,optimal optimal optimal optimal
+tinystories-8m,on,F12,on/F12,2439,10,4,1,0.1198,optimal optimal optimal optimal
+tinystories-8m,on,F12,on/F12,2439,10,4,14,0.1331,optimal optimal optimal optimal
+tinystories-8m,on,F12,on/F12,2439,10,4,18,0.2308,optimal optimal optimal optimal
+tinystories-8m,on,F30,on/F30,2246,10,1,0,0.0328,optimal
+tinystories-8m,on,F30,on/F30,2246,10,4,1,0.0523,optimal optimal optimal optimal
+tinystories-8m,on,F30,on/F30,1837,10,1,0,0.0283,optimal
+tinystories-8m,on,F30,on/F30,1837,10,4,1,0.0552,optimal optimal optimal optimal
+tinystories-8m,on,F30,on/F30,2246,10,4,1,0.0528,optimal optimal optimal optimal
+tinystories-8m,on,F30,on/F30,2436,10,1,0,0.0321,optimal
+tinystories-8m,on,F30,on/F30,2436,10,4,1,0.0597,optimal optimal optimal optimal
+tinystories-8m,on,F30,on/F30,1970,10,1,0,0.0548,optimal
+tinystories-8m,on,F30,on/F30,1970,10,4,1,0.077,optimal optimal optimal optimal
+tinystories-8m,on,F30,on/F30,2436,10,4,1,0.0626,optimal optimal optimal optimal
+tinystories-8m,off16,F20_T25,off16/F20_T25,1832,10,1,0,0.3125,optimal
+tinystories-8m,off16,F20_T25,off16/F20_T25,1832,10,4,1,0.5257,optimal optimal optimal optimal
+tinystories-8m,off16,esp32s3_kv4,off16/esp32s3_kv4,1886,10,1,0,1.6972,optimal
+tinystories-8m,off16,esp32s3_kv4,off16/esp32s3_kv4,1886,10,4,1,0.5086,optimal optimal optimal optimal
+tinystories-8m,off16,esp32s3_kv4,off16/esp32s3_kv4,1886,10,4,5,0.6515,optimal optimal optimal optimal
+tinystories-8m,off16,esp32s3_kv4,off16/esp32s3_kv4,1886,10,4,9,0.7434,optimal optimal optimal optimal
+tinystories-8m,off16,F15,off16/F15,1832,10,1,0,0.0289,optimal
+tinystories-8m,off16,F15,off16/F15,1832,10,4,1,0.1828,optimal optimal optimal optimal
+tinystories-8m,off16,F20,off16/F20,1832,10,1,0,0.1369,optimal
+tinystories-8m,off16,F20,off16/F20,1832,10,4,1,0.2662,optimal optimal optimal optimal
+tinystories-8m,off16,esp32s3_kv8,off16/esp32s3_kv8,1832,10,1,0,0.6632,optimal
+tinystories-8m,off16,esp32s3_kv8,off16/esp32s3_kv8,1832,10,4,1,1.2568,optimal optimal optimal optimal
+tinystories-8m,off16,rpi3bplus_kv8,off16/rpi3bplus_kv8,1832,10,1,0,0.0761,optimal
+tinystories-8m,off16,rpi3bplus_kv8,off16/rpi3bplus_kv8,1832,10,4,1,0.0663,optimal optimal optimal optimal
+tinystories-8m,off16,F12,off16/F12,1832,10,1,0,0.0978,optimal
+tinystories-8m,off16,F12,off16/F12,1832,10,4,1,0.3205,optimal optimal optimal optimal
+tinystories-8m,off16,F12,off16/F12,1832,10,4,5,0.57,optimal optimal optimal optimal
+tinystories-8m,off16,F30,off16/F30,1832,10,1,0,0.0312,optimal
+tinystories-8m,off16,F30,off16/F30,1832,10,4,1,0.0313,optimal optimal optimal optimal
+tinystories-8m,on16,F20_T25,on16/F20_T25,2293,10,1,0,0.4967,optimal
+tinystories-8m,on16,F20_T25,on16/F20_T25,2293,10,4,1,0.6011,optimal optimal optimal optimal
+tinystories-8m,on16,F20_T25,on16/F20_T25,1832,10,1,0,0.3213,optimal
+tinystories-8m,on16,F20_T25,on16/F20_T25,1832,10,4,1,0.3048,optimal optimal optimal optimal
+tinystories-8m,on16,F20_T25,on16/F20_T25,2293,10,4,1,0.3606,optimal optimal optimal optimal
+tinystories-8m,on16,F20_T25,on16/F20_T25,2293,10,4,6,0.4924,optimal optimal optimal optimal
+tinystories-8m,on16,esp32s3_kv4,on16/esp32s3_kv4,2347,10,1,0,1.5932,optimal
+tinystories-8m,on16,esp32s3_kv4,on16/esp32s3_kv4,2347,10,4,1,0.8565,optimal optimal optimal optimal
+tinystories-8m,on16,esp32s3_kv4,on16/esp32s3_kv4,2347,10,4,5,1.034,optimal optimal optimal optimal
+tinystories-8m,on16,esp32s3_kv4,on16/esp32s3_kv4,2347,10,4,9,1.1825,optimal optimal optimal optimal
+tinystories-8m,on16,esp32s3_kv4,on16/esp32s3_kv4,2347,10,4,13,1.2861,optimal optimal optimal optimal
+tinystories-8m,on16,esp32s3_kv4,on16/esp32s3_kv4,1886,10,1,0,1.7212,optimal
+tinystories-8m,on16,esp32s3_kv4,on16/esp32s3_kv4,1886,10,4,1,0.5751,optimal optimal optimal optimal
+tinystories-8m,on16,esp32s3_kv4,on16/esp32s3_kv4,1886,10,4,5,0.5712,optimal optimal optimal optimal
+tinystories-8m,on16,esp32s3_kv4,on16/esp32s3_kv4,1886,10,4,9,0.7449,optimal optimal optimal optimal
+tinystories-8m,on16,esp32s3_kv4,on16/esp32s3_kv4,2347,10,4,1,1.5535,optimal optimal optimal optimal
+tinystories-8m,on16,esp32s3_kv4,on16/esp32s3_kv4,2347,10,4,5,1.1536,optimal optimal optimal optimal
+tinystories-8m,on16,F15,on16/F15,2293,10,1,0,0.0392,optimal
+tinystories-8m,on16,F15,on16/F15,2293,10,4,1,0.1948,optimal optimal optimal optimal
+tinystories-8m,on16,F15,on16/F15,1832,10,1,0,0.03,optimal
+tinystories-8m,on16,F15,on16/F15,1832,10,4,1,0.0563,optimal optimal optimal optimal
+tinystories-8m,on16,F15,on16/F15,2293,10,4,1,0.0734,optimal optimal optimal optimal
+tinystories-8m,on16,F15,on16/F15,2293,10,4,6,0.1883,optimal optimal optimal optimal
+tinystories-8m,on16,F20,on16/F20,2293,10,1,0,0.1997,optimal
+tinystories-8m,on16,F20,on16/F20,2293,10,4,1,0.2014,optimal optimal optimal optimal
+tinystories-8m,on16,F20,on16/F20,1832,10,1,0,0.1312,optimal
+tinystories-8m,on16,F20,on16/F20,1832,10,4,1,0.2743,optimal optimal optimal optimal
+tinystories-8m,on16,F20,on16/F20,2293,10,4,1,0.4491,optimal optimal optimal optimal
+tinystories-8m,on16,F20,on16/F20,2293,10,4,6,0.2311,optimal optimal optimal optimal
+tinystories-8m,on16,esp32s3_kv8,on16/esp32s3_kv8,2293,10,1,0,0.7567,optimal
+tinystories-8m,on16,esp32s3_kv8,on16/esp32s3_kv8,2293,10,4,1,0.8328,optimal optimal optimal optimal
+tinystories-8m,on16,esp32s3_kv8,on16/esp32s3_kv8,1832,10,1,0,0.6147,optimal
+tinystories-8m,on16,esp32s3_kv8,on16/esp32s3_kv8,1832,10,4,1,0.9439,optimal optimal optimal optimal
+tinystories-8m,on16,esp32s3_kv8,on16/esp32s3_kv8,2293,10,4,1,0.8281,optimal optimal optimal optimal
+tinystories-8m,on16,rpi3bplus_kv8,on16/rpi3bplus_kv8,2293,10,1,0,0.1001,optimal
+tinystories-8m,on16,rpi3bplus_kv8,on16/rpi3bplus_kv8,2293,10,4,1,0.0955,optimal optimal optimal optimal
+tinystories-8m,on16,rpi3bplus_kv8,on16/rpi3bplus_kv8,1832,10,1,0,0.0678,optimal
+tinystories-8m,on16,rpi3bplus_kv8,on16/rpi3bplus_kv8,1832,10,4,1,0.0686,optimal optimal optimal optimal
+tinystories-8m,on16,rpi3bplus_kv8,on16/rpi3bplus_kv8,2293,10,4,1,0.0961,optimal optimal optimal optimal
+tinystories-8m,on16,F12,on16/F12,2293,10,1,0,0.3763,optimal
+tinystories-8m,on16,F12,on16/F12,2293,10,4,1,0.3202,optimal optimal optimal optimal
+tinystories-8m,on16,F12,on16/F12,2293,10,4,5,0.3931,optimal optimal optimal optimal
+tinystories-8m,on16,F12,on16/F12,1832,10,1,0,0.1006,optimal
+tinystories-8m,on16,F12,on16/F12,1832,10,4,1,0.3637,optimal optimal optimal optimal
+tinystories-8m,on16,F12,on16/F12,1832,10,4,5,0.3453,optimal optimal optimal optimal
+tinystories-8m,on16,F12,on16/F12,2294,10,4,1,0.3829,optimal optimal optimal optimal
+tinystories-8m,on16,F12,on16/F12,2294,10,4,12,0.2374,optimal optimal optimal optimal
+tinystories-8m,on16,F30,on16/F30,2293,10,1,0,0.057,optimal
+tinystories-8m,on16,F30,on16/F30,2293,10,4,1,0.0393,optimal optimal optimal optimal
+tinystories-8m,on16,F30,on16/F30,1832,10,1,0,0.0353,optimal
+tinystories-8m,on16,F30,on16/F30,1832,10,4,1,0.0336,optimal optimal optimal optimal
+tinystories-8m,on16,F30,on16/F30,2293,10,4,1,0.0373,optimal optimal optimal optimal
+tinystories-8m,off_gcc,F20_T25,off_gcc/F20_T25,2427,10,1,0,2.0365,optimal
+tinystories-8m,off_gcc,F20_T25,off_gcc/F20_T25,2427,10,4,1,1.416,optimal optimal optimal optimal
+tinystories-8m,off_gcc,F20_T25,off_gcc/F20_T25,2427,10,4,5,1.9048,optimal optimal optimal optimal
+tinystories-8m,off_gcc,F20_T25,off_gcc/F20_T25,2427,10,4,9,6.1205,optimal optimal optimal optimal
+tinystories-8m,off_gcc,esp32s3_kv4,off_gcc/esp32s3_kv4,2436,10,1,0,0.8197,optimal
+tinystories-8m,off_gcc,esp32s3_kv4,off_gcc/esp32s3_kv4,2436,10,4,1,1.574,optimal optimal optimal optimal
+tinystories-8m,off_gcc,esp32s3_kv4,off_gcc/esp32s3_kv4,2436,10,4,5,0.6808,optimal optimal optimal optimal
+tinystories-8m,off_gcc,esp32s3_kv4,off_gcc/esp32s3_kv4,2436,10,4,9,0.6496,optimal optimal optimal optimal
+tinystories-8m,off_gcc,esp32s3_kv8,off_gcc/esp32s3_kv8,2427,10,1,0,0.6006,optimal
+tinystories-8m,off_gcc,esp32s3_kv8,off_gcc/esp32s3_kv8,2427,10,4,1,1.2767,optimal optimal optimal optimal
+tinystories-8m,off_gcc,rpi3bplus_kv8,off_gcc/rpi3bplus_kv8,2427,10,1,0,0.1127,optimal
+tinystories-8m,off_gcc,rpi3bplus_kv8,off_gcc/rpi3bplus_kv8,2427,10,4,1,0.1029,optimal optimal optimal optimal
+tinystories-8m,on_gcc,F20_T25,on_gcc/F20_T25,2516,10,1,0,11.0057,optimal
+tinystories-8m,on_gcc,F20_T25,on_gcc/F20_T25,2516,10,4,1,17.6448,optimal optimal optimal optimal
+tinystories-8m,on_gcc,F20_T25,on_gcc/F20_T25,2516,10,4,5,9.6466,optimal optimal optimal optimal
+tinystories-8m,on_gcc,F20_T25,on_gcc/F20_T25,2516,10,4,9,3.2012,optimal optimal optimal optimal
+tinystories-8m,on_gcc,F20_T25,on_gcc/F20_T25,2516,10,4,13,13.5563,optimal optimal optimal optimal
+tinystories-8m,on_gcc,F20_T25,on_gcc/F20_T25,2427,10,1,0,2.0929,optimal
+tinystories-8m,on_gcc,F20_T25,on_gcc/F20_T25,2427,10,4,1,1.2033,optimal optimal optimal optimal
+tinystories-8m,on_gcc,F20_T25,on_gcc/F20_T25,2427,10,4,5,1.8673,optimal optimal optimal optimal
+tinystories-8m,on_gcc,F20_T25,on_gcc/F20_T25,2427,10,4,9,6.6353,optimal optimal optimal optimal
+tinystories-8m,on_gcc,F20_T25,on_gcc/F20_T25,2516,10,4,1,7.2204,optimal optimal optimal optimal
+tinystories-8m,on_gcc,F20_T25,on_gcc/F20_T25,2516,10,4,6,8.4198,optimal optimal optimal optimal
+tinystories-8m,on_gcc,F20_T25,on_gcc/F20_T25,2516,10,4,15,3.562,optimal optimal optimal optimal
+tinystories-8m,on_gcc,F20_T25,on_gcc/F20_T25,2516,10,4,20,3.6758,optimal optimal optimal optimal
+tinystories-8m,on_gcc,esp32s3_kv4,on_gcc/esp32s3_kv4,2523,10,1,0,1.0987,optimal
+tinystories-8m,on_gcc,esp32s3_kv4,on_gcc/esp32s3_kv4,2523,10,4,1,0.8789,optimal optimal optimal optimal
+tinystories-8m,on_gcc,esp32s3_kv4,on_gcc/esp32s3_kv4,2523,10,4,5,1.059,optimal optimal optimal optimal
+tinystories-8m,on_gcc,esp32s3_kv4,on_gcc/esp32s3_kv4,2523,10,4,9,0.9513,optimal optimal optimal optimal
+tinystories-8m,on_gcc,esp32s3_kv4,on_gcc/esp32s3_kv4,2436,10,1,0,0.8697,optimal
+tinystories-8m,on_gcc,esp32s3_kv4,on_gcc/esp32s3_kv4,2436,10,4,1,1.5825,optimal optimal optimal optimal
+tinystories-8m,on_gcc,esp32s3_kv4,on_gcc/esp32s3_kv4,2436,10,4,5,0.5995,optimal optimal optimal optimal
+tinystories-8m,on_gcc,esp32s3_kv4,on_gcc/esp32s3_kv4,2436,10,4,9,0.6605,optimal optimal optimal optimal
+tinystories-8m,on_gcc,esp32s3_kv4,on_gcc/esp32s3_kv4,2524,10,4,1,1.7111,optimal optimal optimal optimal
+tinystories-8m,on_gcc,esp32s3_kv4,on_gcc/esp32s3_kv4,2524,10,4,6,0.7549,optimal optimal optimal optimal
+tinystories-8m,on_gcc,esp32s3_kv8,on_gcc/esp32s3_kv8,2516,10,1,0,0.7437,optimal
+tinystories-8m,on_gcc,esp32s3_kv8,on_gcc/esp32s3_kv8,2516,10,4,1,0.8603,optimal optimal optimal optimal
+tinystories-8m,on_gcc,esp32s3_kv8,on_gcc/esp32s3_kv8,2427,10,1,0,0.5917,optimal
+tinystories-8m,on_gcc,esp32s3_kv8,on_gcc/esp32s3_kv8,2427,10,4,1,1.2583,optimal optimal optimal optimal
+tinystories-8m,on_gcc,esp32s3_kv8,on_gcc/esp32s3_kv8,2516,10,4,1,1.1035,optimal optimal optimal optimal
+tinystories-8m,on_gcc,rpi3bplus_kv8,on_gcc/rpi3bplus_kv8,2516,10,1,0,0.144,optimal
+tinystories-8m,on_gcc,rpi3bplus_kv8,on_gcc/rpi3bplus_kv8,2516,10,4,1,0.1232,optimal optimal optimal optimal
+tinystories-8m,on_gcc,rpi3bplus_kv8,on_gcc/rpi3bplus_kv8,2427,10,1,0,0.0995,optimal
+tinystories-8m,on_gcc,rpi3bplus_kv8,on_gcc/rpi3bplus_kv8,2427,10,4,1,0.1953,optimal optimal optimal optimal
+tinystories-8m,on_gcc,rpi3bplus_kv8,on_gcc/rpi3bplus_kv8,2516,10,4,1,0.1115,optimal optimal optimal optimal

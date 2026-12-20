@@ -1,0 +1,400 @@
+{
+  "S1": {
+    "max_first_solve_s": 11.005661010742188,
+    "at": [
+      "tinystories-8m",
+      "on_gcc",
+      "F20_T25"
+    ],
+    "n_first_solves": 144,
+    "non_optimal_first_solves": [],
+    "max_any_solve_s": 17.6448,
+    "verdict": "corrected"
+  },
+  "S2": {
+    "counts": {
+      "repro": {
+        "improved": 8,
+        "worse": 0,
+        "sig_worse": 0,
+        "unchanged": 16,
+        "missing": 0
+      },
+      "off": {
+        "improved": 6,
+        "worse": 0,
+        "sig_worse": 0,
+        "unchanged": 18,
+        "missing": 0
+      },
+      "on": {
+        "improved": 5,
+        "worse": 1,
+        "sig_worse": 0,
+        "unchanged": 18,
+        "missing": 0
+      },
+      "off16": {
+        "improved": 7,
+        "worse": 0,
+        "sig_worse": 0,
+        "unchanged": 17,
+        "missing": 0
+      },
+      "on16": {
+        "improved": 6,
+        "worse": 4,
+        "sig_worse": 2,
+        "unchanged": 14,
+        "missing": 0
+      },
+      "off_gcc": {
+        "improved": 5,
+        "worse": 0,
+        "sig_worse": 0,
+        "unchanged": 7,
+        "missing": 0
+      },
+      "on_gcc": {
+        "improved": 5,
+        "worse": 0,
+        "sig_worse": 0,
+        "unchanged": 7,
+        "missing": 0
+      }
+    },
+    "on_detail": {
+      "improved": [
+        [
+          "1M",
+          "F15",
+          -0.0045,
+          -0.0211,
+          0.0133
+        ],
+        [
+          "3M",
+          "esp32s3_kv8",
+          -0.3476,
+          -0.4026,
+          -0.2987
+        ],
+        [
+          "8M",
+          "F20_T25",
+          -0.0005,
+          -0.0039,
+          0.0028
+        ],
+        [
+          "8M",
+          "esp32s3_kv4",
+          -0.5166,
+          -0.584,
+          -0.4542
+        ],
+        [
+          "8M",
+          "F12",
+          -0.0051,
+          -0.0118,
+          0.0011
+        ]
+      ],
+      "worse": [
+        [
+          "1M",
+          "F20",
+          0.0012,
+          -0.0042,
+          0.0063
+        ]
+      ]
+    },
+    "verdict": "corrected"
+  },
+  "S4": {
+    "measured_range": [
+      -0.10631072709113543,
+      -9.293463345708696
+    ],
+    "text_range": [
+      -0.106,
+      -9.301
+    ],
+    "ci_below_0_all": true,
+    "range_within_10pct": true,
+    "detail": {
+      "tinystories-1m F15": [
+        -0.9819727443944055,
+        -1.018387432047229,
+        -0.9446465265628214
+      ],
+      "tinystories-1m F12": [
+        -9.293463345708696,
+        -9.57980675431464,
+        -9.024398540505754
+      ],
+      "tinystories-3m F15": [
+        -0.2957526254845746,
+        -0.3153895328695089,
+        -0.2788028346213687
+      ],
+      "tinystories-3m F12": [
+        -3.301879934031178,
+        -3.4034024814757493,
+        -3.2099602136125194
+      ],
+      "tinystories-8m F15": [
+        -0.10631072709113543,
+        -0.11565821776506158,
+        -0.09610533559129289
+      ],
+      "tinystories-8m F12": [
+        -1.2001853841336825,
+        -1.2385631526558167,
+        -1.1614344544493347
+      ]
+    },
+    "verdict": "supported"
+  },
+  "S5": {
+    "text": {
+      "tinystories-1m": -3.27,
+      "tinystories-3m": -1.0,
+      "tinystories-8m": -0.36
+    },
+    "measured": {
+      "tinystories-1m": [
+        -3.2627593782120696,
+        -3.2970162217064414,
+        -3.2277987201255014
+      ],
+      "tinystories-3m": [
+        -0.9990338013429323,
+        -1.0129079696250858,
+        -0.9867485885859427
+      ],
+      "tinystories-8m": [
+        -0.31855056505781576,
+        -0.3246874702398942,
+        -0.3126082301773285
+      ]
+    },
+    "verdict": "corrected"
+  },
+  "S6": {
+    "detail": {
+      "step1_512": {
+        "tinystories-1m": {
+          "fp32": -0.9819727443944055,
+          "fp16": -0.04404330768158804,
+          "ci16": [
+            -0.06229749546150676,
+            -0.025366572872340724
+          ],
+          "smaller": true
+        },
+        "tinystories-3m": {
+          "fp32": -0.2957526254845746,
+          "fp16": -0.056145826933781784,
+          "ci16": [
+            -0.06698167721827013,
+            -0.04559132452305375
+          ],
+          "smaller": true
+        },
+        "tinystories-8m": {
+          "fp32": -0.10631072709113543,
+          "fp16": -0.00471954916664874,
+          "ci16": [
+            -0.011347871010358068,
+            0.0022485427481742414
+          ],
+          "smaller": true
+        }
+      },
+      "step0_rest": {
+        "tinystories-1m": {
+          "fp32": -1.170775155052035,
+          "fp16": -0.0803921985666296,
+          "ci16": [
+            -0.08676506103448256,
+            -0.07389911300002165
+          ],
+          "smaller": true
+        },
+        "tinystories-3m": {
+          "fp32": -0.3517843276437853,
+          "fp16": -0.07603968566889385,
+          "ci16": [
+            -0.07981982700690222,
+            -0.07251830961303125
+          ],
+          "smaller": true
+        },
+        "tinystories-8m": {
+          "fp32": -0.14193426829730438,
+          "fp16": -0.008021385888615562,
+          "ci16": [
+            -0.010205292724797466,
+            -0.005942289081312247
+          ],
+          "smaller": true
+        }
+      }
+    },
+    "smaller_all_models": true,
+    "gain_gone_at_8m_f15_both_sets": false,
+    "verdict": "corrected"
+  },
+  "S7": {
+    "cases": 18,
+    "violations": [
+      {
+        "model": "tinystories-8m",
+        "scenario": "esp32s3_kv4",
+        "scales": "fp32",
+        "diff": -0.0068349509132454855,
+        "ci": [
+          -0.012177067826799347,
+          -0.0019886785643153286
+        ],
+        "same_allocation": false
+      }
+    ],
+    "use_of_budget_on": {
+      "tinystories-1m rpi3bplus_kv8": {
+        "storage": 0.1271,
+        "ram": 0.0678,
+        "latency": 0.059,
+        "binding (>= 0.95)": []
+      },
+      "tinystories-1m esp32s3_kv8": {
+        "storage": 0.6778,
+        "ram": 0.8711,
+        "latency": 0.0074,
+        "binding (>= 0.95)": []
+      },
+      "tinystories-1m esp32s3_kv4": {
+        "storage": 0.6778,
+        "ram": 0.4711,
+        "latency": 0.007,
+        "binding (>= 0.95)": []
+      },
+      "tinystories-3m rpi3bplus_kv8": {
+        "storage": 0.3636,
+        "ram": 0.1911,
+        "latency": 0.1716,
+        "binding (>= 0.95)": []
+      },
+      "tinystories-3m esp32s3_kv8": {
+        "storage": 0.984,
+        "ram": 0.9914,
+        "latency": 0.0093,
+        "binding (>= 0.95)": [
+          "storage",
+          "ram"
+        ]
+      },
+      "tinystories-3m esp32s3_kv4": {
+        "storage": 0.9957,
+        "ram": 0.9984,
+        "latency": 0.0091,
+        "binding (>= 0.95)": [
+          "storage",
+          "ram"
+        ]
+      },
+      "tinystories-8m rpi3bplus_kv8": {
+        "storage": 0.9244,
+        "ram": 0.4804,
+        "latency": 0.4139,
+        "binding (>= 0.95)": []
+      },
+      "tinystories-8m esp32s3_kv8": {
+        "storage": 0.9956,
+        "ram": 0.9645,
+        "latency": 0.0063,
+        "binding (>= 0.95)": [
+          "storage",
+          "ram"
+        ]
+      },
+      "tinystories-8m esp32s3_kv4": {
+        "storage": 0.9895,
+        "ram": 0.9965,
+        "latency": 0.0085,
+        "binding (>= 0.95)": [
+          "storage",
+          "ram"
+        ]
+      }
+    },
+    "cases_where_something_other_than_ram_binds": [],
+    "nothing_binds": [
+      "tinystories-1m rpi3bplus_kv8",
+      "tinystories-1m esp32s3_kv8",
+      "tinystories-1m esp32s3_kv4",
+      "tinystories-3m rpi3bplus_kv8",
+      "tinystories-8m rpi3bplus_kv8"
+    ],
+    "verdict": "corrected"
+  },
+  "S8": {
+    "zig": {
+      "tinystories-1m": [
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "tinystories-3m": [
+        0.0,
+        0.0,
+        0.0,
+        true
+      ],
+      "tinystories-8m": [
+        0.0,
+        0.0,
+        0.0,
+        true
+      ]
+    },
+    "gcc": {
+      "tinystories-1m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tinystories-3m": [
+        -2.366291335275431,
+        -2.5396305137084902,
+        -2.1870838964776858
+      ],
+      "tinystories-8m": [
+        -1.4185583313651051,
+        -1.4961797525957525,
+        -1.343079159951985
+      ]
+    },
+    "verdict": "supported"
+  },
+  "S9": {
+    "cases": 96,
+    "significant_losses_both_paths": [],
+    "significant_losses_path_A_only": [
+      [
+        "fp32",
+        "tinystories-8m",
+        "F20_T25",
+        "step0_rest",
+        0.0023217146251877097,
+        0.0011814797868584081,
+        0.0034510535531842687
+      ]
+    ],
+    "verdict": "supported"
+  }
+}
