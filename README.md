@@ -240,3 +240,7 @@ Left out to keep the repository small, all of them can be regenerated:
 - KD results are reported separately from the training-free results.
 - The Step 6 findings (KL is a better proxy than S; joint and sequential give the same result; the Hessian ILP ties
   at mild budgets) are not yet reflected in the paper.
+
+## License
+
+Released under the [MIT License](LICENSE).
